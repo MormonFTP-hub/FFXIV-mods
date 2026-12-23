@@ -22,6 +22,12 @@ public sealed class AttackDuty
     [JsonPropertyName("means")] public string Means { get; set; } = "";
     [JsonPropertyName("blame")] public Dictionary<string, double> Blame { get; set; } = new();
 
+    /// <summary>
+    /// Whose it is by the mark over their head: for the first, second... time it comes, in hex ("4F"); "none" for people
+    /// without a mark, "own" for people with one.
+    /// </summary>
+    [JsonPropertyName("marked")] public List<string> Marked { get; set; } = new();
+
     /// <summary>A role that stays out of it, and the effect whose carrier must have been dead for it to come.</summary>
     [JsonPropertyName("without")] public string Without { get; set; } = "";
     [JsonPropertyName("carrier")] public string Carrier { get; set; } = "";

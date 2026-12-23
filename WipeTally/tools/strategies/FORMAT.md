@@ -51,6 +51,8 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
 - `say`: a short hint about what people should do for this attack, shown to the player. At most 90 characters.
 
 - `without`: a role that stays out of it (`tank` for the enumerations in The Epic of Alexander).
+- `marked`: whose it is by the mark over their head: the mark's number in hex for the first, second... time it comes
+  (`["4F", "51", "53", "55"]`), or `["none"]` / `["own"]` for people without / with any mark.
 - `carrier`: it comes because whoever carried this effect was dead: the plugin goes back to that death.
 
 ## `enraged`

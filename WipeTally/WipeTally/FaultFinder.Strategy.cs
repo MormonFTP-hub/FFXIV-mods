@@ -25,9 +25,9 @@ public sealed partial class FaultFinder
     };
 
     /// <summary>Hand out shares given to "tank", "near", "aimed" and so on to the people that are meant.</summary>
-    private Incident GiveGroups(Incident incident, Dictionary<string, double> blame, Wave wave)
+    private Incident GiveGroups(Incident incident, Dictionary<string, double> blame, Wave wave, double? when = null)
     {
-        var at = wave.At;
+        var at = when ?? wave.At;
         var alive = pull.Alive(at - 0.05);
         foreach (var (group, share) in blame)
         {
@@ -144,12 +144,16 @@ public sealed partial class FaultFinder
             return null;
         if (enraged.TryGetValue(action.Source, out var told))
             return told;
+        // From the first hit that was too hard, when everyone it may have been was still up.
+        var start = harder ? autos.First(a => a.At > action.At - 8 && Share(a) > before[before.Count / 2] * 3.5).At : action.At;
+        if (known1 && !harder)
+            start = Math.Min(start, pull.Deaths.Where(d => d.At > action.At - 8).Select(d => d.At - 0.1).DefaultIfEmpty(start).Min());
         var incident = new Incident
         {
-            At = action.At, Cause = Cause.FailedMechanic, Attack = action.Id,
+            At = start, Cause = Cause.FailedMechanic, Attack = action.Id,
             Text = rule != null ? rule.Means : $"{action.Source} suddenly hit {now / before[before.Count / 2]:0} times harder: something before it was not done",
         };
-        return enraged[action.Source] = GiveGroups(incident, rule?.Blame ?? new() { ["nobody"] = 0.7, ["tank"] = 0.3 }, wave);
+        return enraged[action.Source] = GiveGroups(incident, rule?.Blame ?? new() { ["nobody"] = 0.7, ["tank"] = 0.3 }, wave, start);
     }
 
     private readonly Dictionary<string, Incident> enraged = new();
@@ -238,6 +242,21 @@ public sealed partial class FaultFinder
         foreach (var who in people)
             incident.Give(who, (saved ? 0.75 : 0.5) / people.Count);
         return Healers(incident, wave.At, saved ? 0.1 : 0.2).Give("", saved ? 0.15 : 0.3);
+    }
+
+    /// <summary>People this attack goes to by their mark, as the strategies say; null when they do not.</summary>
+    private List<Fighter>? ByMark(Wave wave)
+    {
+        if (known.Duty(pull.Territory, wave.Id) is not { Marked.Count: > 0 } duty)
+            return null;
+        if (duty.Marked[0] is "none" or "own")
+        {
+            var marked = pull.Alive(wave.At).Where(p => pull.MarkOn(p.Key, wave.At, 25) != null).ToList();
+            return marked.Count == 0 ? null : duty.Marked[0] == "own" ? marked : pull.Alive(wave.At).Except(marked).ToList();
+        }
+
+        return wave.Nth > duty.Marked.Count ? null
+            : pull.Party.Where(p => pull.MarkOn(p.Key, wave.At, 60) is { } m && m.ToString("X") == duty.Marked[wave.Nth - 1]).ToList();
     }
 
     /// <summary>What people should do for the attack behind the wipe, in a few words.</summary>

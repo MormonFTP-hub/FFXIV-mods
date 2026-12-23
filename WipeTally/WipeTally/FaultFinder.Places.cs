@@ -25,6 +25,10 @@ public sealed partial class FaultFinder
         return off;
     }
 
+    /// <summary>The bare distances, for choosing between two people.</summary>
+    private Dictionary<string, double>? RawPlaces(Wave wave) =>
+        pull.Tracks.Count > 0 && known.Moment(pull.Territory, wave) is { } moment && moment.OutOfPlace(Kinds.Standing(pull, wave.At)).Count > 0 ? moment.Raw : null;
+
     /// <summary>The same for the attack itself, or when nothing is known about that one, for what came just before it.</summary>
     private Dictionary<string, double> PlacesAround(Wave wave)
     {
@@ -65,6 +69,8 @@ public sealed partial class FaultFinder
     /// <summary>The people this attack is for, by mark, effect or role, as learned from pulls that went well.</summary>
     private List<Fighter> MeantFor(Wave wave)
     {
+        if (ByMark(wave) is { } marked)
+            return marked;
         var kind = known.Moment(pull.Territory, wave)?.For() ?? "";
         return kind.Length < 3 || kind[0] == 'j' ? [] : pull.Alive(wave.At).Where(p => Kinds.WithRole(pull, p, wave.At).Contains(kind)).ToList();
     }
@@ -96,6 +102,24 @@ public sealed partial class FaultFinder
     private Incident ByHabit(Incident incident, Wave wave)
     {
         // One hit that caught others besides the person it was for says nothing about who it goes to.
+        if (ByMark(wave) is { Count: > 1 } meantFor)
+        {
+            // By the strategies: people with the wrong mark in it, people with the right one not in it.
+            var not = pull.Alive(wave.At).Where(p => wave.People.ContainsKey(p.Key) && !meantFor.Contains(p)).ToList();
+            var gone = meantFor.Where(p => !wave.People.ContainsKey(p.Key) && !pull.IsDead(p.Key, wave.At)).ToList();
+            if (not.Count is > 0 and <= 4)
+            {
+                var all = incident.Blame.Values.Sum();
+                foreach (var who in incident.Blame.Keys.ToList())
+                    incident.Blame[who] *= 0.4;
+                incident.Text += $"; {Names(not.Select(p => p.Key))} took {wave.Name}, which goes to people {(known.Duty(pull.Territory, wave.Id)!.Marked[0] == "own" ? "with" : "without")} a marker";
+                incident.Give(not, all * (gone.Count > 0 ? 0.5 : 0.6));
+                if (gone.Count > 0)
+                    incident.Give(gone, all * 0.1);
+                return incident;
+            }
+        }
+
         if (known.Moment(pull.Territory, wave) is not { Clean: >= 5 } moment || wave.People.Count >= pull.Alive(wave.At).Count - 1
             || (wave.Actions.Count == 1 && MeantFor(wave) is { Count: 1 } owner && wave.People.ContainsKey(owner[0].Key)))
             return incident;
@@ -229,6 +253,7 @@ public sealed partial class FaultFinder
             incidents.Add(new Incident
             {
                 At = w.Wave.At, Victim = who, Cause = Cause.WrongPlace, Attack = w.Wave.Id,
+                Aside = true,
                 Text = $"{Name(who)} was {w.Off:0} yalms from the usual place at {w.Wave.Name}",
             }.Give(who, AstrayShare * Math.Min(1, w.Off / 12)));
         }

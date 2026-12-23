@@ -44,7 +44,7 @@ def check(path, names):
         real = ident(i, "attacks")
         if real and a.get("name", "").lower() != real.lower():
             wrong.append(f"{i}: the game calls it {real!r}, not {a.get('name')!r}")
-        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier"}
+        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked"}
         if extra:
             wrong.append(f"{i}: unknown {extra}")
         if a.get("for", "") not in ROLES:
@@ -58,7 +58,7 @@ def check(path, names):
         blame(a.get("blame", {}), i)
         if len(a.get("say", "")) > 90:
             wrong.append(f"{i}: say is {len(a['say'])} characters")
-        if not (a.get("for") or a.get("share") or a.get("moves") or a.get("means") or a.get("say")):
+        if not (a.get("for") or a.get("share") or a.get("moves") or a.get("means") or a.get("say") or a.get("marked")):
             wrong.append(f"{i}: says nothing")
     for e in d.get("enraged", []):
         if not e.get("source") or not e.get("means"):

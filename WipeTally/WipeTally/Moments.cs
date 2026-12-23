@@ -174,8 +174,12 @@ public sealed class MomentFacts
             return new();
         var now = Read(new Layout { At = people.SelectMany(p => new[] { (int)Math.Round(2 * p.At.X), (int)Math.Round(2 * p.At.Y) }).ToList(), Who = people.Select(p => p.Kind).ToList() });
         var away = Nearest(now, stands, by);
+        Raw = people.Select((p, i) => (p.Key, Off: away[i])).ToDictionary(p => p.Key, p => p.Off);
         return people.Select((p, i) => (p.Key, Off: Math.Max(0, away[i] - Math.Max(1.5, normal)))).ToDictionary(p => p.Key, p => p.Off);
     }
+
+    /// <summary>The last answer of <see cref="OutOfPlace"/> without taking the usual differences off.</summary>
+    [JsonIgnore] public Dictionary<string, double>? Raw { get; private set; }
 
     /// <summary>What decides where to stand, and the usual difference in yalms (for the replay tool).</summary>
     [JsonIgnore] public string How => how is { } h ? $"{h.Mode} {h.Usual:0.0}" : "-";

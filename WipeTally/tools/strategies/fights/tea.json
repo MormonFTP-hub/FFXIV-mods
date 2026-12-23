@@ -89,11 +89,23 @@
   },
   "4834": {
    "name": "Alpha Sword",
-   "say": "Odd numbers take this alone, pointed away from everyone"
+   "say": "Odd numbers take this alone, pointed away from everyone",
+   "marked": [
+    "4F",
+    "51",
+    "53",
+    "55"
+   ]
   },
   "4B4F": {
    "name": "Super Blassty Charge",
-   "say": "Even numbers take this alone, with nobody in the line"
+   "say": "Even numbers take this alone, with nobody in the line",
+   "marked": [
+    "50",
+    "52",
+    "54",
+    "56"
+   ]
   },
   "4840": {
    "name": "Crashing Wave",
