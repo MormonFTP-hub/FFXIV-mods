@@ -170,4 +170,179 @@ public sealed class DeathSeen
     public double LowFor;
 }
 
-/// <summary>Everything noted during one pull. Plain data: made by the game recorder, or from a combat log for testing.</summary
+/// <summary>Everything noted during one pull. Plain data: made by the game recorder, or from a combat log for testing.</summary>
+public sealed class PullLog
+{
+    public uint Territory;
+    public double Length;
+    public List<Fighter> Party = new();
+    public List<EnemyAction> Actions = new();
+    public List<EffectGained> Effects = new();
+    public List<EffectLost> Lost = new();
+    public List<TetherSeen> Tethers = new();
+    public List<MarkerSeen> Markers = new();
+
+    /// <summary>Where everyone was, by <see cref="Fighter.Key"/>.</summary>
+    public Dictionary<string, Track> Tracks = new();
+    public List<MitigationUsed> Mitigation = new();
+    public List<EnemyDown> Downs = new();
+    public List<DeathSeen> Deaths = new();
+
+    /// <summary>Someone got back up.</summary>
+    public List<(double At, string Who)> Raises = new();
+
+    /// <summary>Who hit first.</summary>
+    public string PulledBy = "";
+
+    public Fighter? Find(string key) => Party.FirstOrDefault(p => p.Key == key);
+
+    /// <summary>Where that person was at that moment, or null when not known.</summary>
+    public Spot? Where(string who, double at) => Tracks.TryGetValue(who, out var track) ? track.At(at) : null;
+
+    /// <summary>The middle of the arena: 100, 100 in nearly every fight, 0, 0 in some old ones.</summary>
+    public Spot Centre()
+    {
+        if (centre is { } known)
+            return known;
+        var x = Tracks.Values.Where(t => t.Count > 0).Select(t => t.Data[1]).OrderBy(v => v).ToList();
+        if (x.Count == 0)
+            return new Spot(100, 100);
+        centre = Math.Abs(x[x.Count / 2]) < 45 ? new Spot(0, 0) : new Spot(100, 100);
+        return centre.Value;
+    }
+
+    private Spot? centre;
+
+    /// <summary>The last mark over someone's head in the seconds before, or null.</summary>
+    public uint? MarkOn(string who, double at, double within)
+    {
+        for (var i = Markers.Count - 1; i >= 0; i--)
+        {
+            var m = Markers[i];
+            if (m.At <= at && m.Who == who)
+                return m.At >= at - within ? m.Id : null;
+        }
+
+        return null;
+    }
+
+    /// <summary>Names of the harmful effects from enemies someone had at that moment.</summary>
+    public HashSet<string> DebuffsOn(string who, double at)
+    {
+        var until = new Dictionary<uint, (string Name, double Until)>();
+        foreach (var e in Effects)
+        {
+            if (e.At > at)
+                break;
+            if (e.Who == who)
+                until[e.Id] = (e.Name, e.Seconds is > 0 and < 9000 ? e.At + e.Seconds : double.MaxValue);
+        }
+
+        if (until.Count == 0)
+            return [];
+        foreach (var l in Lost)
+        {
+            if (l.At > at)
+                break;
+            // Given again since: only what went away after the last time it came counts.
+            if (l.Who == who && until.ContainsKey(l.Id) && !Effects.Any(e => e.Who == who && e.Id == l.Id && e.At > l.At - 0.05 && e.At <= at))
+                until.Remove(l.Id);
+        }
+
+        return until.Values.Where(e => e.Until >= at).Select(e => e.Name).ToHashSet();
+    }
+
+    /// <summary>True when that person lay dead at that moment.</summary>
+    public bool IsDead(string who, double at)
+    {
+        var died = double.NegativeInfinity;
+        foreach (var d in Deaths)
+            if (d.Who == who && d.At < at)
+                died = Math.Max(died, d.At);
+        return !double.IsNegativeInfinity(died) && !Raises.Any(r => r.Who == who && r.At > died && r.At <= at);
+    }
+
+    public List<Fighter> Alive(double at) => Party.Where(p => !IsDead(p.Key, at)).ToList();
+}
+
+public static class Jobs
+{
+    public static Role RoleOf(string job) => job switch
+    {
+        "GLA" or "MRD" or "PLD" or "WAR" or "DRK" or "GNB" => Role.Tank,
+        "CNJ" or "WHM" or "SCH" or "AST" or "SGE" => Role.Healer,
+        "PGL" or "LNC" or "ROG" or "MNK" or "DRG" or "NIN" or "SAM" or "RPR" or "VPR" => Role.Melee,
+        "ARC" or "BRD" or "MCH" or "DNC" => Role.Ranged,
+        _ => Role.Caster,
+    };
+
+    /// <summary>
+    /// Actions that lower damage for the whole party: who has them, from which level, and the longest their cooldown
+    /// gets (so "it was ready" is never said when it was not).
+    /// </summary>
+    public static readonly (string Action, string[] Jobs, int Level, int Cooldown)[] PartyMitigation =
+    [
+        ("Reprisal", ["PLD", "WAR", "DRK", "GNB"], 22, 60),
+        ("Feint", ["MNK", "DRG", "NIN", "SAM", "RPR", "VPR"], 22, 90),
+        ("Addle", ["BLM", "SMN", "RDM", "PCT"], 8, 90),
+        ("Divine Veil", ["PLD"], 56, 90),
+        ("Passage of Arms", ["PLD"], 70, 120),
+        ("Shake It Off", ["WAR"], 68, 90),
+        ("Dark Missionary", ["DRK"], 76, 90),
+        ("Heart of Light", ["GNB"], 64, 90),
+        ("Temperance", ["WHM"], 80, 120),
+        ("Sacred Soil", ["SCH"], 50, 30),
+        ("Fey Illumination", ["SCH"], 40, 120),
+        ("Expedient", ["SCH"], 90, 120),
+        ("Collective Unconscious", ["AST"], 58, 60),
+        ("Neutral Sect", ["AST"], 80, 120),
+        ("Kerachole", ["SGE"], 50, 30),
+        ("Holos", ["SGE"], 76, 120),
+        ("Panhaima", ["SGE"], 80, 120),
+        ("Troubadour", ["BRD"], 62, 120),
+        ("Tactician", ["MCH"], 56, 120),
+        ("Dismantle", ["MCH"], 62, 120),
+        ("Shield Samba", ["DNC"], 56, 120),
+        ("Magick Barrier", ["RDM"], 86, 120),
+        ("Tempera Grassa", ["PCT"], 88, 120),
+    ];
+
+    private static readonly HashSet<string> PartyMitigationNames =
+        new(PartyMitigation.Select(m => m.Action), StringComparer.OrdinalIgnoreCase);
+
+    public static bool IsPartyMitigation(string action) => PartyMitigationNames.Contains(action);
+
+    /// <summary>What tanks press for themselves or the other tank, by the English name of the action.</summary>
+    public static readonly (string Action, string[] Jobs, int Level, int Cooldown)[] TankMitigation =
+    [
+        ("Rampart", ["PLD", "WAR", "DRK", "GNB"], 8, 90),
+        ("Sentinel", ["PLD"], 38, 120), ("Guardian", ["PLD"], 92, 120), ("Bulwark", ["PLD"], 52, 90),
+        ("Sheltron", ["PLD"], 35, 5), ("Holy Sheltron", ["PLD"], 82, 5), ("Intervention", ["PLD"], 62, 10),
+        ("Vengeance", ["WAR"], 38, 120), ("Damnation", ["WAR"], 92, 120), ("Thrill of Battle", ["WAR"], 30, 90),
+        ("Raw Intuition", ["WAR"], 56, 25), ("Bloodwhetting", ["WAR"], 82, 25), ("Nascent Flash", ["WAR"], 76, 25),
+        ("Shadow Wall", ["DRK"], 38, 120), ("Shadowed Vigil", ["DRK"], 92, 120), ("Dark Mind", ["DRK"], 45, 60),
+        ("The Blackest Night", ["DRK"], 70, 15), ("Oblation", ["DRK"], 82, 60),
+        ("Nebula", ["GNB"], 38, 120), ("Great Nebula", ["GNB"], 92, 120), ("Camouflage", ["GNB"], 6, 90),
+        ("Heart of Stone", ["GNB"], 68, 25), ("Heart of Corundum", ["GNB"], 82, 25),
+        ("Hallowed Ground", ["PLD"], 50, 420), ("Holmgang", ["WAR"], 42, 240), ("Living Dead", ["DRK"], 50, 300),
+        ("Superbolide", ["GNB"], 50, 360),
+    ];
+
+    /// <summary>Makes a tank survive anything for a few seconds.</summary>
+    public static bool IsInvulnerability(string name) =>
+        name is "Hallowed Ground" or "Holmgang" or "Living Dead" or "Walking Dead" or "Undead Rebirth" or "Superbolide";
+
+    private static readonly HashSet<string> AllMitigationNames =
+        new(PartyMitigation.Select(m => m.Action).Concat(TankMitigation.Select(m => m.Action)), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Seconds a mitigation stays up, roughly.</summary>
+    public static double Lasts(string action) => action switch
+    {
+        "Holy Sheltron" or "Sheltron" or "Intervention" or "Bloodwhetting" or "Raw Intuition" or "Nascent Flash" or "Heart of Corundum" or "Heart of Stone" or "The Blackest Night" => 7,
+        "Rampart" or "Fey Illumination" or "Temperance" or "Neutral Sect" or "Holos" or "Expedient" => 20,
+        "Hallowed Ground" or "Holmgang" or "Living Dead" or "Superbolide" or "Oblation" or "Dark Mind" or "Dismantle" or "Bulwark" or "Thrill of Battle" => 10,
+        _ => 15,
+    };
+
+    public static bool IsMitigation(string action) => AllMitigationNames.Contains(action);
+}

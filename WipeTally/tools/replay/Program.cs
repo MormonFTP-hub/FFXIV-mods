@@ -146,4 +146,51 @@ foreach (var pull in pulls)
             Count(pull.Start < split ? "tuned on (18-20 Dec)" : "held back (21-22 Dec)");
             Count("all");
             var top = verdict.Suspects.FirstOrDefault(x => x.Who.Length > 0)?.Percent ?? 0;
-            Count(top >= 50 ? "top suspect 50%+" : to
+            Count(top >= 50 ? "top suspect 50%+" : top >= 30 ? "top suspect 30-49%" : "top suspect under 30%");
+            Count(pull.Log.Party.Count > 0 && pull.Zone.Contains("Alexander") ? "fight: TEA" : "fight: others");
+            if (limit > 0 && pull.Start >= from)
+            {
+                limit--;
+                Console.WriteLine($"\n=== {pull.Start:MMM d HH:mm} {pull.Zone} {pull.Log.Length:0}s  ANSWER: {string.Join(",", truth.Select(t => Job(pull, t)))}  {(picked.ContainsKey(pull) ? "(picked)" : string.Join(" / ", pull.Said.Select(s => Hide(pull, s))))}");
+                foreach (var d in pull.Log.Deaths.Take(5))
+                {
+                    var last = pull.Log.Actions.Where(a => a.At > d.At - 4 && a.At <= d.At + 0.3 && a.Targets.Any(t => t.Who == d.Who)).TakeLast(3)
+                        .Select(a => { var t = a.Targets.First(x => x.Who == d.Who); return $"{a.Name}#{a.Id:X}@{a.At - d.At:0.0} n{a.Targets.Count} {t.Damage}/{t.Hp}/{t.MaxHp}{(a.Aimed.Length > 0 ? " aim " + Job(pull, a.Aimed) : "")}{(a.Tethered.Length > 0 ? " tether " + Job(pull, a.Tethered) : "")}"; });
+                    Console.WriteLine($"  {d.At,6:0.0} {Job(pull, d.Who)} hp{d.Hp} [{string.Join(",", d.Debuffs.Select(e => $"{e.Name} {e.Seconds:0}"))}] {string.Join(" | ", last)}{(d.Fell > 2 ? $" fell {d.Fell:0}" : "")}");
+                }
+
+                Console.WriteLine($"  -> {verdict.Cause} at {verdict.AtSeconds}s: {Hide(pull, verdict.Text)}");
+                foreach (var s in verdict.Suspects.Take(4))
+                    Console.WriteLine($"     {s.Percent,3}% {Job(pull, s.Who)}  {Hide(pull, string.Join(" ; ", s.Reasons.Take(2)))}");
+            }
+        }
+    }
+
+    if (mode == "places" && pull.Wiped && answer.Count > 0 && pull.Log.Deaths.Count > 0)
+    {
+        // How far out of place the person who owned up was, against everyone else, in the attacks before the first death.
+        var firstDeath = pull.Log.Deaths.Min(d => d.At);
+        Console.WriteLine($"{pull.Start:MMM d HH:mm} {pull.Zone[4..12]} answer {string.Join(",", answer.Select(a => Job(pull, a)))}  first death {firstDeath:0.0}");
+        foreach (var w in Wave.Of(pull.Log).Where(w => w.Name.Length > 0 && w.At > firstDeath - 9 && w.At < firstDeath + 6))
+        {
+            if (known.Moment(pull.Log.Territory, w) is not { } m)
+                continue;
+            var off = m.OutOfPlace(Kinds.Standing(pull.Log, w.At));
+            Console.WriteLine($"   {w.At - firstDeath,5:0.0} {w.Name}#{w.Nth} (good {m.Clean}, {m.How}, for {m.For()}): {string.Join("  ", off.Where(x => x.Value > 1.5).OrderByDescending(x => x.Value).Select(x => $"{(answer.Contains(x.Key) ? "*" : "")}{Job(pull, x.Key)} {x.Value:0.0}"))}   of {off.Count}");
+        }
+    }
+
+    if (!cold)
+        known.Learn(pull.Log);
+}
+
+Console.WriteLine();
+Console.WriteLine("causes: " + string.Join(", ", causes.OrderByDescending(c => c.Value).Select(c => $"{c.Key} {c.Value}")));
+foreach (var (key, t) in sweep)
+    Console.WriteLine($"  {key}: first {t.Top1}/{t.N}, first two {t.Top2}/{t.N}");
+if (mode is "causes" or "sweep")
+    Console.WriteLine(string.Join("\n", byAttack.OrderByDescending(c => c.Value).Take(30).Select(c => $"  {c.Value,3} {c.Key}")));
+foreach (var (set, t) in tests.OrderBy(t => t.Key))
+    Console.WriteLine($"{set,-22} {t.N,3} wipes with an answer: named first {100.0 * t.Top1 / t.N:0}%, in the first two {100.0 * t.Top2 / t.N:0}%, in the first three {100.0 * t.Top3 / t.N:0}%  " +
+                      $"(going by who died first {100.0 * t.First / t.N:0}%, first two to die {100.0 * t.Second / t.N:0}%, picking at random {100.0 * t.Chance / t.N:0}%)");
+Console.WriteLine($"with lessons from the earlier answers: named first {withLessons.First}/{taught.Count}, in the first two {withLessons.Two}/{taught.Count}");

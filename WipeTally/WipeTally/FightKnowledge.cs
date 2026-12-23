@@ -104,6 +104,9 @@ public sealed class FightKnowledge
     public int SharedBy(uint action) =>
         attacks.TryGetValue(action, out var kind) && kind.StartsWith("stack", StringComparison.Ordinal) && char.IsDigit(kind[^1]) ? kind[^1] - '0' : 0;
 
+    /// <summary>Whose job an attack is by the usual strategies: "tank", "healer" or "" (from strategies.json).</summary>
+    public string JobFor(uint territory, uint action) => "";
+
     /// <summary>True for an effect that only comes from a mistake in this fight.</summary>
     public bool IsMistakeEffect(uint territory, uint effect) =>
         listed.TryGetValue(territory, out var fight) && fight.Effects.ContainsKey(effect);
@@ -188,14 +191,16 @@ public sealed class FightKnowledge
             fight[wave.Key] = moment = new MomentFacts();
 
         moment.Clean++;
-        var centre = pull.Centre();
-        var from = wave.FromDegrees(centre);
+        var standing = Kinds.Standing(pull, wave.At);
+        if (standing.Count >= 5)
+            moment.AddLayout(new Layout
+            {
+                At = standing.SelectMany(p => new[] { (int)Math.Round(2 * p.At.X), (int)Math.Round(2 * p.At.Y) }).ToList(),
+                Who = standing.Select(p => p.Kind).ToList(),
+            });
         foreach (var p in pull.Party)
         {
             var kinds = Kinds.WithRole(pull, p, wave.At).ToList();
-            if (pull.Where(p.Key, wave.At) is { } spot)
-                foreach (var kind in kinds.Where(k => k[0] != 'r'))
-                    moment.AddSpot(kind, spot, centre, from);
             foreach (var kind in kinds)
                 moment.There[kind] = moment.There.GetValueOrDefault(kind) + 1;
             if (wave.People.ContainsKey(p.Key) && wave.People.Count <= 2)
@@ -208,4 +213,82 @@ public sealed class FightKnowledge
             moment.Pressed[key] = moment.Pressed.GetValueOrDefault(key) + 1;
     }
 
-    pr
+    private static void Trim(List<int> list, int keep)
+    {
+        if (list.Count > keep)
+            list.RemoveRange(0, list.Count - keep);
+    }
+
+    public static FightKnowledge Load(Stream json) => JsonSerializer.Deserialize<FightKnowledge>(json, Options) ?? new();
+
+    public void Save(Stream json) => JsonSerializer.Serialize(json, this, Options);
+}
+
+/// <summary>The hits of one attack that belong together: a set of spread markers is one wave of eight hits.</summary>
+public sealed class Wave
+{
+    private const double GapSeconds = 0.9;
+
+    public uint Id;
+    public string Name = "";
+    public double At;
+    public double End;
+    public List<EnemyAction> Actions = new();
+
+    /// <summary>Which time in the pull this attack came, from 1.</summary>
+    public int Nth = 1;
+
+    public string Key => $"{Id:X}#{Nth}";
+
+    /// <summary>Who was damaged, and how many times.</summary>
+    public Dictionary<string, int> People = new();
+
+    public IEnumerable<TargetSeen> Hits => Actions.SelectMany(a => a.Targets).Where(t => t.Damage >= 0);
+
+    /// <summary>It took far more HP than anyone has from most of those alive: not something to heal or mitigate.</summary>
+    public bool KillsParty(int alive)
+    {
+        var lethal = Hits.Where(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 2).Select(t => t.Who).Distinct().Count();
+        return lethal >= Math.Max(3, alive * 0.6);
+    }
+
+    /// <summary>Names of the party-wide mitigation on the people hit and on the enemy.</summary>
+    public HashSet<string> PartyMitigation()
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var action in Actions)
+        {
+            foreach (var e in action.OnEnemy)
+                names.Add(e.Name == "Dismantled" ? "Dismantle" : e.Name);
+            foreach (var e in action.Targets.SelectMany(t => t.Mitigation))
+                if (Jobs.IsPartyMitigation(e.Name))
+                    names.Add(e.Name);
+        }
+
+        return names;
+    }
+
+    public static List<Wave> Of(PullLog pull)
+    {
+        var waves = new List<Wave>();
+        var open = new Dictionary<uint, Wave>();
+        var times = new Dictionary<uint, int>();
+        foreach (var action in pull.Actions)
+        {
+            if (!open.TryGetValue(action.Id, out var wave) || action.At - wave.End > GapSeconds || action.Name.Length == 0)
+            {
+                times[action.Id] = times.GetValueOrDefault(action.Id) + 1;
+                wave = new Wave { Id = action.Id, Name = action.Name, At = action.At, Nth = times[action.Id] };
+                open[action.Id] = wave;
+                waves.Add(wave);
+            }
+
+            wave.End = action.At;
+            wave.Actions.Add(action);
+            foreach (var t in action.Targets.Where(t => t.Damage >= 0))
+                wave.People[t.Who] = wave.People.GetValueOrDefault(t.Who) + 1;
+        }
+
+        return waves;
+    }
+}

@@ -374,4 +374,73 @@ public sealed class ActLog(GameSheets sheets)
                     .Select(e => { sheets.Effect(e.Key.Id, out var i); return new EffectSeen(e.Key.Id, i.Name, InParty(e.Key.By) ? Get(e.Key.By).Key : ""); }).ToList(),
             };
             pull!.Log.Actions.Add(seen);
-            var aimed = source.Cast.Action == action && InParty(source.Cast.Target) 
+            var aimed = source.Cast.Action == action && InParty(source.Cast.Target) ? source.Cast.Target : InParty(targetId) ? targetId : 0;
+            seen.Aimed = aimed != 0 ? Get(aimed).Key : "";
+        }
+
+        if (!InParty(targetId))
+            return;
+        var target = Get(targetId, f[7]);
+        if (target.Dead)
+            return;
+        if (Dec(f[24]) > 0)
+            target.Hp = Dec(f[24]);
+        seen.Targets.Add(new TargetSeen
+        {
+            Who = target.Key, Damage = damage, Hp = target.Hp, MaxHp = Dec(f[25]) > 0 ? Dec(f[25]) : target.MaxHp, ShieldPercent = target.Shield,
+            Debuffs = On(target, StatusKind.Debuff), Mitigation = On(target, StatusKind.Mitigation),
+        });
+    }
+
+    private void Begin(uint by)
+    {
+        pull = new ReplayedPull { Start = now, Zone = zone };
+        pull.Log.Territory = territory;
+        pull.Log.PulledBy = by != 0 ? Get(by).Key : "";
+        foreach (var id in party)
+        {
+            var a = Get(id);
+            a.Dead = false;
+            pull.Log.Party.Add(new Fighter { Key = a.Key, Name = a.Name, Job = sheets.Job(a.Job), Level = a.Level });
+        }
+
+        openActions.Clear();
+    }
+
+    private void Finish(bool wiped, bool cleared)
+    {
+        if (pull == null)
+            return;
+        pull.End = now;
+        pull.Log.Length = At;
+        pull.Wiped = wiped;
+        pull.Cleared = cleared;
+        if (pull.Log.Party.Count > 1 && pull.Log.Length > 5)
+        {
+            Pulls.Add(pull);
+            last = pull;
+        }
+
+        pull = null;
+        foreach (var a in actors.Values)
+        {
+            a.Tether = 0;
+            a.LastHitBy = 0;
+        }
+    }
+
+    private void Chat(string[] f)
+    {
+        if (f[2].ToUpperInvariant() != "000E" || !Mine.IsMatch(f[4]) || NotMine.IsMatch(f[4]))
+            return;
+        // Said during a pull: about that one, unless it only just began.
+        var about = pull != null && At > 25 ? pull : last;
+        if (about == null || (about == last && (now - about.End).TotalSeconds > 130))
+            return;
+        var speaker = about.Log.Party.FirstOrDefault(p => p.Name.Length > 0 && f[3].Contains(p.Name, StringComparison.Ordinal));
+        if (speaker == null)
+            return;
+        about.OwnedUp.Add(speaker.Key);
+        about.Said.Add($"{speaker.Job}: {f[4]}");
+    }
+}

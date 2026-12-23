@@ -15,6 +15,9 @@
     <Compile Include="..\..\WipeTally\FightKnowledge.cs" />
     <Compile Include="..\..\WipeTally\Moments.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.cs" />
+    <Compile Include="..\..\WipeTally\FaultFinder.Places.cs" />
     <Compile Include="..\..\WipeTally\Lessons.cs" />
     <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath></Reference>
-    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.
+    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
