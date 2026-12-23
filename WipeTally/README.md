@@ -111,5 +111,9 @@ cactbot checkout, and `tools/mistakes/bossmod.py` makes `attacks.json` from a Bo
 `--lists-only` (without `attacks.json`), `--no-strategies`, and `--others` (each day judged with what the other days taught). What it
 read from the logs is kept in `E:\wipetally-logs`, outside the repository, because it holds the names of players.
 
+`tools/replay/run.ps1 fflogs <out.json>` learns from public pulls through the official FFLogs API (`--per 60` pulls of each fight,
+`--fights 968;1122` only these). It needs a key from an FFLogs account, saved with `python tools/fflogs/key.py`. FFLogs' terms allow
+no lasting copies: a pull is read, learned from and dropped, names are not asked for, and it waits when the hourly limit is near.
+
 `tools/strategies` holds one file per fight. `FORMAT.md` says how they are written, `check.py` finds mistakes in them (it needs
 `names.json`, made by `run.ps1 names tools/strategies/names.json`), and `build.py` joins them into `strategies.json`.

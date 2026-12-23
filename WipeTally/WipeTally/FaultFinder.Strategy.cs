@@ -471,9 +471,6 @@ public sealed partial class FaultFinder
             var wrong = had.Where(k => due.All(p => p.Key != k)).ToList();
             incident.Rank = rule.Hold ? 2 : 1;
             incident.Text = $"{Names(missing.Select(p => p.Key))} had {effect} and did not {(rule.Hold ? "take" : "stand in")} their {rule.What}" + (rule.Hold && wrong.Count is 1 or 2 ? $"; {Names(wrong)} had it" : "");
-            // Out where they belong, and somebody else stood in the line: that one took it from them.
-            if (rule.Hold && rule.Out > 0 && wrong.Count is 1 or 2 && missing.All(p => pull.Where(p.Key, wave.At)?.To(pull.Centre()) >= rule.Out))
-                return incident.Give(wrong.Select(k => pull.Find(k)!), 0.5).Give(missing, 0.35).Give("", 0.15);
             incident.Give(missing, 0.8);
             return rule.Hold && wrong.Count is 1 or 2 ? incident.Give(wrong.Select(k => pull.Find(k)!), 0.1).Give("", 0.1) : incident.Give("", 0.2);
         }
