@@ -16,6 +16,8 @@ public static class PullCache
         var cache = Directory.CreateDirectory(Directory.Exists(Home) ? Path.Combine(Home, "pulls") : Path.Combine(Path.GetTempPath(), "wipetally-replay")).FullName;
         var readerMark = SourceMark();
         var files = Directory.GetFiles(folder, "*.log", SearchOption.AllDirectories);
+        if (folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase) && Directory.Exists(Path.Combine(Home, "raw")))
+            files = [.. files, .. Directory.GetFiles(Path.Combine(Home, "raw"), "*.gz").Where(g => !files.Any(f => Night(f) == Night(g)))];
         var sheets = new Lazy<GameSheets>(() => new GameSheets());
         var all = new List<ReplayedPull>[files.Length];
         Parallel.For(0, files.Length, new ParallelOptions { MaxDegreeOfParallelism = 3 }, i =>
@@ -38,19 +40,22 @@ public static class PullCache
             all[i] = log.Pulls;
         });
 
-        // Your own logs that are gone since.
+        // Your own logs that are gone since, and of which no copy was kept either: what was read from them.
         if (folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase))
         {
-            var there = files.Select(f => Path.GetFileName(f)!).ToHashSet();
-            foreach (var kept in Directory.GetFiles(cache, "*Network_*.json").Where(k => !there.Any(t => Path.GetFileName(k).StartsWith(t + ".", StringComparison.Ordinal))))
+            var there = files.Select(Night).ToHashSet();
+            foreach (var night in Directory.GetFiles(cache, "*Network_*.json").GroupBy(Night).Where(n => !there.Contains(n.Key)))
             {
-                using var o = File.OpenRead(kept);
+                using var o = File.OpenRead(night.OrderByDescending(File.GetLastWriteTime).First());
                 all = [.. all, JsonSerializer.Deserialize<List<ReplayedPull>>(o, Options)!];
             }
         }
 
         return all.SelectMany(p => p).OrderBy(p => p.Start).ToList();
     }
+
+    /// <summary>Which evening's log a file is or came from ("Network_30307_20261219"), whatever the uploader called it.</summary>
+    private static string Night(string file) => System.Text.RegularExpressions.Regex.Match(Path.GetFileName(file), @"Network_\d+_\d+").Value;
 
     /// <summary>Changes when the log reader does.</summary>
     private static string SourceMark()

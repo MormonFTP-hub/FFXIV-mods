@@ -198,6 +198,25 @@ public sealed class MomentFacts
         return best;
     }
 
+    /// <summary>
+    /// How often it hits people like this one, 0 to 1, going by whatever tells most about them; null when that is not known.
+    /// </summary>
+    public (double Often, string Kind)? HitsKind(IEnumerable<string> kinds)
+    {
+        (double Often, string Kind)? best = null;
+        foreach (var kind in kinds)
+        {
+            var there = There.GetValueOrDefault(kind);
+            if (there < 6)
+                continue;
+            var often = (Hit.GetValueOrDefault(kind) + 0.5) / (there + 1);
+            if (best == null || Math.Abs(often - 0.5) > Math.Abs(best.Value.Often - 0.5))
+                best = (often, kind);
+        }
+
+        return best;
+    }
+
     /// <summary>What people of that job press for it in most good pulls.</summary>
     public IEnumerable<(string Action, double Often)> PressedBy(string job)
     {
@@ -227,6 +246,8 @@ public static class Kinds
             yield return "j:" + who.Job;
         if (pull.MarkOn(who.Key, at, MarkLasts) is { } mark)
             yield return $"m:{mark:X}";
+        else if (pull.Party.Any(p => p != who && pull.MarkOn(p.Key, at, MarkLasts) != null))
+            yield return "m:-";
         foreach (var name in pull.DebuffsOn(who.Key, at))
             if (!Leftovers.Any(l => name.Contains(l, StringComparison.OrdinalIgnoreCase)))
                 yield return "e:" + name;
@@ -242,7 +263,7 @@ public static class Kinds
             if (pull.Where(p.Key, at) is not { } s)
                 continue;
             var kinds = Of(pull, p, at).ToList();
-            var mark = kinds.FirstOrDefault(k => k[0] == 'm')?[2..] ?? "";
+            var mark = kinds.FirstOrDefault(k => k[0] == 'm' && k != "m:-")?[2..] ?? "";
             var effects = string.Join("+", kinds.Where(k => k[0] == 'e').Select(k => k[2..]).OrderBy(k => k, StringComparer.Ordinal));
             list.Add((p.Key, effects.Length > 0 ? $"{p.Job}/{mark}/{effects}" : mark.Length > 0 ? $"{p.Job}/{mark}" : p.Job, new Spot(s.X - centre.X, s.Y - centre.Y)));
         }
@@ -255,7 +276,7 @@ public static class Kinds
     /// <summary>In words.</summary>
     public static string Say(string kind) => kind.Length < 3 ? "" : kind[0] switch
     {
-        'm' => "their marker",
+        'm' => kind == "m:-" ? "no marker" : "their marker",
         'e' => kind[2..],
         'r' => kind[2..].ToLowerInvariant() + "s",
         _ => kind[2..],

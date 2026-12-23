@@ -119,6 +119,9 @@ public sealed class EnemyAction
     public double CastSeconds;
     public bool Interruptible;
 
+    /// <summary>The last of the party to hit that enemy.</summary>
+    public string SourceHitBy = "";
+
     /// <summary>Where the enemy stood and which way it faced (0 = south, a quarter turn = east).</summary>
     public Spot? From;
     public double Facing;

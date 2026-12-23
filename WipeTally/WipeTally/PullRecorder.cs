@@ -294,7 +294,7 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         {
             At = At(now), Id = actionId, Name = name, SourceId = source.EntityId, Source = source.Name.TextValue,
             SourceHpPercent = source.MaxHp > 0 ? 100.0 * source.CurrentHp / source.MaxHp : -1, SourceMaxHp = source.MaxHp,
-            Tethered = enemy.Tethered,
+            Tethered = enemy.Tethered, SourceHitBy = enemy.LastHitBy,
             CastSeconds = enemy.CastId == actionId ? enemy.CastSeconds : 0,
             Interruptible = enemy.CastId == actionId && enemy.Interruptible,
             OnEnemy = readEffects(source, null),

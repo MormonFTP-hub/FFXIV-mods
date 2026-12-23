@@ -104,8 +104,18 @@ public sealed class FightKnowledge
     public int SharedBy(uint action) =>
         attacks.TryGetValue(action, out var kind) && kind.StartsWith("stack", StringComparison.Ordinal) && char.IsDigit(kind[^1]) ? kind[^1] - '0' : 0;
 
-    /// <summary>Whose job an attack is by the usual strategies: "tank", "healer" or "" (from strategies.json).</summary>
-    public string JobFor(uint territory, uint action) => "";
+    /// <summary>What the usual strategies and mitigation plans say about the attacks of a fight (see strategies.json).</summary>
+    private Dictionary<uint, Strategy> strategies = new();
+
+    public void LoadStrategies(Stream json) => strategies = JsonSerializer.Deserialize<Dictionary<uint, Strategy>>(json) ?? new();
+
+    public Strategy? StrategyFor(uint territory) => strategies.GetValueOrDefault(territory);
+
+    /// <summary>Whose job an attack is by the usual strategies: "tank", "healer", "dps" or "".</summary>
+    public string JobFor(uint territory, uint action) => Duty(territory, action)?.For ?? "";
+
+    public AttackDuty? Duty(uint territory, uint action) =>
+        strategies.TryGetValue(territory, out var s) && s.Attacks.TryGetValue(action.ToString("X"), out var duty) ? duty : null;
 
     /// <summary>True for an effect that only comes from a mistake in this fight.</summary>
     public bool IsMistakeEffect(uint territory, uint effect) =>
@@ -201,9 +211,18 @@ public sealed class FightKnowledge
         foreach (var p in pull.Party)
         {
             var kinds = Kinds.WithRole(pull, p, wave.At).ToList();
+            if (pull.Where(p.Key, wave.At) is { } spot)
+            {
+                if (!habits.TryGetValue((pull.Territory, wave.Key, p.Key), out var own))
+                    habits[(pull.Territory, wave.Key, p.Key)] = own = new();
+                own.Add(spot);
+                if (own.Count > 8)
+                    own.RemoveAt(0);
+            }
+
             foreach (var kind in kinds)
                 moment.There[kind] = moment.There.GetValueOrDefault(kind) + 1;
-            if (wave.People.ContainsKey(p.Key) && wave.People.Count <= 2)
+            if (wave.People.ContainsKey(p.Key) && wave.People.Count <= pull.Party.Count - 2)
                 foreach (var kind in kinds)
                     moment.Hit[kind] = moment.Hit.GetValueOrDefault(kind) + 1;
             moment.JobsThere[p.Job] = moment.JobsThere.GetValueOrDefault(p.Job) + 1;
@@ -211,6 +230,18 @@ public sealed class FightKnowledge
 
         foreach (var key in pull.Mitigation.Where(m => m.At <= wave.At && m.At >= wave.At - Jobs.Lasts(m.Action)).Select(m => $"{pull.Find(m.Who)?.Job}:{m.Action}").Distinct())
             moment.Pressed[key] = moment.Pressed.GetValueOrDefault(key) + 1;
+    }
+
+    // Where each person stood in their own last good pulls. Kept in memory only: it goes by name.
+    private readonly Dictionary<(uint Territory, string Moment, string Who), List<Spot>> habits = new();
+
+    /// <summary>Leave out people who stood where they themselves stood in earlier pulls that went well.</summary>
+    public Dictionary<string, double> WithoutHabits(PullLog pull, Wave wave, Dictionary<string, double> off)
+    {
+        foreach (var who in off.Where(o => o.Value > 0).Select(o => o.Key).ToList())
+            if (pull.Where(who, wave.At) is { } now && habits.TryGetValue((pull.Territory, wave.Key, who), out var own) && own.Min(s => s.To(now)) is var d && d < off[who])
+                off[who] = d < 4 ? 0 : d - 2;
+        return off;
     }
 
     private static void Trim(List<int> list, int keep)

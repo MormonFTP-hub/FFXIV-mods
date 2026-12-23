@@ -20,7 +20,7 @@ public sealed partial class FaultFinder
     {
         if (!places.TryGetValue(wave, out var off))
             places[wave] = off = pull.Tracks.Count > 0 && known.Moment(pull.Territory, wave) is { } moment
-                ? moment.OutOfPlace(Kinds.Standing(pull, wave.At))
+                ? known.WithoutHabits(pull, wave, moment.OutOfPlace(Kinds.Standing(pull, wave.At)))
                 : new();
         return off;
     }
@@ -43,8 +43,9 @@ public sealed partial class FaultFinder
         if (off.Count == 0)
             return incident;
         var named = incident.Blame.Where(b => b.Key.Length > 0).ToDictionary(b => b.Key, b => b.Value);
-        var astray = off.Where(o => o.Value > Astray && (others > 0 || named.ContainsKey(o.Key)))
-            .ToDictionary(o => o.Key, o => Math.Min(1.2, (o.Value - Astray + 1) / 6) * (named.ContainsKey(o.Key) ? 1 : others));
+        // Someone the attack reached need not be far off to be the one; someone else does.
+        var astray = off.Where(o => named.ContainsKey(o.Key) ? o.Value > 1.5 : others > 0 && o.Value > Astray)
+            .ToDictionary(o => o.Key, o => named.ContainsKey(o.Key) ? Math.Min(1.2, (o.Value - 0.5) / 6) : others * Math.Min(1.2, (o.Value - Astray + 1) / 6));
         if (astray.Count == 0)
             return incident;
         var sure = Math.Min(0.8, 0.3 + (0.5 * astray.Values.Max()));
@@ -86,6 +87,85 @@ public sealed partial class FaultFinder
         return make(tethered ? Cause.TankSwap : Cause.LostAggro,
                 $"{Name(wrong[0])} had {attack}{(tethered ? "'s tether" : "")}, which is a tank's; {Names(idle.Select(t => t.Key))} did not have one")
             .Give(idle, 0.75).Give(wrong[0], 0.15).Give("", 0.1);
+    }
+
+    /// <summary>
+    /// Shift the blame towards people the attack does not normally hit (they had the wrong mark, effect or role for it), and
+    /// those it should have hit but did not: "missed the swap".
+    /// </summary>
+    private Incident ByHabit(Incident incident, Wave wave)
+    {
+        // One hit that caught others besides the person it was for says nothing about who it goes to.
+        if (known.Moment(pull.Territory, wave) is not { Clean: >= 5 } moment || wave.People.Count >= pull.Alive(wave.At).Count - 1
+            || (wave.Actions.Count == 1 && MeantFor(wave) is { Count: 1 } owner && wave.People.ContainsKey(owner[0].Key)))
+            return incident;
+        var wrong = new Dictionary<string, (double Much, string Why)>();
+        foreach (var p in pull.Alive(wave.At))
+        {
+            if (moment.HitsKind(Kinds.WithRole(pull, p, wave.At)) is not { } usual)
+                continue;
+            if (wave.People.ContainsKey(p.Key) && usual.Often < 0.12)
+                wrong[p.Key] = (1, $"{Name(p.Key)} took {wave.Name}, which does not normally go to {Kinds.Say(usual.Kind)}");
+            else if (!wave.People.ContainsKey(p.Key) && usual.Often > 0.88)
+                wrong[p.Key] = (0.6, $"{Name(p.Key)} did not take {wave.Name}, which normally goes to {Kinds.Say(usual.Kind)}");
+        }
+
+        if (wrong.Count is 0 or > 4)
+            return incident;
+        const double sure = 0.6;
+        var total = incident.Blame.Values.Sum();
+        foreach (var who in incident.Blame.Keys.ToList())
+            incident.Blame[who] *= 1 - sure;
+        foreach (var (who, (much, _)) in wrong)
+            incident.Give(who, total * sure * much / wrong.Values.Sum(w => w.Much));
+        incident.Text += "; " + wrong.OrderByDescending(w => w.Value.Much).First().Value.Why;
+        return incident;
+    }
+
+    /// <summary>
+    /// Something only happens because a mechanic was not done (a tower nobody stood in): whoever was free and nearest to
+    /// where it came from, or away from their place.
+    /// </summary>
+    private Incident NotDone(Wave wave, string attack, Func<Cause, string, Incident> make)
+    {
+        var incident = make(Cause.FailedMechanic, $"{attack} went off because a mechanic before it was not done");
+        // The boss itself or the middle of the arena says nothing about where.
+        var spots = wave.Actions.Select(a => a.From).OfType<Spot>().Where(s => s.To(pull.Centre()) > 3).ToList();
+        if (spots.Count is 0 or > 2)
+            return ByPlace(incident.Give("", 0.9), wave, 1);
+        // Who was in one of those just before: there, or in another of the same kind.
+        var earlier = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && w != wave && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))).ToList();
+        var names = earlier.Select(w => w.Name).ToHashSet();
+        var did = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && names.Contains(w.Name)).SelectMany(w => w.People.Keys).ToHashSet();
+        var when = earlier.Count > 0 ? earlier.Max(w => w.At) : wave.At;
+        var free = pull.Alive(when).Where(p => !did.Contains(p.Key) && pull.Where(p.Key, when) != null)
+            .Select(p => (p.Key, Far: spots.Min(s => s.To(pull.Where(p.Key, when)!.Value)))).OrderBy(p => p.Far).ToList();
+        if (free.Count == 0 || did.Count == 0)
+            return ByPlace(incident.Give("", 0.9), wave, 1);
+        incident.Text = $"{attack} went off: one too few in it; {Name(free[0].Key)} was the nearest one free, {free[0].Far:0} yalms away";
+        var sum = free.Sum(f => 1 / (1 + (f.Far * f.Far / 16)));
+        foreach (var (who, far) in free)
+            incident.Give(who, 0.75 / (1 + (far * far / 16)) / sum);
+        return ByPlace(incident.Give("", 0.25), wave, 0.7);
+    }
+
+    /// <summary>An add tied to someone went off on more people than it usually does: whoever dragged it there.</summary>
+    private (string Who, Wave Wave, int Hit)? Dragged(double at)
+    {
+        (string Who, Wave Wave, int Hit)? worst = null;
+        foreach (var wave in waves.Where(w => w.At <= at + 0.1 && w.At > at - 1.6 && w.Name.Length > 0))
+        {
+            var counts = known.Facts(pull.Territory, wave.Id)?.PerHit;
+            foreach (var action in wave.Actions.Where(a => a.Tethered.Length > 0))
+            {
+                var hit = action.Targets.Count(t => t.Damage >= 0);
+                var often = counts != null && counts.Sum() >= 8 ? (double)counts.Skip(hit).Sum() / counts.Sum() : hit >= 4 ? 0.05 : 1;
+                if (hit >= 3 && often < 0.1 && hit > (worst?.Hit ?? 0))
+                    worst = (action.Tethered, wave, hit);
+            }
+        }
+
+        return worst;
     }
 
     /// <summary>Two people who must not touch did: the one who walked into the other.</summary>

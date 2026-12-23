@@ -47,6 +47,9 @@ public sealed class Verdict
     public string Text { get; set; } = "";
     public int AtSeconds { get; set; }
 
+    /// <summary>What people should do for that attack by the usual strategies ("" when not known).</summary>
+    public string Hint { get; set; } = "";
+
     /// <summary>The attack behind it (0 when none).</summary>
     public uint Attack { get; set; }
 
@@ -172,6 +175,24 @@ public sealed partial class FaultFinder
                 At = allAtOnce, Cause = Cause.FailedMechanic, Attack = by?.Id ?? 0,
                 Text = $"everyone died at once{(by != null ? $" after {by.Name}" : "")}: a mechanic before it failed",
             }.Give("", 0.4);
+            var fading = pull.Deaths.Where(d => Math.Abs(d.At - allAtOnce) <= 0.4).ToList();
+            var sick = fading.Select(d => Ended(d).FirstOrDefault(e => e.Cleansable)).Where(e => e != null).ToList();
+            if (sick.Count >= Math.Max(2, fading.Count * 0.4))
+            {
+                killerIncident = NotCleansed(sick[0]!.Name, allAtOnce, $"{sick[0]!.Name} ran out on {sick.Count} people; it was not cleansed (Esuna)");
+            }
+            else if (by != null && Meaning(waveOf[by], by.Name) is { } means)
+            {
+                killerIncident = means;
+            }
+            else if (Dragged(allAtOnce) is { } drag)
+            {
+                killerIncident.Blame.Clear();
+                killerIncident.Attack = drag.Wave.Id;
+                killerIncident.Text = $"{drag.Wave.Name}, tied to {Name(drag.Who)}, went off on {drag.Hit} people at once";
+                killerIncident.Give(drag.Who, 0.8).Give("", 0.2);
+            }
+
             foreach (var death in pull.Deaths.Where(d => Math.Abs(d.At - allAtOnce) <= 0.4))
             {
                 byDeath[death] = killerIncident;
@@ -270,8 +291,20 @@ public sealed partial class FaultFinder
             }
         }
 
+        // Several that landed together: the biggest of them.
+        if (lethal == null && damaging is { } final)
+        {
+            var together = pull.Actions.Where(a => a.At > final.Item1.At - 1.2 && a.At <= final.Item1.At + 0.01)
+                .SelectMany(a => a.Targets.Where(t => t.Who == death.Who && t.Damage > 0).Select(t => (Action: a, Target: t))).ToList();
+            if (together.Count > 1 && together.Sum(t => t.Target.Damage) >= together.Max(t => t.Target.Hp) * 0.95)
+                return together.MaxBy(t => t.Target.Damage);
+        }
+
         // A hit that did not empty them, long before they fell, is not what killed them.
         if (lethal == null && damaging is { } last && death.At - last.Item1.At > 1.8 && last.Item2.Damage < death.Hp)
+            return null;
+        // They were nowhere near empty after it.
+        if (lethal == null && damaging is { } small && small.Item2.Damage < death.Hp * 0.5 && death.Hp > death.MaxHp * 0.4)
             return null;
         // Something ran out on them just now, and the hit was a while ago.
         if ((lethal ?? damaging) is { } old && death.At - old.Item1.At > 1.5 && Ended(death).Count > 0)
@@ -307,6 +340,9 @@ public sealed partial class FaultFinder
         if (wide && kind is "avoid" or "maybe" or "gaze" && known.ListedAs(pull.Territory, action.Id).Length == 0)
             kind = "";
 
+        if (action.Name.Length == 0 && isTank && Enraged(action, wave) is { } stronger)
+            return stronger;
+
         // Auto-attacks belong on tanks.
         if (action.Name.Length == 0 && !isTank)
         {
@@ -324,27 +360,34 @@ public sealed partial class FaultFinder
         if (kind == "maybe")
             return Is(Cause.AvoidableHit, $"{me} was hit by {attack}, which looks avoidable").Give(who, 0.8).Give("", 0.2);
 
+        // Only happens when something before it was not done.
+        var duty = known.Duty(pull.Territory, action.Id);
+        if (duty is { Means.Length: > 0 } && (struck >= Math.Max(3, alive.Count * 0.6) || duty.Carrier.Length > 0))
+            return Same(wave, wave.Actions[0], () => Meaning(wave, attack)!);
+        if (kind == "fail" && struck >= Math.Max(3, alive.Count * 0.6))
+            return Same(wave, wave.Actions[0], () => NotDone(wave, attack, Is));
+
         // A tank's, but somebody else had it: then the blame is not with the ones it hit.
         if (shared.TryGetValue(wave.Actions[0], out var told) && told.Cause is Cause.TankSwap or Cause.LostAggro)
             return told!;
         if (action.Name.Length > 0 && TankMissed(wave, attack, facts, Is) is { } missed)
-            return ByPlace(shared[wave.Actions[0]] = missed, wave, 0);
+            return shared[wave.Actions[0]] = missed;
 
         // For one person, but it caught several, or one person took several of them.
         var singles = kind == "single" || (facts is { UsualPerHit: 1 } && facts.PerHit[1] >= facts.PerHit.Sum() * 0.8 && facts.Clean >= 4);
         if (singles && struck > 1)
-            return Same(wave, action, () => ByPlace(Overlap(action, target, wave, me, attack, Is), wave));
+            return Same(wave, action, () => ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave));
         if (wave.People.GetValueOrDefault(who) > 1 && struck < 3 && (facts == null || facts.Twice <= facts.Clean * 0.2))
-            return Same(wave, action, () => ByPlace(Overlap(action, target, wave, me, attack, Is), wave));
+            return Same(wave, action, () => ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave));
 
         // To be shared by more people than it was.
-        var needed = facts is { UsualPerHit: >= 3 } ? facts.UsualPerHit
+        var needed = duty is { Share: > 0 } && pull.Party.Count >= 8 && kind != "tank" && duty.For != "tank" ? duty.Share : facts is { UsualPerHit: >= 3 } ? facts.UsualPerHit
             : facts is { UsualPerHit: 2 } && kind == "tower" ? 2
             : kind == "stack" ? Math.Max(2, Math.Min(known.SharedBy(action.Id), pull.Party.Count))
             : kind == "tankshare" ? 2 : 0;
         if (needed == 0 && struck is (2 or 3) && target.MaxHp > 0 && target.Damage > target.MaxHp * 20)
             needed = struck + 1;
-        if (needed > 0 && struck < needed && (!wide || (needed >= 4 && alive.Count == pull.Party.Count && wave.Actions.Count == 1)))
+        if (needed > 0 && struck < needed && (!wide || duty is { Share: > 0 } || (needed >= 4 && alive.Count == pull.Party.Count && wave.Actions.Count == 1)))
             return Same(wave, action, () => Short(action, wave, needed, struck, attack, at, Is));
 
         // Meant for a tank, but it hit someone else.
@@ -419,6 +462,17 @@ public sealed partial class FaultFinder
     {
         var action = wave.Actions[0];
         var held = action.Tethered.Length > 0 ? action.Tethered : pull.Find(action.Aimed) != null ? action.Aimed : "";
+        // It had no HP left when it went off: whoever hit it last killed it.
+        if (action.SourceHpPercent is >= 0 and < 0.5 && action.SourceHitBy.Length > 0 && pull.Find(action.SourceHitBy) != null)
+        {
+            incident.Cause = Cause.AddDied;
+            incident.Text = $"{action.Source} was killed (last hit: {Name(action.SourceHitBy)}) and set off {name}";
+            incident.Give(action.SourceHitBy, 0.7);
+            if (held.Length > 0)
+                incident.Give(held, 0.2);
+            return incident.Give("", 0.1);
+        }
+
         var down = pull.Downs.LastOrDefault(d => wave.Actions.Any(a => a.SourceId == d.Id) && d.At <= wave.At + 0.5 && d.At >= wave.At - 6);
         if (down is { By.Length: > 0 })
         {
@@ -445,8 +499,7 @@ public sealed partial class FaultFinder
         var at = death.At;
         var ending = death.Debuffs.Where(e => e.Seconds is > 0 and <= 3 && !NotKillers.Contains(e.Name) && !IsVulnerability(e.Name)).ToList();
         if (ending.FirstOrDefault(e => e.Cleansable) is { } cleanse)
-            return Healers(new Incident { Cause = Cause.NotCleansed, Text = $"{cleanse.Name} ran out on {me}; it was not cleansed (Esuna)" }, at - 0.5, 0.75)
-                .Give(RoleOf(who) == Role.Healer ? who : "", 0.25);
+            return NotCleansed(cleanse.Name, at, $"{cleanse.Name} ran out on {me}; it was not cleansed (Esuna)", RoleOf(who) == Role.Healer ? who : "");
 
         if (death.Fell > 3)
             return new Incident { Cause = Cause.FellOrWall, Text = $"{me} fell off the arena" }.Give(who, 0.95).Give("", 0.05);
@@ -466,6 +519,15 @@ public sealed partial class FaultFinder
             var moved = into > 0.6 ? who : into < 0.4 ? other[0].Who : "";
             if (pull.Tracks.Count == 0)
                 moved = death.StoodStill + 0.7 < other[0].StoodStill ? who : other[0].StoodStill + 0.7 < death.StoodStill ? other[0].Who : "";
+            var rule = Plan?.Touch.FirstOrDefault(t => new[] { death, other[0] }.All(d => d.Debuffs.Any(e => e.Name.StartsWith(t.Effect, StringComparison.OrdinalIgnoreCase))));
+            if (rule != null && pull.Find(who) is { } one && pull.Find(other[0].Who) is { } two && Is(one, rule.Moves) != Is(two, rule.Moves))
+            {
+                // The one whose job it is to walk, unless they clearly stood still.
+                var lean = Is(one, rule.Moves) ? 0.72 : 0.28;
+                into = (into + lean) / 2;
+                moved = into > 0.55 ? who : into < 0.45 ? other[0].Who : "";
+            }
+
             var touch = new Incident
             {
                 Cause = Cause.FailedMechanic, IsDeath = true, At = Math.Min(at, other[0].At), Victim = who,
@@ -475,17 +537,33 @@ public sealed partial class FaultFinder
             return touch;
         }
 
-        // Hit by something without damage just before: knocked away.
+        // Hit by something just before that did not kill: knocked away.
         var shove = pull.Actions.LastOrDefault(a => a.At >= at - HitWindow && a.At <= at && a.Name.Length > 0
-            && a.Targets.Any(t => t.Who == who && t.Damage <= 0));
+            && a.Targets.Any(t => t.Who == who && (t.Damage <= 0 || a.At > at - 1.6)));
         return new Incident
         {
             Cause = Cause.FellOrWall,
             Attack = shove?.Id ?? 0,
             Text = shove != null
-                ? $"{me} died right after {shove.Name} without taking damage (knocked into the wall, or an instant kill)"
+                ? $"{me} died right after {shove.Name} with HP left (knocked into the wall, or an instant kill)"
                 : $"{me} died without a hit (the wall, a fall, or an instant kill)",
         }.Give(who, 0.7).Give("", 0.3);
+    }
+
+    /// <summary>A healer's to cleanse: the one who cleansed less carries more of it.</summary>
+    private Incident NotCleansed(string effect, double at, string text, string selfWho = "")
+    {
+        var incident = new Incident { At = at, Cause = Cause.NotCleansed, Text = text };
+        var healers = pull.Alive(at - 0.5).Where(p => p.Role == Role.Healer).ToList();
+        if (healers.Count == 0)
+            return incident.Give("", 0.75).Give(selfWho, 0.25);
+        var done = healers.ToDictionary(h => h.Key, h => pull.Mitigation.Count(m => m.Who == h.Key && m.Action == "Esuna" && m.At > at - 16 && m.At <= at));
+        var sum = done.Values.Sum(n => 1.0 / (1 + n));
+        foreach (var (who, n) in done)
+            incident.Give(who, 0.75 / (1 + n) / sum);
+        if (done.Values.Distinct().Count() > 1)
+            incident.Text += $"; {string.Join(", ", done.Select(d => $"{Name(d.Key)} cleansed {d.Value}"))}";
+        return incident.Give(selfWho, 0.25);
     }
 
     /// <summary>The same people caught by the same attack is one mistake, however many hits or deaths came of it.</summary>
@@ -514,8 +592,10 @@ public sealed partial class FaultFinder
             var owner = meant[0].Key;
             var hit = action.Targets.Where(t => t.Damage >= 0).Select(t => t.Who).Distinct().ToList();
             var caught = hit.Where(k => k != owner).ToList();
-            return make(Cause.MarkerOverlap, $"{attack}, meant for {Name(owner)}, hit {Names(caught)}").Give(owner, hit.Contains(owner) ? 0.4 : 0.55)
-                .Give(caught.Select(k => pull.Find(k)!), hit.Contains(owner) ? 0.5 : 0.35).Give("", 0.1);
+            // Two or more people in it at once: rather the one who aims it.
+            var aims = caught.Count > 1 ? 0.6 : 0.47;
+            return make(Cause.MarkerOverlap, $"{attack}, meant for {Name(owner)}, hit {Names(caught)}").Give(owner, aims)
+                .Give(caught.Select(k => pull.Find(k)!), 0.9 - aims).Give("", 0.1);
         }
 
         if (owners.Count == 1 && action.Targets.Count(t => t.Damage >= 0) >= 4)
@@ -529,16 +609,19 @@ public sealed partial class FaultFinder
 
         // Already had their hit from this set, and got caught by another.
         var again = target.Debuffs.Any(e => IsVulnerability(e.Name)) && target.Damage > target.MaxHp;
+        // Of two, the one who walked into the other.
+        var into = others.Count == 1 && !again ? WalkedInto(who, others[0], action.At) : 0.5;
         var incident = make(Cause.MarkerOverlap, $"{Names(others.Prepend(who))} were hit by the same {attack}, which is for one person")
-            .Give(who, again ? 0.6 : 0.45).Give("", 0.1);
+            .Give(who, again ? 0.6 : 0.15 + (0.6 * into)).Give("", 0.1);
         foreach (var other in others)
-            incident.Give(other, (again ? 0.3 : 0.45) / others.Count);
+            incident.Give(other, (again ? 0.3 : 0.15 + (0.6 * (1 - into))) / others.Count);
         return incident;
     }
 
     private Incident Short(EnemyAction action, Wave wave, int needed, int struck, string attack, double at, Func<Cause, string, Incident> make)
     {
-        var missing = pull.Alive(at).Where(p => !wave.People.ContainsKey(p.Key)).ToList();
+        var without = known.Duty(pull.Territory, action.Id)?.Without ?? "";
+        var missing = pull.Alive(at).Where(p => !wave.People.ContainsKey(p.Key) && (without.Length == 0 || !Is(p, without))).ToList();
         var down = pull.Party.Count - pull.Alive(at).Count;
         var text = $"{attack} was shared by {struck}, too few";
         if (down >= needed - struck && down > 0 && LastDeath(at, null) is { } dead)
@@ -601,6 +684,10 @@ public sealed partial class FaultFinder
         // Weak from an earlier death: that one is the reason.
         if (target.Debuffs.Any(e => e.Name is "Weakness" or "Brink of Death") && pull.Deaths.LastOrDefault(d => d.Who == who && d.At < at - 3) is { } before)
             return Back(make(Cause.KnockOn, $"{me} died to {attack} while weakened from dying at {Clock(before.At)}"), before, 0.7).Give("", 0.3);
+
+        // Mitigation that was due, from your own pulls or the published plan.
+        if (MissedMitigation(wave, target, attack, me, make) is { } unpressed)
+            return unpressed;
 
         // Mitigation that is normally up for this attack.
         if (facts is { Clean: >= 3 })
@@ -694,6 +781,10 @@ public sealed partial class FaultFinder
             return incident.Give(Living(wave.At, Role.Tank), 0.6).Give(Living(wave.At, Role.Ranged), 0.2).Give("", 0.2);
         }
 
+        if (Enraged(action, wave) is { } stronger)
+            return stronger;
+        if (Meaning(wave, name) is { } means && !(known.Duty(pull.Territory, wave.Id)!.Blame.ContainsKey("aimed") && IsAdd(action)))
+            return means;
         if (IsAdd(action))
             return FromAdd(wave, incident, name);
 
@@ -701,7 +792,7 @@ public sealed partial class FaultFinder
         var kind = known.KindOf(pull.Territory, wave.Id);
         var listedAsFail = kind == "fail";
         var sameTime = facts?.WipedAt.Count(t => Math.Abs(t - wave.At) <= 6) ?? 0;
-        if (!listedAsFail && (kind == "enrage" || sameTime >= 2 || action.CastSeconds >= 9))
+        if (!listedAsFail && (kind == "enrage" || (sameTime >= 3 && kind.Length == 0) || action.CastSeconds >= 9))
         {
             incident.Cause = Cause.Enrage;
             incident.Text = $"{name} is the time limit: not enough damage";
@@ -905,6 +996,7 @@ public sealed partial class FaultFinder
             Text = root?.Text ?? "",
             AtSeconds = (int)(root?.At ?? 0),
             Attack = root?.Attack ?? 0,
+            Hint = HintFor(root?.Attack ?? 0),
             Victim = root?.Victim ?? "",
             Suspects = score.OrderByDescending(s => s.Value).Select(s => new Suspect
             {

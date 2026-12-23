@@ -4,7 +4,7 @@ using WipeTally;
 //   report             one line for every wipe: the cause and who (jobs only)
 //   score              judge every wipe with what was known before it, compare with who owned up
 //   show <n> [day]     print wipes that have an answer: what happened, the prediction, who it was (jobs only)
-//   (add --cold: learn nothing on the way; --lists-only: leave attacks.json out)
+//   (add --others: know the fights from the other days; --cold: learn nothing on the way; --no-strategies; --lists-only: leave attacks.json out)
 //   misses             the answered wipes where somebody else was named first (jobs only)
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
@@ -12,6 +12,13 @@ using WipeTally;
 var options = args;
 args = args.TakeWhile(a => !a.StartsWith("--")).ToArray();
 var mode = args.Length > 0 ? args[0] : "score";
+if (mode == "names")
+{
+    // names <out.json>: every action's English name by its number in hex, for tools/strategies/check.py
+    File.WriteAllText(args[1], System.Text.Json.JsonSerializer.Serialize(new GameSheets().Actions.ToDictionary(a => a.Key.ToString("X"), a => a.Value)));
+    return;
+}
+
 var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Advanced Combat Tracker\FFXIVLogs");
 var folders = options.Contains("--folder") ? options[Array.IndexOf(options, "--folder") + 1].Split(';') : [folder];
 var pulls = folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
@@ -26,14 +33,26 @@ foreach (var record in TallyBook.Load(bookFile).Records.Where(r => r.Blamed.Coun
         picked[pull] = record.Blamed.ToHashSet();
 }
 
-var known = new FightKnowledge();
-using (var lists = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", "mistakes.json")))
-    known.LoadLists(lists);
 // --cold: as in a fight nobody here has logged yet. --lists-only: without the attack kinds from BossMod Reborn.
+// --others: as in a fight known from other days: each day is judged with what the other days taught.
 var cold = options.Contains("--cold");
-if (!options.Contains("--lists-only"))
-    using (var attacks = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", "attacks.json")))
-        known.LoadAttacks(attacks);
+var others = options.Contains("--others");
+string Data(string name) => Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", name);
+FightKnowledge Fresh()
+{
+    var fresh = new FightKnowledge();
+    using (var lists = File.OpenRead(Data("mistakes.json")))
+        fresh.LoadLists(lists);
+    if (!options.Contains("--lists-only"))
+        using (var attacks = File.OpenRead(Data("attacks.json")))
+            fresh.LoadAttacks(attacks);
+    if (!options.Contains("--no-strategies") && File.Exists(Data("strategies.json")))
+        using (var strategies = File.OpenRead(Data("strategies.json")))
+            fresh.LoadStrategies(strategies);
+    return fresh;
+}
+
+var known = Fresh();
 
 var wipes = pulls.Where(p => p.Wiped).ToList();
 Console.WriteLine($"{pulls.Count} pulls, {wipes.Count} wipes, {pulls.Count(p => p.Cleared)} clears; " +
@@ -93,8 +112,17 @@ var causes = new Dictionary<Cause, int>();
 var tests = new Dictionary<string, (int N, int Top1, int Top2, int Top3, int First, int Second, double Chance)>();
 var split = new DateTime(2026, 12, 21, 6, 0, 0);
 var sweep = new SortedDictionary<string, (int N, int Top1, int Top2)>(StringComparer.Ordinal);
+var day = DateTime.MinValue;
 foreach (var pull in pulls)
 {
+    if (others && pull.Start.AddHours(-6).Date != day)
+    {
+        day = pull.Start.AddHours(-6).Date;
+        known = Fresh();
+        foreach (var p in pulls.Where(p => p.Start.AddHours(-6).Date != day))
+            known.Learn(p.Log);
+    }
+
     // Weights are only ever compared on the tuning days.
     var answer = picked.GetValueOrDefault(pull) ?? pull.OwnedUp;
     if (mode == "sweep" && pull.Wiped && pull.Start < split && answer.Count > 0)

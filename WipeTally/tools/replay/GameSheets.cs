@@ -35,6 +35,7 @@ public sealed class GameSheets
     }
 
     public string Action(uint id) => actions.GetValueOrDefault(id, "");
+    public IReadOnlyDictionary<uint, string> Actions => actions;
     public string Job(uint id) => jobs.GetValueOrDefault(id, "");
 
     public bool Effect(uint id, out (StatusKind Kind, bool Weakens, bool Cleansable, string Name) info) => effects.TryGetValue(id, out info);

@@ -65,7 +65,10 @@ public sealed class ActLog(GameSheets sheets)
     public void Read(string path)
     {
         // The game's log of today is still being written.
-        using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16));
+        Stream file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16);
+        if (path.EndsWith(".gz", StringComparison.OrdinalIgnoreCase))
+            file = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionMode.Decompress);
+        using var reader = new StreamReader(file);
         while (reader.ReadLine() is { } line)
         {
             if (line.Length < 40)
@@ -346,8 +349,8 @@ public sealed class ActLog(GameSheets sheets)
                     Begin(ownerId);
             }
 
-            if (pull != null && ownerId == sourceId && Jobs.IsMitigation(sheets.Action(action))
-                && !pull.Log.Mitigation.Any(m => m.Who == source.Key && m.Action == sheets.Action(action) && At - m.At < 2))
+            if (pull != null && ownerId == sourceId && (Jobs.IsMitigation(sheets.Action(action)) || sheets.Action(action) == "Esuna")
+                && !pull.Log.Mitigation.Any(m => m.Who == source.Key && m.Action == sheets.Action(action) && At - m.At < 1))
                 pull.Log.Mitigation.Add(new MitigationUsed(At, source.Key, sheets.Action(action), InParty(targetId) && targetId != sourceId ? Get(targetId).Key : ""));
             return;
         }
@@ -367,6 +370,7 @@ public sealed class ActLog(GameSheets sheets)
             {
                 At = At, Id = action, Name = sheets.Action(action), SourceId = sourceId, Source = f[3],
                 SourceHpPercent = Dec(f[35]) > 0 ? 100.0 * Dec(f[34]) / Dec(f[35]) : -1, SourceMaxHp = Dec(f[35]),
+                SourceHitBy = source.LastHitBy != 0 ? Get(source.LastHitBy).Key : "",
                 From = f[40].Length > 0 ? new Spot((float)source.X, (float)source.Y) : null, Facing = source.Facing,
                 Tethered = InParty(source.Tether) ? Get(source.Tether).Key : "",
                 CastSeconds = source.Cast.Action == action ? source.Cast.Seconds : 0,
