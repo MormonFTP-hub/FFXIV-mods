@@ -59,12 +59,17 @@ public static class PlaceChecks
               "36":{"name":"Gavel","means":"Wrong colour","blame":{"nobody":1}},
               "38":{"name":"First Cut","marked":["4F","51"]},
               "3A":{"name":"Cone","marked":["none"]},
-              "42":{"name":"Doll Blast","twice":true}},
+              "42":{"name":"Doll Blast","twice":true},
+              "84":{"name":"Too Few","means":"A tower had too few","blame":{"near":0.8,"nobody":0.2}},
+              "85":{"name":"Spread","kind":"single","outer":["healer","ranged"],"ring":11}},
              "enraged":[{"source":"Chaser","means":"The shield was not broken","blame":{"tank":0.8,"nobody":0.2}}],
              "match":[{"at":"36","carried":"Verdict","needs":"Colour","moves":"dps","means":"had the wrong colour"}],
              "touch":[{"effect":"Colour","moves":"dps","means":"two colours met"}],
              "sides":[{"attacks":["44"],"effect":"Prey"}],
              "carried":[{"attack":"70","effect":"2BD"}],
+             "inTurn":[{"attack":"80","order":["First in Line","Second in Line"],"what":"tower","also":["82"]},
+                       {"attack":"81","order":["Second in Line","First in Line"],"hold":true,"alone":true,"out":10,"what":"tether"}],
+             "teams":[{"attack":"83","order":"AAB","each":2,"failed":"84","what":"team tower"}],
              "cones":[{"attack":"72","tower":"71","others":["73","74"],"odd":"left","baitOdd":["healer"],"baitEven":["healer","ranged"]}],
              "scripted":["63"],
              "plan":[{"name":"Big one","ids":["40"],"nth":0,"press":{"Reprisal":1,"Feint":1}}]}}
@@ -297,6 +302,53 @@ public static class PlaceChecks
 
         Case("a cone nobody drew: the spare healer", Cone("SAM", (100, 112)), "SCH", "should have been nearest");
         Case("a cone in the wrong tower: whoever had it there", Cone("DRG", (100, 112)), "DRG", "it goes to the left one");
+
+        // Things people do in turn, by a number they carry: the one who was due, whoever it killed.
+        PullLog Line(string[] soaks, string[] holds, string[] caught)
+        {
+            var p = Pull();
+            foreach (var (job, i) in new[] { "WAR", "SAM", "WHM", "DNC" }.Select((j, i) => (j, i)))
+                p.Effects.Add(new EffectGained(30, job, (uint)(900 + (i / 2)), i < 2 ? "First in Line" : "Second in Line", 60, 0));
+            foreach (var job in soaks)
+                Hit(p, 50, 0x80, "Tower", [job], 100, aimed: job);
+            foreach (var job in holds)
+                Hit(p, 50, 0x81, "Blast", job == holds[0] ? [job, .. caught] : [job], 300, aimed: job);
+            if (soaks.Length < 2)
+                Hit(p, 50.3, 0x82, "Empty Tower", JobList, 5000);
+            Die(p, 50.7, soaks.Length < 2 ? JobList : caught);
+            return p;
+        }
+
+        Case("in turn: a tower whose owner was elsewhere", Line(["WAR"], ["WHM", "DNC"], []), "SAM", "did not stand in their tower");
+        Case("in turn: a tether nobody took from its last holder", Line(["WAR", "SAM"], ["PLD", "DNC"], ["BLM", "DRG"]), "WHM", "did not take their tether");
+        check("places: in turn: nothing said when everyone did theirs", FaultFinder.Judge(Line(["WAR", "SAM"], ["WHM", "DNC"], []), known) is not { } calm || !calm.Text.Contains("in Line"));
+
+        // Two teams for the towers: whoever was in the first set is A; the third set is B's.
+        PullLog Teams(string[] third)
+        {
+            var p = Pull();
+            foreach (var (at, team) in new[] { (30.0, new[] { "WAR", "SAM", "WHM", "DNC" }), (40.0, ["WAR", "SAM", "WHM", "DNC"]), (50.0, third) })
+                for (var i = 0; i < team.Length; i += 2)
+                    Hit(p, at + (i * 0.01), 0x83, "Team Tower", team[i..Math.Min(team.Length, i + 2)], 100, aimed: team[i], from: new Spot(94 + (6 * i), 106));
+            Hit(p, 50.4, 0x84, "Too Few", JobList, 5000);
+            Die(p, 51, JobList);
+            return p;
+        }
+
+        Case("teams: the one of the due four who was in no tower", Teams(["PLD", "SCH", "DRG"]), "BLM", "had to be in a team tower in set 3");
+
+        // Two spreads into each other: the healer who stood on the tank's spot, or the melee who ran out to the healer's.
+        PullLog Ring((double, double) both)
+        {
+            var p = Pull(i => i is 1 or 2 ? both : Usual(i));
+            Hit(p, 50, 0x85, "Spread", ["PLD", "WHM"], 3000, aimed: "PLD");
+            Hit(p, 50, 0x85, "Spread", ["WHM", "PLD"], 3000, aimed: "WHM");
+            Die(p, 50.6, "PLD", "WHM");
+            return p;
+        }
+
+        Case("ring: a healer on the inner spot", Ring((94, 100)), "WHM", "too far in for a healer");
+        Case("ring: a tank on the outer spot", Ring((84, 100)), "PLD", "too far out for a tank");
 
         // Deaths that belong to the story.
         log = Pull();
