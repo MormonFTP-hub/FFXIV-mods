@@ -5,6 +5,7 @@ using WipeTally;
 //   score              judge every wipe with what was known before it, compare with who owned up
 //   show <n> [day]     print wipes that have an answer: what happened, the prediction, who it was (jobs only)
 //   (add --cold: learn nothing on the way; --lists-only: leave attacks.json out)
+//   misses             the answered wipes where somebody else was named first (jobs only)
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
 // --folder <a;b>: other folders with logs than your own
@@ -135,6 +136,15 @@ foreach (var pull in pulls)
             taught.Add(lesson);
             var after = Lessons.Named(leaned);
             withLessons = (withLessons.First + (after.Take(1).Any(truth.Contains) ? 1 : 0), withLessons.Two + (after.Take(2).Any(truth.Contains) ? 1 : 0));
+            if (mode == "misses" && !named.Take(1).Any(truth.Contains))
+            {
+                var at = named.FindIndex(truth.Contains) + 1;
+                Console.WriteLine($"\n{pull.Start:MMM d HH:mm} {pull.Zone[4..12]} {pull.Log.Length:0}s  ANSWER {string.Join(",", truth.Select(t => Job(pull, t)))} (named {(at > 0 ? at + "." : "never")})  {string.Join(" / ", pull.Said.Select(x => Hide(pull, x)))}");
+                Console.WriteLine($"   died: {string.Join(" ", pull.Log.Deaths.OrderBy(d => d.At).Take(6).Select(d => $"{Job(pull, d.Who)}@{d.At:0.0}"))}");
+                foreach (var x in verdict.Suspects.Take(4))
+                    Console.WriteLine($"   {x.Percent,3}% {Job(pull, x.Who)}  {Hide(pull, string.Join(" ; ", x.Reasons.Take(2)))}");
+            }
+
             void Count(string set)
             {
                 var t = tests.GetValueOrDefault(set);

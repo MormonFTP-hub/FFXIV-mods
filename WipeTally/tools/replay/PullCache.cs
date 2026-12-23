@@ -1,16 +1,19 @@
 using System.Text.Json;
 
 /// <summary>
-/// Every pull in the logs. Reading them takes a while, so what comes out is kept (in the temp folder) and used again
-/// until a log or the reader changes. Three logs are read at a time.
+/// Every pull in the logs. Reading them takes a while, so what comes out is kept (outside the repository: it holds the
+/// names of players) and used again until a log or the reader changes. Three logs are read at a time. The log uploader
+/// throws old logs away; what was read from those is kept and still used.
 /// </summary>
 public static class PullCache
 {
     private static readonly JsonSerializerOptions Options = new() { IncludeFields = true };
 
+    private const string Home = @"E:\wipetally-logs";
+
     public static List<ReplayedPull> Read(string folder)
     {
-        var cache = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "wipetally-replay")).FullName;
+        var cache = Directory.CreateDirectory(Directory.Exists(Home) ? Path.Combine(Home, "pulls") : Path.Combine(Path.GetTempPath(), "wipetally-replay")).FullName;
         var readerMark = SourceMark();
         var files = Directory.GetFiles(folder, "*.log", SearchOption.AllDirectories);
         var sheets = new Lazy<GameSheets>(() => new GameSheets());
@@ -34,6 +37,18 @@ public static class PullCache
                 JsonSerializer.Serialize(o, log.Pulls, Options);
             all[i] = log.Pulls;
         });
+
+        // Your own logs that are gone since.
+        if (folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase))
+        {
+            var there = files.Select(f => Path.GetFileName(f)!).ToHashSet();
+            foreach (var kept in Directory.GetFiles(cache, "*Network_*.json").Where(k => !there.Any(t => Path.GetFileName(k).StartsWith(t + ".", StringComparison.Ordinal))))
+            {
+                using var o = File.OpenRead(kept);
+                all = [.. all, JsonSerializer.Deserialize<List<ReplayedPull>>(o, Options)!];
+            }
+        }
+
         return all.SelectMany(p => p).OrderBy(p => p.Start).ToList();
     }
 
