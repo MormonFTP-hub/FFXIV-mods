@@ -772,7 +772,7 @@ public sealed partial class FaultFinder
         {
             // Not the ones doing another one of these.
             var away = missing.Select(p => pull.Where(p.Key, at)).OfType<Spot>().Where(s => s.To(there) > 6 && !wave.Actions.Any(a => a != action && a.From is { } o && o.To(s) < 7)).ToList();
-            var knot = away.Select(s => away.Count(o => o.To(s) < 5)).DefaultIfEmpty(0).Max();
+            var knot = away.Select(s => away.Count(o => o.To(s) < 7)).DefaultIfEmpty(0).Max();
             if (knot >= Math.Max(2, needed - 1) && !missing.Any(p => pull.Where(p.Key, at) is { } s && s.To(there) <= 6))
             {
                 incident.Text = $"{text}; {knot} people stood together elsewhere, {owner.Short} had it in the wrong place";
