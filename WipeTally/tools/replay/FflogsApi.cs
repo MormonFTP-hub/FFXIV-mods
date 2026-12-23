@@ -133,6 +133,9 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
                 from = then > from ? then : null;
             }
 
+            if (Environment.GetEnvironmentVariable("WIPETALLY_TYPES") != null)
+                foreach (var kind in events.GroupBy(e => e.GetProperty("type").GetString()).OrderByDescending(g => g.Count()))
+                    say($"{kind.Count(),6} {kind.Key,-22} {string.Join(" ", kind.First().EnumerateObject().Select(p => p.Value.ValueKind == JsonValueKind.Number ? $"{p.Name}={p.Value}" : p.Name))}");
             var actors = new[] { "players", "enemies", "pets" }.SelectMany(k => master.GetProperty(k).EnumerateArray());
             return reader.Pull(report.GetProperty("fights")[0], actors, events, fight.Territory, fight.Zone);
         }
