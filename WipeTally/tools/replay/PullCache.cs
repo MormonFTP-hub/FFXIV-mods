@@ -13,11 +13,14 @@ public static class PullCache
 
     public static List<ReplayedPull> Read(string folder)
     {
-        var cache = Directory.CreateDirectory(Directory.Exists(Home) ? Path.Combine(Home, "pulls") : Path.Combine(Path.GetTempPath(), "wipetally-replay")).FullName;
+        // Other people's logs are kept apart from your own.
+        var cache = Directory.CreateDirectory(Directory.Exists(Home) ? Path.Combine(Home, folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase) ? "pulls" : "pulls_other") : Path.Combine(Path.GetTempPath(), "wipetally-replay")).FullName;
         var readerMark = SourceMark();
         var files = Directory.GetFiles(folder, "*.log", SearchOption.AllDirectories);
         if (folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase) && Directory.Exists(Path.Combine(Home, "raw")))
             files = [.. files, .. Directory.GetFiles(Path.Combine(Home, "raw"), "*.gz").Where(g => !files.Any(f => Night(f) == Night(g)))];
+        if (!folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase))
+            files = [.. files, .. Directory.GetFiles(folder, "*.log.gz", SearchOption.AllDirectories)];
         var sheets = new Lazy<GameSheets>(() => new GameSheets());
         var all = new List<ReplayedPull>[files.Length];
         Parallel.For(0, files.Length, new ParallelOptions { MaxDegreeOfParallelism = 3 }, i =>

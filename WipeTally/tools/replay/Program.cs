@@ -148,6 +148,14 @@ if (mode == "evidence")
     return;
 }
 
+if (mode == "zones")
+{
+    // zones: what is in these logs
+    foreach (var z in pulls.GroupBy(p => (p.Log.Territory, p.Zone)).OrderByDescending(g => g.Count(p => p.Wiped)))
+        Console.WriteLine($"{z.Key.Territory,5} {z.Key.Zone,-48} {z.Count(),4} pulls {z.Count(p => p.Wiped),4} wipes {z.Count(p => p.Cleared),3} clears   people {z.Max(p => p.Log.Party.Count)}   with places {z.Count(p => p.Log.Tracks.Count >= 4)}   strategies {(known.StrategyFor(z.Key.Territory) != null ? "yes" : "no")}");
+    return;
+}
+
 if (mode == "look")
 {
     // look "Dec 18 18:36" [from to]: every attack of one pull in that stretch, and where everyone stood (jobs only)

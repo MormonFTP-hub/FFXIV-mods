@@ -45,6 +45,9 @@ public static class Versus
         oldKnown.GetMethod("LoadLists")!.Invoke(oldKnowledge, [l]);
         using var a = File.OpenRead(attacks);
         oldKnown.GetMethod("LoadAttacks")!.Invoke(oldKnowledge, [a]);
+        // Versions from 0.4 on carry their strategies with them.
+        if (oldKnown.GetMethod("LoadStrategies") is { } load && old.GetManifestResourceStream("strategies.json") is { } strategies)
+            load.Invoke(oldKnowledge, [strategies]);
         Console.WriteLine($"old version: {old.GetName().Version}");
     }
 
@@ -93,6 +96,8 @@ public static class Versus
         var twice = rows.Where(r => r.Others.Length > 1).ToList();
         Console.WriteLine($"judged twice: the same first choice in {twice.Count(r => r.Others[0].Culprits[0].Who == r.Others[1].Culprits[0].Who)} of {twice.Count}");
         Console.WriteLine();
+        // For tools/ranking/compare.py: what the old version said about each.
+        File.WriteAllLines(Path.Combine(Path.GetTempPath(), "wipetally_versus.jsonl"), rows.Select(r => JsonSerializer.Serialize(new { wipe = r.Wipe, start = index.First(i => i.Value.Wipe == r.Wipe).Key.ToString("o"), old = r.Old })));
         foreach (var r in rows.OrderBy(r => r.Wipe))
             foreach (var o in r.Others)
                 Console.WriteLine($"{r.Wipe} {(r.Known.Length > 0 ? "known " + string.Join(",", r.Known) : ""),-12} judge {o.Sure,-6} {string.Join(" ", o.Culprits.Take(3).Select(c => $"{c.Who} {c.Share:0.0}")),-34} new {string.Join(" ", r.New.Take(3)),-20} old {string.Join(" ", r.Old.Take(3))}");

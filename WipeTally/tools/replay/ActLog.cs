@@ -35,6 +35,7 @@ public sealed class ActLog(GameSheets sheets)
         public double X, Y, Z, Facing;
         public DateTime Moved, Acted, LowSince = DateTime.MaxValue;
         public bool Dead;
+        public bool Here;
         public uint LastHitBy;
         public DateTime LastHitAt;
         public uint Tether;
@@ -45,6 +46,7 @@ public sealed class ActLog(GameSheets sheets)
 
     private readonly Dictionary<uint, Actor> actors = new();
     private readonly List<uint> party = new();
+    private bool listed;
     private uint territory;
     private string zone = "";
     private ReplayedPull? pull;
@@ -81,7 +83,7 @@ public sealed class ActLog(GameSheets sheets)
             {
                 Line(type, f);
             }
-            catch (Exception e) when (e is IndexOutOfRangeException or FormatException)
+            catch (Exception e) when (e is IndexOutOfRangeException or FormatException or OverflowException or ArgumentException)
             {
                 // A cut-off line.
             }
@@ -117,6 +119,11 @@ public sealed class ActLog(GameSheets sheets)
                 zone = f[3];
                 foreach (var id in actors.Keys.Where(k => !Player(k)).ToList())
                     actors.Remove(id);
+                foreach (var a in actors.Values)
+                    a.Here = false;
+                break;
+            case 4 when Player(Hex(f[2])):
+                Get(Hex(f[2])).Here = false;
                 break;
             case 3:
             {
@@ -125,12 +132,14 @@ public sealed class ActLog(GameSheets sheets)
                 a.Level = (int)Hex(f[5]);
                 a.Owner = Hex(f[6]);
                 a.World = f[8];
+                a.Here = true;
                 a.Hp = Dec(f[11]);
                 a.MaxHp = Dec(f[12]);
                 a.Dead = false;
                 break;
             }
             case 11:
+                listed = true;
                 party.Clear();
                 party.AddRange(f.Skip(3).Take((int)Dec(f[2])).Where(s => s.Length == 8).Select(Hex).Where(Player));
                 break;
@@ -178,6 +187,8 @@ public sealed class ActLog(GameSheets sheets)
             case 33:
                 if (f[3].Equals("40000005", StringComparison.OrdinalIgnoreCase))
                     Finish(true, false);
+                else if (f[3].Equals("40000010", StringComparison.OrdinalIgnoreCase) && pull != null && party.All(p => !actors.TryGetValue(p, out var a) || a.Dead))
+                    Finish(true, false);  // Older game versions.
                 else if (f[3].Equals("40000003", StringComparison.OrdinalIgnoreCase))
                     Finish(false, true);
                 break;
@@ -340,6 +351,9 @@ public sealed class ActLog(GameSheets sheets)
             damage = Math.Max(0, damage) + ((v & 0x4000) != 0 ? ((v & 0xFF) << 16) | (v >> 16) : v >> 16);
         }
 
+        // Before the first hit of an older log nobody is known to be in the party yet.
+        if (!listed && pull == null && territory != 0 && damage >= 0 && ((Player(ownerId) && hostile) || (sourceId >> 28 == 4 && source.Owner == 0 && Player(targetId))))
+            Begin(Player(ownerId) ? ownerId : 0);
         if (InParty(ownerId))
         {
             if (pull != null && InParty(targetId) && Jobs.RoleOf(sheets.Job(Get(ownerId).Job)) == Role.Healer)
@@ -374,9 +388,11 @@ public sealed class ActLog(GameSheets sheets)
             Begin(0);
         }
 
-        if (!openActions.TryGetValue(f[2] + f[44], out var seen))
+        // Older logs do not number the hits: one enemy using one action at one moment is one.
+        var number = f.Length > 46 && f[44].Length > 0 ? f[2] + f[44] : f[2] + f[4] + f[1][..Math.Min(22, f[1].Length)];
+        if (!openActions.TryGetValue(number, out var seen))
         {
-            openActions[f[2] + f[44]] = seen = new EnemyAction
+            openActions[number] = seen = new EnemyAction
             {
                 At = At, Id = action, Name = sheets.Action(action), SourceId = sourceId, Source = f[3],
                 SourceHpPercent = Dec(f[35]) > 0 ? 100.0 * Dec(f[34]) / Dec(f[35]) : -1, SourceMaxHp = Dec(f[35]),
@@ -408,6 +424,18 @@ public sealed class ActLog(GameSheets sheets)
 
     private void Begin(uint by)
     {
+        // Older logs do not list the party: everyone with a job who is here.
+        if (!listed)
+        {
+            party.Clear();
+            party.AddRange(actors.Values.Where(a => Player(a.Id) && a.Job is > 0 && sheets.Job(a.Job).Length > 0 && a.Here).OrderBy(a => a.Id).Select(a => a.Id));
+            if (party.Count is < 4 or > 8)
+            {
+                party.Clear();
+                return;
+            }
+        }
+
         pull = new ReplayedPull { Start = now, Zone = zone };
         pull.Log.Territory = territory;
         pull.Log.PulledBy = by != 0 ? Get(by).Key : "";
