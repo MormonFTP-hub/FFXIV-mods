@@ -22,7 +22,12 @@
     },
     "BAA2": {
       "name": "Flagrant Fire III",
-      "say": "Spread: nobody within 5 yalms of you"
+      "say": "Spread: nobody within 5 yalms of you",
+      "outer": [
+        "healer",
+        "ranged"
+      ],
+      "ring": 11
     },
     "BAA3": {
       "name": "Flagrant Fire III",

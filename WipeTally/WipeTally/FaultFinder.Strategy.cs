@@ -156,6 +156,8 @@ public sealed partial class FaultFinder
     {
         if (known.Duty(pull.Territory, wave.Id) is not { Means.Length: > 0 } duty || (!wiped && !WentWrong(wave, duty)))
             return null;
+        if (Misplaced(wave.At, wave.Id) is { } known1)
+            return known1;
         var incident = new Incident { At = wave.At, Cause = Cause.FailedMechanic, Attack = wave.Id, Text = $"{duty.Means} ({attack})" };
         if (duty.Carrier.Length > 0)
         {
@@ -486,6 +488,22 @@ public sealed partial class FaultFinder
         incident.Give("", 0.15);
         // Two of them into each other: whoever was further from where they usually stand.
         return caught.Count > 1 && caught.Any(c => c.Others.Any(o => caught.Any(d => d.Holder == o))) ? ByPlace(incident, wave, 0) : incident;
+    }
+
+    /// <summary>People hit by somebody else's spread: whoever stood in the wrong ring for their role.</summary>
+    private Incident ByRing(Incident incident, Wave wave)
+    {
+        if (known.Duty(pull.Territory, wave.Id) is not { Outer.Count: > 0 } duty)
+            return incident;
+        var centre = pull.Centre();
+        var reached = wave.Actions.Where(a => a.Targets.Count(t => t.Damage >= 0) > 1).SelectMany(a => a.Targets.Where(t => t.Damage >= 0).Select(t => t.Who)).Distinct().Select(k => pull.Find(k)).OfType<Fighter>();
+        var wrong = reached.Where(p => pull.Where(p.Key, wave.At) is { } s && duty.Outer.Any(g => Is(p, g)) != s.To(centre) > duty.Ring).ToList();
+        if (wrong.Count is 0 or > 2)
+            return incident;
+        foreach (var who in incident.Blame.Keys.ToList())
+            incident.Blame[who] *= 0.3;
+        incident.Text += $"; {Names(wrong.Select(p => p.Key))} stood too far {(duty.Outer.Any(g => Is(wrong[0], g)) ? "in" : "out")} for a {(wrong[0].Role == Role.Healer ? "healer" : wrong[0].Role == Role.Tank ? "tank" : wrong[0].Role == Role.Melee ? "melee" : "ranged")}";
+        return incident.Give(wrong, 0.7);
     }
 
     /// <summary>A tower had too few people in it: who of the four due was in none, or one too many in the other.</summary>

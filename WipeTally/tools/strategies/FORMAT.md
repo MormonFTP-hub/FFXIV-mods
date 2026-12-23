@@ -61,6 +61,7 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
   whoever takes both.
 - `turn` and `after`: whose turn it was when it went undone: the effect that says so, for the first, second... time attack
   `after` came.
+- `outer` and `ring`: a spread where these roles stand further from the middle than `ring` yalms, the others nearer.
 - `carrier`: it comes because whoever carried this effect was dead: the plugin goes back to that death.
 
 ## `enraged`

@@ -38,6 +38,13 @@ public sealed class AttackDuty
     [JsonPropertyName("turn")] public List<string> Turn { get; set; } = new();
     [JsonPropertyName("after")] public string After { get; set; } = "";
 
+    /// <summary>
+    /// A spread with an inner and an outer ring: these roles stand further from the middle than <see cref="Ring"/> yalms, the
+    /// others nearer. When two overlap, the one in the wrong ring is it.
+    /// </summary>
+    [JsonPropertyName("outer")] public List<string> Outer { get; set; } = new();
+    [JsonPropertyName("ring")] public double Ring { get; set; }
+
     /// <summary>The person it is for decides which way it goes.</summary>
     [JsonPropertyName("turns")] public bool Turns { get; set; }
 

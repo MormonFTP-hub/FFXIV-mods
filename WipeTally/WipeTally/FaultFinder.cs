@@ -454,9 +454,9 @@ public sealed partial class FaultFinder
         // For one person, but it caught several, or one person took several of them.
         var singles = kind == "single" || duty is { Marked.Count: > 0, Share: 0 } || (facts is { UsualPerHit: 1 } && facts.PerHit[1] >= facts.PerHit.Sum() * 0.8 && facts.Clean >= 4);
         if (singles && struck > 1)
-            return Same(wave, action, () => BySides(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave));
+            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave), wave));
         if (wave.People.GetValueOrDefault(who) > 1 && struck < 3 && (facts == null || facts.Twice <= facts.Clean * 0.2))
-            return Same(wave, action, () => BySides(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave));
+            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave), wave));
 
         // To be shared by more people than it was.
         var needed = duty is { Share: > 0 } && pull.Party.Count >= (Plan?.Party ?? 8) && kind != "tank" && duty.For != "tank" ? duty.Share : facts is { UsualPerHit: >= 3 } ? facts.UsualPerHit
@@ -997,7 +997,8 @@ public sealed partial class FaultFinder
                 var failed = Meaning(wave, wave.Name) ?? NotDone(wave, wave.Name, (cause, text) => new Incident { Cause = cause, Text = text, Attack = wave.Id });
                 failed.At = Math.Min(failed.At > 0 ? failed.At : wave.At, wave.At);
                 failed.Big = true;
-                incidents.Add(failed);
+                if (!incidents.Contains(failed))
+                    incidents.Add(failed);
                 continue;
             }
 
