@@ -1,0 +1,288 @@
+{
+ "territory": 1296,
+ "fight": "The Minstrel's Ballad: Necron's Embrace",
+ "sources": [
+  "https://wtfdig.info/73/ex5",
+  "https://note.com/suri_ko/n/nc338b0d82cc0",
+  "https://neko14.com/2025/08/08/post-11429/",
+  "https://ff14jikomanblog.com/gokueiennnoyami2/",
+  "https://www.seinanities.com/2025/08/FF14-151.html",
+  "https://na.finalfantasyxiv.com/lodestone/character/36515309/blog/5594052/",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/necron/",
+  "https://www.eo-place.com/en/prep/necron-ex",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "AE31": {
+   "name": "Blue Shockwave",
+   "for": "tank",
+   "kind": "tank",
+   "turns": true,
+   "say": "One tank takes each cone in a north corner, provoke in between; the others stay centre"
+  },
+  "AE07": {
+   "name": "Fear of Death",
+   "for": "nobody",
+   "say": "The purple puddles hurt until the hands have come out of them"
+  },
+  "AE08": {
+   "name": "Choking Grasp",
+   "kind": "single",
+   "say": "Each hand hits whoever is closest: one person per hand, pointed out of the arena"
+  },
+  "AE17": {
+   "name": "Choking Grasp",
+   "say": "Step out of the lane of each hand you can see"
+  },
+  "AE44": {
+   "name": "Cold Grip",
+   "for": "nobody",
+   "say": "Start in the middle, then go to the side of the hand that is not dark"
+  },
+  "AE0B": {
+   "name": "Existential Dread",
+   "for": "nobody",
+   "say": "Leave the middle for the side of the hand that is not dark"
+  },
+  "AE15": {
+   "name": "Memento Mori",
+   "for": "nobody",
+   "say": "Leave the middle lane; the ground there keeps hurting for 10 seconds"
+  },
+  "AE16": {
+   "name": "Memento Mori",
+   "for": "nobody",
+   "say": "Leave the middle lane; the ground there keeps hurting for 10 seconds"
+  },
+  "AE3A": {
+   "name": "Smite of Gloom",
+   "kind": "single",
+   "say": "Spread 10 yalms: two tanks on the dark side, the other six on the light side"
+  },
+  "AE0F": {
+   "name": "Shockwave",
+   "share": 4,
+   "say": "Two stacks of four, by light party"
+  },
+  "AE10": {
+   "name": "Shockwave",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "AE40": {
+   "name": "Aetherblight",
+   "for": "nobody",
+   "say": "Read the marks on the boss: middle lane or both sides will be hit"
+  },
+  "B081": {
+   "name": "Aetherblight",
+   "for": "nobody",
+   "say": "Read the marks on the boss: middle lane or both sides will be hit"
+  },
+  "B07F": {
+   "name": "Aetherblight",
+   "for": "nobody",
+   "say": "Circle on the boss: go out"
+  },
+  "B080": {
+   "name": "Aetherblight",
+   "for": "nobody",
+   "say": "Ring around the boss: stay right next to it"
+  },
+  "AE36": {
+   "name": "The End's Embrace",
+   "say": "Drop your circle at your own spot, bait the hand, then step aside"
+  },
+  "AE18": {
+   "name": "Grand Cross",
+   "say": "Be inside the small circle in the middle before the cast ends"
+  },
+  "AE1B": {
+   "name": "Grand Cross",
+   "say": "Bait the circles together in the middle, then move out"
+  },
+  "AE19": {
+   "name": "Grand Cross",
+   "for": "nobody",
+   "say": "Let the spinning lasers fire first, then step into your tower"
+  },
+  "AE1C": {
+   "name": "Grand Cross",
+   "marked": [
+    "own"
+   ],
+   "say": "Marked: drop it away from the towers and from everyone"
+  },
+  "AE1D": {
+   "name": "Shock",
+   "marked": [
+    "none"
+   ],
+   "say": "Not marked: one person in each tower"
+  },
+  "AE1E": {
+   "name": "Electrify",
+   "means": "A Grand Cross tower had nobody in it",
+   "blame": {
+    "near": 0.75,
+    "nobody": 0.25
+   },
+   "say": "Everyone without a marker takes one tower"
+  },
+  "AE1A": {
+   "name": "Grand Cross",
+   "say": "Stand at the edge on an intercardinal, far from the cross in the middle"
+  },
+  "AE21": {
+   "name": "Fear of Death",
+   "say": "Spread for the puddles and keep moving while killing the hands"
+  },
+  "AE23": {
+   "name": "Choking Grasp",
+   "say": "Bait the small hands' lines outward and step aside"
+  },
+  "AE22": {
+   "name": "Muted Struggle",
+   "for": "tank",
+   "turns": true,
+   "say": "Each tank provokes one large hand and turns it to the wall"
+  },
+  "AE25": {
+   "name": "Darkness of Eternity",
+   "say": "Kill all hands before the gauge is full, then shields and full health"
+  },
+  "AE29": {
+   "name": "Spreading Fear",
+   "for": "nobody",
+   "say": "Alone: kill the hand that starts this cast first"
+  },
+  "AE2A": {
+   "name": "Spreading Fear",
+   "for": "nobody",
+   "say": "Alone as tank: stop this cast with Interject"
+  },
+  "AE28": {
+   "name": "Choking Grasp",
+   "say": "Alone as DPS: step out of the hands' lines"
+  },
+  "AE2B": {
+   "name": "Choking Grasp",
+   "for": "tank",
+   "say": "Alone as tank: a cooldown for every one of these"
+  },
+  "AE2D": {
+   "name": "Chilling Fingers",
+   "for": "healer",
+   "say": "Alone as healer: Esuna the Slow and keep healing yourself"
+  },
+  "AE2E": {
+   "name": "Choking Grasp",
+   "for": "healer",
+   "say": "Alone as healer: Esuna the Slow and keep healing yourself"
+  },
+  "AF12": {
+   "name": "Invitation",
+   "for": "nobody",
+   "say": "Out of the giant hand's lane: a hit drags you back into the solo room"
+  },
+  "AE38": {
+   "name": "Circle of Lives",
+   "say": "Stand right at the glowing planet, then run to the next one"
+  },
+  "AF13": {
+   "name": "Macabre Mark",
+   "say": "Towers for 4, 2, 3 and 3; wait until Magic Vulnerability Up is gone"
+  },
+  "AE34": {
+   "name": "Spreading Fear",
+   "means": "A Mass Macabre tower did not have enough people",
+   "blame": {
+    "near": 0.65,
+    "nobody": 0.35
+   },
+   "say": "Towers need 4, 2, 3 and 3 people"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Fear of Death 1",
+   "ids": [
+    "AE06",
+    "AE08"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Fear of Death 2",
+   "ids": [
+    "AE06",
+    "AE08"
+   ],
+   "nth": 2,
+   "press": {
+    "Feint": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Fear of Death 3",
+   "ids": [
+    "AE06",
+    "AE08"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Grand Cross",
+   "ids": [
+    "AE18"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Neutron Ring",
+   "ids": [
+    "AE20"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Darkness of Eternity",
+   "ids": [
+    "AE25"
+   ],
+   "nth": 1,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Choking Grasp (tank alone)",
+   "ids": [
+    "AE2B"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  }
+ ]
+}

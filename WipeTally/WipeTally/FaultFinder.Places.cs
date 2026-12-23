@@ -183,10 +183,22 @@ public sealed partial class FaultFinder
     /// </summary>
     private List<(string Key, double Far, double Share)> Free(Wave wave, List<Spot> spots, string without)
     {
+        if (spots.Count == 0)
+            return [];
         var earlier = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && w != wave && w.Name.Length > 0 && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))).ToList();
         var names = earlier.Select(w => w.Name).ToHashSet();
         var did = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && names.Contains(w.Name)).SelectMany(w => w.People.Keys).ToHashSet();
         var when = earlier.Count > 0 ? earlier.Max(w => w.At) : wave.At;
+        // One of the others had more people in it than it needs: the extra one belonged here.
+        var extra = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && names.Contains(w.Name)).SelectMany(w => w.Actions.Select(a => (Need: known.Duty(pull.Territory, w.Id)?.Share ?? 0, In: a.Targets.Where(t => t.Damage >= 0).Select(t => t.Who).Distinct().ToList())))
+            .Where(t => t.Need > 0 && t.In.Count > t.Need).SelectMany(t => t.In).Distinct().Where(w => pull.Where(w, when) != null).ToList();
+        if (extra.Count > 0)
+        {
+            var near = extra.Select(w => (Key: w, Far: spots.Min(s => s.To(pull.Where(w, when)!.Value)))).OrderBy(e => e.Far).ToList();
+            var all = near.Sum(e => 1 / (1 + (e.Far / 6)));
+            return near.Select(e => (e.Key, e.Far, 1 / (1 + (e.Far / 6)) / all)).ToList();
+        }
+
         var free = pull.Alive(when).Where(p => !did.Contains(p.Key) && (without.Length == 0 || !Is(p, without)) && pull.Where(p.Key, when) != null)
             .Select(p => (p.Key, Far: spots.Min(s => s.To(pull.Where(p.Key, when)!.Value)))).OrderBy(p => p.Far).ToList();
         var sum = free.Sum(f => 1 / (1 + (f.Far * f.Far / 16)));

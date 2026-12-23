@@ -1,0 +1,250 @@
+{
+ "territory": 1196,
+ "fight": "Worqor Lar Dor (Extreme)",
+ "sources": [
+  "https://wtfdig.info/",
+  "https://ffxiv.consolegameswiki.com/wiki/Worqor_Lar_Dor_(Extreme)",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/valigarmanda/",
+  "https://skycoach.gg/blog/final-fantasy-xiv/articles/worqor-lar-dor-extreme-guide",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "901B": {
+   "name": "Unmitigated Explosion",
+   "means": "No tank stood in a Mountain Fire tower",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "A tank in every one of the six towers, taking turns"
+  },
+  "9019": {
+   "name": "Mountain Fire",
+   "for": "tank",
+   "say": "The two tanks take turns, six towers in a row, with mitigation"
+  },
+  "901A": {
+   "name": "Mountain Fire",
+   "say": "Stand right behind the tank in the tower, seen from the boss"
+  },
+  "9004": {
+   "name": "Calamitous Cry",
+   "means": "The three beacons were not killed before Ruinous Power reached 100",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Kill the three beacons before the gauge is full"
+  },
+  "9005": {
+   "name": "Calamitous Cry",
+   "share": 4,
+   "say": "Light parties in two lines: the tank in front, the others behind"
+  },
+  "9006": {
+   "name": "Calamitous Echo",
+   "say": "Stay out of the narrow cones"
+  },
+  "8FE1": {
+   "name": "Blighted Bolt",
+   "means": "No feather was killed before the Blighted Bolts, so no tile was safe",
+   "blame": {
+    "dps": 0.4,
+    "nobody": 0.6
+   },
+   "say": "Kill one feather, then everyone on its tile, on the ground"
+  },
+  "8FE0": {
+   "name": "Blighted Bolt",
+   "for": "nobody",
+   "say": "Stay on the ground, on the tile of the feather you killed"
+  },
+  "901D": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "901E": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "901F": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "9020": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "9021": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "9022": {
+   "name": "Hail of Feathers",
+   "say": "Feathers land around the edge in turn: stay far from the next one"
+  },
+  "8FFD": {
+   "name": "Ruinfall",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks in the tower with mitigation, everyone else out of it"
+  },
+  "8FFF": {
+   "name": "Ruinfall",
+   "say": "It throws everyone back: Arm's Length or Surecast"
+  },
+  "98DA": {
+   "name": "Ruinfall",
+   "say": "Do not end up in the circles at the back"
+  },
+  "8FFB": {
+   "name": "Ice Talon",
+   "for": "tank",
+   "say": "The two highest in threat: apart from each other and the party, with mitigation"
+  },
+  "8FEC": {
+   "name": "Scourge of Ice",
+   "for": "tank",
+   "say": "Tanks take these to the front corners, 16 yalms from everyone"
+  },
+  "8FEE": {
+   "name": "Scourge of Fire",
+   "for": "healer",
+   "share": 3,
+   "without": "tank",
+   "say": "Three each: a healer and two DPS; the tanks stay out"
+  },
+  "8FED": {
+   "name": "Scourge of Fire",
+   "for": "healer",
+   "share": 4,
+   "say": "Light parties; everyone in the stack on the ground, or everyone floating"
+  },
+  "8FEF": {
+   "name": "Scourge of Fire",
+   "for": "healer",
+   "share": 4,
+   "say": "Light parties, three hits: step forward after each, out of the fire"
+  },
+  "8FEA": {
+   "name": "Scourge of Thunder",
+   "say": "Spread out: nobody within 5 yalms of you",
+   "kind": "single"
+  },
+  "8FE9": {
+   "name": "Scourge of Thunder",
+   "say": "Thunder: stay on the ground. Ice: float. Nobody within 8 yalms of you"
+  },
+  "8FC4": {
+   "name": "Charring Cataclysm",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "8FC8": {
+   "name": "Susurrant Breath",
+   "say": "Glow in the beak: wide cone, stand in the front corners"
+  },
+  "8FCC": {
+   "name": "Slithering Strike",
+   "say": "The boss gathers its strength: stand well away from it"
+  },
+  "8FD0": {
+   "name": "Strangling Coil",
+   "say": "Wind around the boss: go to the middle of the platform"
+  },
+  "8FC3": {
+   "name": "Chilling Cataclysm",
+   "say": "Lines in all directions from the ice stars: stand between them"
+  },
+  "8FC1": {
+   "name": "Crackling Cataclysm",
+   "say": "Lands where you stood: move as soon as the boss's attack has gone off"
+  },
+  "8FE4": {
+   "name": "Volcanic Drop",
+   "say": "Lands where you stood: keep moving"
+  },
+  "8FE6": {
+   "name": "Volcanic Drop",
+   "say": "Stand on the side away from the erupting volcano"
+  },
+  "8FF5": {
+   "name": "Spikesicle",
+   "say": "See where the second line comes; cross over once two lines have fired"
+  },
+  "8FF6": {
+   "name": "Spikesicle",
+   "say": "See where the second line comes; cross over once two lines have fired"
+  },
+  "8FF7": {
+   "name": "Spikesicle",
+   "say": "See where the second line comes; cross over once two lines have fired"
+  },
+  "8FF8": {
+   "name": "Spikesicle",
+   "say": "See where the second line comes; cross over once two lines have fired"
+  },
+  "8FF9": {
+   "name": "Spikesicle",
+   "say": "See where the second line comes; cross over once two lines have fired"
+  },
+  "995D": {
+   "name": "Sphere Shatter",
+   "say": "After two ice balls have burst, go to the tip of the arrow and wait there"
+  },
+  "8FDB": {
+   "name": "Northern Cross",
+   "say": "Avalanche: go to the half it does not come down on"
+  },
+  "8FDC": {
+   "name": "Northern Cross",
+   "say": "Avalanche: go to the half it does not come down on"
+  },
+  "8FF0": {
+   "name": "Freezing Dust",
+   "say": "Keep moving for two seconds after the cast, or you freeze"
+  },
+  "8FE3": {
+   "name": "Thunderous Breath",
+   "say": "Everyone floats for this, in the row without a line"
+  },
+  "985A": {
+   "name": "Arcane Lightning",
+   "say": "Stand in the row without an orb"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Mountain Fire",
+   "ids": [
+    "9019"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Ruinfall",
+   "ids": [
+    "8FFD"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Ice Talon",
+   "ids": [
+    "8FFB"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  }
+ ]
+}

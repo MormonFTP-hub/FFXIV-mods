@@ -1,0 +1,285 @@
+{
+ "territory": 1243,
+ "fight": "The Minstrel's Ballad: Sphene's Burden",
+ "sources": [
+  "https://wtfdig.info/",
+  "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Sphene%27s_Burden",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/sphene/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A02A": {
+   "name": "Big Burst",
+   "means": "A tower on the earth platforms had nobody in it, or only someone floating",
+   "blame": {
+    "near": 0.75,
+    "nobody": 0.25
+   },
+   "say": "One person per tower, on the ground"
+  },
+  "A029": {
+   "name": "Burst",
+   "say": "One person per tower, on the ground, not floating"
+  },
+  "A031": {
+   "name": "Big Burst",
+   "means": "Too many meteors came down on the platforms",
+   "blame": {
+    "nobody": 1.0
+   },
+   "say": "Second set of meteors: float off the platforms and drop them in the gap"
+  },
+  "A058": {
+   "name": "Tyranny's Grasp",
+   "means": "No tank stood in one of the two Tyranny's Grasp towers",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "One tank in each of the two towers"
+  },
+  "A057": {
+   "name": "Tyranny's Grasp",
+   "for": "tank",
+   "say": "One tank per tower; the second goes off a moment after the first"
+  },
+  "76D2": {
+   "name": "Tyranny's Grasp",
+   "for": "tank",
+   "say": "One tank per tower; the second goes off a moment after the first"
+  },
+  "A049": {
+   "name": "Absolute Authority",
+   "means": "People were not close enough together for the arrows over their heads",
+   "blame": {
+    "hit": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Red arrows: stand right on top of each other"
+  },
+  "A03D": {
+   "name": "Shatter",
+   "means": "An ice pillar had nobody tied to it because someone was dead",
+   "blame": {
+    "nobody": 1.0
+   },
+   "say": "Someone dead: stay away from the pillar without a tether"
+  },
+  "A04C": {
+   "name": "Authority Eternal",
+   "means": "The boss was not brought down to 0.1% before Authority Eternal ended",
+   "blame": {
+    "nobody": 1.0
+   }
+  },
+  "A00E": {
+   "name": "Aethertithe",
+   "for": "nobody",
+   "say": "Get out of the third of the room that lights up"
+  },
+  "A00F": {
+   "name": "Aethertithe",
+   "for": "nobody",
+   "say": "Get out of the third of the room that lights up"
+  },
+  "A010": {
+   "name": "Aethertithe",
+   "for": "nobody",
+   "say": "Get out of the third of the room that lights up"
+  },
+  "A012": {
+   "name": "Retribute",
+   "for": "healer",
+   "share": 4,
+   "say": "Two lines, one on each healer: light parties"
+  },
+  "A01E": {
+   "name": "Legitimate Force",
+   "for": "nobody",
+   "say": "One half of the room, then the other: cross over right after the first"
+  },
+  "A020": {
+   "name": "Legitimate Force",
+   "for": "nobody",
+   "say": "One half of the room, then the other: cross over right after the first"
+  },
+  "A021": {
+   "name": "Legitimate Force",
+   "for": "nobody",
+   "say": "One half of the room, then the other: cross over right after the first"
+  },
+  "A022": {
+   "name": "Legitimate Force",
+   "for": "nobody",
+   "say": "One half of the room, then the other: cross over right after the first"
+  },
+  "A00A": {
+   "name": "Prosecution of War",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes in between, or one invulnerability for both"
+  },
+  "A00B": {
+   "name": "Prosecution of War",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes in between, or one invulnerability for both"
+  },
+  "A018": {
+   "name": "Divide and Conquer",
+   "say": "One line per person: fan out, nobody else in yours",
+   "kind": "single"
+  },
+  "7729": {
+   "name": "Divide and Conquer",
+   "for": "nobody",
+   "say": "All the lines hit again in the same place: step in between them"
+  },
+  "A025": {
+   "name": "Aeroquell",
+   "for": "healer",
+   "share": 4,
+   "say": "Light parties on the healers, then get out: a tornado stays there"
+  },
+  "A027": {
+   "name": "Aero IV",
+   "for": "nobody",
+   "say": "Do not touch the tornadoes"
+  },
+  "A026": {
+   "name": "Biting Chains",
+   "for": "nobody",
+   "say": "Chained people run apart at once until the chain breaks"
+  },
+  "A02C": {
+   "name": "Gravity Pillar",
+   "say": "The two marked people float out to the sides, 10 yalms from everyone"
+  },
+  "A02D": {
+   "name": "Gravity Ray",
+   "say": "The two tied people float to the north corners, the cone away from the party"
+  },
+  "A02F": {
+   "name": "Meteor Impact",
+   "say": "First meteors: everyone over their own spot on a platform, 4 yalms apart"
+  },
+  "A030": {
+   "name": "Meteor Impact",
+   "say": "Second meteors: float off the platforms and drop them in the gap"
+  },
+  "A034": {
+   "name": "Weighty Blow",
+   "for": "nobody",
+   "say": "Stand on the ground behind a meteor, a new one for each of the four hits"
+  },
+  "A014": {
+   "name": "Ruthless Regalia",
+   "say": "Go to your side of the triangle you are tied to; it follows its two people"
+  },
+  "A016": {
+   "name": "Atomic Ray",
+   "say": "Everyone to their own spot: nobody within 16 yalms of you"
+  },
+  "A043": {
+   "name": "Absolute Authority",
+   "for": "nobody",
+   "say": "Lands where you stood: keep running along the wall"
+  },
+  "A046": {
+   "name": "Absolute Authority",
+   "say": "Flares go far out, or everyone stays stacked with heavy mitigation, as agreed"
+  },
+  "A045": {
+   "name": "Absolute Authority",
+   "say": "It throws everyone across the room: Arm's Length or Surecast"
+  },
+  "A036": {
+   "name": "Laws of Ice",
+   "say": "Keep moving when it goes off, or you freeze"
+  },
+  "A039": {
+   "name": "Rush",
+   "say": "Point your line so that nobody else is in it"
+  },
+  "A03A": {
+   "name": "Rush",
+   "say": "Point your line so that nobody else is in it"
+  },
+  "A03B": {
+   "name": "Rush",
+   "for": "nobody",
+   "say": "Stretch your tether over the bridges until it changes; one person per bridge"
+  },
+  "A03C": {
+   "name": "Rush",
+   "for": "nobody",
+   "say": "Stretch your tether over the bridges until it changes; one person per bridge"
+  },
+  "A03F": {
+   "name": "Ice Dart",
+   "say": "Melee take the first two tethers, tanks the next six, the last four invulnerable"
+  },
+  "A040": {
+   "name": "Raised Tribute",
+   "share": 6,
+   "say": "Everyone without a tether stacks in the line"
+  },
+  "A050": {
+   "name": "Radical Shift",
+   "say": "Spread out on the new platform: nobody within 5 yalms of you"
+  },
+  "A053": {
+   "name": "Dimensional Distortion",
+   "for": "nobody",
+   "say": "Step into where one has just gone off"
+  },
+  "A054": {
+   "name": "Dimensional Distortion",
+   "for": "nobody",
+   "say": "Step into where one has just gone off"
+  },
+  "A05B": {
+   "name": "Royal Banishment",
+   "say": "Eight hits: everyone together in the line, the last one is the big one"
+  },
+  "A05C": {
+   "name": "Royal Banishment",
+   "say": "Eight hits: everyone together in the line, the last one is the big one"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Absolute Authority, everyone stacked",
+   "ids": [
+    "A046",
+    "A047"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Third pair of ice tethers",
+   "ids": [
+    "A03F"
+   ],
+   "nth": 3,
+   "press": {
+    "Tank invulnerability": 2
+   }
+  },
+  {
+   "name": "Fourth pair of ice tethers",
+   "ids": [
+    "A03F"
+   ],
+   "nth": 4,
+   "press": {
+    "Tank invulnerability": 2
+   }
+  }
+ ]
+}

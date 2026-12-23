@@ -84,13 +84,18 @@ public sealed class FightKnowledge
     /// </summary>
     public string KindOf(uint territory, uint action)
     {
+        var duty = Duty(territory, action);
+        if (duty is { Kind.Length: > 0 })
+            return duty.Kind == "none" ? "" : duty.Kind;
         if (ListedAs(territory, action) is { Length: > 0 } sure)
-            return sure;
-        if (Duty(territory, action)?.For == "nobody")
+            return sure == "avoid" && HitsAnyway(territory, action) ? "" : sure;
+        if (duty?.For == "nobody")
             return "avoid";
         var kind = attacks.GetValueOrDefault(action, "").TrimEnd('2', '3', '4', '5', '6', '7', '8');
         if (Facts(territory, action) is not { Clean: >= 4 } facts)
             return kind;
+        if (kind is "avoid" or "maybe" && HitsAnyway(territory, action))
+            return "";
         return kind switch
         {
             // It reaches people in pulls that go well, so being hit by it is part of the fight.
@@ -102,6 +107,17 @@ public sealed class FightKnowledge
         };
     }
 
+    /// <summary>It is called a mistake, but it hits somebody in most of the pulls that go well: then it belongs there.</summary>
+    private bool HitsAnyway(uint territory, uint action)
+    {
+        if (Facts(territory, action) is not { Clean: >= 8 } facts || !Moments.TryGetValue(territory, out var fight))
+            return false;
+        var came = 0;
+        for (var nth = 1; fight.TryGetValue($"{action:X}#{nth}", out var moment); nth++)
+            came += moment.Clean;
+        return came >= 8 && facts.Clean >= came * 0.6;
+    }
+
     /// <summary>How many people the second source says should share this attack (0 when it does not say).</summary>
     public int SharedBy(uint action) =>
         attacks.TryGetValue(action, out var kind) && kind.StartsWith("stack", StringComparison.Ordinal) && char.IsDigit(kind[^1]) ? kind[^1] - '0' : 0;
@@ -111,6 +127,8 @@ public sealed class FightKnowledge
 
     public void LoadStrategies(Stream json) => strategies = JsonSerializer.Deserialize<Dictionary<uint, Strategy>>(json) ?? new();
 
+    public IEnumerable<uint> StrategyTerritories => strategies.Keys;
+
     /// <summary>How much each fact counts; null: by the rules alone.</summary>
     [JsonIgnore] public Ranking? Ranking { get; set; }
 
@@ -118,6 +136,17 @@ public sealed class FightKnowledge
 
     /// <summary>Whose job an attack is by the usual strategies: "tank", "healer", "dps" or "".</summary>
     public string JobFor(uint territory, uint action) => Duty(territory, action)?.For ?? "";
+
+    /// <summary>
+    /// The newest fights hide the names of their attacks: the game's files hold a placeholder ("_rsv_47896_...") until the
+    /// fight sends the real one. Put the name from the strategies there, or a plain word.
+    /// </summary>
+    public void GiveNames(PullLog pull)
+    {
+        foreach (var action in pull.Actions)
+            if (action.Name.StartsWith("_rsv_", StringComparison.OrdinalIgnoreCase))
+                action.Name = Duty(pull.Territory, action.Id)?.Name is { Length: > 0 } name ? name : $"an attack ({action.Id:X})";
+    }
 
     public AttackDuty? Duty(uint territory, uint action) =>
         strategies.TryGetValue(territory, out var s) && s.Attacks.TryGetValue(action.ToString("X"), out var duty) ? duty : null;
@@ -143,6 +172,7 @@ public sealed class FightKnowledge
     /// <summary>Learn how each attack normally goes.</summary>
     public void Learn(PullLog pull)
     {
+        GiveNames(pull);
         if (!Fights.TryGetValue(pull.Territory, out var fight))
             Fights[pull.Territory] = fight = new();
 

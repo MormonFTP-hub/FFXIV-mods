@@ -1,0 +1,157 @@
+{
+ "territory": 1228,
+ "fight": "AAC Light-heavyweight M2 (Savage)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M2_(Savage)",
+  "https://naurffxiv.com/savage/m2s/guide",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "919D": {
+   "name": "Stinging Slash",
+   "for": "tank",
+   "say": "One cone on each tank: tanks apart, both away from the party",
+   "turns": true
+  },
+  "919E": {
+   "name": "Killer Sting",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share it, away from the party"
+  },
+  "9189": {
+   "name": "Splash of Venom",
+   "say": "Spread out: nobody within 6 yalms of you"
+  },
+  "918A": {
+   "name": "Drop of Venom",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9B0E": {
+   "name": "Spread Love",
+   "say": "Spread out: nobody within 6 yalms of you",
+   "kind": "single"
+  },
+  "9B0F": {
+   "name": "Drop of Love",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9AC9": {
+   "name": "Honey Beeline",
+   "for": "nobody",
+   "say": "Get out of the line in front of her"
+  },
+  "9B10": {
+   "name": "Honey Beeline",
+   "for": "nobody",
+   "say": "Get out of the line in front of her"
+  },
+  "9ACA": {
+   "name": "Tempting Twist",
+   "for": "nobody",
+   "say": "Go in, close to her"
+  },
+  "9B11": {
+   "name": "Tempting Twist",
+   "for": "nobody",
+   "say": "Go in, close to her"
+  },
+  "9188": {
+   "name": "Splinter",
+   "for": "nobody",
+   "say": "Keep away from the poison globs until they have burst"
+  },
+  "9B0B": {
+   "name": "Splinter",
+   "for": "nobody",
+   "say": "Keep away from the hearts on the floor until they have burst"
+  },
+  "91B1": {
+   "name": "Laceration",
+   "for": "nobody",
+   "say": "Away from her: more than 7 yalms"
+  },
+  "91B2": {
+   "name": "Laceration",
+   "for": "nobody",
+   "say": "Off the cross: stand on a diagonal"
+  },
+  "91B3": {
+   "name": "Laceration",
+   "for": "nobody",
+   "say": "Read the first cones; the second set is turned by 45 degrees"
+  },
+  "91B4": {
+   "name": "Laceration",
+   "for": "nobody",
+   "say": "Go in, close to her"
+  },
+  "91A3": {
+   "name": "Fracture",
+   "say": "One person per tower; with three hearts stay out"
+  },
+  "91A4": {
+   "name": "Big Burst",
+   "means": "A tower (Fracture) had nobody in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "9B7E": {
+   "name": "Loveseeker",
+   "for": "nobody",
+   "say": "Away from her: more than 10 yalms"
+  },
+  "91A0": {
+   "name": "Heartsick",
+   "say": "It hands out four hearts: share it with people who have few, never with three"
+  },
+  "9ACD": {
+   "name": "Blinding Love",
+   "for": "nobody",
+   "say": "Step out of the line of the bee; two of these kill"
+  },
+  "9ACB": {
+   "name": "Blinding Love",
+   "for": "nobody",
+   "say": "Step out of the line of the bee; two of these kill"
+  },
+  "9ACC": {
+   "name": "Blinding Love",
+   "for": "nobody",
+   "say": "Step out of the line of the bee; two of these kill"
+  },
+  "9193": {
+   "name": "Poison Sting",
+   "say": "Drop the puddle at the wall, nobody near you"
+  },
+  "91A9": {
+   "name": "Bee Sting",
+   "share": 4,
+   "say": "Two stacks of four, by role, in opposite corners of the safe square"
+  },
+  "91A7": {
+   "name": "Heart-struck",
+   "for": "nobody",
+   "say": "Keep moving together: it lands where you stood"
+  },
+  "91A1": {
+   "name": "Heartsore",
+   "say": "Marked people go far away from everyone"
+  },
+  "91B6": {
+   "name": "Big Burst",
+   "say": "When your timer runs out, be 14 yalms from everyone"
+  },
+  "91AB": {
+   "name": "Big Burst",
+   "say": "Touch your partner in timer order, once the last pair's vulnerability is gone"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

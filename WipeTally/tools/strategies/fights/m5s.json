@@ -1,0 +1,393 @@
+{
+ "territory": 1257,
+ "fight": "AAC Cruiserweight M1 (Savage)",
+ "sources": [
+  "https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5559257/",
+  "https://na.finalfantasyxiv.com/lodestone/character/43047226/blog/5544948/",
+  "https://na.finalfantasyxiv.com/lodestone/character/8574042/blog/5541020",
+  "https://note.com/feenal/n/n69e036481dd6",
+  "https://materiaraiding.pages.dev/savage/m5s",
+  "https://wtfdig.info/72/m5s",
+  "https://ffxiv.consolegameswiki.com/wiki/M5S",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A722": {
+   "name": "Deep Cut",
+   "for": "tank",
+   "turns": true,
+   "say": "A cone on each tank: apart from each other and away from the party"
+  },
+  "A783": {
+   "name": "Play A-side",
+   "say": "A-side: stack by role, one cone each for the tanks, the healers and the DPS"
+  },
+  "A784": {
+   "name": "Play B-side",
+   "share": 4,
+   "say": "B-side: two lines at the healers, one light party in each"
+  },
+  "A72E": {
+   "name": "2-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A736": {
+   "name": "3-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A737": {
+   "name": "3-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A73F": {
+   "name": "4-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A740": {
+   "name": "4-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A741": {
+   "name": "4-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "He hits the same half 2, 3 or 4 times: stay off it until the last snap"
+  },
+  "A72F": {
+   "name": "2-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "After the last snap the other half is hit: cross over at once"
+  },
+  "A738": {
+   "name": "3-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "After the last snap the other half is hit: cross over at once"
+  },
+  "A742": {
+   "name": "4-snap Twist & Drop the Needle",
+   "for": "nobody",
+   "say": "After the last snap the other half is hit: cross over at once"
+  },
+  "A758": {
+   "name": "Shame",
+   "for": "nobody",
+   "say": "Be in a spotlight, one person each, when Burn Baby Burn runs out"
+  },
+  "A753": {
+   "name": "Funky Floor",
+   "for": "nobody",
+   "say": "Stand on a tile that is not lit; they swap every four seconds"
+  },
+  "93C2": {
+   "name": "Inside Out",
+   "for": "nobody",
+   "say": "Inside Out: away from him first, then right next to him"
+  },
+  "93C3": {
+   "name": "Inside Out",
+   "for": "nobody",
+   "say": "Inside Out: away from him first, then right next to him"
+  },
+  "93C4": {
+   "name": "Outside In",
+   "for": "nobody",
+   "say": "Outside In: right next to him first, then away from him"
+  },
+  "93C5": {
+   "name": "Outside In",
+   "for": "nobody",
+   "say": "Outside In: right next to him first, then away from him"
+  },
+  "9BE4": {
+   "name": "Get Down!",
+   "for": "nobody",
+   "say": "Out, in, out, in: eight times, every two and a half seconds"
+  },
+  "A762": {
+   "name": "Get Down!",
+   "for": "nobody",
+   "say": "Out, in, out, in: eight times, every two and a half seconds"
+  },
+  "A763": {
+   "name": "Get Down!",
+   "for": "nobody",
+   "say": "Out, in, out, in: eight times, every two and a half seconds"
+  },
+  "A764": {
+   "name": "Get Down!",
+   "kind": "single",
+   "turns": true,
+   "say": "One cone per person at your clock spot; step aside once you have had yours"
+  },
+  "A765": {
+   "name": "Get Down!",
+   "for": "nobody",
+   "say": "The cone hits the same place again two seconds later: leave it"
+  },
+  "9BDD": {
+   "name": "Let's Dance!",
+   "for": "nobody",
+   "say": "Eight half-room hits in the order the frogs showed: watch left and right"
+  },
+  "A395": {
+   "name": "Let's Dance! Remix",
+   "for": "nobody",
+   "say": "Eight half-room hits in the order the frogs showed, front and back too"
+  },
+  "A766": {
+   "name": "Freak Out",
+   "say": "Wavelength: touch the partner whose timer is the same before it runs out"
+  },
+  "A767": {
+   "name": "Freak Out",
+   "say": "Wavelength: touch the partner whose timer is the same before it runs out"
+  },
+  "A769": {
+   "name": "Major Freak Out",
+   "means": "A Wavelength was not resolved by the two people it belonged to",
+   "blame": {
+    "aimed": 0.6,
+    "nobody": 0.4
+   },
+   "say": "Wavelength: only the two with the same timer meet, away from the others"
+  },
+  "A755": {
+   "name": "Ride the Waves",
+   "for": "nobody",
+   "say": "Stay in the columns that are not lit and move along with them"
+  },
+  "A75E": {
+   "name": "Eighth Beats",
+   "say": "Spread: nobody within 5 yalms of you"
+  },
+  "A75C": {
+   "name": "Quarter Beats",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "A773": {
+   "name": "Moonburn",
+   "say": "The frogs light up whole lanes: stand in a square no lane crosses"
+  },
+  "A774": {
+   "name": "Moonburn",
+   "say": "The frogs light up whole lanes: stand in a square no lane crosses"
+  },
+  "A778": {
+   "name": "Back-up Dance",
+   "kind": "single",
+   "turns": true,
+   "say": "Each frog aims at whoever is nearest: four people bait one each, the rest stay away"
+  },
+  "A775": {
+   "name": "Do the Hustle",
+   "say": "Each dancer hits the half its arm points at: find the wedge that is left"
+  },
+  "A776": {
+   "name": "Do the Hustle",
+   "say": "Each dancer hits the half its arm points at: find the wedge that is left"
+  },
+  "A725": {
+   "name": "Do the Hustle",
+   "say": "Each dancer hits the half its arm points at: find the wedge that is left"
+  },
+  "A724": {
+   "name": "Do the Hustle",
+   "say": "Each dancer hits the half its arm points at: find the wedge that is left"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Deep Cut",
+   "ids": [
+    "A722"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Celebrate Good Times 1",
+   "ids": [
+    "A723"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Disco Infernal 1",
+   "ids": [
+    "A756"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Celebrate Good Times 2",
+   "ids": [
+    "A723"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Let's Pose!",
+   "ids": [
+    "A76F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Ride the Waves: Quarter and Eighth Beats",
+   "ids": [
+    "A75C",
+    "A75E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Celebrate Good Times 3",
+   "ids": [
+    "A723"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Disco Infernal 2",
+   "ids": [
+    "A756"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Back-up Dance, first two",
+   "ids": [
+    "A778"
+   ],
+   "nth": 1,
+   "press": {
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Back-up Dance, first two",
+   "ids": [
+    "A778"
+   ],
+   "nth": 2,
+   "press": {
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Celebrate Good Times 4",
+   "ids": [
+    "A723"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Let's Pose! after the encore",
+   "ids": [
+    "A770"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Back-up Dance, last two",
+   "ids": [
+    "A778"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Back-up Dance, last two",
+   "ids": [
+    "A778"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Celebrate Good Times 5",
+   "ids": [
+    "A723"
+   ],
+   "nth": 5,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Celebrate Good Times 6",
+   "ids": [
+    "A723"
+   ],
+   "nth": 6,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  }
+ ]
+}

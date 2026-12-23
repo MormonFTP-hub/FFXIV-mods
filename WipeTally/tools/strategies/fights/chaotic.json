@@ -1,0 +1,235 @@
+{
+ "territory": 1241,
+ "fight": "The Cloud of Darkness (Chaotic)",
+ "sources": [
+  "https://materiaraiding.pages.dev/chaotic/cod",
+  "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_of_Darkness_(Chaotic)",
+  "http://kanatan.info/archives/38822195.html",
+  "https://wtfdig.info/71/chaotic",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "9DFC": {
+   "name": "Blade of Darkness",
+   "say": "One hand glows: the small safe spot is next to her other arm"
+  },
+  "9DFE": {
+   "name": "Blade of Darkness",
+   "say": "One hand glows: the small safe spot is next to her other arm"
+  },
+  "9E00": {
+   "name": "Blade of Darkness",
+   "say": "Both hands glow: get away from her front"
+  },
+  "9E3C": {
+   "name": "Grim Embrace",
+   "say": "The hand comes in front of or behind you: step the other way right before it does"
+  },
+  "9E3F": {
+   "name": "Razing-volley Particle Beam",
+   "say": "Four sets of lanes from the clouds at the edge: step into a lane that has just fired"
+  },
+  "9E42": {
+   "name": "Rapid-sequence Particle Beam",
+   "say": "Your alliance shares it in one line, tanks in front, four times"
+  },
+  "9E44": {
+   "name": "Vortex",
+   "say": "Pulled to the middle: start at a corner, or Arm's Length / Surecast"
+  },
+  "9E47": {
+   "name": "Vortex",
+   "say": "Pulled to the middle: start at a corner, or Arm's Length / Surecast"
+  },
+  "9E45": {
+   "name": "Death IV",
+   "for": "nobody",
+   "say": "After the pull: get out of the middle first"
+  },
+  "9E48": {
+   "name": "Death IV",
+   "for": "nobody",
+   "say": "After the pull: get out of the middle first"
+  },
+  "9E46": {
+   "name": "Death IV",
+   "for": "nobody",
+   "say": "Then straight back into the middle"
+  },
+  "9E49": {
+   "name": "Death IV",
+   "for": "nobody",
+   "say": "Then straight back into the middle"
+  },
+  "9E4A": {
+   "name": "Aero IV",
+   "say": "Knocked 15 yalms from the middle: towards a corner, or Arm's Length / Surecast"
+  },
+  "9E4D": {
+   "name": "Aero IV",
+   "say": "Knocked 15 yalms from the middle: towards a corner, or Arm's Length / Surecast"
+  },
+  "9E4B": {
+   "name": "Aero IV",
+   "for": "nobody",
+   "say": "Never stand in the middle itself when the wind goes off"
+  },
+  "9E4E": {
+   "name": "Aero IV",
+   "for": "nobody",
+   "say": "Never stand in the middle itself when the wind goes off"
+  },
+  "9E50": {
+   "name": "Break IV",
+   "say": "Look away from her and from both eyes at the edge"
+  },
+  "9E52": {
+   "name": "Break IV",
+   "say": "Look away from her and from both eyes at the edge"
+  },
+  "9E59": {
+   "name": "Flare",
+   "kind": "raid",
+   "say": "One marked per alliance: into your alliance's corner; everyone else stays north"
+  },
+  "A12E": {
+   "name": "Unholy Darkness",
+   "for": "healer",
+   "share": 4,
+   "say": "Four people around each healer; the stacks must not overlap"
+  },
+  "9E1A": {
+   "name": "Particle Beam",
+   "say": "One person in this tower"
+  },
+  "9E1B": {
+   "name": "Particle Beam",
+   "say": "Two people in this tower"
+  },
+  "9E1C": {
+   "name": "Particle Beam",
+   "say": "Three people in this tower"
+  },
+  "9E19": {
+   "name": "Particle Beam",
+   "means": "A Particle Concentration tower was empty or short of people",
+   "blame": {
+    "near": 0.35,
+    "nobody": 0.65
+   }
+  },
+  "A182": {
+   "name": "Particle Beam",
+   "means": "A Particle Concentration tower was empty or short of people",
+   "blame": {
+    "near": 0.35,
+    "nobody": 0.65
+   }
+  },
+  "A183": {
+   "name": "Particle Beam",
+   "means": "A Particle Concentration tower was empty or short of people",
+   "blame": {
+    "near": 0.35,
+    "nobody": 0.65
+   }
+  },
+  "9E0A": {
+   "name": "Ghastly Gloom",
+   "for": "nobody",
+   "say": "Cross: outer players onto the ring, inner players into the corner tiles"
+  },
+  "9E0C": {
+   "name": "Ghastly Gloom",
+   "for": "nobody",
+   "say": "Ring: outer players to the inner edge of the platform, inner players close to her"
+  },
+  "9E22": {
+   "name": "The Art of Darkness",
+   "for": "nobody",
+   "say": "Half circle on the side of the raised orb: cross over in the order shown"
+  },
+  "9E25": {
+   "name": "The Art of Darkness",
+   "for": "nobody",
+   "say": "Half circle on the side of the raised orb: cross over in the order shown"
+  },
+  "9E27": {
+   "name": "Hyper-focused Particle Beam",
+   "kind": "single",
+   "say": "The shadow glows: lines at the six nearest, one each"
+  },
+  "9E29": {
+   "name": "Multi-pronged Particle Beam",
+   "kind": "none",
+   "say": "Two orbs: pairs on the three nearest to the shadow"
+  },
+  "9E34": {
+   "name": "Dark-energy Particle Beam",
+   "kind": "single",
+   "turns": true,
+   "say": "The curse shoots a cone the way you face: look at the outside when it runs out"
+  },
+  "9E2B": {
+   "name": "Evil Seed",
+   "say": "Marked: drop the seed at your outer corner, off everyone else"
+  },
+  "9E2D": {
+   "name": "Thorny Vine",
+   "say": "Tied by a vine: run apart until it breaks"
+  },
+  "9E37": {
+   "name": "Flood of Darkness",
+   "means": "Flood of Darkness of a Stygian Shadow was not interrupted",
+   "blame": {
+    "tank": 0.4,
+    "ranged": 0.1,
+    "nobody": 0.5
+   },
+   "say": "Tank or physical ranged: interrupt this on your shadow"
+  },
+  "9E0E": {
+   "name": "Chaos-condensed Particle Beam",
+   "say": "Stack in a line behind a tank: the first in it takes far more"
+  },
+  "9E0F": {
+   "name": "Chaos-condensed Particle Beam",
+   "say": "Stack in a line behind a tank: the first in it takes far more"
+  },
+  "9E11": {
+   "name": "Diffusive-force Particle Beam",
+   "kind": "single",
+   "say": "Spread: she aims one circle at everyone"
+  },
+  "9E12": {
+   "name": "Diffusive-force Particle Beam",
+   "kind": "single",
+   "say": "Spread: she aims one circle at everyone"
+  },
+  "9E31": {
+   "name": "Phaser",
+   "say": "Core-lateral: front first, then the sides. Lateral-core: sides first"
+  },
+  "9E17": {
+   "name": "Active-pivot Particle Beam",
+   "for": "nobody",
+   "say": "The beams start east and west and turn a quarter: step across behind them"
+  },
+  "9E1E": {
+   "name": "Feint Particle Beam",
+   "say": "Marked in a corner: run clockwise at once; the others clear the way"
+  },
+  "9E1F": {
+   "name": "Feint Particle Beam",
+   "say": "Marked in a corner: run clockwise at once; the others clear the way"
+  },
+  "9E36": {
+   "name": "Excruciate",
+   "for": "tank",
+   "say": "A tank only, with nobody within 4 yalms"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

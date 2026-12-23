@@ -1,0 +1,790 @@
+{
+ "territory": 1263,
+ "fight": "AAC Cruiserweight M4 (Savage)",
+ "sources": [
+  "https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551305/",
+  "https://note.com/feenal/n/n852558999d3d",
+  "https://note.com/feenal/n/n30ea48699717",
+  "https://kanatan.info/archives/39669908.html",
+  "https://neko14.com/2025/05/16/post-10844/",
+  "https://seralz.hatenablog.com/entry/2025/04/22/113655",
+  "https://materiaraiding.pages.dev/savage/m8s",
+  "https://wtfdig.info/72/m8s",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A3B0": {
+   "name": "Stonefang",
+   "for": "nobody",
+   "say": "Stonefang: out, more than 9 yalms from him"
+  },
+  "A39F": {
+   "name": "Windfang",
+   "for": "nobody",
+   "say": "Windfang: in, close to him"
+  },
+  "A3A1": {
+   "name": "Stonefang",
+   "for": "nobody",
+   "say": "A cross through the arena: stand between its arms"
+  },
+  "A3A2": {
+   "name": "Stonefang",
+   "for": "nobody",
+   "say": "A cross through the arena: stand between its arms"
+  },
+  "A39D": {
+   "name": "Windfang",
+   "for": "nobody",
+   "say": "A cross through the arena: stand between its arms"
+  },
+  "A39E": {
+   "name": "Windfang",
+   "for": "nobody",
+   "say": "A cross through the arena: stand between its arms"
+  },
+  "A3B1": {
+   "name": "Stonefang",
+   "kind": "single",
+   "turns": true,
+   "say": "Stonefang: one cone each, everyone at their own spot"
+  },
+  "A3A0": {
+   "name": "Windfang",
+   "share": 2,
+   "say": "Windfang: pairs, one tank or healer with one DPS in each cone"
+  },
+  "A969": {
+   "name": "Wolves' Reign",
+   "for": "nobody",
+   "say": "He dashes straight through the arena: get out of his line"
+  },
+  "A96A": {
+   "name": "Wolves' Reign",
+   "for": "nobody",
+   "say": "He dashes straight through the arena: get out of his line"
+  },
+  "A7B1": {
+   "name": "Wolves' Reign",
+   "for": "nobody",
+   "say": "Huge cone in front of him: get behind him"
+  },
+  "A7B2": {
+   "name": "Wolves' Reign",
+   "for": "nobody",
+   "say": "Huge circle around him: get out to the edge"
+  },
+  "A39B": {
+   "name": "Reign's End",
+   "for": "tank",
+   "kind": "tank",
+   "turns": true,
+   "say": "A cone on each tank: apart from the other tank and the healers' cones"
+  },
+  "A39C": {
+   "name": "Sovereign Scar",
+   "share": 3,
+   "without": "tank",
+   "say": "A cone on each healer: three people in each, no tank"
+  },
+  "A3B8": {
+   "name": "Aero III",
+   "say": "Knocked 8 yalms from the middle: start close to it, or Arm's Length / Surecast"
+  },
+  "A3B4": {
+   "name": "Breath of Decay",
+   "for": "nobody",
+   "say": "The lines go round: watch which wolf is next and follow them"
+  },
+  "A3B3": {
+   "name": "Gust",
+   "say": "Marked: nobody within 5 yalms of you"
+  },
+  "A3B6": {
+   "name": "Prowling Gale",
+   "say": "One person per tower: the four without a tether"
+  },
+  "A3E5": {
+   "name": "Great Whirlwind",
+   "means": "A Millennial Decay tower had nobody in it",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   }
+  },
+  "A3B5": {
+   "name": "Winds of Decay",
+   "kind": "single",
+   "turns": true,
+   "say": "Tied to a wolf: stand far from it, with your cone away from the others"
+  },
+  "A3BB": {
+   "name": "Tracking Tremors",
+   "say": "Everyone stacks for eight hits"
+  },
+  "A3D8": {
+   "name": "Great Divide",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share the line, or one takes it invulnerable; the party stays out"
+  },
+  "A3C6": {
+   "name": "Towerfall",
+   "for": "nobody",
+   "say": "Pillars fall as two wide lines, swords cut crosses: find the one diagonal spot left"
+  },
+  "A3D7": {
+   "name": "Fanged Crossing",
+   "for": "nobody",
+   "say": "Pillars fall as two wide lines, swords cut crosses: find the one diagonal spot left"
+  },
+  "A3CD": {
+   "name": "Alpha Wind",
+   "for": "tank",
+   "kind": "tank",
+   "turns": true,
+   "say": "The wolf's cone on its tank: point it away from your group"
+  },
+  "A3E2": {
+   "name": "Alpha Stone",
+   "for": "tank",
+   "kind": "tank",
+   "turns": true,
+   "say": "The wolf's cone on its tank: point it away from your group"
+  },
+  "A3CF": {
+   "name": "Stalking Wind",
+   "share": 3,
+   "without": "tank",
+   "say": "Line stack: the three of your wolf who are not the tank"
+  },
+  "A3E4": {
+   "name": "Stalking Stone",
+   "share": 3,
+   "without": "tank",
+   "say": "Line stack: the three of your wolf who are not the tank"
+  },
+  "A3D5": {
+   "name": "Forlorn Stone",
+   "means": "The wolves of the Tactical Pack were not killed in time",
+   "blame": {
+    "dps": 0.35,
+    "nobody": 0.65
+   },
+   "say": "Both wolves of the Tactical Pack have to be dead before this"
+  },
+  "A3D2": {
+   "name": "Forlorn Wind",
+   "means": "The wolves of the Tactical Pack were not killed in time",
+   "blame": {
+    "dps": 0.35,
+    "nobody": 0.65
+   },
+   "say": "Both wolves of the Tactical Pack have to be dead before this"
+  },
+  "A3BF": {
+   "name": "Suspended Stone",
+   "kind": "single",
+   "say": "Marked for the spread: alone, nobody within 6 yalms"
+  },
+  "A3C0": {
+   "name": "Heavensearth",
+   "share": 4,
+   "say": "The four without a spread stack on the marked one"
+  },
+  "A3D6": {
+   "name": "Fanged Charge",
+   "for": "nobody",
+   "say": "Lines from swords, shadows and wolf heads: look where each one points"
+  },
+  "A3BD": {
+   "name": "Shadowchase",
+   "for": "nobody",
+   "say": "Lines from swords, shadows and wolf heads: look where each one points"
+  },
+  "A78A": {
+   "name": "Roaring Wind",
+   "for": "nobody",
+   "say": "Lines from swords, shadows and wolf heads: look where each one points"
+  },
+  "A78E": {
+   "name": "Weal of Stone",
+   "for": "nobody",
+   "say": "Lines from swords, shadows and wolf heads: look where each one points"
+  },
+  "A792": {
+   "name": "Weal of Stone",
+   "for": "nobody",
+   "say": "Lines from swords, shadows and wolf heads: look where each one points"
+  },
+  "A3C2": {
+   "name": "Moonbeam's Bite",
+   "for": "nobody",
+   "say": "Four half-room hits: the first two leave one quarter, the last two another"
+  },
+  "A3C3": {
+   "name": "Moonbeam's Bite",
+   "for": "nobody",
+   "say": "Four half-room hits: the first two leave one quarter, the last two another"
+  },
+  "A45B": {
+   "name": "Quake III",
+   "share": 4,
+   "say": "A light party on each of two platforms"
+  },
+  "A45D": {
+   "name": "Ultraviolent Ray",
+   "say": "Five are marked: never two of them on one platform"
+  },
+  "A45E": {
+   "name": "Gleaming Beam",
+   "for": "nobody",
+   "say": "The sword behind a platform cuts one half of it: stand on the other"
+  },
+  "A476": {
+   "name": "Gleaming Barrage",
+   "for": "nobody",
+   "say": "The sword behind a platform cuts one half of it: stand on the other"
+  },
+  "A4CE": {
+   "name": "Twinbite",
+   "for": "tank",
+   "kind": "tank",
+   "say": "Each tank alone on a platform; nobody else on those two"
+  },
+  "A460": {
+   "name": "Hero's Blow",
+   "for": "nobody",
+   "say": "Half of all platforms on the side of his glowing sword: change sides"
+  },
+  "A462": {
+   "name": "Hero's Blow",
+   "for": "nobody",
+   "say": "Half of all platforms on the side of his glowing sword: change sides"
+  },
+  "A463": {
+   "name": "Fanged Maw",
+   "for": "nobody",
+   "say": "Big circle around him: stand on the outer half of the platform"
+  },
+  "A464": {
+   "name": "Fanged Perimeter",
+   "for": "nobody",
+   "say": "Big ring: stand on the inner half of the platform"
+  },
+  "A466": {
+   "name": "Mooncleaver",
+   "say": "That platform is destroyed: leave it as soon as the cast starts"
+  },
+  "A74D": {
+   "name": "Mooncleaver",
+   "say": "That platform is destroyed: leave it as soon as the cast starts"
+  },
+  "A46D": {
+   "name": "Hunter's Harvest",
+   "for": "tank",
+   "kind": "tank",
+   "say": "The tank without the mark provokes and takes this wide cone, away from the party"
+  },
+  "A468": {
+   "name": "Aerotemporal Blast",
+   "for": "tank",
+   "kind": "tank",
+   "say": "The marked tank takes this big circle alone on another platform"
+  },
+  "A469": {
+   "name": "Geotemporal Blast",
+   "share": 6,
+   "without": "tank",
+   "say": "The six who are not tanks stack on the marked one"
+  },
+  "A46F": {
+   "name": "Prowling Gale",
+   "share": 2,
+   "say": "Two people in each of the four towers"
+  },
+  "A470": {
+   "name": "Great Whirlwind",
+   "means": "A Prowling Gale tower was short of its two people",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   }
+  },
+  "A472": {
+   "name": "Twofold Tempest",
+   "share": 2,
+   "say": "Tethered one and partner at the outer edge; then hand the tether on"
+  },
+  "A473": {
+   "name": "Twofold Tempest",
+   "share": 2,
+   "say": "The two nearest to him take the line; not the ones hit just before"
+  },
+  "A4CF": {
+   "name": "Vacuum Wave",
+   "means": "Two wind domes from Twofold Tempest overlapped",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Put the wind domes at the back of each platform so that they never touch"
+  },
+  "A47C": {
+   "name": "Champion's Circuit",
+   "for": "nobody",
+   "say": "The shapes move on by one platform, five times: plan all five spots"
+  },
+  "A479": {
+   "name": "Champion's Circuit",
+   "for": "nobody",
+   "say": "The shapes move on by one platform, five times: plan all five spots"
+  },
+  "A47F": {
+   "name": "Champion's Circuit",
+   "for": "nobody",
+   "say": "The shapes move on by one platform, five times: plan all five spots"
+  },
+  "A481": {
+   "name": "Champion's Circuit",
+   "for": "nobody",
+   "say": "The shapes move on by one platform, five times: plan all five spots"
+  },
+  "A47E": {
+   "name": "Champion's Circuit",
+   "for": "nobody",
+   "say": "The shapes move on by one platform, five times: plan all five spots"
+  },
+  "A486": {
+   "name": "Prowling Gale",
+   "say": "One person: someone with a blue tether, far from their partner"
+  },
+  "A487": {
+   "name": "Prowling Gale",
+   "share": 2,
+   "say": "Two people in this tower"
+  },
+  "A488": {
+   "name": "Prowling Gale",
+   "share": 3,
+   "say": "Three people in this tower"
+  },
+  "A489": {
+   "name": "Great Whirlwind",
+   "means": "A tower of Lone Wolf's Lament was short of people",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   }
+  },
+  "A484": {
+   "name": "Unmitigated Explosion",
+   "means": "Two people tied by Lone Wolf's Lament were too close or too far apart",
+   "blame": {
+    "hit": 1
+   },
+   "say": "Green tether: stay close to your partner. Blue: stay far away"
+  },
+  "AA03": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA04": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA05": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA06": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA07": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA08": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA09": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "AA0A": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "First tower: all eight in it, most mitigation for the last hit"
+  },
+  "A495": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A496": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A497": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A498": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A499": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A49A": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A49B": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A49C": {
+   "name": "Howling Eight",
+   "kind": "none",
+   "say": "Towers 2 to 4 are for the tanks, invulnerable or both; the fifth is for all eight"
+  },
+  "A884": {
+   "name": "Howling Agony",
+   "means": "A Howling Eight tower had too few people in it",
+   "blame": {
+    "tank": 0.4,
+    "near": 0.3,
+    "nobody": 0.3
+   }
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Extraplanar Pursuit 1",
+   "ids": [
+    "A74F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Windfang and Stonefang",
+   "ids": [
+    "A3A0",
+    "A3B1"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Wolves' Reign cones",
+   "ids": [
+    "A39B",
+    "A39C"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Extraplanar Pursuit 2",
+   "ids": [
+    "A74F"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Millennial Decay",
+   "ids": [
+    "A3B2"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Tracking Tremors",
+   "ids": [
+    "A3BB"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Extraplanar Pursuit 3",
+   "ids": [
+    "A74F"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Great Divide",
+   "ids": [
+    "A3D8"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Tactical Pack, second hits",
+   "ids": [
+    "A3CF",
+    "A3E4",
+    "A3CD",
+    "A3E2"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Tactical Pack, third hits",
+   "ids": [
+    "A3CF",
+    "A3E4",
+    "A3CD",
+    "A3E2"
+   ],
+   "nth": 3,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Ravenous Saber",
+   "ids": [
+    "A749",
+    "A74A",
+    "A74B",
+    "A9FE",
+    "A3CB"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Extraplanar Pursuit 4",
+   "ids": [
+    "A74F"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Quake III 1",
+   "ids": [
+    "A45B"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Ultraviolent Ray 1",
+   "ids": [
+    "A45D"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Twinbite",
+   "ids": [
+    "A4CE"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Quake III 2",
+   "ids": [
+    "A45B"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Elemental Purge",
+   "ids": [
+    "A468",
+    "A469",
+    "A46D"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Twofold Tempest",
+   "ids": [
+    "A472",
+    "A473"
+   ],
+   "nth": 1,
+   "press": {
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Quake III 3",
+   "ids": [
+    "A45B"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Ultraviolent Ray 3",
+   "ids": [
+    "A45D"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Ultraviolent Ray 4",
+   "ids": [
+    "A45D"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Howling Eight 1, all eight",
+   "ids": [
+    "AA03",
+    "AA04",
+    "AA05",
+    "AA06",
+    "AA07",
+    "AA08",
+    "AA09",
+    "AA0A"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Howling Eight 2, one tank",
+   "ids": [
+    "A495",
+    "A496",
+    "A497",
+    "A498",
+    "A499",
+    "A49A",
+    "A49B",
+    "A49C"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Howling Eight 5, all eight",
+   "ids": [
+    "A495",
+    "A496",
+    "A497",
+    "A498",
+    "A499",
+    "A49A",
+    "A49B",
+    "A49C"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  }
+ ]
+}

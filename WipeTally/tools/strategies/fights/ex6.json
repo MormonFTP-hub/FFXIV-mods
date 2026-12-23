@@ -1,0 +1,359 @@
+{
+ "territory": 1306,
+ "fight": "The Windward Wilds (Extreme)",
+ "sources": [
+  "https://wtfdig.info/73/ex6",
+  "https://note.com/suri_ko/n/nb82b1ad33844",
+  "https://neko14.com/2025/10/10/post-12080/",
+  "https://ff14jikomanblog.com/gokuarusyuberudo/",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/arkveld/",
+  "https://na.finalfantasyxiv.com/lodestone/character/28493725/blog/5613816",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "AB73": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "The raised wing's side is hit first: stand on the other side, then cross over"
+  },
+  "AB74": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "The raised wing's side is hit first: stand on the other side, then cross over"
+  },
+  "B01D": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "The raised wing's side is hit first: stand on the other side, then cross over"
+  },
+  "B020": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "The raised wing's side is hit first: stand on the other side, then cross over"
+  },
+  "AB79": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Cross to the other side as soon as the first cut has landed"
+  },
+  "AB7A": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Cross to the other side as soon as the first cut has landed"
+  },
+  "B025": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Cross to the other side as soon as the first cut has landed"
+  },
+  "B028": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Cross to the other side as soon as the first cut has landed"
+  },
+  "AB7C": {
+   "name": "Guardian Siegeflight",
+   "for": "nobody",
+   "say": "Get off the line the boss is about to dash along"
+  },
+  "B02B": {
+   "name": "Guardian Siegeflight",
+   "for": "nobody",
+   "say": "Get off the line the boss is about to dash along"
+  },
+  "AB7F": {
+   "name": "Wyvern's Siegeflight",
+   "for": "nobody",
+   "say": "Get off the line the boss is about to dash along"
+  },
+  "B02D": {
+   "name": "Wyvern's Siegeflight",
+   "for": "nobody",
+   "say": "Get off the line the boss is about to dash along"
+  },
+  "AB7D": {
+   "name": "Guardian Resonance",
+   "for": "nobody",
+   "say": "The wide middle blows up after the dash: stay at the sides"
+  },
+  "B02C": {
+   "name": "Guardian Resonance",
+   "for": "nobody",
+   "say": "The wide middle blows up after the dash: stay at the sides"
+  },
+  "AB80": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Both sides blow up after the dash: go back onto the dash line"
+  },
+  "AB81": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Both sides blow up after the dash: go back onto the dash line"
+  },
+  "B02E": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Both sides blow up after the dash: go back onto the dash line"
+  },
+  "B02F": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Both sides blow up after the dash: go back onto the dash line"
+  },
+  "AB82": {
+   "name": "White Flash",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks on the healers: one group near the boss, one far"
+  },
+  "AB83": {
+   "name": "Dragonspark",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks on the healers: one group near the boss, one far"
+  },
+  "ABA6": {
+   "name": "Wyvern's Radiance",
+   "say": "Bait the circles, then step out"
+  },
+  "ABA4": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Next to the line, then step in where it has just gone off"
+  },
+  "ABA5": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Next to the line, then step in where it has just gone off"
+  },
+  "ABA8": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Crossing lines go out, in and out again: step into the ones just gone"
+  },
+  "ABA9": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Crossing lines go out, in and out again: step into the ones just gone"
+  },
+  "ABAA": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Crossing lines go out, in and out again: step into the ones just gone"
+  },
+  "AB85": {
+   "name": "Rush",
+   "for": "nobody",
+   "say": "Stay out of the three dash lines: they throw you"
+  },
+  "AB86": {
+   "name": "Rush",
+   "for": "nobody",
+   "say": "Stay out of the three dash lines: they throw you"
+  },
+  "AB87": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Wait at the edge of the third circle, step in once it has gone off"
+  },
+  "AB88": {
+   "name": "Wyvern's Radiance",
+   "say": "Step into the third circle after it goes off; the rings run outward"
+  },
+  "AB89": {
+   "name": "Wyvern's Radiance",
+   "say": "Step into the third circle after it goes off; the rings run outward"
+  },
+  "AB8A": {
+   "name": "Wyvern's Radiance",
+   "say": "Step into the third circle after it goes off; the rings run outward"
+  },
+  "AB8C": {
+   "name": "Wyvern's Ouroblade",
+   "say": "Half the room: be on the side of the wing that is not raised"
+  },
+  "AB8E": {
+   "name": "Wyvern's Ouroblade",
+   "say": "Half the room: be on the side of the wing that is not raised"
+  },
+  "B033": {
+   "name": "Wyvern's Ouroblade",
+   "say": "Half the room: be on the side of the wing that is not raised"
+  },
+  "B034": {
+   "name": "Wyvern's Ouroblade",
+   "say": "Half the room: be on the side of the wing that is not raised"
+  },
+  "AB9C": {
+   "name": "Wild Energy",
+   "say": "Spread on the safe half: two of these on one person kill"
+  },
+  "AF05": {
+   "name": "Steeltail Thrust",
+   "say": "Tail up: do not stand behind the boss"
+  },
+  "B035": {
+   "name": "Steeltail Thrust",
+   "say": "Tail up: do not stand behind the boss"
+  },
+  "AF0C": {
+   "name": "Chainblade Charge",
+   "say": "Everyone stacks at the edge of the boss's hitbox"
+  },
+  "AB9D": {
+   "name": "Wyvern's Radiance",
+   "say": "Leave the stack at once: a big circle follows it"
+  },
+  "AB93": {
+   "name": "Guardian Resonance",
+   "say": "Bait all three sets away from the towers"
+  },
+  "AB91": {
+   "name": "Guardian Resonance",
+   "for": "tank",
+   "say": "One tank in each big tower, with a cooldown"
+  },
+  "AB90": {
+   "name": "Guardian Resonance",
+   "for": "dps",
+   "say": "One DPS in each small tower; healers fill in"
+  },
+  "AB92": {
+   "name": "Greater Resonance",
+   "means": "A Guardian Resonance tower had nobody in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Tanks take the two big towers, DPS the four small ones"
+  },
+  "AB96": {
+   "name": "Wyvern's Vengeance",
+   "for": "nobody",
+   "say": "Step into where an explosion has just been"
+  },
+  "AB97": {
+   "name": "Wyvern's Vengeance",
+   "for": "nobody",
+   "say": "Step into where an explosion has just been"
+  },
+  "ABB0": {
+   "name": "Wyvern's Vengeance",
+   "for": "nobody",
+   "say": "Step into where an explosion has just been"
+  },
+  "ABB1": {
+   "name": "Wyvern's Vengeance",
+   "for": "nobody",
+   "say": "Step into where an explosion has just been"
+  },
+  "AF09": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Keep away from the crystals the towers left, most of all the big ones"
+  },
+  "AF0A": {
+   "name": "Wyvern's Radiance",
+   "for": "nobody",
+   "say": "Keep away from the crystals the towers left, most of all the big ones"
+  },
+  "AB9F": {
+   "name": "Forged Fury",
+   "say": "Three hits, the last one by far the hardest"
+  },
+  "AEF8": {
+   "name": "Forged Fury",
+   "say": "Three hits, the last one by far the hardest"
+  },
+  "AEF9": {
+   "name": "Forged Fury",
+   "say": "The hardest of the three: full health and mitigation"
+  },
+  "ABB4": {
+   "name": "Clamorous Chase",
+   "turns": true,
+   "marked": [
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "19A",
+    "19B"
+   ],
+   "say": "Take your number at your own cardinal, then run to the middle at once"
+  },
+  "ABB7": {
+   "name": "Clamorous Chase",
+   "turns": true,
+   "marked": [
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "19A",
+    "19B"
+   ],
+   "say": "Take your number at your own cardinal, then run to the middle at once"
+  },
+  "ABB5": {
+   "name": "Clamorous Chase",
+   "for": "nobody",
+   "means": "A numbered jump was taken in the wrong place, so its cut hit the others",
+   "blame": {
+    "hit": 0.4,
+    "nobody": 0.6
+   },
+   "say": "After your jump run to the middle; the others stay in the middle"
+  },
+  "ABB8": {
+   "name": "Clamorous Chase",
+   "for": "nobody",
+   "means": "A numbered jump was taken in the wrong place, so its cut hit the others",
+   "blame": {
+    "hit": 0.4,
+    "nobody": 0.6
+   },
+   "say": "After your jump run to the middle; the others stay in the middle"
+  },
+  "ABA1": {
+   "name": "Wyvern's Weal",
+   "say": "The marked one leads the beam along the edge, everyone else opposite"
+  },
+  "ABA2": {
+   "name": "Wyvern's Weal",
+   "say": "The marked one leads the beam along the edge, everyone else opposite"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Guardian Resonance (tank towers)",
+   "ids": [
+    "AB91"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Forged Fury",
+   "ids": [
+    "AB9F",
+    "AEF8",
+    "AEF9"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  }
+ ]
+}

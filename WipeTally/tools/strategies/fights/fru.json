@@ -931,5 +931,16 @@
     "Healer": 2
    }
   }
+ ],
+ "sides": [
+  {
+   "attacks": [
+    "9CDC",
+    "9CCF",
+    "9CCE"
+   ],
+   "effect": "Prey",
+   "say": "First and third tether go west, second and fourth east"
+  }
  ]
 }

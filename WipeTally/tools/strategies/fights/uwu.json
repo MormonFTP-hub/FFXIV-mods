@@ -12,12 +12,10 @@
  "attacks": {
   "2B42": {
    "name": "Mistral Song",
-   "for": "tank",
    "say": "The off-tank stands between Garuda and the marked player"
   },
   "2B4B": {
    "name": "Mistral Song",
-   "for": "tank",
    "say": "Each tank stands in front of one sister; everyone else behind them"
   },
   "2B45": {

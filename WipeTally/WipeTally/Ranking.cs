@@ -16,8 +16,8 @@ public sealed class Ranking
     /// <summary>By the names in <see cref="FaultFinder.FactNames"/>.</summary>
     [JsonPropertyName("weights")] public Dictionary<string, double> Weights { get; set; } = new();
 
-    /// <summary>From this chance on the first pick was right nearly always, in wipes that were not used for learning.</summary>
-    [JsonPropertyName("sure")] public double Sure { get; set; } = 1.1;
+    /// <summary>The first pick is only called certain from this chance on (see FaultFinder.IsCertain for the rest).</summary>
+    [JsonPropertyName("sure")] public double Sure { get; set; } = 0.55;
 
     public static Ranking Load(Stream json) => JsonSerializer.Deserialize<Ranking>(json) ?? new();
 

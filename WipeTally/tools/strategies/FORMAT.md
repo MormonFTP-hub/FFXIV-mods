@@ -30,6 +30,8 @@ Only facts, in your own words. Do not copy sentences from a guide. English actio
 }
 ```
 
+`party`: how many people the fight is for, when not 8.
+
 ## `attacks`: by action number in hex, capitals, no 0x
 
 Only attacks where a strategy tells you something. Leave out plain raidwides and everything you are not sure of.
@@ -53,11 +55,25 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
 - `without`: a role that stays out of it (`tank` for the enumerations in The Epic of Alexander).
 - `marked`: whose it is by the mark over their head: the mark's number in hex for the first, second... time it comes
   (`["4F", "51", "53", "55"]`), or `["none"]` / `["own"]` for people without / with any mark.
+- `kind`: what it really is, where `mistakes.json` or `attacks.json` have it wrong: `avoid`, `maybe`, `single`, `stack`, `tank`,
+  `raid`, or `none`.
+- `turns`: true when the person it is for decides which way it goes. `twice`: true when two of them within five seconds kill
+  whoever takes both.
 - `carrier`: it comes because whoever carried this effect was dead: the plugin goes back to that death.
 
 ## `enraged`
 
 For an enemy that starts to hit far harder when something is not done, although no attack says so.
+
+`front`: groups that have to stand in front of that enemy to stop it.
+
+## `sides`
+
+People get `effect` one after the other; first and third go to one side with half the party, second and fourth to the other.
+
+## `pairs`
+
+Two people tied by `effect` who have to be `far` apart when `attack` comes.
 
 ## `scripted`, `touch` and `match`
 

@@ -1,0 +1,324 @@
+{
+ "territory": 1230,
+ "fight": "AAC Light-heavyweight M3 (Savage)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M3_(Savage)",
+  "https://naurffxiv.com/savage/m3s/guide",
+  "https://kitten-erp-guides.moe/savage/m3s",
+  "https://leprestore.com/guides/ffxiv/aac-light-heavyweight-m3-savage-guide/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "9423": {
+   "name": "Knuckle Sandwich",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share every hit, or one takes all with a late invulnerability"
+  },
+  "9424": {
+   "name": "Knuckle Sandwich",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share every hit, or one takes all with a late invulnerability"
+  },
+  "93E8": {
+   "name": "Octuple Lariat",
+   "for": "nobody",
+   "say": "Hands not glowing: get out, more than 10 yalms"
+  },
+  "93EA": {
+   "name": "Quadruple Lariat",
+   "for": "nobody",
+   "say": "Hands not glowing: get out, more than 10 yalms"
+  },
+  "93E9": {
+   "name": "Octuple Lariat",
+   "for": "nobody",
+   "say": "Hands on fire: get in, close to him"
+  },
+  "93EB": {
+   "name": "Quadruple Lariat",
+   "for": "nobody",
+   "say": "Hands on fire: get in, close to him"
+  },
+  "93DC": {
+   "name": "Blazing Lariat",
+   "say": "Clock spots: everyone takes one cone",
+   "kind": "single"
+  },
+  "93DD": {
+   "name": "Blazing Lariat",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "93EC": {
+   "name": "Octoboom Dive",
+   "say": "Run as far as you can from where he lands"
+  },
+  "93F5": {
+   "name": "Quadroboom Dive",
+   "say": "Run as far as you can from where he lands"
+  },
+  "93ED": {
+   "name": "Octoboom Dive",
+   "say": "On fire: he throws you back from where he lands; use knockback immunity"
+  },
+  "93F6": {
+   "name": "Quadroboom Dive",
+   "say": "On fire: he throws you back from where he lands; use knockback immunity"
+  },
+  "93E2": {
+   "name": "Diveboom",
+   "say": "Spread out: nobody within 5 yalms of you",
+   "kind": "single"
+  },
+  "93E3": {
+   "name": "Diveboom",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "968E": {
+   "name": "Explosion",
+   "share": 4,
+   "say": "Four people per tower; aim the throw at your corner tower"
+  },
+  "93FC": {
+   "name": "Explosion",
+   "share": 2,
+   "say": "Two people per tower; aim the throw at the tower in the middle"
+  },
+  "968F": {
+   "name": "Explosion",
+   "say": "All eight in the middle tower; aim the throw at the safe side"
+  },
+  "93FD": {
+   "name": "Unmitigated Explosion",
+   "means": "A Barbarous Barrage tower was short of people",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "93FE": {
+   "name": "Murderous Mist",
+   "for": "nobody",
+   "say": "Only behind him is safe"
+  },
+  "9AF0": {
+   "name": "Lariat Combo",
+   "for": "nobody",
+   "say": "Stand on the side of the arm that does not glow"
+  },
+  "9AF1": {
+   "name": "Lariat Combo",
+   "for": "nobody",
+   "say": "Stand on the side of the arm that does not glow"
+  },
+  "9AF2": {
+   "name": "Lariat Combo",
+   "for": "nobody",
+   "say": "He comes back: check which arm glows and change sides if you have to"
+  },
+  "9AF3": {
+   "name": "Lariat Combo",
+   "for": "nobody",
+   "say": "He comes back: check which arm glows and change sides if you have to"
+  },
+  "9B34": {
+   "name": "Lariat Combo",
+   "say": "Only the first dash of the clone you are chained to should hit you",
+   "kind": "none"
+  },
+  "9B35": {
+   "name": "Lariat Combo",
+   "say": "Only the first dash of the clone you are chained to should hit you",
+   "kind": "none"
+  },
+  "9BED": {
+   "name": "Lariat Combo",
+   "say": "Only the first dash of the clone you are chained to should hit you",
+   "kind": "none"
+  },
+  "9BEE": {
+   "name": "Lariat Combo",
+   "say": "Only the first dash of the clone you are chained to should hit you",
+   "kind": "none"
+  },
+  "9B36": {
+   "name": "Lariat Combo",
+   "say": "Avoid the second dash of both clones"
+  },
+  "9B37": {
+   "name": "Lariat Combo",
+   "say": "Avoid the second dash of both clones"
+  },
+  "9BEF": {
+   "name": "Lariat Combo",
+   "say": "Avoid the second dash of both clones"
+  },
+  "9BF0": {
+   "name": "Lariat Combo",
+   "say": "Avoid the second dash of both clones"
+  },
+  "9BD7": {
+   "name": "Murderous Mist",
+   "say": "Chained to him: this cone has to hit you",
+   "kind": "none"
+  },
+  "9BCE": {
+   "name": "Punishing Chain",
+   "means": "Someone was not hit by the one they were chained to",
+   "blame": {
+    "hit": 0.9,
+    "nobody": 0.1
+   },
+   "say": "Be hit once by everyone you are chained to before the chain runs out"
+  },
+  "9401": {
+   "name": "Self-destruct",
+   "for": "nobody",
+   "say": "Short fuses go first: stand by the long ones, then change over"
+  },
+  "9402": {
+   "name": "Self-destruct",
+   "for": "nobody",
+   "say": "Short fuses go first: stand by the long ones, then change over"
+  },
+  "9404": {
+   "name": "Explosion",
+   "say": "When your own fuse is due, be 6 yalms from everyone",
+   "kind": "single"
+  },
+  "9405": {
+   "name": "Explosion",
+   "say": "When your own fuse is due, be 6 yalms from everyone",
+   "kind": "single"
+  },
+  "93F3": {
+   "name": "Mana Explosion",
+   "say": "One spark at a time: wait until the vulnerability is gone and everyone is healed"
+  },
+  "9A67": {
+   "name": "Mana Explosion",
+   "means": "Someone without Bombarium touched a spark",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Only touch a spark while you have Bombarium"
+  },
+  "93F2": {
+   "name": "Fuseflare",
+   "means": "A spark reached the middle: nobody stepped on that fuse in time",
+   "blame": {
+    "near": 0.4,
+    "nobody": 0.6
+   },
+   "carrier": "Bombarium",
+   "say": "People with the short timer take the short fuses, long timer the long ones"
+  },
+  "9410": {
+   "name": "Bombarian Special",
+   "for": "nobody",
+   "say": "Out, away from him"
+  },
+  "9411": {
+   "name": "Bombarian Special",
+   "for": "nobody",
+   "say": "In, close to him"
+  },
+  "9413": {
+   "name": "Bombarian Special",
+   "for": "nobody",
+   "say": "Get out of the middle before he lands"
+  },
+  "9414": {
+   "name": "Bombarian Special",
+   "say": "Line up so that the push takes you to your corner"
+  },
+  "9753": {
+   "name": "Bombariboom",
+   "say": "Spread out: nobody within 5 yalms of you",
+   "kind": "single"
+  },
+  "9754": {
+   "name": "Bombariboom",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9BAF": {
+   "name": "Infernal Spin",
+   "for": "nobody",
+   "say": "Follow the cone round: stand where it has just been"
+  },
+  "9BB0": {
+   "name": "Infernal Spin",
+   "for": "nobody",
+   "say": "Follow the cone round: stand where it has just been"
+  },
+  "9416": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Circle first, then rings: step in after it has gone off"
+  },
+  "9419": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Circle first, then rings: step in after it has gone off"
+  },
+  "9417": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Step into the ring that has just gone off"
+  },
+  "9418": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Step into the ring that has just gone off"
+  },
+  "941A": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Step into the ring that has just gone off"
+  },
+  "941B": {
+   "name": "Explosive Rain",
+   "for": "nobody",
+   "say": "Step into the ring that has just gone off"
+  },
+  "9431": {
+   "name": "Special Bombarian Special",
+   "for": "nobody",
+   "say": "Out, away from him"
+  },
+  "9432": {
+   "name": "Special Bombarian Special",
+   "for": "nobody",
+   "say": "In, close to him"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Knuckle Sandwich 4",
+   "ids": [
+    "9423"
+   ],
+   "nth": 4,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Knuckle Sandwich 5",
+   "ids": [
+    "9423"
+   ],
+   "nth": 5,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  }
+ ]
+}

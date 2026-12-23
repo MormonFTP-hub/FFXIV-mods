@@ -1,0 +1,355 @@
+{
+ "territory": 1232,
+ "fight": "AAC Light-heavyweight M4 (Savage)",
+ "sources": [
+  "https://wtfdig.info/",
+  "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M4_(Savage)",
+  "https://naurffxiv.com/savage/m4s/guide",
+  "https://leprestore.com/guides/ffxiv/aac-light-heavyweight-m4-savage-guide/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "95F0": {
+   "name": "Wicked Jolt",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes during the cast, or one invulnerability",
+   "turns": true
+  },
+  "95F1": {
+   "name": "Wicked Jolt",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes during the cast, or one invulnerability",
+   "turns": true
+  },
+  "95EE": {
+   "name": "Wicked Bolt",
+   "say": "Everyone stacks; it hits five times"
+  },
+  "95EB": {
+   "name": "Electray",
+   "for": "nobody",
+   "say": "Stand where none of the lines cross"
+  },
+  "95E6": {
+   "name": "Electrifying Witch Hunt",
+   "say": "Spread by role; who is hit now must not be hit by the next set"
+  },
+  "95DF": {
+   "name": "Witch Hunt",
+   "say": "The four not hit before take these: close or far, as her diamonds show"
+  },
+  "95E7": {
+   "name": "Forked Lightning",
+   "say": "Hit by the first set: keep away from everyone until this goes off"
+  },
+  "95E4": {
+   "name": "Witch Hunt",
+   "say": "Two people bait each set, close or far; tanks and healers first, then DPS",
+   "twice": true
+  },
+  "4D11": {
+   "name": "Lightning Vortex",
+   "for": "nobody",
+   "say": "Out, away from her"
+  },
+  "4D12": {
+   "name": "Thundering",
+   "for": "nobody",
+   "say": "In, close to her"
+  },
+  "95C9": {
+   "name": "Spark",
+   "for": "nobody",
+   "say": "Cubes hit twice blow up a large square: go to the corner hit once"
+  },
+  "95CA": {
+   "name": "Spark II",
+   "for": "nobody",
+   "say": "Cubes hit twice blow up a large square: go to the corner hit once"
+  },
+  "95EC": {
+   "name": "Sidewise Spark",
+   "for": "nobody",
+   "say": "Half the room is hit: go to the side that does not glow"
+  },
+  "95ED": {
+   "name": "Sidewise Spark",
+   "for": "nobody",
+   "say": "Half the room is hit: go to the side that does not glow"
+  },
+  "95D0": {
+   "name": "Four Star",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "95D1": {
+   "name": "Eight Star",
+   "say": "Spread out: nobody within 6 yalms of you"
+  },
+  "95CF": {
+   "name": "Lightning Cage",
+   "for": "nobody",
+   "say": "Not your turn: stand on the safe tile at the north"
+  },
+  "95CB": {
+   "name": "Spark II",
+   "say": "Counted two hits (plus one on the long timer): your small-square corner, alone"
+  },
+  "95CC": {
+   "name": "Spark III",
+   "say": "Counted three hits (plus one on the long timer): your big-square corner, alone"
+  },
+  "95CD": {
+   "name": "Unmitigated Explosion",
+   "means": "Someone with Electrical Condenser was down, or took too many hits",
+   "blame": {
+    "near": 0.5,
+    "nobody": 0.5
+   },
+   "carrier": "Electrical Condenser",
+   "say": "Take your square alive and with no more than three hits"
+  },
+  "8D37": {
+   "name": "Stampeding Thunder",
+   "for": "nobody",
+   "say": "Get to the part of the floor that stays; the rest breaks"
+  },
+  "8E2F": {
+   "name": "Stampeding Thunder",
+   "for": "nobody",
+   "say": "Get to the part of the floor that stays; the rest breaks"
+  },
+  "95D8": {
+   "name": "Positron Stream",
+   "say": "Stand in the colour opposite to yours, behind the tank",
+   "kind": "none"
+  },
+  "95D9": {
+   "name": "Negatron Stream",
+   "say": "Stand in the colour opposite to yours, behind the tank",
+   "kind": "none"
+  },
+  "95DA": {
+   "name": "Axe Current",
+   "say": "Only the person with the Collider lets this cone hit them",
+   "kind": "none"
+  },
+  "95DD": {
+   "name": "Collider Current",
+   "means": "Someone with the Collider was not hit by an Axe Current cone",
+   "blame": {
+    "near": 0.5,
+    "nobody": 0.5
+   }
+  },
+  "95D5": {
+   "name": "Ionic Discharge",
+   "means": "Someone still had a charge when the time ran out",
+   "blame": {
+    "hit": 0.9,
+    "nobody": 0.1
+   },
+   "say": "Get hit by the colour opposite to yours until no charge is left"
+  },
+  "90FE": {
+   "name": "Fulminous Field",
+   "for": "nobody",
+   "say": "Step into the gap after each set of cones"
+  },
+  "98CD": {
+   "name": "Fulminous Field",
+   "for": "nobody",
+   "say": "Step into the gap after each set of cones"
+  },
+  "98CE": {
+   "name": "Conduction Point",
+   "say": "Spread out; it marks all DPS or all tanks and healers",
+   "kind": "single"
+  },
+  "98CF": {
+   "name": "Forked Fissures",
+   "share": 2,
+   "say": "Pairs: whoever was not hit just before stands in front"
+  },
+  "95F3": {
+   "name": "Cross Tail Switch",
+   "means": "No tank limit break 3 covered it, and the mitigation was not enough",
+   "blame": {
+    "tank": 0.5,
+    "healer": 0.2,
+    "nobody": 0.3
+   },
+   "say": "Tank limit break 3 and heavy mitigation, healers through all nine hits"
+  },
+  "95F4": {
+   "name": "Cross Tail Switch",
+   "means": "No tank limit break 3 covered it, and the mitigation was not enough",
+   "blame": {
+    "tank": 0.5,
+    "healer": 0.2,
+    "nobody": 0.3
+   },
+   "say": "Tank limit break 3 and heavy mitigation, healers through all nine hits"
+  },
+  "95F5": {
+   "name": "Sabertail",
+   "for": "nobody",
+   "say": "Find the row where the circles move away from you"
+  },
+  "95F6": {
+   "name": "Sabertail",
+   "for": "nobody",
+   "say": "Find the row where the circles move away from you"
+  },
+  "95F8": {
+   "name": "Wicked Blaze",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks of four around the healers, west and east; four hits"
+  },
+  "9611": {
+   "name": "Wicked Special",
+   "for": "nobody",
+   "say": "Sword on fire: the middle is hit, stand at the side"
+  },
+  "9613": {
+   "name": "Wicked Special",
+   "for": "nobody",
+   "say": "Lightning at her sides: the sides are hit, stand in the middle"
+  },
+  "961F": {
+   "name": "Mustard Bomb",
+   "for": "tank",
+   "say": "The two tanks take the tethers, away from everyone"
+  },
+  "9620": {
+   "name": "Kindling Cauldron",
+   "say": "Spread out in two rows; four people who are not tanks are hit"
+  },
+  "9621": {
+   "name": "Mustard Bomb",
+   "say": "The tanks pass the bomb to two people who were not hit, or use an invulnerability",
+   "kind": "single"
+  },
+  "960E": {
+   "name": "Switch of Flame",
+   "for": "nobody",
+   "say": "Huge circle: run along the edge, far from the red dot"
+  },
+  "960F": {
+   "name": "Switch of Tides",
+   "say": "It throws you: stand so that the red dot pushes you along the floor"
+  },
+  "9629": {
+   "name": "Sidewise Spark",
+   "for": "nobody",
+   "say": "Watch the rings on the clones; stand in the quarter none of them hits"
+  },
+  "962A": {
+   "name": "Sidewise Spark",
+   "for": "nobody",
+   "say": "Watch the rings on the clones; stand in the quarter none of them hits"
+  },
+  "9631": {
+   "name": "Wicked Fire",
+   "for": "nobody",
+   "say": "Everyone drops it in the middle, then moves out"
+  },
+  "962D": {
+   "name": "Wicked Spark",
+   "say": "Spread out: nobody within 5 yalms of you"
+  },
+  "962E": {
+   "name": "Wicked Flare",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9624": {
+   "name": "Wicked Cannon",
+   "for": "nobody",
+   "say": "Clone with a cannon: get out of its line"
+  },
+  "9627": {
+   "name": "Thundering",
+   "for": "nobody",
+   "say": "Clone with wings: stand right under it"
+  },
+  "9617": {
+   "name": "Raining Swords",
+   "say": "One person per tower: tank, melee, healer, ranged from north to south"
+  },
+  "9618": {
+   "name": "Unmitigated Explosion",
+   "means": "A Raining Swords tower had nobody in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "961A": {
+   "name": "Chain Lightning",
+   "for": "nobody",
+   "say": "Remember which sword strikes last; move to each one after it has struck"
+  },
+  "961B": {
+   "name": "Chain Lightning",
+   "for": "nobody",
+   "say": "Remember which sword strikes last; move to each one after it has struck"
+  },
+  "9625": {
+   "name": "Positron Stream",
+   "say": "Short timer first: bait the cannon of the other colour, alone",
+   "kind": "single",
+   "turns": true
+  },
+  "9626": {
+   "name": "Negatron Stream",
+   "say": "Short timer first: bait the cannon of the other colour, alone",
+   "kind": "single",
+   "turns": true
+  },
+  "9959": {
+   "name": "Positron Stream",
+   "say": "Short timer first: bait the cannon of the other colour, alone",
+   "kind": "single",
+   "turns": true
+  },
+  "995A": {
+   "name": "Negatron Stream",
+   "say": "Short timer first: bait the cannon of the other colour, alone",
+   "kind": "single",
+   "turns": true
+  },
+  "9628": {
+   "name": "Soaring Soulpress",
+   "share": 2,
+   "say": "Two per tower: the ones who do not bait a cannon this time"
+  },
+  "995B": {
+   "name": "Soaring Soulpress",
+   "share": 2,
+   "say": "Two per tower: the ones who do not bait a cannon this time"
+  },
+  "9981": {
+   "name": "Unmitigated Explosion",
+   "means": "A Soaring Soulpress tower was short of its two people",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "9600": {
+   "name": "Burst",
+   "for": "nobody",
+   "say": "Three lines are always the same; watch the fourth"
+  },
+  "9601": {
+   "name": "Laceration",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS in each cone"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

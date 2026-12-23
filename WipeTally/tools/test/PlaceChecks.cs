@@ -244,6 +244,34 @@ public static class PlaceChecks
         var words = shipped.Moments.Values.SelectMany(m => m.Values).SelectMany(m => m.Layouts).SelectMany(l => l.Who).Select(w => w.Split('/')[0]).Distinct().ToList();
         check("shipped: what was learned holds jobs, no names", words.Count > 0 && words.All(w => w.Length == 3 && w.All(char.IsUpper)));
 
+        // Anything can happen in any of the fights: whatever comes, there is an answer and it adds up.
+        var dice = new Random(5);
+        var (odd, judged) = ("", 0);
+        foreach (var territory in shipped.StrategyTerritories)
+        {
+            var duties = shipped.StrategyFor(territory)!;
+            var ids = duties.Attacks.Keys.Concat(duties.Plan.SelectMany(h => h.Ids)).Distinct().Select(i => Convert.ToUInt32(i, 16)).ToArray();
+            for (var n = 0; n < 150 && odd.Length == 0; n++)
+            {
+                var wild = Wild(dice, territory, ids, duties);
+                try
+                {
+                    var verdict = FaultFinder.Judge(wild, shipped);
+                    judged++;
+                    if (verdict != null && (verdict.Suspects.Any(s => s.Percent is < 0 or > 100) || verdict.Suspects.Sum(s => s.Percent) is < 60 or > 108 || verdict.Suspects.Any(s => s.Who.Length > 0 && wild.Find(s.Who) == null)))
+                        odd = $"{territory}: {string.Join(", ", verdict.Suspects.Select(s => $"{s.Who} {s.Percent}"))}";
+                    if (n % 10 == 0)
+                        shipped.Learn(wild);
+                }
+                catch (Exception e)
+                {
+                    odd = $"{duties.Fight}: {e.GetType().Name} {e.StackTrace?.Split('\n').FirstOrDefault(l => l.Contains("WipeTally"))?.Trim()}";
+                }
+            }
+        }
+
+        check($"places: {judged:N0} random pulls in {shipped.StrategyTerritories.Count()} fights, all judged" + (odd.Length > 0 ? $" ({odd})" : ""), odd.Length == 0);
+
         // Written and read back.
         var bytes = new MemoryStream();
         known.Save(bytes);
@@ -251,5 +279,69 @@ public static class PlaceChecks
         var back = FightKnowledge.Load(bytes);
         check("places: layouts survive saving", back.Moments[Zone]["14#1"].OutOfPlace(Kinds.Standing(Pull(Wrong), 50))["DRG"] > 5);
         check("places: saved knowledge names nobody", !Encoding.UTF8.GetString(bytes.ToArray()).Contains(" X"));
+    }
+
+    /// <summary>A pull where anything happens: every attack of the fight, on anyone, from anywhere, with every kind of mark, tether and effect.</summary>
+    private static PullLog Wild(Random dice, uint territory, uint[] ids, Strategy duties)
+    {
+        string[] jobs = ["WAR", "PLD", "DRK", "GNB", "WHM", "SCH", "AST", "SGE", "SAM", "DRG", "NIN", "MNK", "RPR", "VPR", "DNC", "BRD", "MCH", "BLM", "SMN", "RDM", "PCT"];
+        var log = new PullLog { Territory = territory, Length = 120 };
+        var size = dice.Next(6) == 0 ? 4 : 8;
+        for (var i = 0; i < size; i++)
+        {
+            var key = $"P{i}";
+            log.Party.Add(new Fighter { Key = key, Name = key + " X", Job = jobs[dice.Next(jobs.Length)] });
+            if (dice.Next(12) == 0)
+                continue;
+            var track = log.Tracks[key] = new Track();
+            for (var t = 0.0; t < 120; t += 0.3 + (dice.NextDouble() * 3))
+                track.Add(t, 80 + (dice.NextDouble() * 40), 80 + (dice.NextDouble() * 40));
+        }
+
+        string Anyone() => log.Party[dice.Next(size)].Key;
+        var effects = new[] { "Compressed Water", "Throttle", "Vulnerability Up", "Magic Vulnerability Up", "Weakness", "Damage Down", "Doom" }
+            .Concat(duties.Touch.SelectMany(t => new[] { t.Effect + " α", t.Effect + " β" })).Concat(duties.Match.SelectMany(m => new[] { m.Carried + " α", m.Carried + " β", m.Needs + " α", m.Needs + " β" }))
+            .Concat(duties.Attacks.Values.Select(a => a.Carrier).Where(c => c.Length > 0)).ToArray();
+        EffectSeen Effect() => dice.Next(effects.Length) is var e ? new EffectSeen((uint)(600 + e), effects[e], dice.Next(9) == 0 ? Anyone() : "", dice.NextDouble() * 20 * dice.Next(2), 0, dice.Next(3) == 0) : null!;
+        for (var t = 1.0; t < 118; t += dice.NextDouble() * 4)
+        {
+            var auto = dice.Next(4) == 0;
+            var action = new EnemyAction
+            {
+                At = t, Id = auto ? 7u : ids.Length > 0 ? ids[dice.Next(ids.Length)] : 9u, Name = auto ? "" : dice.Next(20) == 0 ? "_rsv_1_-1_1" : "Something", Source = dice.Next(5) == 0 && duties.Enraged.Count > 0 ? duties.Enraged[0].Source : dice.Next(3) == 0 ? "Add" : "Boss",
+                SourceId = (uint)(0x40000000 + dice.Next(5)), SourceMaxHp = dice.Next(3) == 0 ? 0u : (uint)dice.Next(1, 9_000_000), SourceHpPercent = dice.Next(100) - 1, SourceHitBy = dice.Next(2) == 0 ? Anyone() : "",
+                Aimed = dice.Next(3) == 0 ? "" : Anyone(), Tethered = dice.Next(5) == 0 ? Anyone() : "", CastSeconds = dice.Next(12), Interruptible = dice.Next(30) == 0,
+                From = dice.Next(6) == 0 ? null : new Spot(80 + (dice.Next(400) / 10f), 80 + (dice.Next(400) / 10f)),
+            };
+            for (var hits = dice.Next(4) == 0 ? size : dice.Next(0, 4); hits > 0; hits--)
+                action.Targets.Add(new TargetSeen
+                {
+                    Who = Anyone(), Damage = dice.Next(6) == 0 ? -1 : dice.Next(5) == 0 ? 99999 : dice.Next(2000), Hp = (uint)dice.Next(1, 1001), MaxHp = dice.Next(30) == 0 ? 0u : 1000,
+                    Debuffs = Enumerable.Range(0, dice.Next(3)).Select(_ => Effect()).ToList(), Mitigation = dice.Next(3) == 0 ? [new EffectSeen(1, "Rampart")] : [],
+                });
+            log.Actions.Add(action);
+            foreach (var hit in action.Targets.Where(h => h.Damage >= h.Hp && dice.Next(5) > 0).ToList())
+                if (!log.IsDead(hit.Who, t + 0.5))
+                    log.Deaths.Add(new DeathSeen { At = t + 0.5, Who = hit.Who, Hp = hit.Hp, MaxHp = hit.MaxHp, Debuffs = hit.Debuffs, Fell = dice.Next(20) == 0 ? 9 : 0, DidNothing = dice.Next(20), StoodStill = dice.Next(20) });
+            if (dice.Next(3) == 0)
+                log.Effects.Add(Effect() is var got ? new EffectGained(t, Anyone(), got.Id, got.Name, got.Seconds, 0) : null!);
+            if (dice.Next(6) == 0)
+                log.Lost.Add(new EffectLost(t, Anyone(), (uint)(600 + dice.Next(effects.Length))));
+            if (dice.Next(3) == 0)
+                log.Markers.Add(new MarkerSeen(t, Anyone(), (uint)(0x4F + dice.Next(8))));
+            if (dice.Next(3) == 0)
+                log.Mitigation.Add(new MitigationUsed(t, Anyone(), new[] { "Reprisal", "Feint", "Addle", "Esuna", "Rampart", "Sacred Soil", "Holmgang" }[dice.Next(7)]));
+            if (dice.Next(2) == 0)
+                log.Heals.Add(new HealSeen(t, Anyone(), Anyone(), dice.Next(90000)));
+            if (dice.Next(8) == 0 && log.Deaths.Count > 0 && log.Deaths[^1] is var down && log.IsDead(down.Who, t))
+                log.Raises.Add((t, down.Who));
+            if (dice.Next(25) == 0)
+                log.Downs.Add(new EnemyDown(t, action.SourceId, "Add", Anyone()));
+        }
+
+        if (dice.Next(3) == 0)
+            foreach (var p in log.Party.Where(p => !log.IsDead(p.Key, 119)).ToList())
+                log.Deaths.Add(new DeathSeen { At = 119 + (dice.Next(3) / 10.0), Who = p.Key, Hp = 900, MaxHp = 1000, Debuffs = [Effect()] });
+        return log;
     }
 }

@@ -1,0 +1,228 @@
+{
+ "territory": 1226,
+ "fight": "AAC Light-heavyweight M1 (Savage)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M1_(Savage)",
+  "https://naurffxiv.com/savage/m1s/guide",
+  "https://leprestore.com/guides/ffxiv/arcadion-savage-m1s-guide/",
+  "https://kitten-erp-guides.moe/savage/m1s",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "9495": {
+   "name": "Biscuit Maker",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes during the cast, or one invulnerability"
+  },
+  "9496": {
+   "name": "Biscuit Maker",
+   "for": "tank",
+   "say": "Two hits: the other tank provokes during the cast, or one invulnerability"
+  },
+  "943F": {
+   "name": "Quadruple Crossing",
+   "say": "The four closest take one cone each; the other four take the second set",
+   "kind": "single",
+   "twice": true,
+   "turns": true
+  },
+  "945B": {
+   "name": "Leaping Quadruple Crossing",
+   "say": "The four closest take one cone each; the other four take the second set",
+   "kind": "single",
+   "twice": true,
+   "turns": true
+  },
+  "947D": {
+   "name": "Leaping Quadruple Crossing",
+   "say": "The four closest take one cone each; the other four take the second set",
+   "kind": "single",
+   "twice": true,
+   "turns": true
+  },
+  "9440": {
+   "name": "Quadruple Crossing",
+   "for": "nobody",
+   "say": "Step out of the cone you just took, into a gap"
+  },
+  "945C": {
+   "name": "Leaping Quadruple Crossing",
+   "for": "nobody",
+   "say": "Step out of the cone you just took, into a gap"
+  },
+  "947E": {
+   "name": "Leaping Quadruple Crossing",
+   "for": "nobody",
+   "say": "Step out of the cone you just took, into a gap"
+  },
+  "9437": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "Half the room is hit: start on the side that is safe first"
+  },
+  "943B": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "Half the room is hit: start on the side that is safe first"
+  },
+  "9465": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "Half the room is hit: start on the side that is safe first"
+  },
+  "9469": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "Half the room is hit: start on the side that is safe first"
+  },
+  "9438": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "943A": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9466": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9468": {
+   "name": "One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9452": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "She jumps along the tether first: read the half from where she lands"
+  },
+  "9456": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "She jumps along the tether first: read the half from where she lands"
+  },
+  "9474": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "She jumps along the tether first: read the half from where she lands"
+  },
+  "9478": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "She jumps along the tether first: read the half from where she lands"
+  },
+  "9453": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9455": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9475": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "9477": {
+   "name": "Leaping One-two Paw",
+   "for": "nobody",
+   "say": "The other half follows at once: cross over after the first cleave"
+  },
+  "945E": {
+   "name": "Quadruple Swipe",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9480": {
+   "name": "Quadruple Swipe",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9460": {
+   "name": "Double Swipe",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks of four, one around each healer"
+  },
+  "9482": {
+   "name": "Double Swipe",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks of four, one around each healer"
+  },
+  "9484": {
+   "name": "Tempestuous Tear",
+   "for": "healer",
+   "share": 4,
+   "say": "Two line stacks of four, one around each healer"
+  },
+  "9486": {
+   "name": "Nailchipper",
+   "say": "Marked people go far out, away from each other and from the cones"
+  },
+  "94A6": {
+   "name": "Mouser",
+   "say": "Stay on tiles that hold: a tile breaks the second time it is hit"
+  },
+  "944A": {
+   "name": "Shockwave",
+   "for": "nobody",
+   "say": "Stay off the row and the column of the marked person"
+  },
+  "944C": {
+   "name": "Shockwave",
+   "say": "Cannot be resisted: line up so that it lands you in a corner that is still there"
+  },
+  "9B84": {
+   "name": "Grimalkin Gale",
+   "say": "Spread out after the knockback: nobody within 5 yalms of you"
+  },
+  "9498": {
+   "name": "Overshadow",
+   "say": "Everyone but the person the clone jumps on stacks in the line"
+  },
+  "949A": {
+   "name": "Splintering Nails",
+   "say": "Three cones, one per role: tanks, healers and DPS apart from each other"
+  },
+  "949D": {
+   "name": "Raining Cats",
+   "say": "One per tether, away from all; tanks take the later ones with an invulnerability",
+   "turns": true
+  },
+  "949F": {
+   "name": "Raining Cats",
+   "say": "The closest and the furthest person each get a stack: be in one, never in both"
+  },
+  "9B18": {
+   "name": "Predaceous Pounce",
+   "for": "nobody",
+   "say": "Watch the order the clone jumps in and keep off its path"
+  },
+  "9966": {
+   "name": "Predaceous Pounce",
+   "for": "nobody",
+   "say": "Watch the order the clone jumps in and keep off its path"
+  },
+  "9B1D": {
+   "name": "Predaceous Pounce",
+   "for": "nobody",
+   "say": "Watch the order the clone jumps in; go where it has already landed"
+  },
+  "9489": {
+   "name": "Predaceous Pounce",
+   "for": "nobody",
+   "say": "Watch the order the clone jumps in; go where it has already landed"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

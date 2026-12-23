@@ -1,0 +1,219 @@
+{
+ "territory": 1271,
+ "fight": "Recollection (Extreme)",
+ "sources": [
+  "https://wtfdig.info/",
+  "https://ffxiv.consolegameswiki.com/wiki/Recollection_(Extreme)",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/zelenia/",
+  "https://raidplan.io/plan/k9Vc_KRu9PVl0F-G",
+  "https://raidplan.io/plan/-Wj9LY4RpWBtEnpX",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A8DB": {
+   "name": "Unmitigated Explosion",
+   "means": "One of the four Alexandrian Holy towers had nobody in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "The four people with a ring marker take one tower each"
+  },
+  "A8DA": {
+   "name": "Explosion",
+   "marked": [
+    "244"
+   ],
+   "say": "The four people with a ring marker take one tower each"
+  },
+  "A83D": {
+   "name": "Unmitigated Explosion",
+   "means": "One of the two towers in the adds phase was short of its three people",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Three people per tower; whoever is tied to a Shade stays out"
+  },
+  "A83C": {
+   "name": "Explosion",
+   "share": 3,
+   "say": "Three people per tower; whoever is tied to a Shade stays out"
+  },
+  "A8C2": {
+   "name": "Unmitigated Explosion",
+   "means": "A tower had nobody on its tiles, or rose tiles joined two towers together",
+   "blame": {
+    "nobody": 1.0
+   },
+   "say": "Roses may lengthen a tower but must not join two of them"
+  },
+  "A8C1": {
+   "name": "Explosion",
+   "marked": [
+    "none"
+   ],
+   "say": "One person without a rose per tower; rose tiles must not join two towers"
+  },
+  "A8CE": {
+   "name": "Perfumed Quietus",
+   "means": "The Roseblood Drops were not killed in time",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Tanks and healers kill the drops in the west, DPS those in the east"
+  },
+  "A8A0": {
+   "name": "Specter of the Lost",
+   "for": "tank",
+   "say": "Each tank takes one tether and points the cone away from the party"
+  },
+  "A8AF": {
+   "name": "Escelons' Fall",
+   "say": "Symbols close: the four nearest are hit; apart: the four furthest. Swap every hit"
+  },
+  "A8D6": {
+   "name": "Stock Break",
+   "say": "Everyone stacks for all four hits"
+  },
+  "A8D7": {
+   "name": "Stock Break",
+   "say": "Everyone stacks for all four hits"
+  },
+  "A8D8": {
+   "name": "Stock Break",
+   "say": "Everyone stacks for all four hits"
+  },
+  "A8D9": {
+   "name": "Stock Break",
+   "say": "Everyone stacks for all four hits"
+  },
+  "A8AA": {
+   "name": "Shock",
+   "say": "Ring marker: stand still in the middle of your ring, nobody else near it"
+  },
+  "A8AB": {
+   "name": "Shock",
+   "say": "Ring marker: stand still in the middle of your ring, nobody else near it"
+  },
+  "A8A3": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8A4": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8A5": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8A6": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8A7": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8A8": {
+   "name": "Shock",
+   "say": "Circle marker: drop it away from the towers, then step out of it"
+  },
+  "A8B3": {
+   "name": "Spearpoint Push",
+   "say": "Half the room, on the Shade's sword side: turn it away from the towers"
+  },
+  "A8B4": {
+   "name": "Spearpoint Push",
+   "say": "Half the room, on the Shade's sword side: turn it away from the towers"
+  },
+  "A8D2": {
+   "name": "Alexandrian Banish II",
+   "share": 4,
+   "say": "The four without a ring marker stack"
+  },
+  "A8E9": {
+   "name": "Alexandrian Banish III",
+   "say": "Everyone shares it: in the circle, or on rose tiles joined to it"
+  },
+  "A8E4": {
+   "name": "Alexandrian Thunder III",
+   "say": "Nobody within 4 yalms of you, and your circle off the rose tiles"
+  },
+  "A8E6": {
+   "name": "Alexandrian Thunder III",
+   "for": "nobody",
+   "say": "Stay out of the circles on the floor"
+  },
+  "A8BF": {
+   "name": "Alexandrian Thunder II",
+   "for": "nobody",
+   "say": "Walk along with the turning cones, and stay off the rose tiles"
+  },
+  "A838": {
+   "name": "Alexandrian Thunder II",
+   "for": "nobody",
+   "say": "Walk along with the turning cones, and stay off the rose tiles"
+  },
+  "A8D0": {
+   "name": "Thunder Slash",
+   "for": "nobody",
+   "say": "Cones one after another: step into where the first ones hit"
+  },
+  "A9BA": {
+   "name": "Alexandrian Thunder IV",
+   "for": "nobody",
+   "say": "Outer tiles are roses: stay in. Inner tiles: go out. Then the other way round"
+  },
+  "A9BB": {
+   "name": "Alexandrian Thunder IV",
+   "for": "nobody",
+   "say": "Outer tiles are roses: stay in. Inner tiles: go out. Then the other way round"
+  },
+  "A8B0": {
+   "name": "Power Break",
+   "for": "nobody",
+   "say": "Half the room, on the Shade's sword side"
+  },
+  "A8B1": {
+   "name": "Power Break",
+   "for": "nobody",
+   "say": "Half the room, on the Shade's sword side"
+  },
+  "A8CA": {
+   "name": "Valorous Ascension",
+   "for": "nobody",
+   "say": "Lines from the thorns outside the arena, two at a time"
+  },
+  "A8E2": {
+   "name": "Holy Hazard",
+   "say": "Dodge both pairs of cones, or take them behind a tank limit break, as agreed",
+   "kind": "maybe"
+  },
+  "A8C4": {
+   "name": "Encircling Thorns",
+   "say": "Meet near the middle, then tanks and healers one way, DPS the other"
+  },
+  "A8BC": {
+   "name": "Magic Break",
+   "say": "Never stand on a rose tile that an attack touches"
+  },
+  "A8BD": {
+   "name": "Magic Break",
+   "say": "Never stand on a rose tile that an attack touches"
+  },
+  "A820": {
+   "name": "Emblazon",
+   "say": "Rose marker: be on your agreed tile when it goes off"
+  },
+  "A8BA": {
+   "name": "Queen's Crusade",
+   "say": "Stay out of the very middle of the arena"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

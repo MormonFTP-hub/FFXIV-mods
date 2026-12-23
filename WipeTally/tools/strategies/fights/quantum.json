@@ -1,0 +1,292 @@
+{
+ "territory": 1311,
+ "fight": "The Final Verse (Quantum)",
+ "sources": [
+  "https://docs.google.com/spreadsheets/d/1LMUNTwGwHffK4UK7icpdm9D73dYTYXDf3yp8W-prvcY",
+  "https://pastebin.com/FH64TYyW",
+  "https://sites.google.com/view/ffxivguide/deep-dungeons/final-verse-quantum-40",
+  "https://ffxiv.consolegameswiki.com/wiki/The_Final_Verse",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "AC55": {
+   "name": "Abyssal Blaze",
+   "for": "nobody",
+   "say": "Horizontal tear: front or back is safe; vertical tear: left or right"
+  },
+  "AC57": {
+   "name": "Scourging Blaze",
+   "for": "nobody",
+   "say": "Horizontal tear: front or back is safe; vertical tear: left or right"
+  },
+  "AC5A": {
+   "name": "Bounds of Sin",
+   "for": "nobody",
+   "say": "Pulled to the middle: leave through the gap that closes last"
+  },
+  "AC5B": {
+   "name": "Bounds of Sin",
+   "for": "nobody",
+   "say": "Get out of the ring before it closes"
+  },
+  "AC5C": {
+   "name": "Bounds of Sin",
+   "for": "nobody",
+   "say": "Stay in the middle"
+  },
+  "AC48": {
+   "name": "Blade of First Light",
+   "for": "nobody",
+   "say": "Two blades: stand in the middle. One blade: stand at the side"
+  },
+  "AC4E": {
+   "name": "Blade of First Light",
+   "for": "nobody",
+   "say": "Two blades: stand in the middle. One blade: stand at the side"
+  },
+  "AC42": {
+   "name": "Ball of Fire",
+   "for": "nobody",
+   "say": "Drop it together, then move as the cast ends"
+  },
+  "AC44": {
+   "name": "Chains of Condemnation",
+   "say": "Stand still when the cast ends; attacking is fine"
+  },
+  "AC4B": {
+   "name": "Chains of Condemnation",
+   "say": "Stand still when the cast ends; attacking is fine"
+  },
+  "AC70": {
+   "name": "Searing Chains",
+   "say": "Break the chain first, then stand so that your cross hits nobody"
+  },
+  "AC71": {
+   "name": "Burning Chains",
+   "say": "Run apart from your partner at once"
+  },
+  "AC6B": {
+   "name": "Abyssal Sun",
+   "say": "One person per tower, with the light debuff"
+  },
+  "B03F": {
+   "name": "Spinelash",
+   "say": "Everyone in the line, the tank in front; then kill the add",
+   "kind": "none"
+  },
+  "B03D": {
+   "name": "Terror Eye",
+   "for": "nobody",
+   "say": "Move out of the circle and kill the add"
+  },
+  "B090": {
+   "name": "Void Trap",
+   "for": "nobody",
+   "say": "Move out of the circle"
+  },
+  "AC75": {
+   "name": "Shackles of Penitence",
+   "say": "It goes off at any healing action: the healer stands 21 yalms from everyone",
+   "kind": "single"
+  },
+  "AC76": {
+   "name": "Shackles of Penitence",
+   "say": "It goes off at any weaponskill, spell or ability: 8 yalms from everyone",
+   "kind": "single"
+  },
+  "AC78": {
+   "name": "Hellish Earth",
+   "say": "The tank stands furthest and takes the tether; the others keep out of the cage"
+  },
+  "AC79": {
+   "name": "Hellish Earth",
+   "say": "The tank stands furthest and takes the tether; the others keep out of the cage"
+  },
+  "AC7C": {
+   "name": "Eruption",
+   "for": "nobody",
+   "say": "Bait it three times, then move"
+  },
+  "AC7F": {
+   "name": "Manifold Lashings",
+   "for": "tank",
+   "say": "The tank stands in the tower for all three hits",
+   "kind": "tank"
+  },
+  "AC80": {
+   "name": "Manifold Lashings",
+   "for": "tank",
+   "say": "The tank stands in the tower for all three hits",
+   "kind": "tank"
+  },
+  "AC81": {
+   "name": "Manifold Lashings",
+   "for": "nobody",
+   "say": "Go to the side the tail does not hit"
+  },
+  "AC87": {
+   "name": "Explosion",
+   "share": 2,
+   "say": "Your partner for this pass joins you; nobody who has already had it"
+  },
+  "AC88": {
+   "name": "Big Burst",
+   "means": "Sin Bearer was not passed on to a partner in time",
+   "blame": {
+    "aimed": 0.3,
+    "near": 0.3,
+    "nobody": 0.4
+   }
+  },
+  "AC61": {
+   "name": "Drain Aether",
+   "say": "Have the light debuff when Eminent Grief finishes this"
+  },
+  "AC62": {
+   "name": "Drain Aether",
+   "say": "Have the light debuff when Eminent Grief finishes this"
+  },
+  "AC64": {
+   "name": "Drain Aether",
+   "say": "Have the dark debuff when the Devoured Eater finishes this"
+  },
+  "AC66": {
+   "name": "Drain Aether",
+   "say": "Have the dark debuff when the Devoured Eater finishes this"
+  },
+  "AC8B": {
+   "name": "Self-destruct",
+   "say": "One at a time, everyone healed up; tank limit break for the last ones"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Abyssal Sun 1",
+   "ids": [
+    "AC6B"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Searing Chains 1",
+   "ids": [
+    "AC70"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Spinelash 1",
+   "ids": [
+    "B03F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Unholy Darkness 1",
+   "ids": [
+    "AC84"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Spinelash 2",
+   "ids": [
+    "B03F"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Searing Chains 2",
+   "ids": [
+    "AC70"
+   ],
+   "nth": 2,
+   "press": {
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Unholy Darkness 2",
+   "ids": [
+    "AC84"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Self-destruct 2",
+   "ids": [
+    "AC8B"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Abyssal Sun 2",
+   "ids": [
+    "AC6B"
+   ],
+   "nth": 2,
+   "press": {
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Spinelash 3",
+   "ids": [
+    "B03F"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Last Unholy Darkness",
+   "ids": [
+    "AC90"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  }
+ ],
+ "party": 4
+}

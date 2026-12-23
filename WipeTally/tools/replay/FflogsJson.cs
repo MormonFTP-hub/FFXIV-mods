@@ -1,0 +1,166 @@
+using System.Text.Json;
+using WipeTally;
+
+/// <summary>
+/// Pulls out of saved FFLogs events (the JSON its API gives, with sourceResources and targetResources), noting the same things
+/// as <see cref="ActLog"/>. Has no tethers and no head markers.
+/// </summary>
+public sealed class FflogsJson(GameSheets sheets)
+{
+    private static readonly Dictionary<string, string> JobNames = new()
+    {
+        ["Paladin"] = "PLD", ["Warrior"] = "WAR", ["DarkKnight"] = "DRK", ["Gunbreaker"] = "GNB", ["WhiteMage"] = "WHM", ["Scholar"] = "SCH", ["Astrologian"] = "AST", ["Sage"] = "SGE",
+        ["Monk"] = "MNK", ["Dragoon"] = "DRG", ["Ninja"] = "NIN", ["Samurai"] = "SAM", ["Reaper"] = "RPR", ["Viper"] = "VPR", ["Bard"] = "BRD", ["Machinist"] = "MCH", ["Dancer"] = "DNC",
+        ["BlackMage"] = "BLM", ["Summoner"] = "SMN", ["RedMage"] = "RDM", ["Pictomancer"] = "PCT",
+    };
+
+    private static long Num(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? (long)v.GetDouble() : 0;
+    private static string Text(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
+
+    /// <param name="territory">The report does not say which duty by the game's own number.</param>
+    public List<ReplayedPull> Read(string path, uint territory, string zone)
+    {
+        using var file = File.OpenRead(path);
+        using var doc = JsonDocument.Parse(file);
+        return doc.RootElement.GetProperty("fights").EnumerateObject().Select(f => Pull(f.Value.GetProperty("rawDetails"), territory, zone)).OfType<ReplayedPull>().ToList();
+    }
+
+    private ReplayedPull? Pull(JsonElement raw, uint territory, string zone)
+    {
+        var fight = raw.GetProperty("fights")[0];
+        var (start, end) = (Num(fight, "startTime"), Num(fight, "endTime"));
+        var pull = new ReplayedPull { Zone = zone, Start = DateTime.UnixEpoch.AddMilliseconds(start), End = DateTime.UnixEpoch.AddMilliseconds(end), Wiped = !(fight.TryGetProperty("kill", out var k) && k.ValueKind == JsonValueKind.True) };
+        var log = pull.Log;
+        (log.Territory, log.Length) = (territory, (end - start) / 1000.0);
+
+        var enemies = new Dictionary<long, string>();
+        var players = new Dictionary<long, Fighter>();
+        var pets = new HashSet<long>();
+        var fighting = fight.GetProperty("friendlyPlayers").EnumerateArray().Select(p => p.GetInt64()).ToHashSet();
+        foreach (var a in raw.GetProperty("masterData").GetProperty("actors").EnumerateArray())
+        {
+            var id = Num(a, "id");
+            var job = JobNames.GetValueOrDefault(Text(a, "subType"), "");
+            if (Text(a, "type") == "Player" && job.Length > 0 && fighting.Contains(id))
+                players[id] = new Fighter { Key = $"{job}{id}", Name = $"{job}{id}", Job = job };
+            else if (Text(a, "type") == "Pet")
+                pets.Add(id);
+            else if (Text(a, "type") != "Player")
+                enemies[id] = Text(a, "name");
+        }
+
+        log.Party = players.Values.ToList();
+        if (players.Count < 4)
+            return null;
+        var actions = new Dictionary<(long, long), EnemyAction>();
+        var hp = new Dictionary<long, (uint Hp, uint Max, int Shield)>();
+        var effects = players.Keys.ToDictionary(p => p, _ => new Dictionary<(uint Id, long By), (double Until, int Stacks)>());
+        var dead = new HashSet<long>();
+        var casts = new Dictionary<(long, long), double>();
+
+        List<EffectSeen> On(long who, double at, StatusKind kind) => effects[who].Where(e => e.Value.Until >= at - 0.3 && sheets.Effect(e.Key.Id, out var i) && i.Kind == kind)
+            .Select(e => { sheets.Effect(e.Key.Id, out var i); return new EffectSeen(e.Key.Id, i.Name, players.GetValueOrDefault(e.Key.By)?.Key ?? "", e.Value.Until > 9000 ? 0 : Math.Max(0.1, e.Value.Until - at), e.Value.Stacks, i.Cleansable); }).ToList();
+
+        foreach (var e in raw.GetProperty("events").GetProperty("data").EnumerateArray())
+        {
+            var at = (Num(e, "timestamp") - start) / 1000.0;
+            var (from, to, ability) = (Num(e, "sourceID"), Num(e, "targetID"), (uint)Num(e, "abilityGameID"));
+            foreach (var (who, name) in new[] { (from, "sourceResources"), (to, "targetResources") })
+            {
+                if (!players.TryGetValue(who, out var p) || !e.TryGetProperty(name, out var r) || r.ValueKind != JsonValueKind.Object || dead.Contains(who))
+                    continue;
+                if (!log.Tracks.TryGetValue(p.Key, out var track))
+                    log.Tracks[p.Key] = track = new Track();
+                if (Num(r, "x") != 0)
+                    track.Add(at, Num(r, "x") / 100.0, Num(r, "y") / 100.0);
+                if (Text(e, "type") != "damage")
+                    hp[who] = ((uint)Num(r, "hitPoints"), (uint)Num(r, "maxHitPoints"), (int)Num(r, "absorb"));
+            }
+
+            var type = Text(e, "type");
+            var hostile = !players.ContainsKey(from) && !pets.Contains(from) && from != 0;
+            switch (type)
+            {
+                case "begincast" when hostile:
+                    casts[(from, Num(e, "sourceInstance"))] = Num(e, "duration") / 1000.0;
+                    break;
+                case "cast" when hostile:
+                    Action(e, at, from, ability, to);
+                    break;
+                case "cast" when players.TryGetValue(from, out var user):
+                    if ((Jobs.IsMitigation(sheets.Action(ability)) || sheets.Action(ability) == "Esuna"))
+                        log.Mitigation.Add(new MitigationUsed(at, user.Key, sheets.Action(ability), to != from ? players.GetValueOrDefault(to)?.Key ?? "" : ""));
+                    if (log.PulledBy.Length == 0)
+                        log.PulledBy = user.Key;
+                    break;
+                case "damage" when hostile && players.TryGetValue(to, out var hit):
+                {
+                    var action = Action(e, at, from, ability, to);
+                    var known = hp.GetValueOrDefault(to);
+                    var damage = Num(e, "amount") + Num(e, "absorbed") + Num(e, "overkill");
+                    if (action.Targets.All(t => t.Who != hit.Key) && !dead.Contains(to))
+                        action.Targets.Add(new TargetSeen
+                        {
+                            Who = hit.Key, Damage = damage, Hp = known.Hp, MaxHp = known.Max, ShieldPercent = known.Shield, Debuffs = On(to, action.At, StatusKind.Debuff), Mitigation = On(to, action.At, StatusKind.Mitigation),
+                        });
+                    if (e.TryGetProperty("targetResources", out var r) && r.ValueKind == JsonValueKind.Object)
+                        hp[to] = ((uint)Num(r, "hitPoints"), (uint)Num(r, "maxHitPoints"), (int)Num(r, "absorb"));
+                    break;
+                }
+                case "applydebuff" or "refreshdebuff" or "applydebuffstack" or "applybuff" or "refreshbuff" when players.TryGetValue(to, out var got) && ability > 1_000_000:
+                {
+                    var id = ability - 1_000_000;
+                    var seconds = Num(e, "duration") / 1000.0;
+                    effects[to][(id, from)] = (seconds is > 0 and < 9000 ? at + seconds : 99999, (int)Num(e, "stack"));
+                    if (sheets.Effect(id, out var info) && info.Name == "Transcendent" && dead.Remove(to))
+                        log.Raises.Add((at, got.Key));
+                    if (hostile && sheets.Effect(id, out info) && info.Kind == StatusKind.Debuff)
+                        log.Effects.Add(new EffectGained(at, got.Key, id, info.Name, seconds, (int)Num(e, "stack")));
+                    break;
+                }
+                case "removedebuff" or "removebuff" when players.TryGetValue(to, out var lost) && ability > 1_000_000:
+                    if (effects[to].Remove((ability - 1_000_000, from)) && hostile && type == "removedebuff")
+                        log.Lost.Add(new EffectLost(at, lost.Key, ability - 1_000_000));
+                    break;
+                case "heal" when players.TryGetValue(from, out var healer) && players.TryGetValue(to, out var healed) && healer.Role == Role.Healer && !(e.TryGetProperty("tick", out var tick) && tick.ValueKind == JsonValueKind.True):
+                    log.Heals.Add(new HealSeen(Math.Round(at, 1), healer.Key, healed.Key, Num(e, "amount") + Num(e, "overheal")));
+                    break;
+                case "death" when players.TryGetValue(to, out var fallen) && dead.Add(to):
+                {
+                    var last = hp.GetValueOrDefault(to);
+                    log.Deaths.Add(new DeathSeen { At = at, Who = fallen.Key, Hp = last.Hp, MaxHp = last.Max, ShieldPercent = last.Shield, Debuffs = On(to, at, StatusKind.Debuff) });
+                    effects[to].Clear();
+                    break;
+                }
+            }
+        }
+
+        log.Actions = log.Actions.OrderBy(a => a.At).ToList();
+        return pull;
+
+        EnemyAction Action(JsonElement e, double at, long from, uint ability, long to)
+        {
+            // The damage comes a moment after the cast that decided it; both carry the same packet number.
+            var key = (from * 1000 + Num(e, "sourceInstance"), Num(e, "packetID") != 0 ? Num(e, "packetID") : -(long)(at * 1000));
+            if (actions.TryGetValue(key, out var seen) && seen.Id == ability)
+                return seen;
+            var action = new EnemyAction
+            {
+                At = at, Id = ability, Name = sheets.Action(ability), SourceId = (uint)(0x40000000 + (from * 100) + Num(e, "sourceInstance")), Source = enemies.GetValueOrDefault(from, ""),
+                Aimed = players.GetValueOrDefault(to)?.Key ?? "", CastSeconds = casts.GetValueOrDefault((from, Num(e, "sourceInstance"))),
+            };
+            if (e.TryGetProperty("sourceResources", out var r) && r.ValueKind == JsonValueKind.Object && Num(r, "maxHitPoints") > 0)
+            {
+                action.From = new Spot(Num(r, "x") / 100f, Num(r, "y") / 100f);
+                action.Facing = Num(r, "facing") / 100.0;
+                action.SourceMaxHp = (uint)Num(r, "maxHitPoints");
+                action.SourceHpPercent = 100.0 * Num(r, "hitPoints") / Num(r, "maxHitPoints");
+            }
+
+            casts.Remove((from, Num(e, "sourceInstance")));
+            actions[key] = action;
+            log.Actions.Add(action);
+            return action;
+        }
+    }
+}

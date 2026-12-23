@@ -1,0 +1,146 @@
+{
+ "territory": 1201,
+ "fight": "Everkeep (Extreme)",
+ "sources": [
+  "https://wtfdig.info/",
+  "https://ffxiv.consolegameswiki.com/wiki/Everkeep_(Extreme)",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/zoraal_ja/",
+  "https://skycoach.gg/blog/final-fantasy-xiv/articles/everkeep-extreme-guide",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "993C": {
+   "name": "Regicidal Rage",
+   "for": "tank",
+   "say": "Each tank takes one tether and pulls it away from the party"
+  },
+  "993E": {
+   "name": "Bitter Whirlwind",
+   "for": "tank",
+   "say": "Three hits: swap after each, or one invulnerability for all; party stays away"
+  },
+  "9940": {
+   "name": "Bitter Whirlwind",
+   "for": "tank",
+   "say": "Three hits: swap after each, or one invulnerability for all; party stays away"
+  },
+  "938D": {
+   "name": "Might of Vollok",
+   "say": "Let the wall reach you in the agreed order, one at a time; tanks may go alone",
+   "kind": "none"
+  },
+  "938F": {
+   "name": "Drum of Vollok",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS; the partner is thrown across"
+  },
+  "9389": {
+   "name": "Chasm of Vollok",
+   "say": "One person per tile"
+  },
+  "939A": {
+   "name": "Chasm of Vollok",
+   "say": "Swords of the two linked platforms come down here too: find the free tile"
+  },
+  "9394": {
+   "name": "Chasm of Vollok",
+   "say": "Each giant sword covers a quarter of both platforms: find the free quarter"
+  },
+  "9393": {
+   "name": "Vollok",
+   "for": "nobody",
+   "say": "Get out from under the giant sword"
+  },
+  "94A7": {
+   "name": "Duty's Edge",
+   "say": "Four hits: everyone together in the line"
+  },
+  "9396": {
+   "name": "Burning Chains",
+   "say": "Run to opposite platforms until the chain breaks; a tornado helps"
+  },
+  "9391": {
+   "name": "Aero III",
+   "say": "One tornado per person: a second one kills"
+  },
+  "93A2": {
+   "name": "Multidirectional Divide",
+   "say": "Step off the cross under the boss"
+  },
+  "93A3": {
+   "name": "Multidirectional Divide",
+   "say": "Stand in the gap between the thick and the thin lines"
+  },
+  "93A4": {
+   "name": "Multidirectional Divide",
+   "say": "Stand in the gap between the thick and the thin lines"
+  },
+  "937F": {
+   "name": "Forward Edge",
+   "say": "Forward Half: in front of the boss, on the side of the glowing sword"
+  },
+  "9972": {
+   "name": "Backward Edge",
+   "say": "Backward Half: behind the boss, on the side without the glowing sword"
+  },
+  "9380": {
+   "name": "Half Full",
+   "say": "Forward Half: front, glowing side. Backward Half: behind, dark side"
+  },
+  "939E": {
+   "name": "Half Full",
+   "say": "Go to the side without the glowing sword"
+  },
+  "9383": {
+   "name": "Fiery Edge",
+   "say": "Red: the sword hits three rows, not one"
+  },
+  "9384": {
+   "name": "Fiery Edge",
+   "say": "Red: the sword hits three rows, not one"
+  },
+  "9386": {
+   "name": "Stormy Edge",
+   "say": "Green: it throws you sideways out of the row; Arm's Length or Surecast"
+  },
+  "939D": {
+   "name": "Forged Track",
+   "say": "Follow the tether from the sword to the row it hits here"
+  },
+  "938B": {
+   "name": "Siege of Vollok",
+   "say": "Rings: stand on a sword when the line passes it"
+  },
+  "938C": {
+   "name": "Walls of Vollok",
+   "say": "Circles: stand between the swords when the line passes them"
+  },
+  "939F": {
+   "name": "Half Circuit",
+   "say": "Go to the side without the glowing sword"
+  },
+  "93A0": {
+   "name": "Half Circuit",
+   "say": "Swords outside the boss's circle: stay close to the boss"
+  },
+  "93A1": {
+   "name": "Half Circuit",
+   "say": "Swords inside the boss's circle: get away from the boss"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Bitter Whirlwind",
+   "ids": [
+    "993E",
+    "9940"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  }
+ ]
+}

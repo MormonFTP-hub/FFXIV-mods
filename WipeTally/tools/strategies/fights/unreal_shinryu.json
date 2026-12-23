@@ -1,0 +1,190 @@
+{
+ "territory": 1372,
+ "fight": "Shinryu's Domain (Unreal)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/Shinryu's_Domain_(Unreal)",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "C43A": {
+   "name": "Earthen Fury",
+   "means": "The Worm's Heart was not destroyed before the cast ended",
+   "blame": {
+    "dps": 0.35,
+    "nobody": 0.65
+   },
+   "say": "Break the Worm's Heart during the cast; off the east and west tiles"
+  },
+  "C439": {
+   "name": "Diamond Dust",
+   "means": "The Worm's Heart was not destroyed before the cast ended",
+   "blame": {
+    "dps": 0.35,
+    "nobody": 0.65
+   },
+   "say": "Then stand still on the ice; only a chain makes you move"
+  },
+  "C436": {
+   "name": "Tidal Wave",
+   "say": "Go to the side the water comes from, or use knockback immunity",
+   "kind": "raid"
+  },
+  "C43B": {
+   "name": "Aerial Blast",
+   "say": "Stand near the middle; use knockback immunity or aim for a whole tile"
+  },
+  "C437": {
+   "name": "Hellfire",
+   "say": "Stand in a water puddle"
+  },
+  "C438": {
+   "name": "Judgment Bolt",
+   "say": "Stay out of the water puddles"
+  },
+  "C43E": {
+   "name": "Tail Slap",
+   "say": "Off the tiles the tail is coming down on"
+  },
+  "C469": {
+   "name": "Tail Slap",
+   "for": "nobody",
+   "say": "Off the tiles the tail is coming down on"
+  },
+  "C447": {
+   "name": "Levinbolt",
+   "say": "Spread out, and stay out of the water",
+   "kind": "single"
+  },
+  "C445": {
+   "name": "Hypernova",
+   "say": "Everyone stacks, in the water while there is some"
+  },
+  "C44B": {
+   "name": "Icicle Impact",
+   "say": "Not under the icicles when they land"
+  },
+  "C44C": {
+   "name": "Spikesicle",
+   "say": "Out of the line in front of the icicles"
+  },
+  "C44F": {
+   "name": "Akh Morn",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share all three hits"
+  },
+  "C450": {
+   "name": "Akh Morn",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share all three hits"
+  },
+  "C451": {
+   "name": "Akh Rhai",
+   "say": "It follows you: keep moving, away from the others"
+  },
+  "C449": {
+   "name": "Earth Breath",
+   "say": "The two marked people point their cones away from everyone",
+   "turns": true
+  },
+  "C45E": {
+   "name": "Burning Chains",
+   "say": "Run apart from your partner at once"
+  },
+  "C46D": {
+   "name": "Dragonfist",
+   "say": "Get out of the middle"
+  },
+  "C45F": {
+   "name": "Gyre Charge",
+   "say": "Far into the corner beside his path"
+  },
+  "C434": {
+   "name": "Dragonflight",
+   "means": "The dragon heads (Reiryu) were not healed to full in time",
+   "blame": {
+    "healer": 0.6,
+    "nobody": 0.4
+   },
+   "say": "Heal the dragon heads to full, one by one, before the cast ends"
+  },
+  "C464": {
+   "name": "Spiked Tail",
+   "for": "tank",
+   "say": "Tank only: mitigate"
+  },
+  "C466": {
+   "name": "Death Sentence",
+   "for": "tank",
+   "say": "Tank only: mitigate"
+  },
+  "C467": {
+   "name": "Fireball",
+   "say": "Move out of the circle or line the dragon aims"
+  },
+  "C465": {
+   "name": "Blazing Trail",
+   "say": "Move out of the circle or line the dragon aims"
+  },
+  "C470": {
+   "name": "Touchdown",
+   "say": "Stand at the north edge so that it throws you onto the platform"
+  },
+  "C472": {
+   "name": "Tail Spit",
+   "say": "Stand so that the push throws you onto the tail"
+  },
+  "C433": {
+   "name": "Tail Spit",
+   "for": "nobody",
+   "say": "Not on the circle in the middle"
+  },
+  "C474": {
+   "name": "Aetherial Ray",
+   "say": "On the tail: wait for the line to go off, then run"
+  },
+  "C478": {
+   "name": "Tera Slash",
+   "for": "tank",
+   "say": "The other tank provokes after it"
+  },
+  "C47A": {
+   "name": "Atomic Ray",
+   "share": 2,
+   "say": "Four stacks of two, never two marked people together"
+  },
+  "C475": {
+   "name": "Wormwail",
+   "say": "Go in, under Shinryu; do not stay in the puddle"
+  },
+  "C477": {
+   "name": "Benighting Breath",
+   "say": "Out of the cone in front"
+  },
+  "C485": {
+   "name": "Levinbolt",
+   "for": "nobody",
+   "say": "It drops where you stand: keep moving"
+  },
+  "C47F": {
+   "name": "Hellfire",
+   "means": "A wing was not destroyed before its cast ended",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   }
+  },
+  "C480": {
+   "name": "Judgment Bolt",
+   "means": "A wing was not destroyed before its cast ended",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   }
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

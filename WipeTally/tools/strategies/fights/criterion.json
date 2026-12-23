@@ -1,0 +1,336 @@
+{
+ "territory": 1317,
+ "fight": "Another Merchant's Tale",
+ "sources": [
+  "https://pastebin.com/DpQmtAJC",
+  "https://naurffxiv.com/criterion/merchants-tale",
+  "https://zodiarksembrace.com/guides/merchant-tale-advanced/",
+  "https://ffxiv.consolegameswiki.com/wiki/The_Merchant's_Tale_(Advanced)",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "B30F": {
+   "name": "Watersong",
+   "for": "nobody",
+   "say": "Remember the order of her song; stand where the next animals do not aim"
+  },
+  "B310": {
+   "name": "Watersong",
+   "for": "nobody",
+   "say": "Remember the order of her song; stand where the next animals do not aim"
+  },
+  "B311": {
+   "name": "Watersong",
+   "for": "nobody",
+   "say": "Remember the order of her song; stand where the next animals do not aim"
+  },
+  "B312": {
+   "name": "Watersong",
+   "for": "nobody",
+   "say": "Remember the order of her song; stand where the next animals do not aim"
+  },
+  "B313": {
+   "name": "Watersong",
+   "for": "nobody",
+   "say": "Remember the order of her song; stand where the next animals do not aim"
+  },
+  "B318": {
+   "name": "Hydrobullet",
+   "say": "Marked people keep 15 yalms from everyone"
+  },
+  "B7F0": {
+   "name": "Hydrobullet",
+   "share": 2,
+   "say": "Two pairs, one around each marked person, far from each other"
+  },
+  "B32A": {
+   "name": "Surging Current",
+   "for": "nobody",
+   "say": "Two quarters are hit, then the other two: change over after the first"
+  },
+  "B316": {
+   "name": "Hydrofall",
+   "for": "nobody",
+   "say": "Turn so that the forced march takes you away from the bubbles"
+  },
+  "B322": {
+   "name": "Tidalspout",
+   "share": 2,
+   "say": "Two pairs, one around each marked person"
+  },
+  "B327": {
+   "name": "Ceaseless Current",
+   "for": "nobody",
+   "say": "Let the wave pass, then step into the strip it has just left"
+  },
+  "B328": {
+   "name": "Ceaseless Current",
+   "for": "nobody",
+   "say": "Let the wave pass, then step into the strip it has just left"
+  },
+  "B324": {
+   "name": "Cross Current",
+   "say": "Marked people stand so that their cross hits nobody"
+  },
+  "B32C": {
+   "name": "Aqua Ball",
+   "for": "nobody",
+   "say": "Drop it and move, three times"
+  },
+  "B31A": {
+   "name": "Sphere Shatter",
+   "for": "nobody",
+   "say": "Big circle for the round orbs, ring for the hollow ones; the whole ones go last"
+  },
+  "B31B": {
+   "name": "Sphere Shatter",
+   "for": "nobody",
+   "say": "Big circle for the round orbs, ring for the hollow ones; the whole ones go last"
+  },
+  "B321": {
+   "name": "Explosion",
+   "say": "Sea Shackles: keep the distance from your partner that the tether asks for"
+  },
+  "B65F": {
+   "name": "Near to Heaven",
+   "say": "One sword: the marked person takes it alone",
+   "kind": "single"
+  },
+  "B660": {
+   "name": "Far from Heaven",
+   "say": "One sword: the marked person takes it alone",
+   "kind": "single"
+  },
+  "B661": {
+   "name": "Near to Heaven",
+   "share": 2,
+   "say": "Two swords: exactly one more person with the marked one"
+  },
+  "B662": {
+   "name": "Far from Heaven",
+   "share": 2,
+   "say": "Two swords: exactly one more person with the marked one"
+  },
+  "B663": {
+   "name": "Heavens' Confluence",
+   "say": "Circle around the marked person: everyone else more than 8 yalms away",
+   "kind": "single"
+  },
+  "B664": {
+   "name": "Heavens' Confluence",
+   "say": "Ring around the marked person: everyone else right next to them"
+  },
+  "B66D": {
+   "name": "Lash of Light",
+   "for": "nobody",
+   "say": "Two quarters are hit, then the other two: change over after the first"
+  },
+  "B66B": {
+   "name": "Malefic Portent",
+   "say": "Take the tether that comes from a side of yours that is not red"
+  },
+  "B682": {
+   "name": "Will of the Underworld",
+   "say": "Let it hit you on a side that is not red",
+   "kind": "none"
+  },
+  "B69D": {
+   "name": "Will of the Underworld",
+   "say": "Let it hit you on a side that is not red",
+   "kind": "none"
+  },
+  "BA93": {
+   "name": "Will of the Underworld",
+   "say": "Let it hit you on a side that is not red",
+   "kind": "none"
+  },
+  "B684": {
+   "name": "Malefic Alignment",
+   "say": "Stand in the quarter that pushes against a side of yours that is not red",
+   "kind": "none"
+  },
+  "B671": {
+   "name": "Echoing Hush",
+   "for": "nobody",
+   "say": "Bait the circles together in the middle, then move"
+  },
+  "B672": {
+   "name": "Echoing Orbit",
+   "for": "nobody",
+   "say": "Ring: go back into the circle that has just gone off"
+  },
+  "B674": {
+   "name": "Echoing Eight",
+   "for": "nobody",
+   "say": "Star of eight lines: stand between them"
+  },
+  "B67A": {
+   "name": "Waiting Wounds",
+   "for": "nobody",
+   "say": "Start by the last circles, then step into the first"
+  },
+  "B678": {
+   "name": "Resounding Silence",
+   "say": "Spread to your corners; lines come out of each spot afterwards"
+  },
+  "B67C": {
+   "name": "Maw of the Wolf",
+   "for": "nobody",
+   "say": "Half the room is hit: go behind him"
+  },
+  "B67F": {
+   "name": "Fangs of the Underworld",
+   "say": "Everyone shares the line; it hits three times"
+  },
+  "B687": {
+   "name": "Plummet",
+   "for": "nobody",
+   "say": "Out of the circles of the falling rocks"
+  },
+  "B688": {
+   "name": "Plummet",
+   "for": "nobody",
+   "say": "Out of the circles of the falling rocks"
+  },
+  "B689": {
+   "name": "Plummet",
+   "for": "nobody",
+   "say": "Out of the circles of the falling rocks"
+  },
+  "B68C": {
+   "name": "Steel Scream",
+   "say": "Break the chain: run 30 yalms from your partner"
+  },
+  "B1CF": {
+   "name": "Fire of Victory",
+   "for": "tank",
+   "say": "The tank takes it alone, everyone else out of the circle"
+  },
+  "B188": {
+   "name": "Sun Circlet",
+   "for": "nobody",
+   "say": "Get right under Pari after the last dash"
+  },
+  "B184": {
+   "name": "Fireflight by Emberlight",
+   "say": "Remember from the start of the dashes whether to stack or to spread"
+  },
+  "B185": {
+   "name": "Fireflight by Pyrelight",
+   "say": "Remember from the start of the dashes whether to stack or to spread"
+  },
+  "B1E1": {
+   "name": "Scattered Kindling",
+   "say": "Spread out: nobody within 6 yalms of you",
+   "kind": "single"
+  },
+  "B1E3": {
+   "name": "Kindled Flame",
+   "share": 2,
+   "say": "Two stacks of two, apart from each other"
+  },
+  "B1E5": {
+   "name": "Kindled Flame",
+   "share": 2,
+   "say": "Two stacks of two, apart from each other",
+   "kind": "none"
+  },
+  "B19D": {
+   "name": "Wheel of Fireflight",
+   "for": "nobody",
+   "say": "Half the room each time: work out the order of the sides from the arrows"
+  },
+  "B19E": {
+   "name": "Wheel of Fireflight",
+   "for": "nobody",
+   "say": "Half the room each time: work out the order of the sides from the arrows"
+  },
+  "B19F": {
+   "name": "Wheel of Fireflight",
+   "for": "nobody",
+   "say": "Half the room each time: work out the order of the sides from the arrows"
+  },
+  "B1A0": {
+   "name": "Wheel of Fireflight",
+   "for": "nobody",
+   "say": "Half the room each time: work out the order of the sides from the arrows"
+  },
+  "B1A4": {
+   "name": "Fell Firework",
+   "say": "One person takes it alone, closest or furthest as shown",
+   "kind": "single"
+  },
+  "B1A5": {
+   "name": "Fire Well",
+   "share": 3,
+   "say": "The other three stack for this one"
+  },
+  "B1EC": {
+   "name": "Burning Gleam",
+   "for": "nobody",
+   "say": "Out of the cross of the red gems"
+  },
+  "B1BD": {
+   "name": "Chilling Gleam",
+   "say": "With the Curse of Immolation this has to hit you; without it stay out",
+   "kind": "none"
+  },
+  "B1D5": {
+   "name": "Utter Immolation",
+   "means": "Someone with the Curse of Immolation was not hit by the ice cross",
+   "blame": {
+    "hit": 0.9,
+    "nobody": 0.1
+   }
+  },
+  "B1D3": {
+   "name": "Fire Powder",
+   "say": "Curse of Solitude: 15 yalms from everyone",
+   "kind": "single"
+  },
+  "B1D4": {
+   "name": "High Fire Powder",
+   "say": "Curse of Companionship: someone has to stand with them"
+  },
+  "B1B0": {
+   "name": "Impassioned Sparks",
+   "for": "nobody",
+   "say": "Out of the circles; drop your fire puddles at the edge"
+  },
+  "B1D7": {
+   "name": "Burning Pillar",
+   "for": "nobody",
+   "say": "Out of the circles; drop your fire puddles at the edge"
+  },
+  "B1E6": {
+   "name": "Hot Foot",
+   "say": "Break your chain first, then stay 10 yalms from everyone"
+  },
+  "B1DC": {
+   "name": "Explosion",
+   "say": "One person in each of the four towers, two rounds"
+  },
+  "B1DD": {
+   "name": "Unmitigated Explosion",
+   "means": "A Doubling tower had nobody in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "B5ED": {
+   "name": "Carpet Ride",
+   "say": "Turn the cleave of your tether away from the others",
+   "turns": true
+  },
+  "B5EE": {
+   "name": "Carpet Ride",
+   "say": "Turn the cleave of your tether away from the others",
+   "turns": true
+  }
+ },
+ "enraged": [],
+ "plan": [],
+ "party": 4
+}

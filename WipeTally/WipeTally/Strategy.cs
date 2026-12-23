@@ -28,6 +28,15 @@ public sealed class AttackDuty
     /// </summary>
     [JsonPropertyName("marked")] public List<string> Marked { get; set; } = new();
 
+    /// <summary>What it really is, where the lists have it wrong: "avoid", "single", "stack", "tank", "raid" or "none".</summary>
+    [JsonPropertyName("kind")] public string Kind { get; set; } = "";
+
+    /// <summary>The person it is for decides which way it goes.</summary>
+    [JsonPropertyName("turns")] public bool Turns { get; set; }
+
+    /// <summary>Being hit by two of these within a few seconds kills, without a hit that shows it.</summary>
+    [JsonPropertyName("twice")] public bool Twice { get; set; }
+
     /// <summary>A role that stays out of it, and the effect whose carrier must have been dead for it to come.</summary>
     [JsonPropertyName("without")] public string Without { get; set; } = "";
     [JsonPropertyName("carrier")] public string Carrier { get; set; } = "";
@@ -74,6 +83,28 @@ public sealed class EnragedEnemy
     [JsonPropertyName("source")] public string Source { get; set; } = "";
     [JsonPropertyName("means")] public string Means { get; set; } = "";
     [JsonPropertyName("blame")] public Dictionary<string, double> Blame { get; set; } = new();
+
+    /// <summary>People of these groups have to stand in front of it to get it done.</summary>
+    [JsonPropertyName("front")] public List<string> Front { get; set; } = new();
+}
+
+/// <summary>
+/// People get an effect one after the other; the first and third go to one side with half the party, the second and fourth to
+/// the other (Fall of Faith).
+/// </summary>
+public sealed class TwoSides
+{
+    [JsonPropertyName("attacks")] public List<string> Attacks { get; set; } = new();
+    [JsonPropertyName("effect")] public string Effect { get; set; } = "";
+    [JsonPropertyName("say")] public string Say { get; set; } = "";
+}
+
+/// <summary>Two people tied by this effect have to be far apart (or close together) when the attack comes.</summary>
+public sealed class TiedPair
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+    [JsonPropertyName("effect")] public string Effect { get; set; } = "";
+    [JsonPropertyName("want")] public string Want { get; set; } = "far";
 }
 
 /// <summary>One fight. Made by hand and by tools/strategies from public guides; see NOTICE.txt.</summary>
@@ -81,12 +112,17 @@ public sealed class Strategy
 {
     [JsonPropertyName("fight")] public string Fight { get; set; } = "";
 
+    /// <summary>How many people it is for.</summary>
+    [JsonPropertyName("party")] public int Party { get; set; } = 8;
+
     /// <summary>By attack number in hex.</summary>
     [JsonPropertyName("attacks")] public Dictionary<string, AttackDuty> Attacks { get; set; } = new();
     [JsonPropertyName("plan")] public List<PlannedHit> Plan { get; set; } = new();
     /// <summary>Attacks that kill everyone because the story says so, in hex.</summary>
     [JsonPropertyName("scripted")] public List<string> Scripted { get; set; } = new();
     [JsonPropertyName("enraged")] public List<EnragedEnemy> Enraged { get; set; } = new();
+    [JsonPropertyName("pairs")] public List<TiedPair> Pairs { get; set; } = new();
+    [JsonPropertyName("sides")] public List<TwoSides> Sides { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();
 }

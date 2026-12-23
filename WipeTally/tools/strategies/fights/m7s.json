@@ -1,0 +1,381 @@
+{
+ "territory": 1261,
+ "fight": "AAC Cruiserweight M3 (Savage)",
+ "sources": [
+  "https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551506/",
+  "https://na.finalfantasyxiv.com/lodestone/character/26697633/blog/5547524/",
+  "https://neko14.com/2025/04/24/post-10653/",
+  "https://materiaraiding.pages.dev/savage/m7s",
+  "https://wtfdig.info/72/m7s",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A565": {
+   "name": "Brutal Smash",
+   "for": "tank",
+   "share": 2,
+   "kind": "tank",
+   "say": "Here: the tanks stand nearest. There: furthest. Both share it, or one invulnerable"
+  },
+  "A566": {
+   "name": "Brutal Smash",
+   "for": "tank",
+   "share": 2,
+   "kind": "tank",
+   "say": "Here: the tanks stand nearest. There: furthest. Both share it, or one invulnerable"
+  },
+  "A561": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Club: go out, more than 12 yalms from him"
+  },
+  "A562": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Sword: go in, right under him"
+  },
+  "A5A3": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Club from the wall: more than 25 yalms away from him"
+  },
+  "A592": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Club from the wall: more than 25 yalms away from him"
+  },
+  "A593": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Sword from the wall: stay within 20 yalms of him"
+  },
+  "A5A5": {
+   "name": "Brutish Swing",
+   "for": "nobody",
+   "say": "Sword from the wall: stay within 20 yalms of him"
+  },
+  "A571": {
+   "name": "Sinister Seeds",
+   "say": "Four circles land where you stand: keep moving, then go to your stack"
+  },
+  "A56E": {
+   "name": "Sinister Seeds",
+   "say": "Drop your seed on your marker, nobody within 6 yalms, then leave it"
+  },
+  "A570": {
+   "name": "Tendrils of Terror",
+   "for": "nobody",
+   "say": "Eight lines grow out of every seed: stand between them"
+  },
+  "A59A": {
+   "name": "Tendrils of Terror",
+   "for": "nobody",
+   "say": "Eight lines grow out of every seed: stand between them"
+  },
+  "A59D": {
+   "name": "Tendrils of Terror",
+   "for": "nobody",
+   "say": "Eight lines grow out of every seed: stand between them"
+  },
+  "A572": {
+   "name": "Roots of Evil",
+   "say": "The circles you baited come back bigger: be far away from them"
+  },
+  "A573": {
+   "name": "Impact",
+   "for": "healer",
+   "share": 4,
+   "say": "Two stacks of four on the healers, between the lines"
+  },
+  "A90D": {
+   "name": "Winding Wildwinds",
+   "say": "Ring around the add: Interject or Head Graze it first"
+  },
+  "A90E": {
+   "name": "Crossing Crosswinds",
+   "say": "Cross from the add: interrupt it, or stand between its arms"
+  },
+  "A56C": {
+   "name": "Hurricane Force",
+   "means": "A Blooming Abomination was not killed in time",
+   "blame": {
+    "dps": 0.35,
+    "tank": 0.1,
+    "nobody": 0.55
+   },
+   "say": "All Blooming Abominations have to die before this"
+  },
+  "A575": {
+   "name": "Quarry Swamp",
+   "say": "Hide from him behind a Blooming Abomination, dead or alive"
+  },
+  "A576": {
+   "name": "Explosion",
+   "say": "Three blasts round the arena: far from the first, then follow them round"
+  },
+  "A579": {
+   "name": "Pulp Smash",
+   "say": "Everyone stacks in front of him, then runs to their clock spot"
+  },
+  "A57A": {
+   "name": "It Came from the Dirt",
+   "say": "After the stack he stands on that spot: get out at once"
+  },
+  "A57B": {
+   "name": "The Unpotted",
+   "kind": "single",
+   "turns": true,
+   "say": "One cone each at your own clock spot"
+  },
+  "A57C": {
+   "name": "Neo Bombarian Special",
+   "say": "Stand at the north edge or the throw drops you off; everyone full and mitigated"
+  },
+  "A94C": {
+   "name": "Glower Power",
+   "for": "nobody",
+   "say": "A wide line straight ahead of him: out of it, and spread"
+  },
+  "A95E": {
+   "name": "Glower Power",
+   "for": "nobody",
+   "say": "A wide line straight ahead of him: out of it, and spread"
+  },
+  "A586": {
+   "name": "Electrogenetic Force",
+   "kind": "single",
+   "say": "Spread: nobody within 6 yalms of you"
+  },
+  "A894": {
+   "name": "Abominable Blink",
+   "for": "tank",
+   "kind": "raid",
+   "say": "Blast on a tank: far from everyone; tied to a wall, let the other tank provoke"
+  },
+  "A58B": {
+   "name": "Sporesplosion",
+   "for": "nobody",
+   "say": "Three sets of circles: step into the first set once it has gone off"
+  },
+  "A598": {
+   "name": "Strange Seeds",
+   "say": "Your seed grows eight lines: drop it at the agreed spot, away from everyone"
+  },
+  "A59B": {
+   "name": "Killer Seeds",
+   "share": 2,
+   "say": "Pairs; then get out of the eight lines of every pair"
+  },
+  "A5A8": {
+   "name": "Lashing Lariat",
+   "for": "nobody",
+   "say": "He sweeps nearly the whole arena: only a strip away from his weapon arm is safe"
+  },
+  "A5AA": {
+   "name": "Lashing Lariat",
+   "for": "nobody",
+   "say": "He sweeps nearly the whole arena: only a strip away from his weapon arm is safe"
+  },
+  "A5AE": {
+   "name": "Slaminator",
+   "for": "tank",
+   "kind": "tank",
+   "say": "One tank takes this tower alone with an invulnerability; everyone else out"
+  },
+  "A5AF": {
+   "name": "Heavy Impact",
+   "means": "Nobody was in the Slaminator tower, or the tank in it died",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   }
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Brutal Impact",
+   "ids": [
+    "A55C"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Brutal Smash",
+   "ids": [
+    "A565",
+    "A566"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Impact",
+   "ids": [
+    "A573"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Explosions",
+   "ids": [
+    "A576"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Pulp Smash 1",
+   "ids": [
+    "A579"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Neo Bombarian Special",
+   "ids": [
+    "A57C"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Revenge of the Vines 1",
+   "ids": [
+    "A587"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Abominable Blink 1",
+   "ids": [
+    "A894"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Revenge of the Vines 2",
+   "ids": [
+    "A587"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Abominable Blink 2",
+   "ids": [
+    "A894"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Revenge of the Vines 3",
+   "ids": [
+    "A587"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Powerslam",
+   "ids": [
+    "A59E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Revenge of the Vines without a cast",
+   "ids": [
+    "A639"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Slaminator",
+   "ids": [
+    "A5AE"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Killer Seeds in Debris Deathmatch",
+   "ids": [
+    "A59B"
+   ],
+   "nth": 2,
+   "press": {
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Pulp Smash 2",
+   "ids": [
+    "A579"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Addle": 1
+   }
+  }
+ ]
+}

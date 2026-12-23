@@ -1,0 +1,307 @@
+{
+ "territory": 1362,
+ "fight": "The Unmaking (Extreme)",
+ "sources": [
+  "https://wtfdig.info/75/ex8",
+  "https://thaliak.com/extremes/unmaking/",
+  "https://naurffxiv.com/extreme/the-unmaking",
+  "https://note.com/suri_ko/n/n8ad823aef678",
+  "https://note.com/ayana_spinel/n/nf02fae34e50a",
+  "https://note.com/nocohouse/n/ndaaf58773b75",
+  "https://neko14.com/2026/04/30/post-13572/",
+  "https://jp.finalfantasyxiv.com/lodestone/character/1663791/blog/5684765/",
+  "https://jp.finalfantasyxiv.com/lodestone/character/1663791/blog/5683265/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "C339": {
+   "name": "Naught Grows",
+   "say": "Circle: stay well away from where it starts"
+  },
+  "C33B": {
+   "name": "Naught Grows",
+   "say": "Circle: stay well away from where it starts"
+  },
+  "C33A": {
+   "name": "Naught Grows",
+   "say": "Ring: stand close to where it starts"
+  },
+  "C33C": {
+   "name": "Naught Grows",
+   "say": "Ring: stand close to where it starts"
+  },
+  "C340": {
+   "name": "Great Return to Nothing",
+   "say": "Everyone in the line, both tanks first on the orb's side with a cooldown"
+  },
+  "C33F": {
+   "name": "Return to Nothing",
+   "share": 4,
+   "say": "Two lines of four, one tank first in each, nobody inside the boss"
+  },
+  "C379": {
+   "name": "Meltdown",
+   "say": "Bait under the boss, stand still until the chains are gone, then leave"
+  },
+  "C37A": {
+   "name": "Meltdown",
+   "say": "Clock spots: nobody within 5 yalms of you"
+  },
+  "C372": {
+   "name": "Airy Emptiness",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "C373": {
+   "name": "Dense Emptiness",
+   "for": "healer",
+   "share": 4,
+   "say": "Four people with each healer"
+  },
+  "C355": {
+   "name": "Gaze of the Void",
+   "say": "Dodge the turning cones close to the middle, starting away from the glowing orb"
+  },
+  "C356": {
+   "name": "Burst",
+   "share": 2,
+   "without": "tank",
+   "say": "Two per small orb: yellow first, purple once Magic Vulnerability Up is gone"
+  },
+  "C357": {
+   "name": "Violent Burst",
+   "for": "tank",
+   "share": 2,
+   "kind": "tank",
+   "say": "Both tanks take the big orbs together: yellow first, then purple"
+  },
+  "C358": {
+   "name": "Big Burst",
+   "means": "A small orb from Gaze of the Void reached the boss",
+   "blame": {
+    "dps": 0.45,
+    "healer": 0.2,
+    "near": 0.1,
+    "nobody": 0.25
+   },
+   "say": "Pairs stop every orb before it reaches the boss"
+  },
+  "C359": {
+   "name": "Big Burst",
+   "means": "A big orb from Gaze of the Void reached the boss",
+   "blame": {
+    "tank": 0.6,
+    "near": 0.1,
+    "nobody": 0.3
+   },
+   "say": "The two tanks stop the big orbs"
+  },
+  "C34B": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C34C": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C34D": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C34E": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C34F": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C350": {
+   "name": "Silent Torrent",
+   "say": "Stay close in, away from the one short arc"
+  },
+  "C351": {
+   "name": "Vacuum",
+   "for": "nobody",
+   "say": "Keep away from the orbs at the ends of the arcs"
+  },
+  "C37C": {
+   "name": "Deep Freeze",
+   "for": "tank",
+   "kind": "none",
+   "say": "Both tanks take a flare far out; everyone else keeps moving until the ice is gone"
+  },
+  "C33E": {
+   "name": "Looming Emptiness",
+   "say": "Just outside the blue circle with Arm's Length or Surecast, or be thrown to the edge"
+  },
+  "C0D9": {
+   "name": "Looming Emptiness",
+   "say": "Out of the blue circle in the middle: it kills"
+  },
+  "C35D": {
+   "name": "Empty Shadow",
+   "marked": [
+    "none"
+   ],
+   "say": "No marker: take one tower, one person each"
+  },
+  "C376": {
+   "name": "Voidal Turbulence",
+   "marked": [
+    "own"
+   ],
+   "turns": true,
+   "say": "Marked: aim your cone between the towers, away from everyone"
+  },
+  "C35E": {
+   "name": "Big Burst",
+   "means": "An Empty Shadow tower had nobody in it, or its shadow was not killed in time",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "The four without a marker take one tower each, then kill their own shadow"
+  },
+  "C367": {
+   "name": "Demon Eye",
+   "say": "Look away, or stand under the big shadow in the middle"
+  },
+  "C369": {
+   "name": "Curse of the Flesh",
+   "for": "healer",
+   "say": "Esuna yourself at once, then attack your own shadow"
+  },
+  "C363": {
+   "name": "Drain Touch",
+   "for": "nobody",
+   "say": "Tank with a shadow: stop Drain Touch with Interject"
+  },
+  "C365": {
+   "name": "Weight of Nothing",
+   "for": "tank",
+   "turns": true,
+   "say": "Turn your shadow's line away from everyone, with a cooldown"
+  },
+  "C66F": {
+   "name": "Self-destruct",
+   "means": "Someone's own shadow was not killed in time",
+   "blame": {
+    "aimed": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Only the person tied to a shadow can hurt it: kill your own first"
+  },
+  "C361": {
+   "name": "Nothingness",
+   "say": "Step out of the lines while breaking the Beacon"
+  },
+  "C36E": {
+   "name": "Lightless World",
+   "say": "Many hits in a row: real mitigation, shields alone break halfway"
+  },
+  "C36F": {
+   "name": "Lightless World",
+   "say": "Many hits in a row: real mitigation, shields alone break halfway"
+  },
+  "C341": {
+   "name": "Passage of Naught",
+   "say": "The safe spot changes between the middle and the edge each time"
+  },
+  "C342": {
+   "name": "Passage of Naught",
+   "say": "The safe spot changes between the middle and the edge each time"
+  },
+  "C343": {
+   "name": "Passage of Naught",
+   "say": "The safe spot changes between the middle and the edge each time"
+  },
+  "C37E": {
+   "name": "Shrouded Holy",
+   "for": "healer",
+   "share": 4,
+   "say": "Four people on each healer"
+  },
+  "C380": {
+   "name": "Dimension Zero",
+   "say": "Everyone in one line for every hit: three the first time, four later"
+  },
+  "BD5B": {
+   "name": "Endless Chase",
+   "say": "Tied people lead it along the edge, never through the middle; use Sprint"
+  },
+  "C349": {
+   "name": "Endless Chase",
+   "say": "Tied people lead it along the edge, never through the middle; use Sprint"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Meteorain 2",
+   "ids": [
+    "C381"
+   ],
+   "nth": 2,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Deep Freeze",
+   "ids": [
+    "C37C"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Weight of Nothing",
+   "ids": [
+    "C365"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Lightless World",
+   "ids": [
+    "C36E",
+    "C36F"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Addle": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Almagest 1",
+   "ids": [
+    "C334"
+   ],
+   "nth": 1,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Dimension Zero",
+   "ids": [
+    "C380"
+   ],
+   "nth": 0,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  }
+ ]
+}

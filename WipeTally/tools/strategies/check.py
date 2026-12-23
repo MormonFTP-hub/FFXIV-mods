@@ -47,7 +47,7 @@ def check(path, names):
             wrong.append(f"{i}: the game calls it {real!r}, not {a.get('name')!r}")
         if a.get("name", "").startswith("_rsv_"):
             wrong.append(f"{i}: write the real name, not the placeholder")
-        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked"}
+        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked", "kind", "turns", "twice"}
         if extra:
             wrong.append(f"{i}: unknown {extra}")
         if a.get("for", "") not in ROLES:
@@ -61,7 +61,7 @@ def check(path, names):
         blame(a.get("blame", {}), i)
         if len(a.get("say", "")) > 90:
             wrong.append(f"{i}: say is {len(a['say'])} characters")
-        if not (a.get("for") or a.get("share") or a.get("moves") or a.get("means") or a.get("say") or a.get("marked")):
+        if not (a.get("for") or a.get("share") or a.get("moves") or a.get("means") or a.get("say") or a.get("marked") or a.get("kind") or a.get("twice")):
             wrong.append(f"{i}: says nothing")
     for e in d.get("enraged", []):
         if not e.get("source") or not e.get("means"):

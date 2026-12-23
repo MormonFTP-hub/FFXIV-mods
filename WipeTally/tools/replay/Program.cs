@@ -8,6 +8,7 @@ using WipeTally;
 //   misses             the answered wipes where somebody else was named first (jobs only)
 //   versus <index> <old WipeTally.dll> <verdicts.json...>   compare with somebody else's judgement of the wipes from `evidence`
 //   facts <out.jsonl>  what speaks for and against everyone, for tools/ranking (jobs only)
+//   why <"Dec 18 18:36"...>   the whole verdict for these pulls (jobs only)
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
 // --folder <a;b>: other folders with logs than your own
@@ -24,6 +25,13 @@ if (mode == "names")
 var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Advanced Combat Tracker\FFXIVLogs");
 var folders = options.Contains("--folder") ? options[Array.IndexOf(options, "--folder") + 1].Split(';') : [folder];
 var pulls = folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
+// --fflogs <file.json> <territory> <name>: saved FFLogs events instead of combat logs.
+if (options.Contains("--fflogs"))
+{
+    var i = Array.IndexOf(options, "--fflogs");
+    pulls = new FflogsJson(new GameSheets()).Read(options[i + 1], uint.Parse(options[i + 2]), options[i + 3]);
+}
+
 
 // The picks made by hand in the plugin.
 var bookFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"XIVLauncher\pluginConfigs\WipeTally\wipes.json");
@@ -97,6 +105,7 @@ if (mode == "evidence")
     foreach (var p in some)
     {
         var log = p.Log;
+        known.GiveNames(log);
         var tag = log.Party.ToDictionary(x => x.Key, x => log.Party.Count(y => y.Job == x.Job) == 1 ? x.Job : x.Job + (log.Party.Where(y => y.Job == x.Job).ToList().IndexOf(x) + 1));
         string T(string key) => tag.GetValueOrDefault(key, "?");
         var deaths = log.Deaths.OrderBy(d => d.At).ToList();
@@ -289,6 +298,14 @@ foreach (var pull in pulls)
         }
     }
 
+    if (mode == "why" && judged is { } explained && args.Skip(1).Contains(pull.Start.ToString("MMM d HH:mm")))
+    {
+        Console.WriteLine($"\n=== {pull.Start:MMM d HH:mm} {explained.Cause} at {explained.AtSeconds}: {Hide(pull, explained.Text)}");
+        foreach (var x in explained.Suspects)
+            Console.WriteLine($"  {x.Percent,3}% {Job(pull, x.Who)}  {Hide(pull, string.Join(" ;; ", x.Reasons))}");
+        Console.WriteLine("  " + Hide(pull, string.Join("\n  ", explained.Story)));
+    }
+
     if (mode == "facts" && judged is { } described)
     {
         // For tools/ranking: the numbers for everyone, by job. No names.
@@ -296,7 +313,7 @@ foreach (var pull in pulls)
         tags[""] = "nobody";
         factLines.Add(System.Text.Json.JsonSerializer.Serialize(new
         {
-            start = pull.Start.ToString("o"), zone = pull.Zone, territory = pull.Log.Territory, cause = described.Cause.ToString(), attack = described.Attack, text = Hide(pull, described.Text),
+            start = pull.Start.ToString("o"), zone = pull.Zone, territory = pull.Log.Territory, cause = described.Cause.ToString(), certain = described.Certain, order = described.Suspects.Select(x => new { who = tags.GetValueOrDefault(x.Who, "?"), percent = x.Percent }).ToArray(), attack = described.Attack, text = Hide(pull, described.Text),
             answer = answer.Select(a => tags.GetValueOrDefault(a, "?")).ToArray(), facts = described.Facts.ToDictionary(f => tags[f.Key], f => f.Value.Select(v => Math.Round(v, 4)).ToArray()),
         }));
     }

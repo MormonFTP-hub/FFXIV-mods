@@ -1,0 +1,104 @@
+{
+ "territory": 1318,
+ "fight": "Tsukuyomi's Pain (Unreal)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/Tsukuyomi's_Pain_(Unreal)",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "B12F": {
+   "name": "Torment unto Death",
+   "for": "tank",
+   "say": "Tank only, turned away; the other tank provokes after it",
+   "turns": true
+  },
+  "B16A": {
+   "name": "Torment unto Death",
+   "for": "tank",
+   "say": "Tank only, turned away; the other tank provokes after it",
+   "turns": true
+  },
+  "B132": {
+   "name": "Lead of the Underworld",
+   "say": "Gun: everyone stacks in the line"
+  },
+  "B133": {
+   "name": "Steel of the Underworld",
+   "say": "Spear: tanks, healers and DPS in three groups; nobody in two cones"
+  },
+  "B140": {
+   "name": "Dispersivity",
+   "say": "Kill the Specter of Zenos as fast as you can"
+  },
+  "B14A": {
+   "name": "Lunar Halo",
+   "say": "Stand right at the orb or well outside the ring"
+  },
+  "B145": {
+   "name": "Moonfall",
+   "say": "The marked tank, healer and DPS drop these at the edge, far apart"
+  },
+  "B160": {
+   "name": "Crater",
+   "say": "The meteors go off a second time: stay away from them"
+  },
+  "B148": {
+   "name": "Moonbeam",
+   "for": "nobody",
+   "say": "Stay away from where the meteors landed"
+  },
+  "B146": {
+   "name": "Moonburst",
+   "means": "Two meteors were dropped too close together",
+   "blame": {
+    "mark:83": 0.3,
+    "nobody": 0.7
+   }
+  },
+  "B14C": {
+   "name": "Antitwilight",
+   "say": "Your debuff must not be the colour of the floor: use a puddle of the other colour"
+  },
+  "B13A": {
+   "name": "Tsuki-no-Maiogi",
+   "say": "Wait beside the fans that go off second, then step over"
+  },
+  "B14E": {
+   "name": "Dark Blade",
+   "say": "Go to her left; white moon out, black moon in"
+  },
+  "B14F": {
+   "name": "Bright Blade",
+   "say": "Go to her right; white moon out, black moon in"
+  },
+  "B152": {
+   "name": "Waxing Grudge",
+   "say": "White moon: get out, more than 10 yalms"
+  },
+  "B153": {
+   "name": "Waning Grudge",
+   "say": "Black moon: get in, right under her"
+  },
+  "B150": {
+   "name": "Lunacy",
+   "say": "Everyone stacks; it hits four times or more"
+  },
+  "B151": {
+   "name": "Lunacy",
+   "say": "Everyone stacks; it hits four times or more"
+  },
+  "B165": {
+   "name": "Hagetsu",
+   "say": "The marked tank, healer and DPS keep away from everyone",
+   "kind": "single"
+  },
+  "B166": {
+   "name": "Hagetsu",
+   "say": "The marked tank, healer and DPS keep away from everyone",
+   "kind": "single"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

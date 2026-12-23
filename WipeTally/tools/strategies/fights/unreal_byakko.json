@@ -1,0 +1,117 @@
+{
+ "territory": 1239,
+ "fight": "The Jade Stoa (Unreal)",
+ "sources": [
+  "https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa_(Unreal)",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "9BFB": {
+   "name": "Heavenly Strike",
+   "for": "tank",
+   "say": "Tank only: mitigate"
+  },
+  "9C04": {
+   "name": "Highest Stakes",
+   "share": 3,
+   "say": "At least three in each; nobody takes both. The other tank has to provoke"
+  },
+  "9BFA": {
+   "name": "Fire and Lightning",
+   "for": "nobody",
+   "say": "Get out of the line"
+  },
+  "9BFF": {
+   "name": "Fire and Lightning",
+   "say": "Get out of the line of the tiger"
+  },
+  "9BF6": {
+   "name": "Aratama",
+   "say": "The marked people drop the puddles away from the party"
+  },
+  "9C00": {
+   "name": "Steel Claw",
+   "for": "tank",
+   "say": "The tank with the tiger turns it away from the party",
+   "turns": true
+  },
+  "9C1A": {
+   "name": "White Herald",
+   "for": "tank",
+   "say": "The tank with the tiger runs to the far side"
+  },
+  "9BFE": {
+   "name": "Distant Clap",
+   "say": "Go in, right under Byakko"
+  },
+  "9BFC": {
+   "name": "Sweep the Leg",
+   "say": "Only behind Byakko is safe"
+  },
+  "9C15": {
+   "name": "Sweep the Leg",
+   "for": "nobody",
+   "say": "Falling: get into the middle"
+  },
+  "9C11": {
+   "name": "Aratama",
+   "for": "nobody",
+   "say": "Falling: keep out of the way of the orbs"
+  },
+  "9C12": {
+   "name": "Imperial Guard",
+   "say": "Falling: get out of the line"
+  },
+  "9C1B": {
+   "name": "Fell Swoop",
+   "say": "It finishes off whoever was hit while falling: healers top everyone up"
+  },
+  "9C06": {
+   "name": "Hundredfold Havoc",
+   "say": "Dodge the first circle, then step into the lane it came from"
+  },
+  "9C07": {
+   "name": "Hundredfold Havoc",
+   "say": "Dodge the first circle, then step into the lane it came from"
+  },
+  "9C09": {
+   "name": "Gale Force",
+   "say": "The marked tank, healer and DPS drop these at the edge, far from each other"
+  },
+  "9C0A": {
+   "name": "Vacuum Claw",
+   "say": "Keep out of the growing whirlwinds"
+  },
+  "9C0D": {
+   "name": "Ominous Wind",
+   "means": "Two people in a pink bubble came too close to each other",
+   "blame": {
+    "near": 0.5,
+    "hit": 0.3,
+    "nobody": 0.2
+   },
+   "say": "People in a pink bubble stay away from each other"
+  },
+  "9C16": {
+   "name": "Aratama",
+   "say": "Do not touch the orbs"
+  },
+  "9C1D": {
+   "name": "Aratama",
+   "say": "The healers catch the orbs before they reach the tiger"
+  },
+  "9C19": {
+   "name": "The Roar of Thunder",
+   "means": "The tiger (Hakutei) had too much HP left when its cast ended",
+   "blame": {
+    "dps": 0.3,
+    "healer": 0.1,
+    "nobody": 0.6
+   },
+   "say": "Bring the tiger down before the cast ends, everyone healed up"
+  }
+ },
+ "enraged": [],
+ "plan": []
+}

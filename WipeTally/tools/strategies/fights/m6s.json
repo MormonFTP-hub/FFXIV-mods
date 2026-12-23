@@ -1,0 +1,365 @@
+{
+ "territory": 1259,
+ "fight": "AAC Cruiserweight M2 (Savage)",
+ "sources": [
+  "https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551525/",
+  "https://jp.finalfantasyxiv.com/lodestone/character/14474031/blog/5544204/",
+  "https://na.finalfantasyxiv.com/lodestone/character/20167962/blog/5544043",
+  "https://na.finalfantasyxiv.com/lodestone/character/46506043/blog/5544389/",
+  "https://neko14.com/2025/04/15/post-10589/",
+  "https://ffxiv.consolegameswiki.com/wiki/M6S",
+  "https://materiaraiding.pages.dev/savage/m6s",
+  "https://wtfdig.info/72/m6s",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "A694": {
+   "name": "Warm Bomb",
+   "for": "tank",
+   "kind": "tank",
+   "say": "Nearest and furthest get one each: tanks only, and never the colour you already have"
+  },
+  "A693": {
+   "name": "Cool Bomb",
+   "for": "tank",
+   "kind": "tank",
+   "say": "Nearest and furthest get one each: tanks only, and never the colour you already have"
+  },
+  "A68F": {
+   "name": "Color Clash",
+   "share": 2,
+   "say": "Four shots: pairs, one tank or healer with one DPS"
+  },
+  "A690": {
+   "name": "Color Clash",
+   "share": 4,
+   "say": "Two shots: a light party around each healer"
+  },
+  "A684": {
+   "name": "Bad Breath",
+   "for": "nobody",
+   "say": "Read the paintings: only one corner is safe, let Wingmark throw you there"
+  },
+  "A685": {
+   "name": "Dark Mist",
+   "for": "nobody",
+   "say": "Read the paintings: only one corner is safe, let Wingmark throw you there"
+  },
+  "A686": {
+   "name": "Rush",
+   "for": "nobody",
+   "say": "Read the paintings: only one corner is safe, let Wingmark throw you there"
+  },
+  "A67B": {
+   "name": "Burst",
+   "say": "Bombs go off where they lie, winged ones after flying straight ahead"
+  },
+  "A679": {
+   "name": "Burst",
+   "say": "Bombs go off where they lie, winged ones after flying straight ahead"
+  },
+  "A696": {
+   "name": "Sticky Mousse",
+   "kind": "single",
+   "say": "The six who are not tanks spread; the tanks stay in the middle"
+  },
+  "A697": {
+   "name": "Burst",
+   "share": 4,
+   "say": "Two stacks of four, around the two people who are stuck"
+  },
+  "A6A1": {
+   "name": "Spray Pain",
+   "for": "nobody",
+   "say": "Cacti: step into a spot as soon as it has gone off"
+  },
+  "9A2C": {
+   "name": "Spray Pain",
+   "for": "nobody",
+   "say": "Cacti: step into a spot as soon as it has gone off"
+  },
+  "A6A2": {
+   "name": "Brûlée",
+   "kind": "single",
+   "say": "Heating Up: take your big circle alone in your corner, 15 yalms from everyone"
+  },
+  "9A2D": {
+   "name": "Crowd Brûlée",
+   "share": 6,
+   "say": "Everyone without the big circle stacks on Burning Up"
+  },
+  "A6B6": {
+   "name": "Pudding Graf",
+   "say": "Spread, nobody within 6 yalms; bombs into the quicksand, winged ones aimed at it"
+  },
+  "A6AF": {
+   "name": "Water III",
+   "say": "Tied to a Feather Ray: drop the puddles along the edge, away from everyone"
+  },
+  "A6B1": {
+   "name": "I Crave Violence",
+   "say": "Stay out of the circle of the cat when it stops"
+  },
+  "A6AE": {
+   "name": "Slayous Snicker-snack",
+   "means": "A Jabberwock reached the healer it was after",
+   "blame": {
+    "dps": 0.4,
+    "tank": 0.25,
+    "nobody": 0.35
+   },
+   "say": "Kill the Jabberwock first and stun it in turn; its healer waits far away"
+  },
+  "A6B2": {
+   "name": "Hangry Hiss",
+   "means": "A Gimme Cat was not killed in time",
+   "blame": {
+    "ranged": 0.35,
+    "dps": 0.15,
+    "nobody": 0.5
+   },
+   "say": "Ranged and healers kill the Gimme Cat before it has jumped three times"
+  },
+  "A6AC": {
+   "name": "Ore-rigato",
+   "means": "A Mu was still alive when Ready Ore Not came",
+   "blame": {
+    "dps": 0.35,
+    "tank": 0.1,
+    "nobody": 0.55
+   },
+   "say": "Every Mu has to be dead before Ready Ore Not"
+  },
+  "A69D": {
+   "name": "Taste of Thunder",
+   "say": "After the flash, leave the spot you stood on; only then go to a tower"
+  },
+  "A68A": {
+   "name": "Taste of Thunder",
+   "kind": "single",
+   "say": "Lightning painted: spread out on dry land, never in the water"
+  },
+  "A688": {
+   "name": "Taste of Fire",
+   "share": 4,
+   "say": "Fire painted: two stacks of four, standing in the water"
+  },
+  "A69B": {
+   "name": "Highlightning",
+   "for": "nobody",
+   "say": "The cloud strikes far around itself: be on the bridge opposite it"
+  },
+  "A69A": {
+   "name": "Lightning Bolt",
+   "say": "Small circles all over: keep dodging on the bridge"
+  },
+  "A69E": {
+   "name": "Lightning Storm",
+   "say": "Marked: one on each island beside the cloud, well away from the bridge"
+  },
+  "A69F": {
+   "name": "Levin Drop",
+   "say": "Marked players on two different islands, everyone else on the bridge"
+  },
+  "A6A0": {
+   "name": "Levin Merengue",
+   "say": "Marked players on two different islands, everyone else on the bridge"
+  },
+  "A6B9": {
+   "name": "Pudding Party",
+   "say": "Everyone stacks for five hits"
+  },
+  "A6B8": {
+   "name": "Mousse Drip",
+   "share": 2,
+   "kind": "stack",
+   "say": "Goes to the two furthest from her: two people share it four times, off the towers"
+  },
+  "A6BB": {
+   "name": "Moussacre",
+   "kind": "single",
+   "turns": true,
+   "say": "Cones at the four nearest, tanks and melee: apart, never towards the ranged islands"
+  },
+  "A6A3": {
+   "name": "Explosion",
+   "say": "One person per tower, but only after the flash"
+  },
+  "A6A4": {
+   "name": "Unmitigated Explosion",
+   "means": "A tower on the islands had nobody in it",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   }
+  }
+ },
+ "enraged": [
+  {
+   "source": "Yan",
+   "means": "A Mu was too close to a Yan, which then hits far harder",
+   "blame": {
+    "tank": 0.75,
+    "nobody": 0.25
+   }
+  }
+ ],
+ "plan": [
+  {
+   "name": "Color Riot",
+   "ids": [
+    "A693",
+    "A694"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Sticky Mousse 1",
+   "ids": [
+    "A696",
+    "A697"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Sticky Mousse 2",
+   "ids": [
+    "A696",
+    "A697"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Pudding Graf",
+   "ids": [
+    "A6B6"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Mousse Mural 2",
+   "ids": [
+    "A6BC"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Ready Ore Not 1",
+   "ids": [
+    "A6AA"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Ready Ore Not 2",
+   "ids": [
+    "A6AA"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Mousse Mural 3",
+   "ids": [
+    "A6BC"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Pudding Party",
+   "ids": [
+    "A6B9"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Mousse Drip and Moussacre",
+   "ids": [
+    "A6B8",
+    "A6BB"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Mousse Mural 4",
+   "ids": [
+    "A6BC"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Sticky Mousse 3",
+   "ids": [
+    "A696",
+    "A697"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  }
+ ]
+}

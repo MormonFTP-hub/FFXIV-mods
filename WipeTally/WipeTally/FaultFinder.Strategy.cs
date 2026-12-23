@@ -50,7 +50,7 @@ public sealed partial class FaultFinder
             {
                 // Nearest to the copy that was short.
                 var shorts = wave.Actions.Where(a => a.Targets.Count(t => t.Damage >= 0) < known.Duty(pull.Territory, wave.Id)!.Share).Select(a => a.From).OfType<Spot>().ToList();
-                var much = spare.ToDictionary(w => w, w => pull.Where(w, at) is { } s && shorts.Count > 0 ? 1 / (1 + (shorts.Min(o => o.To(s)) / 4)) : 0.5);
+                var much = spare.ToDictionary(w => w, w => pull.Where(w, at) is { } s && shorts.Count > 0 ? (RoleOf(w) == Role.Healer ? 0.4 : 1) / (1 + (shorts.Min(o => o.To(s)) / 4)) : 0.5);
                 foreach (var (who, m) in much)
                     incident.Give(who, share * m / much.Values.Sum());
             }
@@ -61,7 +61,20 @@ public sealed partial class FaultFinder
             }
             else if (people.Count == 0)
             {
-                incident.Give("", share);
+                // They were all dead already: back to that.
+                if (incident.From == null && incident.Because == null
+                    && pull.Deaths.Where(d => d.At < at && pull.IsDead(d.Who, at) && pull.Find(d.Who) is { } gone && Is(gone, group)).OrderBy(d => d.At).LastOrDefault() is { } earlier)
+                    Back(incident, earlier, share);
+                else
+                    incident.Give("", share);
+            }
+            else if (group == "tank" && people.Count == 2 && HadIt(wave).Length == 0 && wave.Actions.Select(a => a.From).OfType<Spot>().Where(s => s.To(pull.Centre()) > 3).ToList() is { Count: > 0 } spots
+                     && people.All(p => pull.Where(p.Key, at) != null))
+            {
+                // Something on the floor, not the boss they hold: the tank nearer to it.
+                var near1 = people.ToDictionary(p => p.Key, p => 1 / (1 + (spots.Min(s => s.To(pull.Where(p.Key, at)!.Value)) / 3)));
+                foreach (var (who, much) in near1)
+                    incident.Give(who, share * much / near1.Values.Sum());
             }
             else if (group == "tank" && people.Count == 2 && HeldBy(wave) is { Length: > 0 } holder && people.Any(p => p.Key == holder))
             {
@@ -78,6 +91,47 @@ public sealed partial class FaultFinder
         return incident;
     }
 
+    /// <summary>The tank this very enemy was hitting a moment before.</summary>
+    private string HadIt(Wave wave) =>
+        pull.Actions.LastOrDefault(a => a.Name.Length == 0 && a.At <= wave.At && a.At > wave.At - 5 && a.SourceId == wave.Actions[0].SourceId && RoleOf(a.Aimed) == Role.Tank && !pull.IsDead(a.Aimed, wave.At))?.Aimed ?? "";
+
+    /// <summary>The hit that gave someone this effect, when that hit was meant for somebody else.</summary>
+    private (Wave Wave, EnemyAction Action)? NotTheirs(string who, uint effect, double before)
+    {
+        var gained = pull.Effects.LastOrDefault(e => e.Who == who && e.Id == effect && e.At <= before - 0.3);
+        if (gained == null || waves.LastOrDefault(w => w.At <= gained.At + 0.3 && w.At >= gained.At - 1.5 && w.Name.Length > 0 && w.People.ContainsKey(who)) is not { } wave)
+            return null;
+        return MeantFor(wave) is { Count: 1 } meant && meant[0].Key != who && wave.Actions.FirstOrDefault(a => a.Targets.Any(t => t.Who == who && t.Damage >= 0)) is { } action
+               && action.Targets.Count(t => t.Damage >= 0) > 0 && action.Targets.Any(t => t.Who != who) ? (wave, action) : null;
+    }
+
+    /// <summary>
+    /// They carry "takes more damage" from a hit that was meant for somebody else: that one was the mistake, and this only
+    /// followed from it. When that hit normally goes to the tanks, it was theirs to take.
+    /// </summary>
+    private Incident? Chain(TargetSeen target, string attack, string me, double at, Func<Cause, string, Incident> make)
+    {
+        var who = target.Who;
+        foreach (var effect in target.Debuffs.Where(e => IsVulnerability(e.Name)))
+        {
+            if (NotTheirs(who, effect.Id, at) is not { } gave)
+                continue;
+            var first = Same(gave.Wave, gave.Action, () => ByPlace(Overlap(gave.Action, gave.Action.Targets.First(t => t.Who == who), gave.Wave, me, gave.Wave.Name,
+                (c, t) => new Incident { Cause = c, Text = t, Attack = gave.Wave.Id }), gave.Wave, 0.2));
+            if (!incidents.Contains(first))
+            {
+                (first.At, first.Victim) = (gave.Wave.At, who);
+                incidents.Add(first);
+            }
+
+            var chain = make(Cause.KnockOn, $"{me} took {attack} while still carrying {effect.Name} from {gave.Wave.Name}, which was meant for somebody else").Give(who, 0.25).Give("", 0.05);
+            (chain.From, chain.FromShare) = (first, 0.7);
+            return chain;
+        }
+
+        return null;
+    }
+
     /// <summary>The tank this enemy was hitting.</summary>
     private string HeldBy(Wave wave) =>
         pull.Actions.LastOrDefault(a => a.Name.Length == 0 && a.At <= wave.At && a.Source == wave.Actions[0].Source && RoleOf(a.Aimed) == Role.Tank)?.Aimed ?? "";
@@ -89,7 +143,8 @@ public sealed partial class FaultFinder
             return true;
         if (known.Facts(pull.Territory, wave.Id) is not { Clean: >= 2, Damage.Count: >= 3 } facts)
             return duty.Blame.ContainsKey("near") || duty.Blame.ContainsKey("aimed") || known.KindOf(pull.Territory, wave.Id) == "fail"
-                || wave.Hits.Count(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 0.9) >= 3;
+                || wave.Hits.Count(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 0.9) >= 3
+                || wave.Hits.Where(t => t.MaxHp > 0).Select(t => 100.0 * t.Damage / t.MaxHp).OrderBy(d => d).ToList() is { Count: > 0 } hurt && hurt[hurt.Count / 2] >= 45;
         var usual = facts.Damage.OrderBy(d => d).ElementAt(facts.Damage.Count / 2);
         var now = wave.Hits.Where(t => t.MaxHp > 0).Select(t => 100.0 * t.Damage / t.MaxHp).OrderBy(d => d).ToList();
         return now.Count > 0 && now[now.Count / 2] > Math.Max(usual * 1.8, 40);
@@ -122,6 +177,10 @@ public sealed partial class FaultFinder
             return ByPlace(incident.Give("", 0.2), wave, 0.6);
         }
 
+        // It failed when the tower went off without them, a moment before.
+        if (duty.Blame.ContainsKey("near") && wave.Actions.Select(a => a.From).OfType<Spot>().ToList() is { Count: > 0 } spots
+            && waves.LastOrDefault(w => w.At < wave.At && w.At > wave.At - 5 && w.Name.Length > 0 && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))) is { } tower)
+            incident.At = tower.At;
         return ByPlace(GiveGroups(incident, duty.Blame, wave), wave, 0.6);
     }
 
@@ -170,7 +229,129 @@ public sealed partial class FaultFinder
             At = start, Cause = Cause.FailedMechanic, Attack = action.Id,
             Text = rule != null ? rule.Means : $"{action.Source} suddenly hit {now / before[before.Count / 2]:0} times harder: something before it was not done",
         };
-        return enraged[action.Source] = GiveGroups(incident, rule?.Blame ?? new() { ["nobody"] = 0.7, ["tank"] = 0.3 }, wave, start);
+        GiveGroups(incident, rule?.Blame ?? new() { ["nobody"] = 0.7, ["tank"] = 0.3 }, wave, start);
+        if (rule is { Front.Count: > 0 })
+            NotInFront(incident, action.Source, rule.Front, start);
+        return enraged[action.Source] = incident;
+    }
+
+    /// <summary>Among those who had to stand in front of an enemy, blame the ones who stood too far round the side.</summary>
+    private void NotInFront(Incident incident, string source, List<string> groups, double at)
+    {
+        var looks = pull.Actions.Where(a => a.Source == source && a.From != null && a.At > at - 5 && a.At <= at + 0.1).ToList();
+        if (looks.Count == 0)
+            return;
+        var off = new Dictionary<string, double>();
+        foreach (var p in pull.Alive(at - 1).Where(p => groups.Any(g => Is(p, g))))
+        {
+            var angles = looks.Where(a => pull.Where(p.Key, a.At) != null).Select(a =>
+            {
+                var (from, to) = (a.From!.Value, pull.Where(p.Key, a.At)!.Value);
+                var turn = Math.Abs(Math.Atan2(to.X - from.X, to.Y - from.Y) - a.Facing) % (2 * Math.PI);
+                return Math.Min(turn, (2 * Math.PI) - turn) * 180 / Math.PI;
+            }).ToList();
+            if (angles.Count > 0 && angles.Average() > 34)
+                off[p.Key] = angles.Average();
+        }
+
+        if (off.Count is 0 or > 2)
+            return;
+        var moved = 0.0;
+        foreach (var who in incident.Blame.Keys.ToList())
+        {
+            moved += incident.Blame[who] * 0.5;
+            incident.Blame[who] *= 0.5;
+        }
+
+        incident.Give(off.Keys.Select(k => pull.Find(k)!), moved);
+        incident.Text += $"; {Names(off.Keys)} stood {off.Values.Max():0} degrees off its front";
+    }
+
+    /// <summary>Two tied people were too close or too far apart: far apart means both at the edge, so the one further in is wrong.</summary>
+    private Incident ByPair(Incident incident, Wave wave)
+    {
+        foreach (var rule in Plan?.Pairs.Where(p => p.Attack == wave.Id.ToString("X") && p.Want == "far") ?? [])
+        {
+            var tied = wave.People.Keys.Where(k => pull.DebuffsOn(k, wave.At - 1.5).Contains(rule.Effect) && pull.Where(k, wave.At) != null).ToList();
+            if (tied.Count != 2)
+                continue;
+            var inside = tied.ToDictionary(k => k, k => pull.Where(k, wave.At)!.Value.To(pull.Centre()));
+            var gap = inside[tied[0]] - inside[tied[1]];
+            if (Math.Abs(gap) < 3)
+                continue;
+            var wrong = gap < 0 ? tied[0] : tied[1];
+            foreach (var who in incident.Blame.Keys.ToList())
+                incident.Blame[who] *= 0.5;
+            incident.Text += $"; {Name(wrong)} stood {Math.Abs(gap):0} yalms further in";
+            return incident.Give(wrong, 0.5);
+        }
+
+        return incident;
+    }
+
+    /// <summary>Two hits of an attack that kills whoever takes both, and whoever stands next to them.</summary>
+    private Incident? TookTwo(double at)
+    {
+        var twice = waves.Where(w => w.At <= at + 0.1 && w.At > at - 1.6 && known.Duty(pull.Territory, w.Id) is { Twice: true }).LastOrDefault();
+        if (twice == null)
+            return null;
+        // One right after the other counts as well: the effect of the first lasts five seconds.
+        var hits = waves.Where(w => w.Id == twice.Id && w.At > twice.At - 5 && w.At <= twice.At + 0.1).SelectMany(w => w.Actions).ToList();
+        var both = pull.Party.Where(p => hits.Count(a => a.Targets.Any(t => t.Who == p.Key && t.Damage >= 0)) >= 2).ToList();
+        if (both.Count is 0 or > 4)
+            return null;
+        var holders = hits.Where(a => a.Tethered.Length > 0 && a.Targets.Any(t => both.Any(b => b.Key == t.Who)) && both.All(b => b.Key != a.Tethered)).Select(a => pull.Find(a.Tethered)).OfType<Fighter>().Distinct().ToList();
+        var incident = new Incident { At = twice.At, Cause = Cause.FailedMechanic, Attack = twice.Id, Text = $"{Names(both.Select(b => b.Key))} stood in two {twice.Name}" }.Give(both, holders.Count > 0 ? 0.65 : 0.85);
+        // One of them went off in the middle of the group: whoever brought it there.
+        if (hits.Where(a => a.Tethered.Length > 0).MaxBy(a => a.Targets.Count(t => t.Damage >= 0)) is { } crowded && crowded.Targets.Count(t => t.Damage >= 0) >= 5 && pull.Find(crowded.Tethered) is { } dragged)
+        {
+            incident.Blame.Clear();
+            incident.Text = $"{twice.Name}, tied to {dragged.Short}, went off on {crowded.Targets.Count(t => t.Damage >= 0)} people; {incident.Text}";
+            return incident.Give(dragged.Key, 0.6).Give(both, 0.25).Give("", 0.15);
+        }
+
+        return (holders.Count > 0 ? incident.Give(holders, 0.25) : incident).Give("", holders.Count > 0 ? 0.1 : 0.15);
+    }
+
+    /// <summary>Half the party to each side, by who got an effect first, second, third and fourth: who was on the wrong one.</summary>
+    private Incident BySides(Incident incident, Wave wave)
+    {
+        if (Plan?.Sides.FirstOrDefault(s => s.Attacks.Contains(wave.Id.ToString("X"))) is not { } rule)
+            return incident;
+        var order = pull.Effects.Where(e => e.Name.Equals(rule.Effect, StringComparison.OrdinalIgnoreCase) && e.At <= wave.At + 0.2 && e.At > wave.At - 26)
+            .GroupBy(e => e.Who).Select(g => g.OrderBy(e => e.At).First()).OrderBy(e => e.At).ToList();
+        if (order.Count < 3 || order.Count > 4 || pull.Where(order[0].Who, wave.At) is not { } one || pull.Where(order[1].Who, wave.At) is not { } two || one.To(two) < 7)
+            return incident;
+        var wrong = new List<string>();
+        for (var i = 2; i < order.Count; i++)
+        {
+            if (pull.IsDead(order[i].Who, wave.At) || wave.At - order[i].At < 3 || pull.Where(order[i].Who, wave.At) is not { } spot)
+                continue;
+            var withFirst = spot.To(one) < spot.To(two);
+            if (withFirst != (i % 2 == 0))
+                wrong.Add(order[i].Who);
+        }
+
+        if (wrong.Count == 0)
+        {
+            // The four with it stand right; is one side too full of the others?
+            var rest = pull.Alive(wave.At).Where(p => order.All(o => o.Who != p.Key) && pull.Where(p.Key, wave.At) != null).ToList();
+            var left = rest.Where(p => pull.Where(p.Key, wave.At)!.Value is var s && s.To(one) < s.To(two)).ToList();
+            var crowd = left.Count >= 3 ? left : rest.Count - left.Count >= 3 ? rest.Except(left).ToList() : [];
+            if (crowd.Count != 3)
+                return incident;
+            foreach (var who in incident.Blame.Keys.ToList())
+                incident.Blame[who] *= 0.45;
+            incident.Text += $"; five people on one side: {Names(crowd.Select(p => p.Key))} and two with {rule.Effect}";
+            return incident.Give(crowd, 0.55);
+        }
+
+        if (wrong.Count != 1)
+            return incident;
+        foreach (var who in incident.Blame.Keys.ToList())
+            incident.Blame[who] *= 0.3;
+        incident.Text += $"; {Name(wrong[0])} had the {(order.FindIndex(o => o.Who == wrong[0]) == 2 ? "third" : "fourth")} {rule.Effect} and stood on the wrong side";
+        return incident.Give(wrong[0], 0.7);
     }
 
     private readonly Dictionary<string, Incident> enraged = new();

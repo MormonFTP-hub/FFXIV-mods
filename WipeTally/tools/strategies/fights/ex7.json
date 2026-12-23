@@ -1,0 +1,338 @@
+{
+ "territory": 1308,
+ "fight": "Hell on Rails (Extreme)",
+ "sources": [
+  "https://wtfdig.info/74/ex7",
+  "https://thaliak.com/extremes/hell-on-rails/",
+  "https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails_(Extreme)",
+  "https://note.com/suri_ko/n/na72ca914a085",
+  "https://neko14.com/2025/12/18/post-12378/",
+  "https://xivjpraids.com/7.0_dawntrail/extreme_trials/doomtrain/",
+  "https://eu.finalfantasyxiv.com/lodestone/character/48125979/blog/5639380/",
+  "https://umadori-ff14.com/archives/62868459.html",
+  "https://jp.finalfantasyxiv.com/lodestone/character/9500190/blog/5642656/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "B26B": {
+   "name": "Plasma",
+   "say": "Spread: nobody within 5 yalms of you"
+  },
+  "B26C": {
+   "name": "Hyperexplosive Plasma",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "B266": {
+   "name": "Dead Man's Express",
+   "say": "Let a crate stop you, or Arm's Length or Surecast; be in a lane without a laser"
+  },
+  "B280": {
+   "name": "Dead Man's Windpipe",
+   "say": "Let a crate stop you, or Arm's Length or Surecast; not in the front two rows"
+  },
+  "B26F": {
+   "name": "Dead Man's Blastpipe",
+   "for": "nobody",
+   "say": "Not in the front two rows after the pull"
+  },
+  "B267": {
+   "name": "Plasma Beam",
+   "for": "nobody",
+   "say": "Stand in a lane or on a height the lasers do not cross"
+  },
+  "B268": {
+   "name": "Plasma Beam",
+   "for": "nobody",
+   "say": "Stand in a lane or on a height the lasers do not cross"
+  },
+  "B269": {
+   "name": "Plasma Beam",
+   "for": "nobody",
+   "say": "Stand in a lane or on a height the lasers do not cross"
+  },
+  "B26A": {
+   "name": "Plasma Beam",
+   "for": "nobody",
+   "say": "Stand in a lane or on a height the lasers do not cross"
+  },
+  "B271": {
+   "name": "Electray",
+   "say": "Keep a crate between you and the side whose turrets light up"
+  },
+  "B272": {
+   "name": "Electray",
+   "say": "Keep a crate between you and the side whose turrets light up"
+  },
+  "B273": {
+   "name": "Electray",
+   "say": "Keep a crate between you and the side whose turrets light up"
+  },
+  "B276": {
+   "name": "Electray",
+   "say": "Keep a crate between you and the side whose turrets light up"
+  },
+  "B293": {
+   "name": "Lightning Burst",
+   "for": "tank",
+   "say": "The two tanks take these in the front corners, everyone else stays away"
+  },
+  "B27D": {
+   "name": "Aetherial Ray",
+   "for": "tank",
+   "turns": true,
+   "say": "Each tank points one cone at the wall, with a cooldown every time"
+  },
+  "B282": {
+   "name": "Aetherosote",
+   "for": "healer",
+   "share": 3,
+   "without": "tank",
+   "say": "Two puffs: three people on each healer, tanks stay out"
+  },
+  "B281": {
+   "name": "Aetherochar",
+   "kind": "single",
+   "say": "Three puffs: everyone but the tanks spreads, 6 yalms apart"
+  },
+  "B24D": {
+   "name": "Runaway Train",
+   "means": "The blue orb was not destroyed before the gauge reached 100",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Destroy the orb in time, then full health and mitigation for the train"
+  },
+  "B283": {
+   "name": "Shockwave",
+   "say": "No cast: it comes when the boss grows arms, soon after you are back on the car"
+  },
+  "B28A": {
+   "name": "Derailment Siege",
+   "say": "Everyone in the tower, or one tank with an invulnerability, as agreed"
+  },
+  "B28C": {
+   "name": "Unmitigated Explosion",
+   "means": "Nobody was in the Derailment Siege tower",
+   "blame": {
+    "tank": 0.6,
+    "nobody": 0.4
+   },
+   "say": "The tower always needs someone: the party, or a tank with an invulnerability"
+  },
+  "B28F": {
+   "name": "Derail",
+   "for": "nobody",
+   "say": "Run to the pad at the back of the car before the cast ends"
+  },
+  "B262": {
+   "name": "Third Rail",
+   "say": "Stack tightly, wait for the snap, then move off together"
+  },
+  "B27C": {
+   "name": "Headlight",
+   "for": "nobody",
+   "say": "Orange glow on its head: be on the ground"
+  },
+  "B279": {
+   "name": "Thunderous Breath",
+   "for": "nobody",
+   "say": "Blue glow at its mouth: be up on a crate"
+  },
+  "B291": {
+   "name": "Hail of Thunder",
+   "say": "Dodge the big circle, or everyone takes it with mitigation, as agreed"
+  },
+  "B292": {
+   "name": "Hyperconductive Plasma",
+   "say": "Two stacks, on a tank and on a healer: stay with your group"
+  },
+  "B265": {
+   "name": "Plummet",
+   "say": "Marked: to the outside, 8 yalms from everyone"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Unlimited Express 1",
+   "ids": [
+    "B270"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Unlimited Express 2",
+   "ids": [
+    "B270"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Lightning Burst",
+   "ids": [
+    "B293"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Aetherial Ray",
+   "ids": [
+    "B27D"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Runaway Train",
+   "ids": [
+    "B24D"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Shockwave",
+   "ids": [
+    "B283"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Derailment Siege, car 3",
+   "ids": [
+    "B28B"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Derailment Siege, car 4",
+   "ids": [
+    "B28B"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Derailment Siege, car 5",
+   "ids": [
+    "B28B"
+   ],
+   "nth": 3,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Hail of Thunder 1",
+   "ids": [
+    "B291"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Hail of Thunder 2",
+   "ids": [
+    "B291"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Hyperconductive Plasma 1",
+   "ids": [
+    "B292"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Hyperconductive Plasma 2",
+   "ids": [
+    "B292"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Plummet 2",
+   "ids": [
+    "B265"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Hail of Thunder 4",
+   "ids": [
+    "B291"
+   ],
+   "nth": 4,
+   "press": {
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Hail of Thunder 5",
+   "ids": [
+    "B291"
+   ],
+   "nth": 5,
+   "press": {
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1
+   }
+  }
+ ]
+}

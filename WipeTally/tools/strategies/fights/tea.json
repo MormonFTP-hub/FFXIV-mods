@@ -30,21 +30,21 @@
   },
   "482B": {
    "name": "Hand of Prayer",
-   "means": "Living Liquid and the Liquid Hand were too far apart",
-   "blame": {
-    "tank": 0.9,
-    "nobody": 0.1
-   },
-   "say": "Open hand: bring the bosses together"
-  },
-  "482C": {
-   "name": "Hand of Parting",
    "means": "Living Liquid and the Liquid Hand were too close together",
    "blame": {
     "tank": 0.9,
     "nobody": 0.1
    },
-   "say": "Fist: pull the bosses apart"
+   "say": "Hand of Prayer: pull the two bosses apart"
+  },
+  "482C": {
+   "name": "Hand of Parting",
+   "means": "Living Liquid and the Liquid Hand were too far apart",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "Hand of Parting: bring the two bosses together"
   },
   "4821": {
    "name": "Reducible Complexity",
@@ -62,7 +62,8 @@
   },
   "481E": {
    "name": "Exhaust",
-   "say": "Keep the four dolls apart; nobody stands in two of these"
+   "say": "Keep the four dolls apart; nobody stands in two of these",
+   "twice": true
   },
   "482A": {
    "name": "Outburst",
@@ -95,7 +96,8 @@
     "51",
     "53",
     "55"
-   ]
+   ],
+   "turns": true
   },
   "4B4F": {
    "name": "Super Blassty Charge",
@@ -255,7 +257,7 @@
   "4893": {
    "name": "Ordained Capital Punishment",
    "for": "tank",
-   "share": 2,
+   "share": 0,
    "say": "Both tanks share it, or one uses an invulnerability"
   },
   "4891": {
@@ -270,6 +272,19 @@
   "4881": {
    "name": "Ordained Stillness",
    "say": "Stand still when the cast ends"
+  },
+  "4874": {
+   "name": "Electromagnetic Burst",
+   "means": "Two orb blasts overlapped",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Pop the orbs on your own spot, far from the other three"
+  },
+  "4872": {
+   "name": "Aetheroplasm",
+   "say": "Take your own orb on the opposite side, one each"
   }
  },
  "enraged": [
@@ -280,7 +295,11 @@
     "tank": 0.45,
     "ranged": 0.2,
     "nobody": 0.35
-   }
+   },
+   "front": [
+    "ranged",
+    "healer"
+   ]
   }
  ],
  "touch": [
@@ -487,6 +506,13 @@
    "press": {
     "Reprisal": 1
    }
+  }
+ ],
+ "pairs": [
+  {
+   "attack": "4863",
+   "effect": "Restraining Order",
+   "want": "far"
   }
  ]
 }
