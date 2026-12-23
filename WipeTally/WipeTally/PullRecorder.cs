@@ -17,6 +17,9 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
     private const long SamePullMs = 8_000;
     private const long AfterPullMs = 10_000;
     private const int MaxActions = 20_000;
+    private const long PlaceEveryMs = 150;
+    private const long TetherLastsMs = 1_500;
+    private const int MaxPlaces = 20_000;
 
     private sealed class Seen
     {
@@ -30,6 +33,7 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         public long ActedAt;
         public long LowSince = -1;
         public long EffectsAt;
+        public long PlacedAt;
         public List<EffectSeen> Debuffs = new();
     }
 
@@ -39,6 +43,7 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         public bool Alive;
         public string LastHitBy = "";
         public string Tethered = "";
+        public long TetherSeen;
         public uint CastId;
         public double CastSeconds;
         public bool Interruptible;
@@ -144,6 +149,11 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
 
             if (chara.IsCasting)
                 p.ActedAt = now;
+            if (recording && hp > 0 && now - p.PlacedAt >= PlaceEveryMs)
+            {
+                p.PlacedAt = now;
+                Place(now, p, chara.Position);
+            }
         }
 
         if (hp > 0)
@@ -193,7 +203,26 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
                 log!.Effects.Add(new EffectGained(At(now), p.Key, e.Id, e.Name, e.Seconds, e.Stacks));
         }
 
+        foreach (var o in p.Debuffs)
+            if (o.By.Length == 0 && debuffs.All(e => e.Id != o.Id))
+                log!.Lost.Add(new EffectLost(At(now), p.Key, o.Id));
         p.Debuffs = debuffs;
+    }
+
+    /// <summary>Where someone is, seen from above (the game's second number is the height).</summary>
+    private void Place(long now, Seen p, Vector3 at)
+    {
+        if (!log!.Tracks.TryGetValue(p.Key, out var track))
+            log.Tracks[p.Key] = track = new Track();
+        if (track.Count < MaxPlaces)
+            track.Add(At(now), at.X, at.Z);
+    }
+
+    /// <summary>A mark appeared over someone's head.</summary>
+    public void Marked(long now, uint memberId, uint mark)
+    {
+        if (Recording(now) && party.TryGetValue(memberId, out var p))
+            log!.Markers.Add(new MarkerSeen(At(now), p.Key, mark));
     }
 
     private Enemy Get(uint id, string name)
@@ -219,10 +248,12 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
                 if (tether.Id == 0)
                     continue;
                 var other = tether.TargetId.ObjectId;
-                if (mine && !party.ContainsKey(other))
-                    Get(other, "").Tethered = member!.Key;
-                else if (!mine && party.TryGetValue(other, out var tied))
-                    Get(chara.EntityId, chara.Name.TextValue).Tethered = tied.Key;
+                if (mine && party.TryGetValue(other, out var mate))
+                    Tied(now, member!.Key, 0, mate.Key);
+                else if (mine)
+                    Tie(now, other, "", member!.Key);
+                else if (party.TryGetValue(other, out var tied))
+                    Tie(now, chara.EntityId, chara.Name.TextValue, tied.Key);
             }
 
             if (mine)
@@ -250,9 +281,26 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         }
     }
 
+    private void Tie(long now, uint enemyId, string name, string who)
+    {
+        var enemy = Get(enemyId, name);
+        if (enemy.Tethered != who)
+            log!.Tethers.Add(new TetherSeen(At(now), who, enemyId, ""));
+        enemy.Tethered = who;
+        enemy.TetherSeen = now;
+    }
+
+    /// <summary>Two party members tied to each other: noted once, and again when it comes back.</summary>
+    private void Tied(long now, string who, uint enemy, string other)
+    {
+        if (!log!.Tethers.Any(t => t.Who == who && t.Other == other && t.At > At(now) - 15))
+            log.Tethers.Add(new TetherSeen(At(now), who, enemy, other));
+    }
+
     /// <summary>Someone in the party (or their pet) used something.</summary>
     /// <param name="hitEnemies">The enemies it damaged.</param>
-    public void PartyActed(long now, uint memberId, bool byPet, string englishAction, IReadOnlyList<IBattleNpc> hitEnemies)
+    /// <param name="onId">The one it was used on.</param>
+    public void PartyActed(long now, uint memberId, bool byPet, string englishAction, IReadOnlyList<IBattleNpc> hitEnemies, uint onId)
     {
         if (!party.TryGetValue(memberId, out var p))
             return;
@@ -274,8 +322,8 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
             e.Alive |= enemy.CurrentHp > 0;
         }
 
-        if (!byPet && Jobs.IsPartyMitigation(englishAction))
-            log!.Mitigation.Add(new MitigationUsed(At(now), p.Key, englishAction));
+        if (!byPet && (Jobs.IsMitigation(englishAction) || englishAction == "Esuna"))
+            log!.Mitigation.Add(new MitigationUsed(At(now), p.Key, englishAction, onId != memberId && party.TryGetValue(onId, out var on) ? on.Key : ""));
     }
 
     /// <summary>An enemy used something.</summary>
@@ -294,8 +342,9 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         {
             At = At(now), Id = actionId, Name = name, SourceId = source.EntityId, Source = source.Name.TextValue,
             SourceHpPercent = source.MaxHp > 0 ? 100.0 * source.CurrentHp / source.MaxHp : -1, SourceMaxHp = source.MaxHp,
-            Tethered = enemy.Tethered, SourceHitBy = enemy.LastHitBy,
+            Tethered = now - enemy.TetherSeen < TetherLastsMs ? enemy.Tethered : "", SourceHitBy = enemy.LastHitBy,
             CastSeconds = enemy.CastId == actionId ? enemy.CastSeconds : 0,
+            From = new Spot(source.Position.X, source.Position.Z), Facing = source.Rotation,
             Interruptible = enemy.CastId == actionId && enemy.Interruptible,
             OnEnemy = readEffects(source, null),
         };
@@ -306,6 +355,9 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
         {
             if (!party.TryGetValue(id, out var p) || !p.Alive)
                 continue;
+            // Where they were when it was decided: that is what counts.
+            if (chara != null)
+                Place(now, p, chara.Position);
             action.Targets.Add(new TargetSeen
             {
                 Who = p.Key, Damage = damage, Hp = chara?.CurrentHp ?? p.Hp, MaxHp = chara?.MaxHp ?? p.MaxHp, ShieldPercent = p.Shield,

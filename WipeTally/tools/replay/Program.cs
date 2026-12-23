@@ -6,6 +6,7 @@ using WipeTally;
 //   show <n> [day]     print wipes that have an answer: what happened, the prediction, who it was (jobs only)
 //   (add --others: know the fights from the other days; --cold: learn nothing on the way; --no-strategies; --lists-only: leave attacks.json out)
 //   misses             the answered wipes where somebody else was named first (jobs only)
+//   versus <index> <old WipeTally.dll> <verdicts.json...>   compare with somebody else's judgement of the wipes from `evidence`
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
 // --folder <a;b>: other folders with logs than your own
@@ -162,6 +163,9 @@ var causes = new Dictionary<Cause, int>();
 var tests = new Dictionary<string, (int N, int Top1, int Top2, int Top3, int First, int Second, double Chance)>();
 var split = new DateTime(2026, 12, 21, 6, 0, 0);
 var sweep = new SortedDictionary<string, (int N, int Top1, int Top2)>(StringComparer.Ordinal);
+if (mode == "versus")
+    Versus.Start(args[1], args[2], args[3..], Data("mistakes.json"), Data("attacks.json"));
+var times = new List<double>();
 var day = DateTime.MinValue;
 foreach (var pull in pulls)
 {
@@ -191,7 +195,11 @@ foreach (var pull in pulls)
         (FaultFinder.HalvesIn, FaultFinder.SlipWeight) = (halves, slips);
     }
 
-    if (pull.Wiped && FaultFinder.Judge(pull.Log, known) is { } verdict)
+    var clock = System.Diagnostics.Stopwatch.StartNew();
+    var judged = pull.Wiped ? FaultFinder.Judge(pull.Log, known) : null;
+    if (pull.Wiped)
+        times.Add(clock.Elapsed.TotalMilliseconds);
+    if (judged is { } verdict)
     {
         causes[verdict.Cause] = causes.GetValueOrDefault(verdict.Cause) + 1;
         var attackKey = $"{verdict.Cause}:{known.Facts(pull.Log.Territory, verdict.Attack)?.Name ?? pull.Log.Actions.FirstOrDefault(a => a.Id == verdict.Attack)?.Name}#{verdict.Attack:X}";
@@ -268,17 +276,25 @@ foreach (var pull in pulls)
         }
     }
 
+    if (mode == "versus")
+        Versus.Add(pull, judged, answer, known);
     if (!cold)
         known.Learn(pull.Log);
 }
 
+if (mode == "versus")
+{
+    Versus.Print();
+    return;
+}
+
 Console.WriteLine();
 Console.WriteLine("causes: " + string.Join(", ", causes.OrderByDescending(c => c.Value).Select(c => $"{c.Key} {c.Value}")));
+times.Sort();
+Console.WriteLine($"one wipe takes {times[times.Count / 2]:0} ms to judge, the slowest {times[^1]:0} ms");
 foreach (var (key, t) in sweep)
     Console.WriteLine($"  {key}: first {t.Top1}/{t.N}, first two {t.Top2}/{t.N}");
 if (mode is "causes" or "sweep")
     Console.WriteLine(string.Join("\n", byAttack.OrderByDescending(c => c.Value).Take(30).Select(c => $"  {c.Value,3} {c.Key}")));
 foreach (var (set, t) in tests.OrderBy(t => t.Key))
-    Console.WriteLine($"{set,-22} {t.N,3} wipes with an answer: named first {100.0 * t.Top1 / t.N:0}%, in the first two {100.0 * t.Top2 / t.N:0}%, in the first three {100.0 * t.Top3 / t.N:0}%  " +
-                      $"(going by who died first {100.0 * t.First / t.N:0}%, first two to die {100.0 * t.Second / t.N:0}%, picking at random {100.0 * t.Chance / t.N:0}%)");
-Console.WriteLine($"with lessons from the earlier answers: named first {withLessons.First}/{taught.Count}, in the first two {withLessons.Two}/{taught.Count}");
+    Console.WriteLine($"{set,-22} {t.N,3} wipes with an answer: named first {100.0 * t.Top1 / t.N:0}%, in the first two {100.0 * t.Top2 / t.N:0}%

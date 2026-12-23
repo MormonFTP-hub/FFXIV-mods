@@ -1,0 +1,828 @@
+{
+ "territory": 1122,
+ "fight": "The Omega Protocol (Ultimate)",
+ "sources": [
+  "https://naurffxiv.com/ultimate/top",
+  "https://docs.google.com/spreadsheets/d/1G0q0PHNFAFbJqE2ftparUyAcqCY-Dw9Hlzh6PpjRCKc",
+  "https://ffxiv.consolegameswiki.com/wiki/The_Omega_Protocol_(Ultimate)",
+  "https://ffxiv.tuufless.com/elemental/top",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "7B04": {
+   "name": "Storage Violation",
+   "say": "One person per tower; in phase 1 in number order, 1 to 4"
+  },
+  "7B06": {
+   "name": "Storage Violation Obliteration",
+   "means": "A tower was left without anyone in it",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "carrier": "Looper",
+   "say": "Every tower needs its people; in phase 1 they go in number order"
+  },
+  "7B0A": {
+   "name": "Blaster",
+   "say": "Numbers 3, 4, 1, 2 take the tethers, out at the wall and away from the towers"
+  },
+  "7B0E": {
+   "name": "Guided Missile Kyrios",
+   "say": "Carry the missile out alone, away from both stacks"
+  },
+  "7B0F": {
+   "name": "Condensed Wave Cannon Kyrios",
+   "share": 3,
+   "say": "Three people share each line; only the one with the missile is out"
+  },
+  "7B10": {
+   "name": "Diffuse Wave Cannon Kyrios",
+   "for": "tank",
+   "say": "The tanks are the two furthest away, each with an invulnerability"
+  },
+  "7B11": {
+   "name": "Wave Cannon Kyrios",
+   "say": "One line per person: spread out, and none through the tanks"
+  },
+  "7E6A": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "One tank each, apart from each other and from the party"
+  },
+  "7E6B": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "One tank each, apart from each other and from the party"
+  },
+  "7B2F": {
+   "name": "Optimized Fire III",
+   "say": "Two columns of four, everyone apart"
+  },
+  "7B30": {
+   "name": "Spotlight",
+   "share": 4,
+   "say": "Two groups of four; one pair swaps if both marks are on one side"
+  },
+  "7F75": {
+   "name": "Optimized Bladedance",
+   "for": "tank",
+   "say": "The tanks take both tethers and point the cones away from the party"
+  },
+  "7B28": {
+   "name": "Beyond Defense",
+   "say": "It jumps on someone standing close; that person stays out of the stack after it"
+  },
+  "7B29": {
+   "name": "Pile Pitch",
+   "share": 3,
+   "say": "Stack for it, except whoever Beyond Defense just hit"
+  },
+  "7B32": {
+   "name": "Optimized Meteor",
+   "say": "The three marked people go far out, away from each other and the stack"
+  },
+  "7B54": {
+   "name": "High-powered Sniper Cannon",
+   "share": 2,
+   "say": "Two people share it: each unmarked person joins one"
+  },
+  "7B53": {
+   "name": "Sniper Cannon",
+   "say": "Take it alone, away from the stacks"
+  },
+  "7B56": {
+   "name": "Critical Synchronization Bug",
+   "share": 2,
+   "say": "Shared by its carrier and one person with the far (blue) tether"
+  },
+  "7B57": {
+   "name": "Critical Overflow Bug",
+   "say": "The near-tether person joins it; in the last round nobody does"
+  },
+  "7B5F": {
+   "name": "Cascading Latent Defect",
+   "say": "Red towers are for the two people with red rot"
+  },
+  "7B60": {
+   "name": "Latent Performance Defect",
+   "say": "Blue towers are for the two people with blue rot"
+  },
+  "7B61": {
+   "name": "Cascading Latent Defect",
+   "means": "A red tower had nobody with red rot in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "carrier": "Critical Underflow Bug",
+   "say": "Whoever has red rot stands in a red tower before the cast ends"
+  },
+  "7B62": {
+   "name": "Latent Performance Defect",
+   "means": "A blue tower had nobody with blue rot in it",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "carrier": "Critical Performance Bug",
+   "say": "Whoever has blue rot stands in a blue tower before the cast ends"
+  },
+  "7B5D": {
+   "name": "Cascading Latent Defect",
+   "means": "Someone kept the red tower debuff because no red rot went off on them",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Only soak a red tower while you have red rot"
+  },
+  "7B5E": {
+   "name": "Latent Performance Defect",
+   "means": "Someone kept the blue tower debuff because no blue rot went off on them",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Only soak a blue tower while you have blue rot"
+  },
+  "7B58": {
+   "name": "Latent Synchronization Defect",
+   "say": "You had to share a stack this round"
+  },
+  "7B59": {
+   "name": "Latent Defect",
+   "say": "You had to be hit by a defamation this round"
+  },
+  "7B5A": {
+   "name": "Critical Underflow Bug",
+   "say": "Stand alone when your rot goes off"
+  },
+  "7B5B": {
+   "name": "Critical Performance Bug",
+   "say": "Stand alone when your rot goes off"
+  },
+  "7B63": {
+   "name": "Patch",
+   "say": "Break one tether at a time, with everyone healed up"
+  },
+  "7EF9": {
+   "name": "Patch",
+   "means": "A Hello World tether was not broken in time",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Near tethers break close together, far tethers far apart"
+  },
+  "7B6D": {
+   "name": "Oversampled Wave Cannon",
+   "say": "Point the monitors so that nobody is hit twice"
+  },
+  "7B7E": {
+   "name": "Wave Cannon",
+   "say": "One line per person, then step off your spot"
+  },
+  "7B80": {
+   "name": "Wave Cannon",
+   "say": "Move off your spot: the same line comes again"
+  },
+  "7B7F": {
+   "name": "Wave Cannon",
+   "share": 4,
+   "say": "Two lines of four; swap if both marks are on one side"
+  },
+  "7B7D": {
+   "name": "Blue Screen",
+   "means": "Omega still had more than 20% HP",
+   "blame": {
+    "nobody": 1.0
+   },
+   "say": "Omega must be below 20% HP when the cast ends"
+  },
+  "81AC": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "Tanks only: share it, swap, or use an invulnerability"
+  },
+  "7B01": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "Tanks only: share it, swap, or use an invulnerability"
+  },
+  "81AD": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "Tanks only: share it, swap, or use an invulnerability"
+  },
+  "7B02": {
+   "name": "Solar Ray",
+   "for": "tank",
+   "say": "Tanks only: share it, swap, or use an invulnerability"
+  },
+  "7AFA": {
+   "name": "Explosion",
+   "say": "Overlap a blue and a yellow fist, stand still for it, then step out"
+  },
+  "7AFB": {
+   "name": "Unmitigated Explosion",
+   "means": "Two rocket punches were not put together as one blue and one yellow",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Each blue fist has to overlap a yellow one"
+  },
+  "7B72": {
+   "name": "Hyper Pulse",
+   "say": "The two people furthest out bait these, nobody else in the line"
+  },
+  "7B74": {
+   "name": "Wave Cannon",
+   "say": "One cone per marked person, nobody else in it"
+  },
+  "7B05": {
+   "name": "Storage Violation",
+   "share": 2,
+   "say": "Two people in this tower"
+  },
+  "7B8B": {
+   "name": "Hello, World",
+   "means": "Near or Distant World hit someone it should not have, or its carrier was dead",
+   "blame": {
+    "nobody": 1.0
+   },
+   "carrier": "Hello",
+   "say": "Only the planned people stand where Near and Distant World jump to"
+  },
+  "7B89": {
+   "name": "Hello, Near World",
+   "say": "Near World jumps to the closest person, twice; everyone else stays away"
+  },
+  "7B8A": {
+   "name": "Hello, Near World",
+   "say": "Near World jumps to the closest person, twice; everyone else stays away"
+  },
+  "8110": {
+   "name": "Hello, Distant World",
+   "say": "Distant World jumps to the furthest person, twice; everyone else stays in"
+  },
+  "8111": {
+   "name": "Hello, Distant World",
+   "say": "Distant World jumps to the furthest person, twice; everyone else stays in"
+  },
+  "7E75": {
+   "name": "Blaster",
+   "say": "Two people with three Dynamis stacks take these tethers, far from everyone"
+  },
+  "7BA1": {
+   "name": "Cosmo Memory",
+   "means": "No tank Limit Break 3 was up for Cosmo Memory",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "A tank uses Limit Break 3 before the cast ends"
+  },
+  "7BB6": {
+   "name": "Magic Number",
+   "means": "No tank Limit Break 3 was up for Magic Number",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "One tank Limit Break 3 for each cast, then a healer Limit Break 3"
+  },
+  "7BA7": {
+   "name": "Cosmo Dive",
+   "for": "tank",
+   "say": "The two tanks stand closest, apart from each other"
+  },
+  "7BA8": {
+   "name": "Cosmo Dive",
+   "share": 6,
+   "say": "The six others stack; it goes to whoever is furthest away"
+  },
+  "7BAA": {
+   "name": "Wave Cannon",
+   "say": "Tanks in front with heavy mitigation, everyone else behind them in the line"
+  },
+  "7BAB": {
+   "name": "Wave Cannon",
+   "say": "One line per person, four people at a time"
+  },
+  "7FBB": {
+   "name": "Cosmo Meteor",
+   "say": "Everyone at their own clock spot"
+  },
+  "7BB5": {
+   "name": "Cosmo Meteor",
+   "means": "The small comets were not killed in time",
+   "blame": {
+    "ranged": 0.7,
+    "nobody": 0.3
+   },
+   "say": "The caster uses Limit Break 3 to hit all the comets"
+  },
+  "7BB3": {
+   "name": "Cosmo Meteor",
+   "share": 5,
+   "say": "The five people without a flare stack"
+  },
+  "7BB4": {
+   "name": "Cosmo Meteor",
+   "say": "The three flares go far apart, away from the stack"
+  }
+ },
+ "plan": [
+  {
+   "name": "Pantokrator, first stacks",
+   "ids": [
+    "7B0F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Pantokrator, second stacks",
+   "ids": [
+    "7B0F"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Pantokrator, third stacks",
+   "ids": [
+    "7B0F"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Diffuse Wave Cannon",
+   "ids": [
+    "7B10"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 2
+   }
+  },
+  {
+   "name": "First Solar Rays",
+   "ids": [
+    "7E6A",
+    "7E6B"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Optimized Bladedance tethers",
+   "ids": [
+    "7F75"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Optimized Meteor and Pile Pitch",
+   "ids": [
+    "7B32",
+    "7B29"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Cosmo Memory in phase 2",
+   "ids": [
+    "7B24"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Hello, World",
+   "ids": [
+    "7B55"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Patch set",
+   "ids": [
+    "7B63"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Second Patch set",
+   "ids": [
+    "7B63"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Third Patch set",
+   "ids": [
+    "7B63"
+   ],
+   "nth": 5,
+   "press": {
+    "Ranged party": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Fourth Patch set",
+   "ids": [
+    "7B63"
+   ],
+   "nth": 7,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Critical Error",
+   "ids": [
+    "7B64"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Wave Cannon spread 1",
+   "ids": [
+    "7B7E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Wave Cannon spread 2",
+   "ids": [
+    "7B7E"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Wave Cannon stack 2",
+   "ids": [
+    "7B7F"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Wave Cannon spread 3",
+   "ids": [
+    "7B7E"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Blue Screen",
+   "ids": [
+    "7B7C"
+   ],
+   "nth": 1,
+   "press": {
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Solar Ray before Delta",
+   "ids": [
+    "81AC",
+    "7B01"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Run: Dynamis Delta",
+   "ids": [
+    "7B88"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Solar Ray before Sigma",
+   "ids": [
+    "81AC",
+    "7B01"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Run: Dynamis Sigma",
+   "ids": [
+    "8014"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Feint": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Solar Ray before Omega",
+   "ids": [
+    "81AD",
+    "7B02"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Run: Dynamis Omega",
+   "ids": [
+    "8015"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Feint": 1,
+    "Addle": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Last Solar Ray",
+   "ids": [
+    "81AD",
+    "7B02"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank cooldown": 2,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Blind Faith",
+   "ids": [
+    "7F72"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Cosmo Memory in phase 6",
+   "ids": [
+    "7BA1"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Cosmo Dive, stack",
+   "ids": [
+    "7BA8"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Addle": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "First Cosmo Dive, tanks",
+   "ids": [
+    "7BA7"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Addle": 1,
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "First Wave Cannon lines",
+   "ids": [
+    "7BAB"
+   ],
+   "nth": 1,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Wave Cannon lines",
+   "ids": [
+    "7BAB"
+   ],
+   "nth": 2,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Wave Cannon stack",
+   "ids": [
+    "7BAA"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1,
+    "Tank invulnerability": 1,
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Second Wave Cannon lines",
+   "ids": [
+    "7BAB"
+   ],
+   "nth": 3,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Wave Cannon lines",
+   "ids": [
+    "7BAB"
+   ],
+   "nth": 4,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Wave Cannon stack",
+   "ids": [
+    "7BAA"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Healer": 1,
+    "Tank invulnerability": 1,
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Second Cosmo Dive, stack",
+   "ids": [
+    "7BA8"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Cosmo Dive, tanks",
+   "ids": [
+    "7BA7"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Cosmo Meteor, first spreads",
+   "ids": [
+    "7FBB"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Cosmo Meteor, first spreads",
+   "ids": [
+    "7FBB"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Cosmo Meteor flares and stack",
+   "ids": [
+    "7BB3",
+    "7BB4"
+   ],
+   "nth": 1,
+   "press": {
+    "Healer": 1
+   }
+  }
+ ]
+}

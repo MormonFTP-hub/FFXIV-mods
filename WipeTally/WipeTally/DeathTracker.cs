@@ -6,6 +6,7 @@ using Dalamud.Game;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Hooking;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
+using FFXIVClientStructs.FFXIV.Client.Network;
 using Lumina.Excel.Sheets;
 using CSCharacter = FFXIVClientStructs.FFXIV.Client.Game.Character.Character;
 using GameObjectId = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObjectId;
@@ -58,6 +59,11 @@ public sealed unsafe class DeathTracker : IDisposable
     private readonly Dictionary<uint, string> actionNames = new();
     private readonly List<DeathNote> deaths = new();
     private readonly Hook<ActionEffectHandler.Delegates.Receive>? receiveHook;
+    private readonly Hook<PacketDispatcher.Delegates.HandleActorControlPacket>? controlHook;
+
+    /// <summary>What the game calls it when a mark appears over someone's head.</summary>
+    private const uint MarkOverHead = 34;
+    private readonly HashSet<uint> marksSeen = new();
 
     private int pullNumber = -1;
     private long pullStart = -1;
@@ -81,6 +87,37 @@ public sealed unsafe class DeathTracker : IDisposable
             // Deaths are still noted, with HP and effects; only "what hit" is missing.
             Plugin.Log.Warning(e, "Could not watch incoming hits; death reports will not name the hit");
         }
+
+        try
+        {
+            controlHook = Plugin.GameInterop.HookFromAddress<PacketDispatcher.Delegates.HandleActorControlPacket>(
+                PacketDispatcher.Addresses.HandleActorControlPacket.Value, ControlDetour);
+            controlHook.Enable();
+        }
+        catch (Exception e)
+        {
+            // The prediction then goes by jobs and effects only.
+            Plugin.Log.Warning(e, "Could not watch the marks over people's heads");
+        }
+    }
+
+    private void ControlDetour(uint entityId, uint category, uint arg1, uint arg2, uint arg3, uint arg4, uint arg5, uint arg6, uint arg7, uint arg8,
+        GameObjectId targetId, bool isRecorded)
+    {
+        controlHook!.Original(entityId, category, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, targetId, isRecorded);
+        if (category != MarkOverHead || !watchHere)
+            return;
+        try
+        {
+            recorder.Marked(Environment.TickCount64, entityId, arg1);
+            // To compare with the numbers the prediction knows, once per mark.
+            if (marksSeen.Add(arg1))
+                Plugin.Log.Information($"Mark over a head: {arg1:X} in {Plugin.Territory}");
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.Error(e, "Failed to note a mark");
+        }
     }
 
     /// <summary>The whole pull, written down for the prediction.</summary>
@@ -94,7 +131,11 @@ public sealed unsafe class DeathTracker : IDisposable
 
     public int DeathCount => deaths.Count;
 
-    public void Dispose() => receiveHook?.Dispose();
+    public void Dispose()
+    {
+        receiveHook?.Dispose();
+        controlHook?.Dispose();
+    }
 
     /// <summary>Call every frame, before the wipe detector.</summary>
     /// <param name="now">A clock in milliseconds.</param>
@@ -365,7 +406,8 @@ public sealed unsafe class DeathTracker : IDisposable
                     hit.Add(enemy);
             }
 
-            recorder.PartyActed(now, member, member != casterId, EnglishName((byte)header->ActionType, header->ActionId), hit);
+            recorder.PartyActed(now, member, member != casterId, EnglishName((byte)header->ActionType, header->ActionId), hit,
+                count > 0 ? targets[0].ObjectId : 0);
             return;
         }
 

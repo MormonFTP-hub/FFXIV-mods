@@ -11,7 +11,10 @@ public sealed class Predictor
 {
     private readonly string file;
     private readonly FightKnowledge known;
-    private Task saving = Task.CompletedTask;
+
+    // Judging and learning happen one after the other away from the game's own thread: a long pull takes a quarter second.
+    private Task work = Task.CompletedTask;
+    private int asked;
 
     public Predictor(string folder)
     {
@@ -21,6 +24,8 @@ public sealed class Predictor
         known.LoadLists(lists);
         using var attacks = Embedded("attacks.json");
         known.LoadAttacks(attacks);
+        using var strategies = Embedded("strategies.json");
+        known.LoadStrategies(strategies);
     }
 
     private static Stream Embedded(string name) =>
@@ -38,6 +43,8 @@ public sealed class Predictor
             var learned = FightKnowledge.Load(own);
             foreach (var (territory, fight) in start.Fights)
                 learned.Fights.TryAdd(territory, fight);
+            foreach (var (territory, moments) in start.Moments)
+                learned.Moments.TryAdd(territory, moments);
             return learned;
         }
         catch (Exception e)
@@ -47,16 +54,32 @@ public sealed class Predictor
         }
     }
 
-    /// <summary>What most likely caused this pull to go wrong, or null when there is nothing to go on.</summary>
-    public Verdict? Judge(PullLog? pull, TallyBook book)
+    /// <summary>
+    /// Find out what most likely caused this pull to go wrong. <paramref name="done"/> is called from another thread, and
+    /// not at all when there is nothing to go on or something newer was asked in the meantime.
+    /// </summary>
+    public void Judge(PullLog? running, TallyBook book, Action<Verdict> done)
     {
-        if (pull == null || pull.Deaths.Count == 0)
-            return null;
+        if (running == null || running.Deaths.Count == 0)
+            return;
+        var pull = running.Copy();
+        var before = book.Records.Where(r => r.Territory == pull.Territory && r.Blamed.Count > 0 && r.Guess != null)
+            .Select(r => new WipeRecord { Territory = r.Territory, Party = r.Party, Blamed = [.. r.Blamed], Guess = r.Guess }).ToList();
+        var number = System.Threading.Interlocked.Increment(ref asked);
+        work = work.ContinueWith(_ =>
+        {
+            if (number == System.Threading.Volatile.Read(ref asked) && Judge(pull, before) is { } verdict)
+                done(verdict);
+        }, TaskScheduler.Default);
+    }
+
+    private Verdict? Judge(PullLog pull, System.Collections.Generic.List<WipeRecord> before)
+    {
         try
         {
             var verdict = FaultFinder.Judge(pull, known);
             if (verdict != null)
-                Lessons.Apply(verdict, pull.Territory, pull.Party.Select(p => (p.Key, p.Job)).ToList(), book.Records);
+                Lessons.Apply(verdict, pull.Territory, pull.Party.Select(p => (p.Key, p.Job)).ToList(), before);
             return verdict;
         }
         catch (Exception e)
@@ -66,15 +89,17 @@ public sealed class Predictor
         }
     }
 
-    /// <summary>A pull is over: remember how its attacks went. No names are kept.</summary>
-    public void Learn(PullLog pull)
+    /// <summary>A pull is over: remember how its attacks went. No names are saved.</summary>
+    public void Learn(PullLog pull) => work = work.ContinueWith(_ => LearnNow(pull), TaskScheduler.Default);
+
+    private void LearnNow(PullLog pull)
     {
         try
         {
             known.Learn(pull);
             var bytes = new MemoryStream();
             known.Save(bytes);
-            saving = saving.ContinueWith(_ => Write(bytes.ToArray()), TaskScheduler.Default);
+            Write(bytes.ToArray());
         }
         catch (Exception e)
         {

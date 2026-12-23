@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.3.0.0</Version>
+    <Version>0.4.0.0</Version>
     <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
     <Author>MormonFTP</Author>
     <Name>Wipe Tally</Name>
@@ -17,6 +17,7 @@ Everything stays on your own PC; nothing is sent to chat or anywhere else.</Desc
     <!-- What the prediction starts with; see Data\NOTICE.txt for where it comes from. -->
     <EmbeddedResource Include="Data\mistakes.json" LogicalName="mistakes.json" />
     <EmbeddedResource Include="Data\attacks.json" LogicalName="attacks.json" />
+    <EmbeddedResource Include="Data\strategies.json" LogicalName="strategies.json" />
     <EmbeddedResource Include="Data\fights.json" LogicalName="fights.json" />
     <Content Include="Data\NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

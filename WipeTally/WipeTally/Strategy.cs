@@ -84,6 +84,8 @@ public sealed class Strategy
     /// <summary>By attack number in hex.</summary>
     [JsonPropertyName("attacks")] public Dictionary<string, AttackDuty> Attacks { get; set; } = new();
     [JsonPropertyName("plan")] public List<PlannedHit> Plan { get; set; } = new();
+    /// <summary>Attacks that kill everyone because the story says so, in hex.</summary>
+    [JsonPropertyName("scripted")] public List<string> Scripted { get; set; } = new();
     [JsonPropertyName("enraged")] public List<EnragedEnemy> Enraged { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();

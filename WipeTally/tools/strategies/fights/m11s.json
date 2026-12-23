@@ -1,0 +1,406 @@
+{
+  "territory": 1325,
+  "fight": "AAC Heavyweight M3 (Savage)",
+  "sources": [
+    "https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/",
+    "https://wtfdig.info/74/m11s",
+    "https://wowcarry.com/blog/final-fantasy-xiv/guides/m11s-guide-to-aac-heavyweight-m3-savage-tyrant",
+    "https://github.com/OverlayPlugin/cactbot",
+    "https://github.com/FFXIV-CombatReborn/BossmodReborn"
+  ],
+  "attacks": {
+    "B40B": {
+      "name": "Raw Steel",
+      "for": "tank",
+      "share": 2,
+      "say": "Axe: both tanks share it, away from the party"
+    },
+    "B40C": {
+      "name": "Impact",
+      "without": "tank",
+      "say": "Axe: everyone but the tanks spreads, nobody within 6 yalms"
+    },
+    "B40F": {
+      "name": "Raw Steel",
+      "for": "tank",
+      "say": "Scythe: one cone per tank, tanks apart from each other and from the party"
+    },
+    "B410": {
+      "name": "Heavy Hitter",
+      "share": 6,
+      "without": "tank",
+      "say": "Scythe: all six who are not tanks in one stack"
+    },
+    "B41B": {
+      "name": "Heavy Weight",
+      "say": "Axe: everyone in one stack, outside its circle"
+    },
+    "B41C": {
+      "name": "Sweeping Victory",
+      "say": "Scythe: eight cones, one person per direction, close in"
+    },
+    "B41D": {
+      "name": "Sharp Taste",
+      "share": 4,
+      "say": "Sword: two stacks of four between the arms of the cross"
+    },
+    "B414": {
+      "name": "Comet",
+      "say": "Spread: nobody within 6 yalms of you"
+    },
+    "B415": {
+      "name": "Crushing Comet",
+      "say": "Everyone in one stack"
+    },
+    "B424": {
+      "name": "Eye of the Hurricane",
+      "share": 2,
+      "say": "Four pairs, one in each gap between the lines"
+    },
+    "B427": {
+      "name": "Powerful Gust",
+      "say": "Each tornado sends a cone at the two nearest: aim it away from the others"
+    },
+    "B426": {
+      "name": "Charybdis",
+      "say": "A tornado caught you: keep out of them"
+    },
+    "B42C": {
+      "name": "Great Wall of Fire",
+      "for": "tank",
+      "say": "Two hits in a line on the tanks: swap who is in front, or invulnerability"
+    },
+    "B42E": {
+      "name": "Explosion",
+      "say": "The line of the tank buster blows up: step out of it"
+    },
+    "B43A": {
+      "name": "Fearsome Fireball",
+      "say": "Line stack, the front takes the most: first the tanks in front, then a comet"
+    },
+    "B435": {
+      "name": "Cosmic Kiss",
+      "say": "The two nearest get a comet: drop it in its place, not too near another comet"
+    },
+    "B436": {
+      "name": "Foregone Fatality",
+      "for": "tank",
+      "say": "Each tank takes one tether from the comets"
+    },
+    "B437": {
+      "name": "Unmitigated Explosion",
+      "means": "Two comets were dropped too close together",
+      "blame": {
+        "near": 0.8,
+        "nobody": 0.2
+      }
+    },
+    "B438": {
+      "name": "Explosion",
+      "say": "A comet that breaks bursts: 8 yalms away from it"
+    },
+    "B43D": {
+      "name": "Shockwave",
+      "say": "Stand behind the comets in line with the boss; each of the three hits breaks one"
+    },
+    "B444": {
+      "name": "Explosion",
+      "share": 2,
+      "say": "Two in each of the four towers; it throws you across, so mind where you stand"
+    },
+    "B445": {
+      "name": "Unmitigated Explosion",
+      "means": "A tower on the split arena was not taken",
+      "blame": {
+        "near": 0.8,
+        "nobody": 0.2
+      }
+    },
+    "B443": {
+      "name": "Majestic Meteowrath",
+      "say": "Tether: get as far as you can from where it comes from, the line away from others"
+    },
+    "B447": {
+      "name": "Fire Breath",
+      "say": "Line on the four without a tether: one at each end, nobody else in it"
+    },
+    "B442": {
+      "name": "Majestic Meteorain",
+      "say": "The portals show the lines: stand beside them"
+    },
+    "B449": {
+      "name": "Massive Meteor",
+      "share": 4,
+      "say": "Two stacks of four, one per platform, five hits"
+    },
+    "B454": {
+      "name": "Atomic Impact",
+      "say": "The two farthest get six puddles: drop them along the wall, not in the middle"
+    },
+    "B453": {
+      "name": "Mammoth Meteor",
+      "say": "Two corners blow up: the farther away, the less it hurts"
+    },
+    "B456": {
+      "name": "Cosmic Kiss",
+      "for": "tank",
+      "say": "Tower for one tank alone"
+    },
+    "B457": {
+      "name": "Weighty Impact",
+      "share": 2,
+      "without": "tank",
+      "say": "Tower for two who are not tanks"
+    },
+    "B458": {
+      "name": "Unmitigated Explosion",
+      "means": "One of the four Ecliptic Stampede towers was not taken",
+      "blame": {
+        "near": 0.8,
+        "nobody": 0.2
+      }
+    },
+    "B459": {
+      "name": "Majestic Meteowrath",
+      "say": "Tether: get as far as you can from where it comes from, the line away from others"
+    },
+    "B7BE": {
+      "name": "Two-way Fireball",
+      "share": 4,
+      "say": "Two line stacks of four, east and west"
+    },
+    "B45B": {
+      "name": "Four-way Fireball",
+      "share": 2,
+      "say": "Four line stacks of two, on the diagonals"
+    },
+    "B45E": {
+      "name": "Heartbreak Kick",
+      "say": "Towers: one tank with invulnerability, then the other, then everyone"
+    },
+    "B461": {
+      "name": "Tough Break",
+      "means": "Nobody stood in the Heartbreak Kick tower for one of its hits",
+      "blame": {
+        "tank": 0.7,
+        "nobody": 0.3
+      }
+    }
+  },
+  "plan": [
+    {
+      "name": "Assault Evolved, first three weapons",
+      "ids": [
+        "B41B",
+        "B41C",
+        "B41D"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Assault Evolved, second three weapons",
+      "ids": [
+        "B41B",
+        "B41C",
+        "B41D"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Ultimate Trophy Weapons, first time each",
+      "ids": [
+        "B41B",
+        "B41C",
+        "B41D"
+      ],
+      "nth": 3,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Ultimate Trophy Weapons, second time each",
+      "ids": [
+        "B41B",
+        "B41C",
+        "B41D"
+      ],
+      "nth": 4,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Crown of Arcadia 2",
+      "ids": [
+        "B406"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Addle": 1,
+        "Tank party": 2
+      }
+    },
+    {
+      "name": "Dance of Domination",
+      "ids": [
+        "B41F",
+        "B421",
+        "B7EA"
+      ],
+      "nth": 1,
+      "press": {
+        "Feint": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "One and Only",
+      "ids": [
+        "B42A"
+      ],
+      "nth": 1,
+      "press": {
+        "Addle": 1,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Meteorain, first line stack",
+      "ids": [
+        "B43A"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Meteorain, second line stack",
+      "ids": [
+        "B43A"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Meteorain, third line stack",
+      "ids": [
+        "B43A"
+      ],
+      "nth": 3,
+      "press": {
+        "Reprisal": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Massive Meteor, all five hits",
+      "ids": [
+        "B449"
+      ],
+      "nth": 0,
+      "press": {
+        "Reprisal": 1,
+        "Tank party": 2,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Crown of Arcadia 3",
+      "ids": [
+        "B406"
+      ],
+      "nth": 3,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Crown of Arcadia 4",
+      "ids": [
+        "B406"
+      ],
+      "nth": 4,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1
+      }
+    },
+    {
+      "name": "Ecliptic Stampede towers",
+      "ids": [
+        "B456",
+        "B457"
+      ],
+      "nth": 1,
+      "press": {
+        "Tank party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Fireball line stacks",
+      "ids": [
+        "B7BE",
+        "B45B"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Crown of Arcadia 5",
+      "ids": [
+        "B406"
+      ],
+      "nth": 5,
+      "press": {
+        "Addle": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Heartbreak Kick, first tower",
+      "ids": [
+        "B45E"
+      ],
+      "nth": 1,
+      "press": {
+        "Tank invulnerability": 1
+      }
+    },
+    {
+      "name": "Heartbreak Kick, second tower",
+      "ids": [
+        "B45E"
+      ],
+      "nth"

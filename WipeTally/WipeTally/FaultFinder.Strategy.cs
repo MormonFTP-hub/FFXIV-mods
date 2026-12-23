@@ -79,10 +79,24 @@ public sealed partial class FaultFinder
         return far.ToDictionary(p => p.Key, p => p.Value / sum);
     }
 
-    /// <summary>What it means that this attack went off or killed, by the strategies; null when they do not say.</summary>
-    private Incident? Meaning(Wave wave, string attack)
+    /// <summary>Some of these also come when all is well, only weaker: then somebody dying to one means nothing special.</summary>
+    private bool WentWrong(Wave wave, AttackDuty duty)
     {
-        if (known.Duty(pull.Territory, wave.Id) is not { Means.Length: > 0 } duty)
+        if (duty.Carrier.Length > 0 || wave.KillsParty(pull.Alive(wave.At).Count))
+            return true;
+        if (known.Facts(pull.Territory, wave.Id) is not { Clean: >= 2, Damage.Count: >= 3 } facts)
+            return duty.Blame.ContainsKey("near") || duty.Blame.ContainsKey("aimed") || known.KindOf(pull.Territory, wave.Id) == "fail"
+                || wave.Hits.Count(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 0.9) >= 3 || wave.Hits.All(t => t.Damage <= 0);
+        var usual = facts.Damage.OrderBy(d => d).ElementAt(facts.Damage.Count / 2);
+        var now = wave.Hits.Where(t => t.MaxHp > 0).Select(t => 100.0 * t.Damage / t.MaxHp).OrderBy(d => d).ToList();
+        return now.Count == 0 || now[now.Count / 2] > Math.Max(usual * 1.8, 40) || (usual == 0 && now[now.Count / 2] == 0);
+    }
+
+    /// <summary>What it means that this attack went off or killed, by the strategies; null when they do not say.</summary>
+    /// <param name="wiped">Everyone fell to it: no need to look whether it was worse than usual.</param>
+    private Incident? Meaning(Wave wave, string attack, bool wiped = false)
+    {
+        if (known.Duty(pull.Territory, wave.Id) is not { Means.Length: > 0 } duty || (!wiped && !WentWrong(wave, duty)))
             return null;
         var incident = new Incident { At = wave.At, Cause = Cause.FailedMechanic, Attack = wave.Id, Text = $"{duty.Means} ({attack})" };
         if (duty.Carrier.Length > 0)
@@ -204,7 +218,7 @@ public sealed partial class FaultFinder
 
         if (found.Count > 0)
             return found;
-        foreach (var (group, count) in Plan?.Plan.FirstOrDefault(h => h.Ids.Contains(wave.Id.ToString("X")) && (h.Nth == 0 || h.Nth == wave.Nth))?.Press ?? new())
+        foreach (var (group, count) in PlannedFor(wave)?.Press ?? new())
         {
             if (!PressGroups.TryGetValue(group, out var actions))
                 continue;
@@ -224,6 +238,17 @@ public sealed partial class FaultFinder
 
         return found;
     }
+
+    /// <summary>Whether a tank normally survives this one with an invulnerability: by your own good pulls, else by the plan.</summary>
+    private bool WantsInvulnerability(Wave wave, string who)
+    {
+        if (known.Moment(pull.Territory, wave) is { Clean: >= 5 } moment)
+            return moment.PressedBy(pull.Find(who)?.Job ?? "").Any(p => Jobs.IsInvulnerability(p.Action) && p.Often >= 0.8);
+        return PlannedFor(wave)?.Press.ContainsKey("Tank invulnerability") == true;
+    }
+
+    private PlannedHit? PlannedFor(Wave wave) =>
+        Plan?.Plan.FirstOrDefault(h => h.Ids.Contains(wave.Id.ToString("X")) && (h.Nth == 0 || h.Nth == wave.Nth));
 
     /// <summary>Blame whoever did not press what was due, when that would have kept the victim alive (or there is no telling).</summary>
     private Incident? MissedMitigation(Wave wave, TargetSeen target, string attack, string me, Func<Cause, string, Incident> make)

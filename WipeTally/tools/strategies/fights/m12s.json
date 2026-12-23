@@ -1,0 +1,479 @@
+{
+  "territory": 1327,
+  "fight": "AAC Heavyweight M4 (Savage)",
+  "sources": [
+    "https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/",
+    "https://wtfdig.info/74/m12s",
+    "https://wowcarry.com/blog/final-fantasy-xiv/guides/m12s-phase-1-guide-master-aac-heavyweight-m4-savage",
+    "https://wowcarry.com/blog/final-fantasy-xiv/guides/m12s-phase-2-guide-aac-heavyweight-m4-savage-lindwurm",
+    "https://github.com/OverlayPlugin/cactbot",
+    "https://github.com/FFXIV-CombatReborn/BossmodReborn"
+  ],
+  "attacks": {
+    "B496": {
+      "name": "Mortal Slayer",
+      "say": "Green orb: goes to the nearest; one healer or DPS each, in the order they appear"
+    },
+    "B498": {
+      "name": "Mortal Slayer",
+      "for": "tank",
+      "say": "Purple orb: goes to the nearest, which has to be a tank"
+    },
+    "B4AA": {
+      "name": "Dramatic Lysis",
+      "say": "Spread: nobody within 6 yalms of you"
+    },
+    "B4AE": {
+      "name": "Fourth-wall Fusion",
+      "share": 4,
+      "say": "Stack of four: the role without the spread"
+    },
+    "B4AF": {
+      "name": "Hemorrhagic Projection",
+      "say": "Cone in the direction shown on you: point it out of the arena"
+    },
+    "B9B9": {
+      "name": "Fourth-wall Fusion",
+      "share": 6,
+      "without": "tank",
+      "say": "The six who are not tanks stack; the tanks are far away"
+    },
+    "B4D6": {
+      "name": "Visceral Burst",
+      "for": "tank",
+      "say": "Circle on each tank: away from the party stack"
+    },
+    "B4B3": {
+      "name": "Roiling Mass",
+      "say": "Chain tower: one person with β; order III, IV, I, II"
+    },
+    "B4B7": {
+      "name": "Roiling Mass",
+      "say": "Blob tower: one person with α; order III, IV, I, II"
+    },
+    "B4B2": {
+      "name": "Unmitigated Explosion",
+      "means": "A blob tower was not taken",
+      "blame": {
+        "near": 0.8,
+        "nobody": 0.2
+      },
+      "carrier": "Bonds of Flesh"
+    },
+    "B6F9": {
+      "name": "Unmitigated Explosion",
+      "means": "A chain was broken before Bonds of Flesh had run out",
+      "blame": {
+        "hit": 0.5,
+        "nobody": 0.5
+      }
+    },
+    "B4B5": {
+      "name": "Dramatic Lysis",
+      "means": "A chain was not broken within six seconds",
+      "blame": {
+        "hit": 1
+      }
+    },
+    "B4C2": {
+      "name": "Constrictor",
+      "say": "The coil closes: be out of the snake by then"
+    },
+    "B4AB": {
+      "name": "Split Scourge",
+      "for": "tank",
+      "say": "Each head shoots a line at whoever is nearest: one tank per head"
+    },
+    "B4A8": {
+      "name": "Venomous Scourge",
+      "say": "Hits the three farthest from each head: those six spread, tanks in the middle"
+    },
+    "B49D": {
+      "name": "Ravenous Reach",
+      "say": "Cone of the head: only people with Rotting Flesh let it hit them"
+    },
+    "B4AD": {
+      "name": "Cell Death",
+      "means": "Someone with Rotting Flesh was not hit by Ravenous Reach",
+      "blame": {
+        "hit": 1
+      }
+    },
+    "B4D4": {
+      "name": "Dramatic Lysis",
+      "say": "Spread in the north corner without the blob"
+    },
+    "B4D5": {
+      "name": "Fourth-wall Fusion",
+      "share": 4,
+      "say": "Stack of four in the north corner with the blob"
+    },
+    "B9BC": {
+      "name": "Serpentine Scourge",
+      "say": "Half the arena, then the other half: watch which arm comes first"
+    },
+    "B4DE": {
+      "name": "Top-tier Slam",
+      "share": 2,
+      "say": "Fire clone: two people share it, never someone it has already hit"
+    },
+    "B4E0": {
+      "name": "Mighty Magic",
+      "say": "Dark clone: the two nearest take one each, apart, never someone it has already hit"
+    },
+    "B521": {
+      "name": "Double Sobat",
+      "for": "tank",
+      "say": "Half-room buster for both tanks, or one with invulnerability; faces away from the party"
+    },
+    "B522": {
+      "name": "Double Sobat",
+      "for": "tank",
+      "say": "Half-room buster for both tanks, or one with invulnerability; faces away from the party"
+    },
+    "B523": {
+      "name": "Double Sobat",
+      "for": "tank",
+      "say": "Half-room buster for both tanks, or one with invulnerability; faces away from the party"
+    },
+    "B524": {
+      "name": "Double Sobat",
+      "for": "tank",
+      "say": "Half-room buster for both tanks, or one with invulnerability; faces away from the party"
+    },
+    "B525": {
+      "name": "Double Sobat",
+      "say": "Second half-room hit, turned by up to a full side: watch the boss and move"
+    },
+    "B526": {
+      "name": "Esoteric Finisher",
+      "for": "tank",
+      "say": "Big circle on the first two in threat: tanks apart and away from the party"
+    },
+    "B4E4": {
+      "name": "Firefall Splash",
+      "say": "The boss jumps to whoever has his tether: alone"
+    },
+    "B4E5": {
+      "name": "Scalding Waves",
+      "say": "Four cones to the nearest: the four with a stack or cone tether, side by side"
+    },
+    "B4E7": {
+      "name": "Mana Burst",
+      "say": "Huge circle: far away from everyone"
+    },
+    "B4E8": {
+      "name": "Heavy Slam",
+      "share": 4,
+      "say": "Two stacks of four, by light party"
+    },
+    "B4EB": {
+      "name": "Hemorrhagic Projection",
+      "say": "Cone where you look: point it away from everyone"
+    },
+    "B4F0": {
+      "name": "Unmitigated Impact",
+      "means": "Nobody joined a Heavy Slam stack",
+      "blame": {
+        "near": 0.6,
+        "nobody": 0.4
+      }
+    },
+    "B530": {
+      "name": "Timeless Spite",
+      "share": 2,
+      "say": "Two pairs: the two nearest or the two farthest, by the cast"
+    },
+    "BBE3": {
+      "name": "Mana Burst",
+      "say": "The clone repeats the huge circle: far from where that person stood"
+    },
+    "BE5D": {
+      "name": "Heavy Slam",
+      "say": "The clone repeats the stack: at least one person has to stand in it"
+    },
+    "B508": {
+      "name": "Unmitigated Explosion",
+      "means": "Someone was hit with Mutation α, or was never hit with Mutation β",
+      "blame": {
+        "hit": 1
+      }
+    },
+    "B518": {
+      "name": "Mana Burst",
+      "say": "Huge circle: that person far out on their side, the party on the other"
+    },
+    "B519": {
+      "name": "Heavy Slam",
+      "say": "Stack with your own group; a huge circle goes off right after it"
+    },
+    "B9D9": {
+      "name": "Arcadian Arcanum",
+      "say": "Spread: nobody within 6 yalms of you"
+    },
+    "B4F4": {
+      "name": "Cosmic Kiss",
+      "say": "One person per tower; hit by Arcadian Arcanum: fire or earth only"
+    },
+    "B4F5": {
+      "name": "Unmitigated Explosion",
+      "means": "One of the eight Cosmic Kiss towers was not taken",
+      "blame": {
+        "near": 0.8,
+        "nobody": 0.2
+      }
+    },
+    "B4F6": {
+      "name": "Lindwurm's Dark II",
+      "say": "Dark tower: aim the beam away from the others; healers cleanse Doom"
+    },
+    "B4F9": {
+      "name": "Pyretic Wurm",
+      "means": "Someone moved while Hot-blooded",
+      "blame": {
+        "hit": 1
+      }
+    }
+  },
+  "plan": [
+    {
+      "name": "The Fixer 1",
+      "ids": [
+        "B4D7"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Act 1, stack before The Fixer",
+      "ids": [
+        "B9B9"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "The Fixer 2",
+      "ids": [
+        "B4D7"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Splattershed 1",
+      "ids": [
+        "B9C6"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "The Fixer 3",
+      "ids": [
+        "B4D7"
+      ],
+      "nth": 3,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Splattershed 2",
+      "ids": [
+        "B9C6"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Slaughtershed 1",
+      "ids": [
+        "ADC9"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Slaughtershed 2",
+      "ids": [
+        "ADC9"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Tank party": 1,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Slaughtershed 3",
+      "ids": [
+        "ADC9"
+      ],
+      "nth": 3,
+      "press": {
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Arcadia Aflame 1",
+      "ids": [
+        "B528"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Double Sobat, first hit",
+      "ids": [
+        "B521",
+        "B522",
+        "B523",
+        "B524"
+      ],
+      "nth": 0,
+      "press": {
+        "Reprisal": 1
+      }
+    },
+    {
+      "name": "Esoteric Finisher",
+      "ids": [
+        "B526"
+      ],
+      "nth": 0,
+      "press": {
+        "Reprisal": 1
+      }
+    },
+    {
+      "name": "Netherwrath stacks",
+      "ids": [
+        "B530"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1
+      }
+    },
+    {
+      "name": "Arcadia Aflame 2",
+      "ids": [
+        "B528"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Idyllic Dream 1",
+      "ids": [
+        "B509"
+      ],
+      "nth": 1,
+      "press": {
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Lindwurm's Meteor",
+      "ids": [
+        "B4F2"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Twisted Vision, first stack and circle",
+      "ids": [
+        "B519",
+        "B518"
+      ],
+      "nth": 1,
+      "press": {
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Idyllic Dream 2",
+      "ids": [
+        "B509"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Arcadian Hell 1",
+      "ids": [
+        "B533",
+        "B534"
+      ],
+      "nth": 1,
+      "press": {
+        "Feint": 1,
+        "Ranged party": 1,
+        "Hea

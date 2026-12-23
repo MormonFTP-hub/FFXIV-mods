@@ -273,6 +273,13 @@ public sealed class AskWindow : Window
         ImGui.TextDisabled("Most likely cause");
         ImGui.PushTextWrapPos(460 * scale);
         ImGui.TextUnformatted(guess.Text.Length > 0 ? $"{Clock(guess.AtSeconds)}  {guess.Text}" : "Nothing stood out.");
+        if (guess.Hint.Length > 0)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetColorU32(ImGuiCol.TextDisabled));
+            ImGui.TextUnformatted($"Usual way: {guess.Hint}");
+            ImGui.PopStyleColor();
+        }
+
         ImGui.PopTextWrapPos();
 
         var people = guess.Suspects.Where(s => s.Who.Length > 0 && s.Percent >= 10 && wipe.Party.Any(p => p.Key == s.Who)).Take(3).ToList();

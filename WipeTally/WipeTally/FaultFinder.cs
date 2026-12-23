@@ -140,7 +140,20 @@ public sealed partial class FaultFinder
     }
 
     public static Verdict? Judge(PullLog pull, FightKnowledge known) =>
-        pull.Party.Count == 0 || (pull.Deaths.Count == 0 && pull.Actions.Count == 0) ? null : new FaultFinder(pull, known).Run();
+        Scripted(ref pull, known) || pull.Party.Count == 0 || (pull.Deaths.Count == 0 && pull.Actions.Count == 0) ? null : new FaultFinder(pull, known).Run();
+
+    /// <summary>Leave out deaths that are part of the fight (Teraflare in The Unending Coil of Bahamut). True when no other is left.</summary>
+    private static bool Scripted(ref PullLog pull, FightKnowledge known)
+    {
+        if (known.StrategyFor(pull.Territory)?.Scripted is not { Count: > 0 } scripted)
+            return false;
+        var times = pull.Actions.Where(a => scripted.Contains(a.Id.ToString("X"))).Select(a => a.At).Distinct().ToList();
+        if (times.Count == 0)
+            return false;
+        pull = pull.Copy();
+        pull.Deaths.RemoveAll(d => times.Any(t => d.At >= t - 0.2 && d.At <= t + 3));
+        return pull.Deaths.Count == 0;
+    }
 
     private string Name(string key) => pull.Find(key)?.Short ?? key.Split('@')[0];
 
@@ -184,7 +197,7 @@ public sealed partial class FaultFinder
             {
                 killerIncident = NotCleansed(sick[0]!.Name, allAtOnce, $"{sick[0]!.Name} ran out on {sick.Count} people; it was not cleansed (Esuna)");
             }
-            else if (by != null && Meaning(waveOf[by], by.Name) is { } means)
+            else if (by != null && Meaning(waveOf[by], by.Name, true) is { } means)
             {
                 killerIncident = means;
             }
@@ -369,7 +382,7 @@ public sealed partial class FaultFinder
 
         // Only happens when something before it was not done.
         var duty = known.Duty(pull.Territory, action.Id);
-        if (duty is { Means.Length: > 0 } && (struck >= Math.Max(3, alive.Count * 0.6) || duty.Carrier.Length > 0))
+        if (duty is { Means.Length: > 0 } && (struck >= Math.Max(3, alive.Count * 0.6) || duty.Carrier.Length > 0) && WentWrong(wave, duty))
             return Same(wave, wave.Actions[0], () => Meaning(wave, attack)!);
         if (kind == "fail" && struck >= Math.Max(3, alive.Count * 0.6))
             return Same(wave, wave.Actions[0], () => NotDone(wave, attack, Is));
@@ -424,7 +437,7 @@ public sealed partial class FaultFinder
             return shared.TryGetValue(wave.Actions[0], out var add) ? add : shared[wave.Actions[0]] = FromAdd(wave, Is(Cause.AddLeftAlive, ""), attack);
 
         if (isTank && !wide)
-            return Buster(action, target, attack, me, hpShare, at, Is);
+            return Buster(action, target, wave, attack, me, hpShare, at, Is);
         if (wide || kind is "raid" or "near")
             return RaidWide(death, action, target, wave, facts, attack, me, hpShare, at, Is);
 
@@ -671,10 +684,13 @@ public sealed partial class FaultFinder
         return ByPlace(incident.Give("", 0.24), wave, 0);
     }
 
-    private Incident Buster(EnemyAction action, TargetSeen target, string attack, string me, double hpShare, double at, Func<Cause, string, Incident> make)
+    private Incident Buster(EnemyAction action, TargetSeen target, Wave wave, string attack, string me, double hpShare, double at, Func<Cause, string, Incident> make)
     {
         var own = target.Mitigation.Where(e => !Jobs.IsPartyMitigation(e.Name)).ToList();
         var survivable = target.MaxHp > 0 && target.Damage < target.MaxHp;
+        // Taken with an invulnerability in your own good pulls or in the plan, and there was none.
+        if (!target.Mitigation.Any(e => Jobs.IsInvulnerability(e.Name)) && WantsInvulnerability(wave, target.Who))
+            return make(Cause.TankBuster, $"{me} took {attack} without an invulnerability, which is usually used there").Give(target.Who, 0.8).Give("", 0.2);
         if (hpShare < 0.7 && survivable)
             return Healers(make(Cause.LowHp, $"{me} (tank) was at {hpShare:P0} HP when {attack} hit"), at, 0.6).Give(target.Who, 0.3).Give("", 0.1);
         if (own.Count == 0)
@@ -812,7 +828,7 @@ public sealed partial class FaultFinder
 
         if (Enraged(action, wave) is { } stronger)
             return stronger;
-        if (Meaning(wave, name) is { } means && !(known.Duty(pull.Territory, wave.Id)!.Blame.ContainsKey("aimed") && IsAdd(action)))
+        if (Meaning(wave, name, true) is { } means && !(known.Duty(pull.Territory, wave.Id)!.Blame.ContainsKey("aimed") && IsAdd(action)))
             return means;
         if (IsAdd(action))
             return FromAdd(wave, incident, name);

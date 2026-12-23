@@ -1,0 +1,852 @@
+{
+ "territory": 968,
+ "fight": "Dragonsong's Reprise (Ultimate)",
+ "sources": [
+  "https://naurffxiv.com/ultimate/dsr",
+  "https://docs.google.com/document/d/1QHG3AFZ2yGZV5dgXmqvrz-F4wjsAroHTk-cnkuD32Iw",
+  "https://docs.google.com/spreadsheets/d/1YJX933Fe6MeNv06QVQfRUI3oJVfCvm4OqOyLCSjcAJk",
+  "https://docs.google.com/spreadsheets/d/1o3H2j46Q5ZVKB6OxhOO8__DV2zRues1etuOabxlJA_8",
+  "https://pastebin.com/2dHaS4dh",
+  "https://pastebin.com/Dq01vvZ4",
+  "https://ffxiv.consolegameswiki.com/wiki/Dragonsong%27s_Reprise_(Ultimate)",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "62D1": {
+   "name": "Holy Shield Bash",
+   "for": "tank",
+   "say": "A tank takes the tether and points it away from the party"
+  },
+  "62D3": {
+   "name": "Holy Bladedance",
+   "for": "tank",
+   "say": "For the tank who took the tether; everyone else stays out of the cone"
+  },
+  "62DD": {
+   "name": "Heavensblaze",
+   "say": "Everyone but the tank with the tether stacks"
+  },
+  "62D7": {
+   "name": "Hyperdimensional Slash",
+   "say": "The four marked people spread their lines"
+  },
+  "63EE": {
+   "name": "Hyperdimensional Slash",
+   "share": 4,
+   "say": "The four unmarked people share this cone"
+  },
+  "62D8": {
+   "name": "Dimensional Torsion",
+   "say": "Keep away from the tears left by Hyperdimensional Slash"
+  },
+  "62D5": {
+   "name": "Execution",
+   "for": "tank",
+   "say": "Adelphel's tank takes this away from everyone, with an invulnerability"
+  },
+  "62DF": {
+   "name": "Heavensflame",
+   "say": "Break your chain first, then stand alone"
+  },
+  "62E0": {
+   "name": "Holy Chain",
+   "means": "The chains were not pulled apart in time",
+   "blame": {
+    "hit": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Run apart to break the chain before Heavensflame"
+  },
+  "6319": {
+   "name": "Brightwing",
+   "say": "The two closest bait the cones: go in on your turn, then step out"
+  },
+  "62E4": {
+   "name": "Pure of Heart",
+   "say": "Bring Charibert below about 30% HP and be healed up for it"
+  },
+  "63C9": {
+   "name": "Ascalon's Mercy Concealed",
+   "say": "Move out of your own cone as soon as it is aimed"
+  },
+  "63C5": {
+   "name": "Ascalon's Might",
+   "for": "tank",
+   "say": "Main tank only, pointed away from the party"
+  },
+  "63C7": {
+   "name": "Heavenly Heel",
+   "for": "tank",
+   "say": "Tank only, with mitigation; swap or an invulnerability for the cleaves after it"
+  },
+  "63CF": {
+   "name": "The Dragon's Rage",
+   "share": 3,
+   "say": "The three people without a mark or tether stack"
+  },
+  "63DD": {
+   "name": "Skyward Leap",
+   "say": "Take it to your own spot, far from everyone"
+  },
+  "63DF": {
+   "name": "Conviction",
+   "without": "tank",
+   "say": "Six towers, one person each; the tanks cannot take them"
+  },
+  "737C": {
+   "name": "Conviction",
+   "say": "One person in every tower"
+  },
+  "6FEB": {
+   "name": "Conviction",
+   "say": "One person in every tower"
+  },
+  "63E0": {
+   "name": "Eternal Conviction",
+   "means": "A tower was left without anyone in it",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Every tower needs one person"
+  },
+  "63E3": {
+   "name": "Sacred Sever",
+   "share": 4,
+   "say": "Groups of four: each group shares only its own marks"
+  },
+  "63D1": {
+   "name": "The Dragon's Gaze",
+   "say": "Look away from both Thordan and the eye"
+  },
+  "63D2": {
+   "name": "The Dragon's Glory",
+   "say": "Look away from both Thordan and the eye"
+  },
+  "63E7": {
+   "name": "Hiemal Storm",
+   "share": 2,
+   "say": "One pair in each"
+  },
+  "63E9": {
+   "name": "Holy Comet",
+   "say": "The two with Prey run along the wall in opposite directions"
+  },
+  "63EA": {
+   "name": "Holy Impact",
+   "means": "Two Holy Comets were dropped too close together",
+   "blame": {
+    "near": 0.7,
+    "nobody": 0.3
+   },
+   "say": "Keep moving so your meteors land apart"
+  },
+  "670E": {
+   "name": "Dark High Jump",
+   "say": "The tower lands where you stand"
+  },
+  "670F": {
+   "name": "Dark Spineshatter Dive",
+   "say": "The tower lands in front of you: face the right way"
+  },
+  "6710": {
+   "name": "Dark Elusive Jump",
+   "say": "The tower lands behind you: face the right way"
+  },
+  "6711": {
+   "name": "Darkdragon Dive",
+   "say": "One person per tower, and not someone who was just hit"
+  },
+  "671B": {
+   "name": "Darkdragon Dive",
+   "means": "A tower had nobody in it, or too few",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Fill every tower: one person, or as many as it shows"
+  },
+  "6714": {
+   "name": "Eye of the Tyrant",
+   "share": 5,
+   "say": "The five people not placing a tower stack"
+  },
+  "6718": {
+   "name": "Darkdragon Dive",
+   "share": 2,
+   "say": "Two people in this tower"
+  },
+  "6719": {
+   "name": "Darkdragon Dive",
+   "share": 3,
+   "say": "Three people in this tower"
+  },
+  "671A": {
+   "name": "Darkdragon Dive",
+   "share": 4,
+   "say": "Four people in this tower"
+  },
+  "671C": {
+   "name": "Soul Tether",
+   "for": "tank",
+   "say": "Each tank takes one tether, apart from each other"
+  },
+  "68BF": {
+   "name": "Flare Star",
+   "say": "One person with a blue tether pops each blue orb"
+  },
+  "68C1": {
+   "name": "Flare Nova",
+   "share": 2,
+   "say": "Two people with red tethers pop each yellow orb"
+  },
+  "68C0": {
+   "name": "Flare Star",
+   "means": "A blue orb was not popped in time",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Pop the blue orbs before they grow a fourth time"
+  },
+  "68C2": {
+   "name": "Flare Nova",
+   "means": "A yellow orb did not have two people in it in time",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Two people in each yellow orb before it grows a fourth time"
+  },
+  "68C4": {
+   "name": "Mirage Dive",
+   "say": "Red tethers take one each, then swap with a blue tether"
+  },
+  "68BD": {
+   "name": "Steep in Rage",
+   "say": "One eye has to be dead: two of these at once kill everyone"
+  },
+  "6722": {
+   "name": "Revenge of the Horde",
+   "means": "The two eyes were not both dead in time",
+   "blame": {
+    "nobody": 0.8,
+    "dps": 0.2
+   },
+   "say": "Bring both eyes down together"
+  },
+  "6B8A": {
+   "name": "Spiral Pierce",
+   "say": "Stand straight across from your knight, nobody else in the line"
+  },
+  "72A2": {
+   "name": "Skyward Leap",
+   "say": "Take it far from everyone"
+  },
+  "6B8C": {
+   "name": "Twister",
+   "means": "Someone touched a Twister",
+   "blame": {
+    "near": 0.8,
+    "nobody": 0.2
+   },
+   "say": "Move off your spot right after the dive and touch no twister"
+  },
+  "6B90": {
+   "name": "Chain Lightning",
+   "say": "The two with lightning keep away from everyone"
+  },
+  "63CB": {
+   "name": "Ascalon's Mercy Revealed",
+   "say": "One cone per person"
+  },
+  "6B98": {
+   "name": "Meteor Impact",
+   "means": "A meteor was not killed in time",
+   "blame": {
+    "nobody": 0.6,
+    "dps": 0.4
+   },
+   "say": "Everyone hits their meteor; the caster's Limit Break takes several"
+  },
+  "6D36": {
+   "name": "Flame Breath",
+   "say": "First time: one fire and one ice per person. Second time: only your own"
+  },
+  "6D37": {
+   "name": "Ice Breath",
+   "say": "First time: one fire and one ice per person. Second time: only your own"
+  },
+  "6D39": {
+   "name": "Dark Orb",
+   "for": "tank",
+   "share": 2,
+   "say": "Both dragons glow: the two tanks share the hits"
+  },
+  "6D3A": {
+   "name": "Holy Orb",
+   "for": "tank",
+   "share": 2,
+   "say": "Both dragons glow: the two tanks share the hits"
+  },
+  "6D3D": {
+   "name": "Staggering Breath",
+   "for": "tank",
+   "say": "One dragon glows: this tank takes it 15 yalms from everyone"
+  },
+  "6D31": {
+   "name": "Mortal Vow",
+   "say": "Only the next person in the pass order goes in"
+  },
+  "6D44": {
+   "name": "Akh Afah",
+   "for": "healer",
+   "share": 4,
+   "say": "Each group of four stacks on its own healer; dragons within 3% HP"
+  },
+  "6D42": {
+   "name": "Akh Afah",
+   "for": "healer",
+   "share": 4,
+   "say": "Each group of four stacks on its own healer; dragons within 3% HP"
+  },
+  "6D29": {
+   "name": "Hallowed Plume",
+   "for": "tank",
+   "say": "For the tanks. Head down: tanks close, party far. Head up: the other way round"
+  },
+  "6D3E": {
+   "name": "Cauterize",
+   "say": "Last one: a tank in front of each dragon, the rest behind, opposite element"
+  },
+  "6D3F": {
+   "name": "Cauterize",
+   "say": "Last one: a tank in front of each dragon, the rest behind, opposite element"
+  },
+  "6D46": {
+   "name": "Akh Morn",
+   "say": "Everyone stacks and keeps moving; do not stand in the puddles"
+  },
+  "6D47": {
+   "name": "Akh Morn",
+   "say": "Everyone stacks and keeps moving; do not stand in the puddles"
+  },
+  "742B": {
+   "name": "Spreading Flames",
+   "say": "Take it alone"
+  },
+  "742C": {
+   "name": "Entangled Flames",
+   "share": 2,
+   "say": "Exactly two: the marked person and one without a mark"
+  },
+  "742D": {
+   "name": "Entangled Pyre",
+   "means": "Entangled Flames was not shared by two people",
+   "blame": {
+    "near": 0.6,
+    "nobody": 0.4
+   },
+   "carrier": "Entangled Flames",
+   "say": "Each Entangled Flames needs one partner"
+  },
+  "6D91": {
+   "name": "Flames of Ascalon",
+   "say": "Red sword: stand outside his hitbox"
+  },
+  "6D92": {
+   "name": "Ice of Ascalon",
+   "say": "Blue sword: stand inside his hitbox"
+  },
+  "6D9F": {
+   "name": "Trinity",
+   "for": "tank",
+   "say": "The two tanks take these, and swap when the stacks say so"
+  },
+  "6DA0": {
+   "name": "Trinity",
+   "for": "tank",
+   "say": "The two tanks take these, and swap when the stacks say so"
+  },
+  "6DA1": {
+   "name": "Trinity",
+   "say": "One non-tank stands closest, a different one each time"
+  },
+  "730C": {
+   "name": "Akh Morn's Edge",
+   "say": "Stay in your tower until the last hit"
+  },
+  "730D": {
+   "name": "Akh Morn's Edge",
+   "say": "Stay in your tower until the last hit"
+  },
+  "730E": {
+   "name": "Akh Morn's Edge",
+   "say": "Stay in your tower until the last hit"
+  },
+  "6D96": {
+   "name": "Akh Morn's Edge",
+   "say": "Stay in your tower until the last hit"
+  },
+  "6D97": {
+   "name": "Akh Morn's Edge",
+   "say": "Stay in your tower until the last hit"
+  },
+  "6D98": {
+   "name": "Akh Morn's Edge",
+   "means": "One of the three towers was empty",
+   "blame": {
+    "near": 0.6,
+    "tank": 0.2,
+    "nobody": 0.2
+   },
+   "say": "None of the three towers may be empty"
+  },
+  "6D9A": {
+   "name": "Gigaflare's Edge",
+   "say": "Start far from the first one, then keep away from the next two in turn"
+  },
+  "6DD2": {
+   "name": "Gigaflare's Edge",
+   "say": "Start far from the first one, then keep away from the next two in turn"
+  },
+  "6DD3": {
+   "name": "Gigaflare's Edge",
+   "say": "Start far from the first one, then keep away from the next two in turn"
+  },
+  "6E31": {
+   "name": "Morn Afah's Edge",
+   "means": "A last-phase tower was empty: Thordan was not dead in time",
+   "blame": {
+    "nobody": 1.0
+   },
+   "say": "One person per tower, and kill him before the towers run out of people"
+  }
+ },
+ "plan": [
+  {
+   "name": "First Holiest of Holy",
+   "ids": [
+    "62D4"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Third Holiest of Holy",
+   "ids": [
+    "62D4"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Heavensblaze",
+   "ids": [
+    "62DD"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "First Hyperdimensional Slash",
+   "ids": [
+    "62D7",
+    "63EE"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Second Hyperdimensional Slash",
+   "ids": [
+    "62D7",
+    "63EE"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "Execution",
+   "ids": [
+    "62D5"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Pure of Heart",
+   "ids": [
+    "62E4"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Ascalon's Might",
+   "ids": [
+    "63C5"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Holy Shield Bash",
+   "ids": [
+    "62D1"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Strength of the Ward leaps and stack",
+   "ids": [
+    "63DD",
+    "63CF"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 2,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "First Ancient Quaga",
+   "ids": [
+    "63C6"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Ultimate End",
+   "ids": [
+    "63BE"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Final Chorus",
+   "ids": [
+    "6709"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "First Eye of the Tyrant",
+   "ids": [
+    "6714"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Second Eye of the Tyrant",
+   "ids": [
+    "6714"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Soul Tether",
+   "ids": [
+    "671C"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 1,
+    "Tank cooldown": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Orbs",
+   "ids": [
+    "68C1",
+    "68BF"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Steep in Rage",
+   "ids": [
+    "68BD"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Ancient Quaga",
+   "ids": [
+    "63C6"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Third Ancient Quaga",
+   "ids": [
+    "63C6"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Ranged party": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Last Heavenly Heel",
+   "ids": [
+    "63C7"
+   ],
+   "nth": 3,
+   "press": {
+    "Feint": 1,
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Heavenly Heel",
+   "ids": [
+    "63C7"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "First Wyrmsbreath",
+   "ids": [
+    "6D36",
+    "6D37"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Wyrmsbreath, tanks share",
+   "ids": [
+    "6D39",
+    "6D3A"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Wyrmsbreath, one tank",
+   "ids": [
+    "6D3D"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Akh Afah",
+   "ids": [
+    "6D44",
+    "6D42"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Hallowed Plume",
+   "ids": [
+    "6D29"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Wroth Flames, Akh Morn",
+   "ids": [
+    "6D46",
+    "6D47"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Ranged party": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Last Cauterize",
+   "ids": [
+    "6D3E",
+    "6D3F"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Alternative End",
+   "ids": [
+    "7438"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 2,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Akh Morn's Edge",
+   "ids": [
+    "730C",
+    "730D",
+    "730E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 2,
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "First Gigaflare's Edge",
+   "ids": [
+    "6D9A",
+    "6DD2",
+    "6DD3"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Akh Morn's Edge",
+   "ids": [
+    "730C",
+    "730D",
+    "730E"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Second Gigaflare's Edge",
+   "ids": [
+    "6D9A",
+    "6DD2",
+    "6DD3"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Third Akh Morn's Edge",
+   "ids": [
+    "730C",
+    "730D",
+    "730E"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  }
+ ]
+}

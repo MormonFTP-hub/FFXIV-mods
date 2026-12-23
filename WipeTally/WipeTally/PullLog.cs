@@ -197,6 +197,14 @@ public sealed class PullLog
     /// <summary>Who hit first.</summary>
     public string PulledBy = "";
 
+    /// <summary>A copy that no longer changes while the game goes on.</summary>
+    public PullLog Copy() => new()
+    {
+        Territory = Territory, Length = Length, PulledBy = PulledBy, Party = [.. Party], Actions = [.. Actions], Effects = [.. Effects], Lost = [.. Lost],
+        Tethers = [.. Tethers], Markers = [.. Markers], Mitigation = [.. Mitigation], Downs = [.. Downs], Deaths = [.. Deaths], Raises = [.. Raises],
+        Tracks = Tracks.ToDictionary(t => t.Key, t => new Track { Data = [.. t.Value.Data] }),
+    };
+
     public Fighter? Find(string key) => Party.FirstOrDefault(p => p.Key == key);
 
     /// <summary>Where that person was at that moment, or null when not known.</summary>

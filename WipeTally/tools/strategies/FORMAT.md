@@ -59,7 +59,9 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
 
 For an enemy that starts to hit far harder when something is not done, although no attack says so.
 
-## `touch` and `match`
+## `scripted`, `touch` and `match`
+
+- `scripted`: attacks that kill everyone because the story says so; those deaths do not count.
 
 - `touch`: people carrying different ones of this effect die when they meet; `moves` says who walks.
 - `match`: when attack `at` comes, everyone needs the effect `needs X` that goes with the `carried X` they have.

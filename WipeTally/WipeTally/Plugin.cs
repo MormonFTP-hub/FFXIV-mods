@@ -167,6 +167,12 @@ public sealed class Plugin : IDalamudPlugin
         askWindow.Show(record, false);
     }
 
+    /// <summary>Have the pull judged for this record; the answer comes in a moment later (see <see cref="OnUpdate"/>).</summary>
+    private void AskPredictor(WipeRecord record) =>
+        predictor.Judge(deathTracker.Recorder.Log, Book, verdict => judged.Enqueue((record, verdict)));
+
+    private readonly System.Collections.Concurrent.ConcurrentQueue<(WipeRecord Record, Verdict Verdict)> judged = new();
+
     /// <summary>The record of the running pull; made as a draft when there is none yet.</summary>
     private WipeRecord? PullRecord(bool create)
     {
@@ -182,9 +188,9 @@ public sealed class Plugin : IDalamudPlugin
             PullSeconds = start >= 0 ? (int)((Environment.TickCount64 - start) / 1000) : 0,
             Party = PartyNow(),
             Deaths = deathTracker.Deaths(),
-            Guess = predictor.Judge(deathTracker.Recorder.Log, Book),
             NoWipe = true,
         };
+        AskPredictor(pullRecord);
         return pullRecord;
     }
 
@@ -260,9 +266,9 @@ public sealed class Plugin : IDalamudPlugin
         }
 
         record.Deaths = deathTracker.Deaths();
-        record.Guess = predictor.Judge(deathTracker.Recorder.Log, Book);
         pullRecord = record;
         SaveBook();
+        AskPredictor(record);
         if (byHand || Configuration.AskOnWipe)
             Ask(record, !byHand);
         return record;
@@ -340,6 +346,8 @@ public sealed class Plugin : IDalamudPlugin
         return here > 0;
     }
 
+    private const uint TheUnendingCoil = 733;
+
     private void OnDutyWiped(IDutyStateEventArgs args) => dutyWiped = true;
 
     private void OnDutyCompleted(IDutyStateEventArgs args) => dutyCompleted = true;
@@ -352,10 +360,19 @@ public sealed class Plugin : IDalamudPlugin
         var watching = inDuty || !Configuration.OnlyInDuties;
 
         // In an alliance raid your own party lying dead is not a wipe; there, only the duty's own sign counts.
-        var watchDeaths = watching && Configuration.CountAllDead && !PartyList.IsAlliance;
+        // Nor in The Unending Coil of Bahamut, where Teraflare kills everyone as part of the fight.
+        var watchDeaths = watching && Configuration.CountAllDead && !PartyList.IsAlliance && Territory != TheUnendingCoil;
         var allDead = watching && PartyAllDead();
 
         deathTracker.Update(now, detector.PullNumber, detector.PullStart, detector.PullRunning, watching);
+
+        while (judged.TryDequeue(out var answer))
+        {
+            answer.Record.Guess = answer.Verdict;
+            if (answer.Record.Id > 0)
+                SaveBook();
+            Log.Information($"Likely cause of {(answer.Record.Id > 0 ? $"wipe {answer.Record.Id}" : "the deaths so far")}: {answer.Verdict.Cause} at {answer.Verdict.AtSeconds} s, attack {answer.Verdict.Attack:X}");
+        }
 
         if (dutyCompleted)
         {
@@ -391,7 +408,7 @@ public sealed class Plugin : IDalamudPlugin
             if (deathCount != pullRecord.Deaths.Count)
             {
                 pullRecord.Deaths = deathTracker.Deaths();
-                pullRecord.Guess = predictor.Judge(deathTracker.Recorder.Log, Book) ?? pullRecord.Guess;
+                AskPredictor(pullRecord);
                 if (pullRecord.Id > 0)
                     SaveBook();
             }
@@ -403,7 +420,7 @@ public sealed class Plugin : IDalamudPlugin
         if (pull.HasValue)
         {
             var record = AddWipe(pull.Value, false);
-            Log.Information($"Wipe {record.Id} in {record.Duty} after {record.PullSeconds} s, party of {record.Party.Count}, {record.Deaths.Count} deaths noted, likely cause: {record.Guess?.Cause.ToString() ?? "none"}");
+            Log.Information($"Wipe {record.Id} in {record.Duty} after {record.PullSeconds} s, party of {record.Party.Count}, {record.Deaths.Count} deaths noted");
         }
         else if (!newPull && deathCount > deathsSeen && Configuration.AskOnDeath && detector.PullRunning)
         {

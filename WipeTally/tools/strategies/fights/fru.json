@@ -1,929 +1,935 @@
 {
-  "territory": 1238,
-  "fight": "Futures Rewritten (Ultimate)",
-  "sources": [
-    "http://mit.lesb.in/",
-    "https://naurffxiv.com/ultimate/fru",
-    "https://ffxiv.consolegameswiki.com/wiki/Futures_Rewritten_(Ultimate)",
-    "https://wtfdig.info/",
-    "https://github.com/FFXIV-CombatReborn/BossmodReborn",
-    "https://github.com/OverlayPlugin/cactbot"
-  ],
-  "attacks": {
-    "9CE8": {
-      "name": "Powder Mark Trail",
-      "for": "tank",
-      "say": "The tank with the mark walks away from the party before it goes off"
-    },
-    "9CE9": {
-      "name": "Burn Mark",
-      "for": "tank",
-      "say": "It also hits whoever is closest: that has to be the other tank"
-    },
-    "9CD3": {
-      "name": "Sinsmoke",
-      "share": 2,
-      "say": "Pairs: one tank or healer with one DPS"
-    },
-    "9CD5": {
-      "name": "Sinsmite",
-      "say": "Spread out: nobody within 6 yalms of you"
-    },
-    "9CDF": {
-      "name": "Sinbound Fire III",
-      "share": 4,
-      "say": "Two stacks of four, by light party"
-    },
-    "9CE0": {
-      "name": "Sinbound Thunder III",
-      "say": "Spread out along the wall of your safe side"
-    },
-    "9CE7": {
-      "name": "Sinsmoke",
-      "share": 4,
-      "say": "Two stacks of four around the two tied people: short tether south, long north"
-    },
-    "9D8B": {
-      "name": "Fated Burn Mark",
-      "means": "Someone tied by Bound of Faith died before the two stacks went off",
-      "blame": {
-        "aimed": 0.7,
-        "nobody": 0.3
-      }
-    },
-    "9CDC": {
-      "name": "Sinblaze",
-      "share": 4,
-      "say": "Fire tether: four people in one cone"
-    },
-    "9CCF": {
-      "name": "Bow Shock",
-      "say": "Lightning tether: three people, one cone each"
-    },
-    "9CBA": {
-      "name": "Explosion",
-      "share": 2,
-      "say": "Two people in this tower; tanks stay out of the towers"
-    },
-    "9CBD": {
-      "name": "Explosion",
-      "share": 2,
-      "say": "Two people in this tower; tanks stay out of the towers"
-    },
-    "9CBB": {
-      "name": "Explosion",
-      "share": 3,
-      "say": "Three people in this tower; tanks stay out of the towers"
-    },
-    "9CBE": {
-      "name": "Explosion",
-      "share": 3,
-      "say": "Three people in this tower; tanks stay out of the towers"
-    },
-    "9CBC": {
-      "name": "Explosion",
-      "share": 4,
-      "say": "Four people in this tower; tanks stay out of the towers"
-    },
-    "9CBF": {
-      "name": "Explosion",
-      "share": 4,
-      "say": "Four people in this tower; tanks stay out of the towers"
-    },
-    "9CC4": {
-      "name": "Unmitigated Explosion",
-      "means": "One of the three towers at the end of the first phase was short of people",
-      "blame": {
-        "near": 0.6,
-        "dps": 0.25,
-        "healer": 0.05,
-        "nobody": 0.1
-      }
-    },
-    "9CC8": {
-      "name": "Unmitigated Explosion",
-      "means": "One of the three towers at the end of the first phase was short of people",
-      "blame": {
-        "near": 0.6,
-        "dps": 0.25,
-        "healer": 0.05,
-        "nobody": 0.1
-      }
-    },
-    "9CFF": {
-      "name": "Quadruple Slap",
-      "for": "tank",
-      "say": "One tank takes both hits: mitigate and cleanse in between, or invulnerability"
-    },
-    "9D00": {
-      "name": "Quadruple Slap",
-      "for": "tank",
-      "say": "One tank takes both hits: mitigate and cleanse in between, or invulnerability"
-    },
-    "9D0A": {
-      "name": "Axe Kick",
-      "say": "Go out, more than 16 yalms from her"
-    },
-    "9D0B": {
-      "name": "Scythe Kick",
-      "say": "Go in, right next to her"
-    },
-    "9D0C": {
-      "name": "Reflected Scythe Kick",
-      "say": "Stand right at the mirror"
-    },
-    "9D0D": {
-      "name": "Reflected Scythe Kick",
-      "say": "Stand right at the mirror"
-    },
-    "9D0E": {
-      "name": "The House of Light",
-      "say": "Only the four closest take a cone each; point them away from each other"
-    },
-    "9D07": {
-      "name": "Frigid Stone",
-      "say": "Marked people drop it on the ring, then go straight back in"
-    },
-    "9D11": {
-      "name": "Sinbound Holy",
-      "for": "healer",
-      "share": 4,
-      "say": "Four people around each healer; keep walking, the puddles kill"
-    },
-    "9CF9": {
-      "name": "Shining Armor",
-      "say": "Look away from her reflection outside the arena"
-    },
-    "9D01": {
-      "name": "Twin Stillness",
-      "say": "Be behind her for the first cut, then slide to her front"
-    },
-    "9D02": {
-      "name": "Twin Silence",
-      "say": "Be in front of her for the first cut, then slide behind her"
-    },
-    "9D13": {
-      "name": "Hallowed Ray",
-      "say": "Everyone in the line stack"
-    },
-    "9D1E": {
-      "name": "Banish III",
-      "share": 2,
-      "say": "Pairs: one tank or healer with one DPS"
-    },
-    "9D1F": {
-      "name": "Banish III Divided",
-      "say": "Spread out: nobody within 5 yalms of you"
-    },
-    "9D1A": {
-      "name": "Luminous Hammer",
-      "say": "The two marked people drop their puddles away from the towers"
-    },
-    "9D15": {
-      "name": "Bright Hunger",
-      "say": "Light Rampant: one chained person per tower. Darklit Dragonsong: two per tower"
-    },
-    "9D19": {
-      "name": "Powerful Light",
-      "share": 4,
-      "say": "Two stacks of four, north and south"
-    },
-    "9D1B": {
-      "name": "Burst",
-      "say": "Dodge into where the first orbs went off"
-    },
-    "9CFC": {
-      "name": "The House of Light",
-      "say": "Clock spots: everyone takes one cone"
-    },
-    "9D16": {
-      "name": "Inescapable Illumination",
-      "means": "A Light Rampant tower had nobody in it",
-      "blame": {
-        "near": 0.6,
-        "nobody": 0.4
-      }
-    },
-    "9D17": {
-      "name": "Refulgent Fate",
-      "means": "A chain between two people broke: too short, too long, or one of the two died",
-      "blame": {
-        "aimed": 0.8,
-        "nobody": 0.2
-      }
-    },
-    "9D18": {
-      "name": "Lightsteep",
-      "means": "Someone reached five stacks of Lightsteeped",
-      "blame": {
-        "aimed": 0.8,
-        "nobody": 0.2
-      }
-    },
-    "9D46": {
-      "name": "Sinbound Blizzard III",
-      "say": "Healers and ranged bait the cone, pointed away from everyone else"
-    },
-    "9D43": {
-      "name": "Endless Ice Age",
-      "means": "The Ice Veil was not broken in time",
-      "blame": {
-        "dps": 0.4,
-        "nobody": 0.6
-      }
-    },
-    "9D54": {
-      "name": "Dark Fire III",
-      "say": "The one with the fire goes out to the edge, everyone else stays in the middle"
-    },
-    "9D55": {
-      "name": "Unholy Darkness",
-      "say": "Stack on the marked person"
-    },
-    "9D56": {
-      "name": "Shadoweye",
-      "say": "Look away from the marked people"
-    },
-    "9D57": {
-      "name": "Dark Blizzard III",
-      "say": "Stand right on the person with the ice"
-    },
-    "9D2B": {
-      "name": "Sinbound Meltdown",
-      "say": "Only the one who baits the hourglass stands in front of it"
-    },
-    "9D64": {
-      "name": "Sinbound Meltdown",
-      "say": "Only the one who baits the hourglass stands in front of it"
-    },
-    "9D4F": {
-      "name": "Dark Water III",
-      "share": 4,
-      "say": "Two stacks of four"
-    },
-    "9D52": {
-      "name": "Dark Eruption",
-      "say": "Spread out: nobody within 6 yalms of you"
-    },
-    "9D5F": {
-      "name": "Shell Crusher",
-      "say": "Everyone stacks in the middle"
-    },
-    "9D62": {
-      "name": "Black Halo",
-      "for": "tank",
-      "share": 2,
-      "say": "Both tanks share the cone, everyone else out of it"
-    },
-    "9D61": {
-      "name": "Spirit Taker",
-      "say": "She jumps on anyone: nobody within 5 yalms of you"
-    },
-    "9D69": {
-      "name": "Apocalypse",
-      "say": "Go against the way the lights turn"
-    },
-    "9CF6": {
-      "name": "Darkest Dance",
-      "for": "tank",
-      "say": "One tank baits it far out; everyone else closer to her"
-    },
-    "9CF7": {
-      "name": "Darkest Dance",
-      "say": "Start close enough that you are not thrown into the wall"
-    },
-    "9D2E": {
-      "name": "Akh Rhai",
-      "say": "Drop them together, then leave at once"
-    },
-    "9CFE": {
-      "name": "The Path of Light",
-      "say": "The four without a chain take one cone each, close to her"
-    },
-    "9D23": {
-      "name": "Hallowed Wings",
-      "say": "Watch which wing glows: that half of the room is hit"
-    },
-    "9D24": {
-      "name": "Hallowed Wings",
-      "say": "Watch which wing glows: that half of the room is hit"
-    },
-    "9D5C": {
-      "name": "Somber Dance",
-      "for": "tank",
-      "say": "First hit: one tank stands furthest away"
-    },
-    "9D5D": {
-      "name": "Somber Dance",
-      "for": "tank",
-      "say": "Second hit: one tank stands closest"
-    },
-    "9D38": {
-      "name": "Akh Morn",
-      "say": "Two stacks as agreed (7-1, 6-2 or 4-4); stay in yours for every hit"
-    },
-    "9D6F": {
-      "name": "Akh Morn",
-      "say": "Two stacks as agreed (7-1, 6-2 or 4-4); stay in yours for every hit"
-    },
-    "9D3A": {
-      "name": "Morn Afah",
-      "means": "The two bosses were more than 5% HP apart",
-      "blame": {
-        "dps": 0.3,
-        "nobody": 0.7
-      },
-      "say": "Everyone stacks; both bosses must be within 5% HP of each other"
-    },
-    "9D31": {
-      "name": "Longing of the Lost",
-      "say": "Only people with Wyrmclaw touch a dragon head, away from everyone else"
-    },
-    "9D32": {
-      "name": "Joyless Dragonsong",
-      "means": "A dragon head was not touched by someone with Wyrmclaw in time",
-      "blame": {
-        "nobody": 1.0
-      }
-    },
-    "9D3C": {
-      "name": "Tidal Light",
-      "say": "Step into the part the wave has just left"
-    },
-    "9D3D": {
-      "name": "Tidal Light",
-      "say": "Step into the part the wave has just left"
-    },
-    "9D47": {
-      "name": "Paradise Lost",
-      "means": "A dark crystal or the Fragment of Fate was destroyed earlier in the pull",
-      "blame": {
-        "dps": 0.35,
-        "nobody": 0.65
-      }
-    },
-    "9D74": {
-      "name": "The Path of Light",
-      "say": "Step into the corner of the next crossing right after the wave has passed"
-    },
-    "9D75": {
-      "name": "The Path of Darkness",
-      "say": "Step into the corner of the next crossing right after the wave has passed"
-    },
-    "9D77": {
-      "name": "Akh Morn",
-      "share": 4,
-      "say": "One light party left of her, the other right"
-    },
-    "9D78": {
-      "name": "Akh Morn",
-      "share": 4,
-      "say": "One light party left of her, the other right"
-    },
-    "9D80": {
-      "name": "Explosion",
-      "share": 2,
-      "say": "Two per tower: healers take the first, two DPS each of the others"
-    },
-    "9D81": {
-      "name": "Unmitigated Explosion",
-      "means": "A Paradise Regained tower was short of its two people",
-      "blame": {
-        "near": 0.5,
-        "dps": 0.25,
-        "healer": 0.15,
-        "nobody": 0.1
-      }
-    },
-    "9D7A": {
-      "name": "Wings Dark and Light",
-      "for": "tank",
-      "say": "The tank with aggro points the cleave away from the party; the other then provokes"
-    },
-    "9D7B": {
-      "name": "Wings Dark and Light",
-      "for": "tank",
-      "say": "The tank with aggro points the cleave away from the party; the other then provokes"
-    },
-    "9BC7": {
-      "name": "Wings Dark and Light",
-      "for": "tank",
-      "say": "The tank without the cleave stands furthest from her"
-    },
-    "9BC8": {
-      "name": "Wings Dark and Light",
-      "for": "tank",
-      "say": "The tank without the cleave stands closest to her"
-    },
-    "9D7D": {
-      "name": "Cruel Path of Light",
-      "share": 4,
-      "say": "In front: tanks, melee, ranged, then healers; change sides after your turn"
-    },
-    "9D7E": {
-      "name": "Cruel Path of Darkness",
-      "share": 4,
-      "say": "In front: tanks, melee, ranged, then healers; change sides after your turn"
-    },
-    "9CB7": {
-      "name": "Cruel Path of Light",
-      "say": "Step out of the line before it hits again"
-    },
-    "9CB8": {
-      "name": "Cruel Path of Darkness",
-      "say": "Step out of the line before it hits again"
-    },
-    "9D86": {
-      "name": "Pandora's Box",
-      "means": "No tank limit break covered it",
-      "blame": {
-        "tank": 0.9,
-        "nobody": 0.1
-      },
-      "say": "Tank limit break 3 before the cast ends"
-    }
+ "territory": 1238,
+ "fight": "Futures Rewritten (Ultimate)",
+ "sources": [
+  "http://mit.lesb.in/",
+  "https://naurffxiv.com/ultimate/fru",
+  "https://ffxiv.consolegameswiki.com/wiki/Futures_Rewritten_(Ultimate)",
+  "https://wtfdig.info/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+  "https://github.com/OverlayPlugin/cactbot"
+ ],
+ "attacks": {
+  "9CE8": {
+   "name": "Powder Mark Trail",
+   "for": "tank",
+   "say": "The tank with the mark walks away from the party before it goes off"
   },
-  "enraged": [],
-  "plan": [
-    {
-      "name": "Cyclonic Break 1",
-      "ids": [
-        "9CD1"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Tank party": 1,
-        "Ranged party": 1
-      }
-    },
-    {
-      "name": "Cyclonic Break 2",
-      "ids": [
-        "9CD1"
-      ],
-      "nth": 2,
-      "press": {
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Burnished Glory 1",
-      "ids": [
-        "9CEA"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Fall of Faith",
-      "ids": [
-        "9CCE",
-        "9CCF",
-        "9CDC"
-      ],
-      "nth": 0,
-      "press": {
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Burnished Glory 2",
-      "ids": [
-        "9CEA"
-      ],
-      "nth": 2,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Diamond Dust",
-      "ids": [
-        "9D05"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Sinbound Holy",
-      "ids": [
-        "9D11"
-      ],
-      "nth": 0,
-      "press": {
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Hallowed Ray",
-      "ids": [
-        "9D13"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Mirror, Mirror cones 1",
-      "ids": [
-        "9D0E"
-      ],
-      "nth": 2,
-      "press": {
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Mirror, Mirror cones 2",
-      "ids": [
-        "9D0E"
-      ],
-      "nth": 3,
-      "press": {
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Light Rampant",
-      "ids": [
-        "9D14"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Powerful Light",
-      "ids": [
-        "9D19"
-      ],
-      "nth": 1,
-      "press": {
-        "Tank party": 1,
-        "Ranged party": 1
-      }
-    },
-    {
-      "name": "The House of Light",
-      "ids": [
-        "9CFC"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Absolute Zero",
-      "ids": [
-        "9D8D"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Junction",
-      "ids": [
-        "9D22"
-      ],
-      "nth": 1,
-      "press": {
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Ultimate Relativity",
-      "ids": [
-        "9D4A"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Ultimate Relativity set 1",
-      "ids": [
-        "9D54",
-        "9D55"
-      ],
-      "nth": 1,
-      "press": {
-        "Ranged party": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Ultimate Relativity set 2",
-      "ids": [
-        "9D54",
-        "9D55"
-      ],
-      "nth": 2,
-      "press": {
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Ultimate Relativity set 3",
-      "ids": [
-        "9D54",
-        "9D55"
-      ],
-      "nth": 3,
-      "press": {
-        "Reprisal": 1
-      }
-    },
-    {
-      "name": "Shell Crusher",
-      "ids": [
-        "9D5F"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Shockwave Pulsar 1",
-      "ids": [
-        "9D5A"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Black Halo",
-      "ids": [
-        "9D62"
-      ],
-      "nth": 1,
-      "press": {
-        "Tank cooldown": 2
-      }
-    },
-    {
-      "name": "Apocalypse: Dark Water 1",
-      "ids": [
-        "9D4F"
-      ],
-      "nth": 2,
-      "press": {
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Apocalypse: Dark Eruption",
-      "ids": [
-        "9D52"
-      ],
-      "nth": 2,
-      "press": {
-        "Reprisal": 1
-      }
-    },
-    {
-      "name": "Shockwave Pulsar 2",
-      "ids": [
-        "9D5A"
-      ],
-      "nth": 2,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Memory's End",
-      "ids": [
-        "9D8F"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Darklit Dragonsong",
-      "ids": [
-        "9D2F"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Tank party": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "The Path of Light",
-      "ids": [
-        "9CFE"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Akh Morn",
-      "ids": [
-        "9D38",
-        "9D6F"
-      ],
-      "nth": 0,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Morn Afah 1",
-      "ids": [
-        "9D3A"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Crystallize Time",
-      "ids": [
-        "9D6A"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Hallowed Wings",
-      "ids": [
-        "9D8C"
-      ],
-      "nth": 0,
-      "press": {
-        "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Morn Afah 2",
-      "ids": [
-        "9D3A"
-      ],
-      "nth": 2,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Ranged party": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Fulgent Blade 1",
-      "ids": [
-        "9D72"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Akh Morn (Pandora)",
-      "ids": [
-        "9D77",
-        "9D78"
-      ],
-      "nth": 0,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Addle": 1,
-        "Tank party": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Polarizing Strikes 1",
-      "ids": [
-        "9D7D",
-        "9D7E"
-      ],
-      "nth": 1,
-      "press": {
-        "Reprisal": 1,
-        "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 3
-      }
-    },
-    {
-      "name": "Fulgent Blade 2",
-      "ids": [
-        "9D72"
-      ],
-      "nth": 2,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Healer": 1
-      }
-    },
-    {
-      "name": "Polarizing Strikes 2",
-      "ids": [
-        "9D7D",
-        "9D7E"
-      ],
-      "nth": 5,
-      "press": {
-        "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Fulgent Blade 3",
-      "ids": [
-        "9D72"
-      ],
-      "nth": 3,
-      "press": {
-        "Reprisal": 1,
-        "Feint": 1,
-        "Healer": 2
-      }
-    }
-  ]
+  "9CE9": {
+   "name": "Burn Mark",
+   "for": "tank",
+   "say": "It also hits whoever is closest: that has to be the other tank"
+  },
+  "9CD3": {
+   "name": "Sinsmoke",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9CD5": {
+   "name": "Sinsmite",
+   "say": "Spread out: nobody within 6 yalms of you"
+  },
+  "9CDF": {
+   "name": "Sinbound Fire III",
+   "share": 4,
+   "say": "Two stacks of four, by light party"
+  },
+  "9CE0": {
+   "name": "Sinbound Thunder III",
+   "say": "Spread out along the wall of your safe side"
+  },
+  "9CE7": {
+   "name": "Sinsmoke",
+   "share": 4,
+   "say": "Two stacks of four around the two tied people: short tether south, long north"
+  },
+  "9D8B": {
+   "name": "Fated Burn Mark",
+   "means": "Someone tied by Bound of Faith died before the two stacks went off",
+   "blame": {
+    "aimed": 0.7,
+    "nobody": 0.3
+   }
+  },
+  "9CDC": {
+   "name": "Sinblaze",
+   "share": 4,
+   "say": "Fire tether: four people in one cone"
+  },
+  "9CCF": {
+   "name": "Bow Shock",
+   "say": "Lightning tether: three people, one cone each"
+  },
+  "9CBA": {
+   "name": "Explosion",
+   "share": 2,
+   "say": "Two people in this tower; tanks stay out of the towers"
+  },
+  "9CBD": {
+   "name": "Explosion",
+   "share": 2,
+   "say": "Two people in this tower; tanks stay out of the towers"
+  },
+  "9CBB": {
+   "name": "Explosion",
+   "share": 3,
+   "say": "Three people in this tower; tanks stay out of the towers"
+  },
+  "9CBE": {
+   "name": "Explosion",
+   "share": 3,
+   "say": "Three people in this tower; tanks stay out of the towers"
+  },
+  "9CBC": {
+   "name": "Explosion",
+   "share": 4,
+   "say": "Four people in this tower; tanks stay out of the towers"
+  },
+  "9CBF": {
+   "name": "Explosion",
+   "share": 4,
+   "say": "Four people in this tower; tanks stay out of the towers"
+  },
+  "9CC4": {
+   "name": "Unmitigated Explosion",
+   "means": "One of the three towers at the end of the first phase was short of people",
+   "blame": {
+    "near": 0.6,
+    "dps": 0.25,
+    "healer": 0.05,
+    "nobody": 0.1
+   }
+  },
+  "9CC8": {
+   "name": "Unmitigated Explosion",
+   "means": "One of the three towers at the end of the first phase was short of people",
+   "blame": {
+    "near": 0.6,
+    "dps": 0.25,
+    "healer": 0.05,
+    "nobody": 0.1
+   }
+  },
+  "9CFF": {
+   "name": "Quadruple Slap",
+   "for": "tank",
+   "say": "One tank takes both hits: mitigate and cleanse in between, or invulnerability"
+  },
+  "9D00": {
+   "name": "Quadruple Slap",
+   "for": "tank",
+   "say": "One tank takes both hits: mitigate and cleanse in between, or invulnerability"
+  },
+  "9D0A": {
+   "name": "Axe Kick",
+   "say": "Go out, more than 16 yalms from her"
+  },
+  "9D0B": {
+   "name": "Scythe Kick",
+   "say": "Go in, right next to her"
+  },
+  "9D0C": {
+   "name": "Reflected Scythe Kick",
+   "say": "Stand right at the mirror"
+  },
+  "9D0D": {
+   "name": "Reflected Scythe Kick",
+   "say": "Stand right at the mirror"
+  },
+  "9D0E": {
+   "name": "The House of Light",
+   "say": "Only the four closest take a cone each; point them away from each other",
+   "marked": [
+    "none"
+   ]
+  },
+  "9D07": {
+   "name": "Frigid Stone",
+   "say": "Marked people drop it on the ring, then go straight back in",
+   "marked": [
+    "own"
+   ]
+  },
+  "9D11": {
+   "name": "Sinbound Holy",
+   "for": "healer",
+   "share": 4,
+   "say": "Four people around each healer; keep walking, the puddles kill"
+  },
+  "9CF9": {
+   "name": "Shining Armor",
+   "say": "Look away from her reflection outside the arena"
+  },
+  "9D01": {
+   "name": "Twin Stillness",
+   "say": "Be behind her for the first cut, then slide to her front"
+  },
+  "9D02": {
+   "name": "Twin Silence",
+   "say": "Be in front of her for the first cut, then slide behind her"
+  },
+  "9D13": {
+   "name": "Hallowed Ray",
+   "say": "Everyone in the line stack"
+  },
+  "9D1E": {
+   "name": "Banish III",
+   "share": 2,
+   "say": "Pairs: one tank or healer with one DPS"
+  },
+  "9D1F": {
+   "name": "Banish III Divided",
+   "say": "Spread out: nobody within 5 yalms of you"
+  },
+  "9D1A": {
+   "name": "Luminous Hammer",
+   "say": "The two marked people drop their puddles away from the towers"
+  },
+  "9D15": {
+   "name": "Bright Hunger",
+   "say": "Light Rampant: one chained person per tower. Darklit Dragonsong: two per tower"
+  },
+  "9D19": {
+   "name": "Powerful Light",
+   "share": 4,
+   "say": "Two stacks of four, north and south"
+  },
+  "9D1B": {
+   "name": "Burst",
+   "say": "Dodge into where the first orbs went off"
+  },
+  "9CFC": {
+   "name": "The House of Light",
+   "say": "Clock spots: everyone takes one cone"
+  },
+  "9D16": {
+   "name": "Inescapable Illumination",
+   "means": "A Light Rampant tower had nobody in it",
+   "blame": {
+    "near": 0.6,
+    "nobody": 0.4
+   }
+  },
+  "9D17": {
+   "name": "Refulgent Fate",
+   "means": "A chain between two people broke: too short, too long, or one of the two died",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   }
+  },
+  "9D18": {
+   "name": "Lightsteep",
+   "means": "Someone reached five stacks of Lightsteeped",
+   "blame": {
+    "aimed": 0.8,
+    "nobody": 0.2
+   }
+  },
+  "9D46": {
+   "name": "Sinbound Blizzard III",
+   "say": "Healers and ranged bait the cone, pointed away from everyone else"
+  },
+  "9D43": {
+   "name": "Endless Ice Age",
+   "means": "The Ice Veil was not broken in time",
+   "blame": {
+    "dps": 0.4,
+    "nobody": 0.6
+   }
+  },
+  "9D54": {
+   "name": "Dark Fire III",
+   "say": "The one with the fire goes out to the edge, everyone else stays in the middle"
+  },
+  "9D55": {
+   "name": "Unholy Darkness",
+   "say": "Stack on the marked person"
+  },
+  "9D56": {
+   "name": "Shadoweye",
+   "say": "Look away from the marked people"
+  },
+  "9D57": {
+   "name": "Dark Blizzard III",
+   "say": "Stand right on the person with the ice"
+  },
+  "9D2B": {
+   "name": "Sinbound Meltdown",
+   "say": "Only the one who baits the hourglass stands in front of it"
+  },
+  "9D64": {
+   "name": "Sinbound Meltdown",
+   "say": "Only the one who baits the hourglass stands in front of it"
+  },
+  "9D4F": {
+   "name": "Dark Water III",
+   "share": 4,
+   "say": "Two stacks of four"
+  },
+  "9D52": {
+   "name": "Dark Eruption",
+   "say": "Spread out: nobody within 6 yalms of you"
+  },
+  "9D5F": {
+   "name": "Shell Crusher",
+   "say": "Everyone stacks in the middle"
+  },
+  "9D62": {
+   "name": "Black Halo",
+   "for": "tank",
+   "share": 2,
+   "say": "Both tanks share the cone, everyone else out of it"
+  },
+  "9D61": {
+   "name": "Spirit Taker",
+   "say": "She jumps on anyone: nobody within 5 yalms of you"
+  },
+  "9D69": {
+   "name": "Apocalypse",
+   "say": "Go against the way the lights turn"
+  },
+  "9CF6": {
+   "name": "Darkest Dance",
+   "for": "tank",
+   "say": "One tank baits it far out; everyone else closer to her"
+  },
+  "9CF7": {
+   "name": "Darkest Dance",
+   "say": "Start close enough that you are not thrown into the wall"
+  },
+  "9D2E": {
+   "name": "Akh Rhai",
+   "say": "Drop them together, then leave at once"
+  },
+  "9CFE": {
+   "name": "The Path of Light",
+   "say": "The four without a chain take one cone each, close to her"
+  },
+  "9D23": {
+   "name": "Hallowed Wings",
+   "say": "Watch which wing glows: that half of the room is hit"
+  },
+  "9D24": {
+   "name": "Hallowed Wings",
+   "say": "Watch which wing glows: that half of the room is hit"
+  },
+  "9D5C": {
+   "name": "Somber Dance",
+   "for": "tank",
+   "say": "First hit: one tank stands furthest away"
+  },
+  "9D5D": {
+   "name": "Somber Dance",
+   "for": "tank",
+   "say": "Second hit: one tank stands closest"
+  },
+  "9D38": {
+   "name": "Akh Morn",
+   "say": "Two stacks as agreed (7-1, 6-2 or 4-4); stay in yours for every hit"
+  },
+  "9D6F": {
+   "name": "Akh Morn",
+   "say": "Two stacks as agreed (7-1, 6-2 or 4-4); stay in yours for every hit"
+  },
+  "9D3A": {
+   "name": "Morn Afah",
+   "means": "The two bosses were more than 5% HP apart",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Everyone stacks; both bosses must be within 5% HP of each other"
+  },
+  "9D31": {
+   "name": "Longing of the Lost",
+   "say": "Only people with Wyrmclaw touch a dragon head, away from everyone else"
+  },
+  "9D32": {
+   "name": "Joyless Dragonsong",
+   "means": "A dragon head was not touched by someone with Wyrmclaw in time",
+   "blame": {
+    "nobody": 1.0
+   }
+  },
+  "9D3C": {
+   "name": "Tidal Light",
+   "say": "Step into the part the wave has just left"
+  },
+  "9D3D": {
+   "name": "Tidal Light",
+   "say": "Step into the part the wave has just left"
+  },
+  "9D47": {
+   "name": "Paradise Lost",
+   "means": "A dark crystal or the Fragment of Fate was destroyed earlier in the pull",
+   "blame": {
+    "dps": 0.35,
+    "nobody": 0.65
+   }
+  },
+  "9D74": {
+   "name": "The Path of Light",
+   "say": "Step into the corner of the next crossing right after the wave has passed"
+  },
+  "9D75": {
+   "name": "The Path of Darkness",
+   "say": "Step into the corner of the next crossing right after the wave has passed"
+  },
+  "9D77": {
+   "name": "Akh Morn",
+   "share": 4,
+   "say": "One light party left of her, the other right"
+  },
+  "9D78": {
+   "name": "Akh Morn",
+   "share": 4,
+   "say": "One light party left of her, the other right"
+  },
+  "9D80": {
+   "name": "Explosion",
+   "share": 2,
+   "say": "Two per tower: healers take the first, two DPS each of the others"
+  },
+  "9D81": {
+   "name": "Unmitigated Explosion",
+   "means": "A Paradise Regained tower was short of its two people",
+   "blame": {
+    "near": 0.5,
+    "dps": 0.25,
+    "healer": 0.15,
+    "nobody": 0.1
+   }
+  },
+  "9D7A": {
+   "name": "Wings Dark and Light",
+   "for": "tank",
+   "say": "The tank with aggro points the cleave away from the party; the other then provokes"
+  },
+  "9D7B": {
+   "name": "Wings Dark and Light",
+   "for": "tank",
+   "say": "The tank with aggro points the cleave away from the party; the other then provokes"
+  },
+  "9BC7": {
+   "name": "Wings Dark and Light",
+   "for": "tank",
+   "say": "The tank without the cleave stands furthest from her"
+  },
+  "9BC8": {
+   "name": "Wings Dark and Light",
+   "for": "tank",
+   "say": "The tank without the cleave stands closest to her"
+  },
+  "9D7D": {
+   "name": "Cruel Path of Light",
+   "share": 4,
+   "say": "In front: tanks, melee, ranged, then healers; change sides after your turn"
+  },
+  "9D7E": {
+   "name": "Cruel Path of Darkness",
+   "share": 4,
+   "say": "In front: tanks, melee, ranged, then healers; change sides after your turn"
+  },
+  "9CB7": {
+   "name": "Cruel Path of Light",
+   "say": "Step out of the line before it hits again"
+  },
+  "9CB8": {
+   "name": "Cruel Path of Darkness",
+   "say": "Step out of the line before it hits again"
+  },
+  "9D86": {
+   "name": "Pandora's Box",
+   "means": "No tank limit break covered it",
+   "blame": {
+    "tank": 0.9,
+    "nobody": 0.1
+   },
+   "say": "Tank limit break 3 before the cast ends"
+  }
+ },
+ "enraged": [],
+ "plan": [
+  {
+   "name": "Cyclonic Break 1",
+   "ids": [
+    "9CD1"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Cyclonic Break 2",
+   "ids": [
+    "9CD1"
+   ],
+   "nth": 2,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Burnished Glory 1",
+   "ids": [
+    "9CEA"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Fall of Faith",
+   "ids": [
+    "9CCE",
+    "9CCF",
+    "9CDC"
+   ],
+   "nth": 0,
+   "press": {
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Burnished Glory 2",
+   "ids": [
+    "9CEA"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Diamond Dust",
+   "ids": [
+    "9D05"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Sinbound Holy",
+   "ids": [
+    "9D11"
+   ],
+   "nth": 0,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Hallowed Ray",
+   "ids": [
+    "9D13"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Mirror, Mirror cones 1",
+   "ids": [
+    "9D0E"
+   ],
+   "nth": 2,
+   "press": {
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Mirror, Mirror cones 2",
+   "ids": [
+    "9D0E"
+   ],
+   "nth": 3,
+   "press": {
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Light Rampant",
+   "ids": [
+    "9D14"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Powerful Light",
+   "ids": [
+    "9D19"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "The House of Light",
+   "ids": [
+    "9CFC"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Absolute Zero",
+   "ids": [
+    "9D8D"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Junction",
+   "ids": [
+    "9D22"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Ultimate Relativity",
+   "ids": [
+    "9D4A"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Ultimate Relativity set 1",
+   "ids": [
+    "9D54",
+    "9D55"
+   ],
+   "nth": 1,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Ultimate Relativity set 2",
+   "ids": [
+    "9D54",
+    "9D55"
+   ],
+   "nth": 2,
+   "press": {
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Ultimate Relativity set 3",
+   "ids": [
+    "9D54",
+    "9D55"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Shell Crusher",
+   "ids": [
+    "9D5F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Shockwave Pulsar 1",
+   "ids": [
+    "9D5A"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Black Halo",
+   "ids": [
+    "9D62"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Apocalypse: Dark Water 1",
+   "ids": [
+    "9D4F"
+   ],
+   "nth": 2,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Apocalypse: Dark Eruption",
+   "ids": [
+    "9D52"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1
+   }
+  },
+  {
+   "name": "Shockwave Pulsar 2",
+   "ids": [
+    "9D5A"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Memory's End",
+   "ids": [
+    "9D8F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Darklit Dragonsong",
+   "ids": [
+    "9D2F"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "The Path of Light",
+   "ids": [
+    "9CFE"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Akh Morn",
+   "ids": [
+    "9D38",
+    "9D6F"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Morn Afah 1",
+   "ids": [
+    "9D3A"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Crystallize Time",
+   "ids": [
+    "9D6A"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Hallowed Wings",
+   "ids": [
+    "9D8C"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Morn Afah 2",
+   "ids": [
+    "9D3A"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Fulgent Blade 1",
+   "ids": [
+    "9D72"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Akh Morn (Pandora)",
+   "ids": [
+    "9D77",
+    "9D78"
+   ],
+   "nth": 0,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Polarizing Strikes 1",
+   "ids": [
+    "9D7D",
+    "9D7E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 3
+   }
+  },
+  {
+   "name": "Fulgent Blade 2",
+   "ids": [
+    "9D72"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Polarizing Strikes 2",
+   "ids": [
+    "9D7D",
+    "9D7E"
+   ],
+   "nth": 5,
+   "press": {
+    "Tank party": 1,
+    "Ranged party": 1,
+    "Healer": 2
+   }
+  },
+  {
+   "name": "Fulgent Blade 3",
+   "ids": [
+    "9D72"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Healer": 2
+   }
+  }
+ ]
 }
