@@ -473,7 +473,9 @@ public sealed partial class FaultFinder
         }
 
         incident.Text = $"{Name(caught[0].Holder)}'s {rule.What} also hit {Names(caught[0].Others)}";
-        return incident.Give("", 0.15);
+        incident.Give("", 0.15);
+        // Two of them into each other: whoever was further from where they usually stand.
+        return caught.Count > 1 && caught.Any(c => c.Others.Any(o => caught.Any(d => d.Holder == o))) ? ByPlace(incident, wave, 0) : incident;
     }
 
     /// <summary>The carrier of a stack stood far from their own half of the party.</summary>
