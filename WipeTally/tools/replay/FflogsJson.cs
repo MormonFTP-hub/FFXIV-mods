@@ -3,7 +3,7 @@ using WipeTally;
 
 /// <summary>
 /// Pulls out of saved FFLogs events (the JSON its API gives, with sourceResources and targetResources), noting the same things
-/// as <see cref="ActLog"/>. Has no tethers and no head markers.
+/// as <see cref="ActLog"/>. Has no tethers.
 /// </summary>
 public sealed class FflogsJson(GameSheets sheets)
 {
@@ -22,12 +22,13 @@ public sealed class FflogsJson(GameSheets sheets)
     {
         using var file = File.OpenRead(path);
         using var doc = JsonDocument.Parse(file);
-        return doc.RootElement.GetProperty("fights").EnumerateObject().Select(f => Pull(f.Value.GetProperty("rawDetails"), territory, zone)).OfType<ReplayedPull>().ToList();
+        return doc.RootElement.GetProperty("fights").EnumerateObject().Select(f => f.Value.GetProperty("rawDetails")).Select(raw => Pull(raw.GetProperty("fights")[0],
+            raw.GetProperty("masterData").GetProperty("actors").EnumerateArray(), raw.GetProperty("events").GetProperty("data").EnumerateArray(), territory, zone)).OfType<ReplayedPull>().ToList();
     }
 
-    private ReplayedPull? Pull(JsonElement raw, uint territory, string zone)
+    /// <summary>One pull from its parts, as a saved file or the API gives them.</summary>
+    public ReplayedPull? Pull(JsonElement fight, IEnumerable<JsonElement> actors, IEnumerable<JsonElement> events, uint territory, string zone)
     {
-        var fight = raw.GetProperty("fights")[0];
         var (start, end) = (Num(fight, "startTime"), Num(fight, "endTime"));
         var pull = new ReplayedPull { Zone = zone, Start = DateTime.UnixEpoch.AddMilliseconds(start), End = DateTime.UnixEpoch.AddMilliseconds(end), Wiped = !(fight.TryGetProperty("kill", out var k) && k.ValueKind == JsonValueKind.True) };
         var log = pull.Log;
@@ -37,7 +38,7 @@ public sealed class FflogsJson(GameSheets sheets)
         var players = new Dictionary<long, Fighter>();
         var pets = new HashSet<long>();
         var fighting = fight.GetProperty("friendlyPlayers").EnumerateArray().Select(p => p.GetInt64()).ToHashSet();
-        foreach (var a in raw.GetProperty("masterData").GetProperty("actors").EnumerateArray())
+        foreach (var a in actors)
         {
             var id = Num(a, "id");
             var job = JobNames.GetValueOrDefault(Text(a, "subType"), "");
@@ -52,7 +53,7 @@ public sealed class FflogsJson(GameSheets sheets)
         log.Party = players.Values.ToList();
         if (players.Count < 4)
             return null;
-        var actions = new Dictionary<(long, long), EnemyAction>();
+        var seenActions = new Dictionary<(long, long), EnemyAction>();
         var hp = new Dictionary<long, (uint Hp, uint Max, int Shield)>();
         var effects = players.Keys.ToDictionary(p => p, _ => new Dictionary<(uint Id, long By), (double Until, int Stacks)>());
         var dead = new HashSet<long>();
@@ -61,7 +62,7 @@ public sealed class FflogsJson(GameSheets sheets)
         List<EffectSeen> On(long who, double at, StatusKind kind) => effects[who].Where(e => e.Value.Until >= at - 0.3 && sheets.Effect(e.Key.Id, out var i) && i.Kind == kind)
             .Select(e => { sheets.Effect(e.Key.Id, out var i); return new EffectSeen(e.Key.Id, i.Name, players.GetValueOrDefault(e.Key.By)?.Key ?? "", e.Value.Until > 9000 ? 0 : Math.Max(0.1, e.Value.Until - at), e.Value.Stacks, i.Cleansable); }).ToList();
 
-        foreach (var e in raw.GetProperty("events").GetProperty("data").EnumerateArray())
+        foreach (var e in events)
         {
             var at = (Num(e, "timestamp") - start) / 1000.0;
             var (from, to, ability) = (Num(e, "sourceID"), Num(e, "targetID"), (uint)Num(e, "abilityGameID"));
@@ -125,6 +126,9 @@ public sealed class FflogsJson(GameSheets sheets)
                 case "heal" when players.TryGetValue(from, out var healer) && players.TryGetValue(to, out var healed) && healer.Role == Role.Healer && !(e.TryGetProperty("tick", out var tick) && tick.ValueKind == JsonValueKind.True):
                     log.Heals.Add(new HealSeen(Math.Round(at, 1), healer.Key, healed.Key, Num(e, "amount") + Num(e, "overheal")));
                     break;
+                case "headmarker" when players.TryGetValue(to, out var marked):
+                    log.Markers.Add(new MarkerSeen(at, marked.Key, (uint)Num(e, "markerID")));
+                    break;
                 case "death" when players.TryGetValue(to, out var fallen) && dead.Add(to):
                 {
                     var last = hp.GetValueOrDefault(to);
@@ -142,7 +146,7 @@ public sealed class FflogsJson(GameSheets sheets)
         {
             // The damage comes a moment after the cast that decided it; both carry the same packet number.
             var key = (from * 1000 + Num(e, "sourceInstance"), Num(e, "packetID") != 0 ? Num(e, "packetID") : -(long)(at * 1000));
-            if (actions.TryGetValue(key, out var seen) && seen.Id == ability)
+            if (seenActions.TryGetValue(key, out var seen) && seen.Id == ability)
                 return seen;
             var action = new EnemyAction
             {
@@ -158,7 +162,7 @@ public sealed class FflogsJson(GameSheets sheets)
             }
 
             casts.Remove((from, Num(e, "sourceInstance")));
-            actions[key] = action;
+            seenActions[key] = action;
             log.Actions.Add(action);
             return action;
         }

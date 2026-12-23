@@ -11,6 +11,8 @@ using WipeTally;
 //   why <"Dec 18 18:36"...>   the whole verdict for these pulls (jobs only)
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
+//   fflogs <out.json> learn from public pulls through the official FFLogs API (key: tools/fflogs/key.py); nothing of them is kept
+//   (--per 60: how many pulls of each fight; --fights 968;1122: only these; --base <learned.json>: on top of that)
 // --folder <a;b>: other folders with logs than your own
 var options = args;
 args = args.TakeWhile(a => !a.StartsWith("--")).ToArray();
@@ -24,7 +26,7 @@ if (mode == "names")
 
 var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Advanced Combat Tracker\FFXIVLogs");
 var folders = options.Contains("--folder") ? options[Array.IndexOf(options, "--folder") + 1].Split(';') : [folder];
-var pulls = folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
+var pulls = mode == "fflogs" ? [] : folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
 // --fflogs <file.json> <territory> <name>: saved FFLogs events instead of combat logs.
 if (options.Contains("--fflogs"))
 {
@@ -70,6 +72,83 @@ FightKnowledge Fresh()
 }
 
 var known = Fresh();
+
+string Option(string name, string otherwise) => options.Contains(name) ? options[Array.IndexOf(options, name) + 1] : otherwise;
+if (mode == "fflogs")
+{
+    var home = Option("--home", @"E:\wipetally-logs");
+    var api = new FflogsApi(new GameSheets(), Path.Combine(home, "fflogs_key.json"), Option("--host", "https://www.fflogs.com"), Console.WriteLine);
+    var wanted = Option("--fights", "") is { Length: > 0 } list ? list.Split(';').Select(uint.Parse).ToHashSet() : known.StrategyTerritories.ToHashSet();
+    var per = int.Parse(Option("--per", "60"));
+    // Which pulls were read already: only their numbers.
+    var doneFile = Path.Combine(home, "fflogs_done.txt");
+    var done = File.Exists(doneFile) ? File.ReadAllLines(doneFile).ToHashSet() : new();
+    var count = wanted.ToDictionary(t => t, t => done.Count(d => d.EndsWith($" {t}")));
+    var dice = new Random(1223);
+    var (read, crashed) = (0, 0);
+    void Store()
+    {
+        using var file = File.Create(args[1]);
+        known.Save(file);
+    }
+
+    foreach (var (zone, name) in api.Zones())
+    {
+        if (count.All(c => c.Value >= per))
+            break;
+        // Weeks spread over the last three years, so that many groups and strategies are in it; a tier without any of these fights is left at once.
+        var found = false;
+        for (var week = 0; week < 26 && (found || week < 4); week++)
+        {
+            var to = DateTime.UtcNow.AddDays(week < 2 ? -7 * week : -dice.Next(14, 1095));
+            var (fights, _) = api.Reports(zone, to.AddDays(-7), to, 1 + dice.Next(3), wanted);
+            var here = fights.Select(f => f.Territory).ToHashSet();
+            found |= here.Count > 0;
+            // From one report the pulls that got furthest and one clear: enough to see how that group does it.
+            foreach (var group in fights.GroupBy(f => (f.Code, f.Territory)))
+            {
+                foreach (var f in group.Where(f => !f.Kill && f.End - f.Start > 45_000).OrderByDescending(f => f.End - f.Start).Take(4).Concat(group.Where(f => f.Kill).Take(1)))
+                {
+                    var tag = $"{f.Code} {f.Id} {f.Territory}";
+                    if (count[f.Territory] >= per || done.Contains(tag))
+                        continue;
+                    if (api.Read(f) is not { } pull || pull.Log.Party.Count is not (4 or 8) || pull.Log.Tracks.Count < pull.Log.Party.Count)
+                        continue;
+                    try
+                    {
+                        if (pull.Wiped)
+                            FaultFinder.Judge(pull.Log, known);
+                    }
+                    catch (Exception e)
+                    {
+                        crashed++;
+                        Console.WriteLine($"judging failed in {f.Zone}: {e.GetType().Name} {e.StackTrace?.Split('\n')[0].Trim()}");
+                    }
+
+                    known.Learn(pull.Log);
+                    done.Add(tag);
+                    File.AppendAllText(doneFile, tag + "\n");
+                    count[f.Territory]++;
+                    if (++read % 20 == 0)
+                    {
+                        Store();
+                        Console.WriteLine($"{read} pulls read; {string.Join(", ", count.Where(c => c.Value > 0).Select(c => $"{c.Key}: {c.Value}"))}");
+                    }
+                }
+            }
+
+            if (here.Count > 0 && here.All(t => count[t] >= per))
+                break;
+        }
+
+        if (found)
+            Console.WriteLine($"{name}: done");
+    }
+
+    Store();
+    Console.WriteLine($"{read} pulls read, {crashed} could not be judged; fights: {count.Count(c => c.Value > 0)} of {wanted.Count}");
+    return;
+}
 
 var wipes = pulls.Where(p => p.Wiped).ToList();
 Console.WriteLine($"{pulls.Count} pulls, {wipes.Count} wipes, {pulls.Count(p => p.Cleared)} clears; " +
