@@ -270,7 +270,17 @@ public sealed class AskWindow : Window
     /// </summary>
     private string? DrawGuess(WipeRecord wipe, Verdict guess, float scale)
     {
-        ImGui.TextDisabled("Most likely cause");
+        if (guess.Certain)
+        {
+            ImGui.TextColored(new System.Numerics.Vector4(0.45f, 0.85f, 0.5f, 1f), "Certain");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.");
+        }
+        else
+        {
+            ImGui.TextDisabled("Most likely cause (a guess)");
+        }
+
         ImGui.PushTextWrapPos(460 * scale);
         ImGui.TextUnformatted(guess.Text.Length > 0 ? $"{Clock(guess.AtSeconds)}  {guess.Text}" : "Nothing stood out.");
         if (guess.Hint.Length > 0)

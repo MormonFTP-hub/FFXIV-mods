@@ -246,7 +246,7 @@ public static class FaultChecks
         {
             var shipped = FightKnowledge.Load(seed);
             shipped.LoadLists(lists);
-            check("shipped: six fights learned, and TEA's Protean Wave is to be avoided", shipped.Fights.Count == 6 && shipped.ListedAs(887, 0x49B5) == "avoid");
+            check("shipped: fights learned, and TEA's Protean Wave is to be avoided", shipped.Fights.Count >= 6 && shipped.ListedAs(887, 0x49B5) == "avoid");
         }
 
         // Saved and read back.

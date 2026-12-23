@@ -288,6 +288,13 @@ public sealed class FightKnowledge
     public static FightKnowledge Load(Stream json) => JsonSerializer.Deserialize<FightKnowledge>(json, Options) ?? new();
 
     public void Save(Stream json) => JsonSerializer.Serialize(json, this, Options);
+
+    /// <summary>Only these duties.</summary>
+    public void Save(Stream json, ICollection<uint> territories) => new FightKnowledge
+    {
+        Fights = Fights.Where(f => territories.Contains(f.Key)).ToDictionary(f => f.Key, f => f.Value),
+        Moments = Moments.Where(f => territories.Contains(f.Key)).ToDictionary(f => f.Key, f => f.Value),
+    }.Save(json);
 }
 
 /// <summary>The hits of one attack that belong together: a set of spread markers is one wave of eight hits.</summary>

@@ -515,10 +515,12 @@ public sealed partial class FaultFinder
                 // One mistake for both: more likely whoever had it on them.
                 var on = action.Tethered.Length > 0 ? action.Tethered : action.Aimed;
                 var both = action.Targets.Where(t => t.Damage >= 0).Select(t => t.Who).Distinct().ToList();
-                return Same(wave, action, () => ByPair(ByPlace(Is(Cause.FailedMechanic, $"{Names(both)} were hit by {attack} for more than a full HP bar{(both.Contains(on) ? $"; it was on {Name(on)}" : "")}")
-                    .Give(both.Contains(on) ? on : "", 0.25).Give(both.Select(k => pull.Find(k)!), 0.5).Give("", 0.25), wave), wave));
+                return Same(wave, action, () => BySides(ByPair(ByPlace(Is(Cause.FailedMechanic, $"{Names(both)} were hit by {attack} for more than a full HP bar{(both.Contains(on) ? $"; it was on {Name(on)}" : "")}")
+                    .Give(both.Contains(on) ? on : "", 0.25).Give(both.Select(k => pull.Find(k)!), 0.5).Give("", 0.25), wave), wave), wave));
             }
 
+            if (struck > 1 && Plan?.Sides.Any(x => x.Attacks.Contains(action.Id.ToString("X"))) == true)
+                return Same(wave, action, () => BySides(Is(Cause.FailedMechanic, $"{attack} hit {struck} people for more than a full HP bar").Give(action.Targets.Where(t => t.Damage >= 0).Select(t => pull.Find(t.Who)).OfType<Fighter>(), 0.6).Give("", 0.4), wave));
             return ByPlace(Is(Cause.FailedMechanic, $"{me} was hit by {attack} for more than a full HP bar").Give(who, 0.75).Give("", 0.25), wave, struck == 1 ? 0 : 0.5);
         }
 
@@ -1149,9 +1151,17 @@ public sealed partial class FaultFinder
     private static bool Proves(Cause cause) => cause is Cause.MarkerOverlap or Cause.AvoidableHit or Cause.StackShort or Cause.TankSwap or Cause.LostAggro
         or Cause.TankBuster or Cause.AddDied or Cause.CarriedDebuff or Cause.FailedMechanic or Cause.KnockOn;
 
-    private static bool IsCertain(Dictionary<string, double> shares, Incident? root)
+    private bool IsCertain(Dictionary<string, double> shares, Incident? root)
     {
         if (root == null || shares.Count == 0 || !Proves(root.Cause))
+            return false;
+        if (root.Cause == Cause.FailedMechanic && known.Duty(pull.Territory, root.Attack) is not { Means.Length: > 0 } and not { Twice: true })
+            return false;
+        // The pull has to have ended with it: half the party gone within seconds. An early death the group played on after
+        // is somebody's mistake, but not surely what ended it.
+        var up = pull.Alive(root.At - 0.3).Count;
+        var fell = pull.Deaths.Where(d => d.At >= root.At - 0.3 && d.At <= root.At + 9).Select(d => d.Who).Distinct().Count();
+        if (up < pull.Party.Count * 0.75 || fell < Math.Max(3, up * 0.5))
             return false;
         var order = shares.OrderByDescending(s => s.Value).ToList();
         return order[0].Key.Length > 0 && order[0].Value >= 0.58 && order[0].Value - (order.Count > 1 ? order[1].Value : 0) >= 0.3;

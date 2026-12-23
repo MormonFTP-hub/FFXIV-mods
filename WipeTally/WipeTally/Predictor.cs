@@ -16,6 +16,9 @@ public sealed class Predictor
     private Task work = Task.CompletedTask;
     private int asked;
 
+    /// <summary>Duties you have pulled yourself: only those are saved, the rest comes with the plugin.</summary>
+    private readonly System.Collections.Generic.HashSet<uint> played = new();
+
     public Predictor(string folder)
     {
         file = Path.Combine(folder, "fights.json");
@@ -41,6 +44,7 @@ public sealed class Predictor
         {
             using var own = File.OpenRead(file);
             var learned = FightKnowledge.Load(own);
+            played.UnionWith(learned.Fights.Keys);
             foreach (var (territory, fight) in start.Fights)
                 learned.Fights.TryAdd(territory, fight);
             // Of two views of the same mechanic, the one that rests on more good pulls.
@@ -105,7 +109,8 @@ public sealed class Predictor
         {
             known.Learn(pull);
             var bytes = new MemoryStream();
-            known.Save(bytes);
+            played.Add(pull.Territory);
+            known.Save(bytes, played);
             Write(bytes.ToArray());
         }
         catch (Exception e)

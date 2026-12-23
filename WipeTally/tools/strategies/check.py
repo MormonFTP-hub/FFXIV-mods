@@ -47,7 +47,7 @@ def check(path, names):
             wrong.append(f"{i}: the game calls it {real!r}, not {a.get('name')!r}")
         if a.get("name", "").startswith("_rsv_"):
             wrong.append(f"{i}: write the real name, not the placeholder")
-        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked", "kind", "turns", "twice"}
+        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked", "kind", "turns", "twice", "turn", "after"}
         if extra:
             wrong.append(f"{i}: unknown {extra}")
         if a.get("for", "") not in ROLES:

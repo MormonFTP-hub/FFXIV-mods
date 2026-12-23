@@ -59,6 +59,8 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
   `raid`, or `none`.
 - `turns`: true when the person it is for decides which way it goes. `twice`: true when two of them within five seconds kill
   whoever takes both.
+- `turn` and `after`: whose turn it was when it went undone: the effect that says so, for the first, second... time attack
+  `after` came.
 - `carrier`: it comes because whoever carried this effect was dead: the plugin goes back to that death.
 
 ## `enraged`

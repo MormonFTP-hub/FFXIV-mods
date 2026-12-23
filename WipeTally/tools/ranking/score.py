@@ -15,6 +15,11 @@ for kind in ("answer", "both sure", "both agree", "one judge", "they differ"):
     r = [x for x in rows if x[2] == kind]
     if r:
         print("   " + train.rate(r, kind))
+if "--zones" in sys.argv:
+    for zone in sorted({w["territory"] for w in some}):
+        r = [x for w, x in zip(some, rows) if w["territory"] == zone]
+        if len(r) > 3:
+            print("   " + train.rate(r, next(w["zone"] for w in some if w["territory"] == zone)[:30]))
 train.certain(rows)
 sure = [(w, r) for w, r in zip(some, rows) if w["certain"] and r[2] != "they differ"]
 hits = [max(r[0], key=r[0].get) in r[1] for _, r in sure]

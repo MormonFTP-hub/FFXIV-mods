@@ -177,6 +177,22 @@ public sealed partial class FaultFinder
             return ByPlace(incident.Give("", 0.2), wave, 0.6);
         }
 
+        // Whose turn it was, by the effect they carried; first whoever of them was not in one.
+        if (duty is { Turn.Count: > 0 })
+        {
+            var sets = waves.Where(w => w.Id.ToString("X") == duty.After && w.At <= wave.At + 0.3).ToList();
+            var set = sets.Count > 0 ? sets.Max(w => w.Nth) : 1;
+            var due = set <= duty.Turn.Count ? pull.Party.Where(p => pull.Effects.Any(e => e.Who == p.Key && e.Name.Equals(duty.Turn[set - 1], StringComparison.OrdinalIgnoreCase) && e.At <= wave.At)).ToList() : [];
+            var last = sets.LastOrDefault(w => w.At > wave.At - 5);
+            var absent = due.Where(p => last == null || !last.People.ContainsKey(p.Key)).ToList();
+            if (absent.Count is > 0 and <= 2)
+            {
+                incident.At = last?.At ?? wave.At;
+                incident.Text = $"{Names(absent.Select(p => p.Key))} had {duty.Turn[set - 1]} and was not there: {duty.Means}";
+                return incident.Give(absent, 0.8).Give("", 0.2);
+            }
+        }
+
         // It failed when the tower went off without them, a moment before.
         if (duty.Blame.ContainsKey("near") && wave.Actions.Select(a => a.From).OfType<Spot>().ToList() is { Count: > 0 } spots
             && waves.LastOrDefault(w => w.At < wave.At && w.At > wave.At - 5 && w.Name.Length > 0 && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))) is { } tower)

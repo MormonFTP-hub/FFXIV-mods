@@ -50,7 +50,11 @@ var others = options.Contains("--others");
 string Data(string name) => Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", name);
 FightKnowledge Fresh()
 {
+    // --base <learned.json>: start from what other pulls taught (as the plugin does with its own fights.json).
     var fresh = new FightKnowledge();
+    if (options.Contains("--base"))
+        using (var start = File.OpenRead(options[Array.IndexOf(options, "--base") + 1]))
+            fresh = FightKnowledge.Load(start);
     using (var lists = File.OpenRead(Data("mistakes.json")))
         fresh.LoadLists(lists);
     if (!options.Contains("--lists-only"))
@@ -75,6 +79,25 @@ if (mode == "learn")
 {
     foreach (var pull in pulls)
         known.Learn(pull.Log);
+    // --trim: for shipping. Only fights with strategies or seen often, and only mechanics seen often enough to mean something.
+    if (options.Contains("--trim"))
+    {
+        foreach (var t in known.Fights.Keys.Where(t => known.StrategyFor(t) == null || pulls.Count(p => p.Log.Territory == t) < 2).ToList())
+        {
+            known.Fights.Remove(t);
+            known.Moments.Remove(t);
+        }
+
+        foreach (var fight in known.Moments.Values)
+            foreach (var (key, moment) in fight.ToList())
+            {
+                if (moment.Clean < 4)
+                    fight.Remove(key);
+                else if (moment.Layouts.Count > 12)
+                    moment.Layouts.RemoveRange(0, moment.Layouts.Count - 12);
+            }
+    }
+
     using var o = File.Create(args[1]);
     known.Save(o);
     Console.WriteLine($"{known.Fights.Count} fights, {known.Fights.Sum(f => f.Value.Count)} attacks -> {args[1]} ({o.Length:N0} bytes)");

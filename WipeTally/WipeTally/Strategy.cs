@@ -31,6 +31,13 @@ public sealed class AttackDuty
     /// <summary>What it really is, where the lists have it wrong: "avoid", "single", "stack", "tank", "raid" or "none".</summary>
     [JsonPropertyName("kind")] public string Kind { get; set; } = "";
 
+    /// <summary>
+    /// Whose turn it was, for something that went undone: the effect that says so ("First in Line"), for the first, second...
+    /// time the attack <see cref="After"/> came.
+    /// </summary>
+    [JsonPropertyName("turn")] public List<string> Turn { get; set; } = new();
+    [JsonPropertyName("after")] public string After { get; set; } = "";
+
     /// <summary>The person it is for decides which way it goes.</summary>
     [JsonPropertyName("turns")] public bool Turns { get; set; }
 

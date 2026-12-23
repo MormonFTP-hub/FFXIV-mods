@@ -49,7 +49,7 @@ public static class PlaceChecks
     public static void Run(Action<string, bool> check)
     {
         var known = new FightKnowledge();
-        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","21":"fail"},"effects":{}}}""")));
+        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","21":"fail","51":"avoid"},"effects":{}}}""")));
         known.LoadStrategies(new MemoryStream(Encoding.UTF8.GetBytes("""
             {"7":{"fight":"Test","attacks":{
               "15":{"name":"Explosion","means":"A tower was left empty","blame":{"near":0.8,"nobody":0.2},"say":"One per tower"},
@@ -58,10 +58,12 @@ public static class PlaceChecks
               "34":{"name":"Echo","means":"The carrier was dead","blame":{"nobody":1},"carrier":"Compressed Water"},
               "36":{"name":"Gavel","means":"Wrong colour","blame":{"nobody":1}},
               "38":{"name":"First Cut","marked":["4F","51"]},
-              "3A":{"name":"Cone","marked":["none"]}},
+              "3A":{"name":"Cone","marked":["none"]},
+              "42":{"name":"Doll Blast","twice":true}},
              "enraged":[{"source":"Chaser","means":"The shield was not broken","blame":{"tank":0.8,"nobody":0.2}}],
              "match":[{"at":"36","carried":"Verdict","needs":"Colour","moves":"dps","means":"had the wrong colour"}],
              "touch":[{"effect":"Colour","moves":"dps","means":"two colours met"}],
+             "sides":[{"attacks":["44"],"effect":"Prey"}],
              "scripted":["63"],
              "plan":[{"name":"Big one","ids":["40"],"nth":0,"press":{"Reprisal":1,"Feint":1}}]}}
             """)));
@@ -191,9 +193,60 @@ public static class PlaceChecks
         log = Pull();
         var swing = Hit(log, 48, 98, "", ["PLD"], 200, aimed: "PLD");
         Hit(log, 50, 0x21, "Frontal", ["SAM", "DRG", "DNC", "BLM", "SCH"], 1500, aimed: "SAM").SourceId = swing.SourceId;
-        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","33":"fail"},"effects":{}}}""")));
+        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","33":"fail","51":"avoid"},"effects":{}}}""")));
         Die(log, 50.5, "SAM", "DRG", "DNC", "BLM", "SCH");
         Case("a cone through the group: the tank who had the boss", log, "PLD", "had Boss");
+
+        check("places: called certain when the record shows it", FaultFinder.Judge(Tower(), known) is { Certain: true });
+
+        // Two tank hits at once, alone.
+        log = Pull();
+        Hit(log, 50, 0x60, "Swing", ["PLD"], 600, aimed: "PLD");
+        Hit(log, 50, 0x61, "Strike", ["PLD"], 600, aimed: "PLD", source: "Hand");
+        Die(log, 50.5, "PLD");
+        Case("a tank alone in two hits without an invulnerability", log, "PLD", "at once");
+
+        // Third and fourth on the wrong side.
+        log = Pull(i => i is 0 or 2 or 4 or 6 or 3 ? (92, 98 + i) : (108, 98 + i));
+        foreach (var (job, i) in new[] { "WAR", "PLD", "WHM", "SCH" }.Select((j, i) => (j, i)))
+            log.Effects.Add(new EffectGained(36 + (i * 2.5), job, 41, "Prey", 60, 0));
+        Hit(log, 50, 0x44, "Bow", ["WHM", "SAM", "DNC"], 3000, aimed: "DRG");
+        Die(log, 50.5, "WHM", "SAM", "DNC");
+        Case("fourth tether on the first side", log, "SCH", "wrong side");
+
+        // Somebody took both blasts and took a neighbour along.
+        log = Pull();
+        Hit(log, 50, 0x42, "Doll Blast", ["SAM", "WHM"], 0, tethered: "BLM");
+        Hit(log, 50, 0x42, "Doll Blast", ["SAM"], 0, tethered: "SAM");
+        Die(log, 50.5, "DRG", "SAM");
+        Case("two blasts on one person", log, "SAM", "stood in two");
+
+        // Nobody has the number, because its owner was dead when they were given out.
+        log = Pull();
+        Hit(log, 30, 20, "Spread", ["BLM"], 2000, aimed: "BLM");
+        Die(log, 30.5, "BLM");
+        log.Markers.Add(new MarkerSeen(40, "DRG", 0x4F));
+        Hit(log, 45, 0x38, "First Cut", ["DRG"], 300, aimed: "DRG");
+        Hit(log, 50, 0x38, "First Cut", ["WHM", "SCH"], 2000, aimed: "WHM");
+        Die(log, 50.5, "WHM", "SCH");
+        Case("a number nobody has: back to the death before", log, "BLM");
+
+        // Worn down, and one healer did nothing.
+        log = Pull();
+        for (var t = 40; t < 50; t++)
+            log.Heals.Add(new HealSeen(t, "WHM", "DRG", 400));
+        Hit(log, 50, 98, "", ["WAR"], 200, aimed: "WAR", hp: 150);
+        Die(log, 50.5, "WAR");
+        var worn = FaultFinder.Judge(log, known)!.Suspects;
+        check("places: the healer who healed less carries more", worn.First(s => s.Who == "SCH").Percent > worn.First(s => s.Who == "WHM").Percent);
+
+        PullLog Tower()
+        {
+            var p = Pull();
+            Hit(p, 50, 0x33, "Bad", ["SAM"], 3000, aimed: "SAM");
+            Die(p, 50.6, "SAM");
+            return p;
+        }
 
         // Not cleansed, and one healer did more than the other.
         log = Pull();
@@ -278,6 +331,10 @@ public static class PlaceChecks
         bytes.Position = 0;
         var back = FightKnowledge.Load(bytes);
         check("places: layouts survive saving", back.Moments[Zone]["14#1"].OutOfPlace(Kinds.Standing(Pull(Wrong), 50))["DRG"] > 5);
+        var part = new MemoryStream();
+        shipped.Save(part, [887]);
+        part.Position = 0;
+        check("places: only the fights you played are saved", FightKnowledge.Load(part) is { Fights.Count: 1, Moments.Count: 1 } mine && mine.Fights.ContainsKey(887));
         check("places: saved knowledge names nobody", !Encoding.UTF8.GetString(bytes.ToArray()).Contains(" X"));
     }
 

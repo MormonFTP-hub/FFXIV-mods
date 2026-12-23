@@ -22,7 +22,14 @@
     "nobody": 0.2
    },
    "carrier": "Looper",
-   "say": "Every tower needs its people; in phase 1 they go in number order"
+   "say": "Every tower needs its people; in phase 1 they go in number order",
+   "turn": [
+    "First in Line",
+    "Second in Line",
+    "Third in Line",
+    "Fourth in Line"
+   ],
+   "after": "7B04"
   },
   "7B0A": {
    "name": "Blaster",
