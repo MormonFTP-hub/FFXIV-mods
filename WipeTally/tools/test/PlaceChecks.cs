@@ -187,6 +187,14 @@ public static class PlaceChecks
         Die(log, 50.5, "BLM");
         Case("a planned Feint was missing: whoever still had it", log, "SAM", "Feint");
 
+        // The boss's cone goes through the group: the tank who held it.
+        log = Pull();
+        var swing = Hit(log, 48, 98, "", ["PLD"], 200, aimed: "PLD");
+        Hit(log, 50, 0x21, "Frontal", ["SAM", "DRG", "DNC", "BLM", "SCH"], 1500, aimed: "SAM").SourceId = swing.SourceId;
+        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","33":"fail"},"effects":{}}}""")));
+        Die(log, 50.5, "SAM", "DRG", "DNC", "BLM", "SCH");
+        Case("a cone through the group: the tank who had the boss", log, "PLD", "had Boss");
+
         // Not cleansed, and one healer did more than the other.
         log = Pull();
         for (var t = 41; t < 45; t++)

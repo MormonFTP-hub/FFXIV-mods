@@ -441,7 +441,8 @@ public sealed partial class FaultFinder
             && (facts is not { Clean: >= 3, Damage.Count: >= 3 } || 100.0 * target.Damage / Math.Max(1, target.MaxHp) > facts.Damage.OrderBy(d => d).ElementAt(facts.Damage.Count / 2) * 1.6))
             return shared.TryGetValue(wave.Actions[0], out var add) ? add : shared[wave.Actions[0]] = FromAdd(wave, Is(Cause.AddLeftAlive, ""), attack);
 
-        if (isTank && !wide)
+        // Where the strategies know the attack and it is not a tank's, a tank in it is like anyone else.
+        if (isTank && !wide && duty is not { For: not "tank" })
             return Buster(action, target, wave, attack, me, hpShare, at, Is);
         if (wide || kind is "raid" or "near")
             return RaidWide(death, action, target, wave, facts, attack, me, hpShare, at, Is);

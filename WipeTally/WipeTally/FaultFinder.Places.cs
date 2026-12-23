@@ -157,6 +157,12 @@ public sealed partial class FaultFinder
     /// </summary>
     private Incident NotDone(Wave wave, string attack, Func<Cause, string, Incident> make)
     {
+        // The very enemy a tank was holding: it was pointed at them.
+        if (wave.Actions.Count == 1 && pull.Actions.LastOrDefault(a => a.Name.Length == 0 && a.SourceId == wave.Actions[0].SourceId && a.At < wave.At && a.At > wave.At - 15) is { } auto
+            && RoleOf(auto.Aimed) == Role.Tank && !pull.IsDead(auto.Aimed, wave.At))
+            return ByPlace(make(Cause.AvoidableHit, $"{attack} hit {wave.People.Count} people; {Name(auto.Aimed)} had {wave.Actions[0].Source}").Give(auto.Aimed, 0.55)
+                .Give(wave.People.Keys.Where(k => k != auto.Aimed).Select(k => pull.Find(k)).OfType<Fighter>(), 0.25).Give("", 0.2), wave, 0);
+
         var incident = make(Cause.FailedMechanic, $"{attack} went off because a mechanic before it was not done");
         // The boss itself or the middle of the arena says nothing about where.
         var spots = wave.Actions.Select(a => a.From).OfType<Spot>().Where(s => s.To(pull.Centre()) > 3).ToList();

@@ -66,9 +66,16 @@ Those 54 were looked at while making this version, so they flatter it. For a fai
 written out as plain evidence without names (`replay evidence`) and judged by separate AI reviewers who did not see the plugin's
 answer (`replay versus`):
 
-@@BLIND@@
+| judged by a reviewer | wipes | this version: first / first two | version 0.3 | whoever died first |
+|---|---|---|---|---|
+| first sample | 40 | 63% / 83% | 52% / 72% | 52% |
+| second sample, after the last changes | 29 | 79% / 97% | 76% / 93% | 62% |
 
-The reviewers are a yardstick, not the truth: given 11 wipes with a known answer, they named that person first in 6.
+(The first sample counts 46 judgements, as some wipes were judged twice. What the reviewers wrote about it led to more fixes,
+which is why there is a second one.) So the step forward on wipes nobody tuned for is real but small: clear in the first
+sample, one wipe in the second.
+
+The reviewers are a yardstick, not the truth: given 18 wipes with a known answer, they named that person first in 10.
 
 What each part adds, on the 54: nothing learned and no strategies 50%, strategies only 61%, learning only 59%, both 69%
 right first. The strategies for UCoB, DSR and the savage fights have not been tried on real pulls yet, those for Dancing Mad only
