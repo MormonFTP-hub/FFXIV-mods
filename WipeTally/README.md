@@ -46,42 +46,30 @@ out. The box also shows in a few words how the mechanic is usually done.
 
 What it starts with, before it has seen a pull of yours (see `WipeTally/Data/NOTICE.txt` for the sources):
 
-- `strategies.json`: strategies and mitigation plans for all seven ultimates and the four Heavyweight savage fights, from
-  public guides and sheets (NAUR, wtfdig and others). Your own group's way goes first where it differs.
+- `strategies.json`: strategies, and mitigation plans where one was published, for 33 duties: all seven ultimates, the eight
+  Dawntrail extremes, M1S to M12S, the Cloud of Darkness (Chaotic), three Unreals, Quantum and the Merchant's Tale criterion.
+  Your own group's way goes first where it differs. `tools/strategies/verify.py` holds the rules against real pulls.
 - `mistakes.json`: which attacks are mistakes in 246 duties, from cactbot.
 - `attacks.json`: what about 13,000 attacks are for, from the boss modules of BossMod Reborn. Less certain than the others.
-- `fights.json`: how attacks went in real pulls, and where each job stood. No names.
+- `fights.json`: how attacks went in about 700 real pulls, and where each job stood. No names.
 
-**How good is it?** `tools/replay` runs combat logs through the same code. In 240 wipes from 18 to 22 December 2026 (TEA,
-FRU, UWU, TOP), somebody owned up in party chat or was picked by hand in 54:
+When the record itself shows who it was, nobody else comes close and the pull ended right there, the box says **Almost
+certain** instead of calling it a guess.
 
-| | right first | in the first two | in the first three |
-|---|---|---|---|
-| this version (0.4) | 69% | 85% | 91% |
-| the version before (0.3) | 50% | 70% | 76% |
-| whoever died first / the first two to die | 35% | 61% | |
-| picking at random | 14% | | |
+**How good is it?** It cannot be right every time: what somebody said in voice, or which of two people should have moved, is
+not in the record. Wipes were written out as plain evidence without names (`replay evidence`) and judged by separate AI
+reviewers who did not see the plugin's answer. A part of them was kept apart and only opened after the rules were done:
 
-Those 54 were looked at while making this version, so they flatter it. For a fair number, wipes nobody had looked at were
-written out as plain evidence without names (`replay evidence`) and judged by separate AI reviewers who did not see the plugin's
-answer (`replay versus`):
-
-| judged by a reviewer | wipes | this version: first / first two | version 0.3 | whoever died first |
+| wipes kept apart | wipes | right first | in the first two | in the first three |
 |---|---|---|---|---|
-| first sample | 38 | 63% / 83% | 52% / 72% | 52% |
-| second sample, after the last changes | 29 | 79% / 97% | 76% / 93% | 62% |
+| own logs (TEA, FRU, UWU, TOP), two reviewers each | 42 | 83% | 93% | 95% |
+| the same with version 0.4 / 0.3 | 42 | 71% / 62% | 83% / 81% | 86% / 83% |
+| other groups' logs (UCoB, UWU, DSR, TOP, FRU, savage) | 59 | 69% | 81% | 86% |
 
-(The first sample counts 46 judgements, as some wipes were judged twice. What the reviewers wrote about it led to more fixes,
-which is why there is a second one.) So on wipes nobody tuned for the step forward is small: clear in the first sample, one
-wipe in the second.
-
-The reviewers are a yardstick, not the truth: in 18 judgements of wipes with a known answer, they named that person
-first 10 times.
-
-What each part adds, on the 54: nothing learned and no strategies 50%, strategies only 61%, learning only 59%, both 69%
-right first. The first new wipe since then where somebody owned up (TOP, 23 December) it got wrong.
-
-The strategies for UCoB, DSR and the savage fights have not been tried on real pulls yet, those for Dancing Mad only in part.
+The own wipes were looked at a second time after a few late changes; the first time it was 81%, 90% and 93%. Dancing Mad, from
+18 pulls of another group without tethers and markers in the data: 47% first, 67% in the first two. "Almost certain" was right
+46 of 48 times, over all sets; it is said for about one wipe in eight. The reviewers are a yardstick, not the truth: they do not
+always agree with each other or with the person who owned up.
 
 ## What counts as a wipe
 

@@ -198,6 +198,7 @@ public static class PlaceChecks
         Case("a cone through the group: the tank who had the boss", log, "PLD", "had Boss");
 
         check("places: called certain when the record shows it", FaultFinder.Judge(Tower(), known) is { Certain: true });
+        check("places: not called certain when the group played on", FaultFinder.Judge(Tower(false), known) is { Certain: false });
 
         // Two tank hits at once, alone.
         log = Pull();
@@ -240,11 +241,15 @@ public static class PlaceChecks
         var worn = FaultFinder.Judge(log, known)!.Suspects;
         check("places: the healer who healed less carries more", worn.First(s => s.Who == "SCH").Percent > worn.First(s => s.Who == "WHM").Percent);
 
-        PullLog Tower()
+        PullLog Tower(bool ended = true)
         {
             var p = Pull();
             Hit(p, 50, 0x33, "Bad", ["SAM"], 3000, aimed: "SAM");
             Die(p, 50.6, "SAM");
+            // The rest falls right after; without that it is a mistake, but not surely the end.
+            if (ended)
+                foreach (var (job, i) in new[] { "WAR", "PLD", "WHM", "SCH", "DRG" }.Select((j, i) => (j, i)))
+                    Die(p, 53 + (i * 0.6), job);
             return p;
         }
 

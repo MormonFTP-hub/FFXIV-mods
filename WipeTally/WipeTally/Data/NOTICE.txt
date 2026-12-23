@@ -7,14 +7,30 @@ attacks.json is derived from the boss modules of BossMod Reborn
 (https://github.com/FFXIV-CombatReborn/BossmodReborn, commit eeefd10). It was reduced to
 attack numbers and what each attack is for by tools/mistakes/bossmod.py. Licence below.
 
-fights.json was learned by tools/replay from the author's own combat logs and from the
-sample log of WipeScope (https://github.com/Ushi-Osushi/WipeScope), licence below. It holds
-attack numbers, attack names, counts, and where people stood by job, head marker and effect:
-no player names.
+fights.json was learned by tools/replay from the author's own combat logs, from the sample log of WipeScope
+(https://github.com/Ushi-Osushi/WipeScope, licence below), and from combat logs other players attached to public bug
+reports and tools on GitHub (cactbot, OverlayPlugin, triggevent and others). Only counts were taken from them: attack
+numbers and names, how many people were hit, and where people stood by job, head marker and effect. No player names.
 
-strategies.json was written for this plugin from public guides and mitigation sheets: whose
-job each mechanic is, what it means when it goes wrong, and which mitigation is planned for
-which hit. Only the facts were taken, in new words. Who and what it rests on, per fight:
+strategies.json was written for this plugin from public guides and mitigation sheets: whose job each mechanic is, what
+it means when it goes wrong, and which mitigation is planned for which hit. Only the facts were taken, in new words. Who
+and what it rests on, per fight:
+
+  The Cloud of Darkness (Chaotic)
+    https://materiaraiding.pages.dev/chaotic/cod
+    https://ffxiv.consolegameswiki.com/wiki/The_Cloud_of_Darkness_(Chaotic)
+    http://kanatan.info/archives/38822195.html
+    https://wtfdig.info/71/chaotic
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Another Merchant's Tale
+    https://pastebin.com/DpQmtAJC
+    https://naurffxiv.com/criterion/merchants-tale
+    https://zodiarksembrace.com/guides/merchant-tale-advanced/
+    https://ffxiv.consolegameswiki.com/wiki/The_Merchant's_Tale_(Advanced)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
 
   Dancing Mad (Ultimate)
     https://tinyurl.com/ikuyamittydmu
@@ -32,6 +48,86 @@ which hit. Only the facts were taken, in new words. Who and what it rests on, pe
     https://pastebin.com/2dHaS4dh
     https://pastebin.com/Dq01vvZ4
     https://ffxiv.consolegameswiki.com/wiki/Dragonsong%27s_Reprise_(Ultimate)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Worqor Lar Dor (Extreme)
+    https://wtfdig.info/
+    https://ffxiv.consolegameswiki.com/wiki/Worqor_Lar_Dor_(Extreme)
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/valigarmanda/
+    https://skycoach.gg/blog/final-fantasy-xiv/articles/worqor-lar-dor-extreme-guide
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Everkeep (Extreme)
+    https://wtfdig.info/
+    https://ffxiv.consolegameswiki.com/wiki/Everkeep_(Extreme)
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/zoraal_ja/
+    https://skycoach.gg/blog/final-fantasy-xiv/articles/everkeep-extreme-guide
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Minstrel's Ballad: Sphene's Burden
+    https://wtfdig.info/
+    https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Sphene%27s_Burden
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/sphene/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Recollection (Extreme)
+    https://wtfdig.info/
+    https://ffxiv.consolegameswiki.com/wiki/Recollection_(Extreme)
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/zelenia/
+    https://raidplan.io/plan/k9Vc_KRu9PVl0F-G
+    https://raidplan.io/plan/-Wj9LY4RpWBtEnpX
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Minstrel's Ballad: Necron's Embrace
+    https://wtfdig.info/73/ex5
+    https://note.com/suri_ko/n/nc338b0d82cc0
+    https://neko14.com/2025/08/08/post-11429/
+    https://ff14jikomanblog.com/gokueiennnoyami2/
+    https://www.seinanities.com/2025/08/FF14-151.html
+    https://na.finalfantasyxiv.com/lodestone/character/36515309/blog/5594052/
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/necron/
+    https://www.eo-place.com/en/prep/necron-ex
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Windward Wilds (Extreme)
+    https://wtfdig.info/73/ex6
+    https://note.com/suri_ko/n/nb82b1ad33844
+    https://neko14.com/2025/10/10/post-12080/
+    https://ff14jikomanblog.com/gokuarusyuberudo/
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/arkveld/
+    https://na.finalfantasyxiv.com/lodestone/character/28493725/blog/5613816
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Hell on Rails (Extreme)
+    https://wtfdig.info/74/ex7
+    https://thaliak.com/extremes/hell-on-rails/
+    https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails_(Extreme)
+    https://note.com/suri_ko/n/na72ca914a085
+    https://neko14.com/2025/12/18/post-12378/
+    https://xivjpraids.com/7.0_dawntrail/extreme_trials/doomtrain/
+    https://eu.finalfantasyxiv.com/lodestone/character/48125979/blog/5639380/
+    https://umadori-ff14.com/archives/62868459.html
+    https://jp.finalfantasyxiv.com/lodestone/character/9500190/blog/5642656/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Unmaking (Extreme)
+    https://wtfdig.info/75/ex8
+    https://thaliak.com/extremes/unmaking/
+    https://naurffxiv.com/extreme/the-unmaking
+    https://note.com/suri_ko/n/n8ad823aef678
+    https://note.com/ayana_spinel/n/nf02fae34e50a
+    https://note.com/nocohouse/n/ndaaf58773b75
+    https://neko14.com/2026/04/30/post-13572/
+    https://jp.finalfantasyxiv.com/lodestone/character/1663791/blog/5684765/
+    https://jp.finalfantasyxiv.com/lodestone/character/1663791/blog/5683265/
     https://github.com/FFXIV-CombatReborn/BossmodReborn
     https://github.com/OverlayPlugin/cactbot
 
@@ -67,11 +163,93 @@ which hit. Only the facts were taken, in new words. Who and what it rests on, pe
     https://github.com/OverlayPlugin/cactbot
     https://github.com/FFXIV-CombatReborn/BossmodReborn
 
+  AAC Light-heavyweight M1 (Savage)
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M1_(Savage)
+    https://naurffxiv.com/savage/m1s/guide
+    https://leprestore.com/guides/ffxiv/arcadion-savage-m1s-guide/
+    https://kitten-erp-guides.moe/savage/m1s
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Light-heavyweight M2 (Savage)
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M2_(Savage)
+    https://naurffxiv.com/savage/m2s/guide
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Light-heavyweight M3 (Savage)
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M3_(Savage)
+    https://naurffxiv.com/savage/m3s/guide
+    https://kitten-erp-guides.moe/savage/m3s
+    https://leprestore.com/guides/ffxiv/aac-light-heavyweight-m3-savage-guide/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Light-heavyweight M4 (Savage)
+    https://wtfdig.info/
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M4_(Savage)
+    https://naurffxiv.com/savage/m4s/guide
+    https://leprestore.com/guides/ffxiv/aac-light-heavyweight-m4-savage-guide/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Cruiserweight M1 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5559257/
+    https://na.finalfantasyxiv.com/lodestone/character/43047226/blog/5544948/
+    https://na.finalfantasyxiv.com/lodestone/character/8574042/blog/5541020
+    https://note.com/feenal/n/n69e036481dd6
+    https://materiaraiding.pages.dev/savage/m5s
+    https://wtfdig.info/72/m5s
+    https://ffxiv.consolegameswiki.com/wiki/M5S
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Cruiserweight M2 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551525/
+    https://jp.finalfantasyxiv.com/lodestone/character/14474031/blog/5544204/
+    https://na.finalfantasyxiv.com/lodestone/character/20167962/blog/5544043
+    https://na.finalfantasyxiv.com/lodestone/character/46506043/blog/5544389/
+    https://neko14.com/2025/04/15/post-10589/
+    https://ffxiv.consolegameswiki.com/wiki/M6S
+    https://materiaraiding.pages.dev/savage/m6s
+    https://wtfdig.info/72/m6s
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Cruiserweight M3 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551506/
+    https://na.finalfantasyxiv.com/lodestone/character/26697633/blog/5547524/
+    https://neko14.com/2025/04/24/post-10653/
+    https://materiaraiding.pages.dev/savage/m7s
+    https://wtfdig.info/72/m7s
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Cruiserweight M4 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/48125979/blog/5551305/
+    https://note.com/feenal/n/n852558999d3d
+    https://note.com/feenal/n/n30ea48699717
+    https://kanatan.info/archives/39669908.html
+    https://neko14.com/2025/05/16/post-10844/
+    https://seralz.hatenablog.com/entry/2025/04/22/113655
+    https://materiaraiding.pages.dev/savage/m8s
+    https://wtfdig.info/72/m8s
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
   AAC Heavyweight M1 (Savage)
     https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/
     https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M1_(Savage)
     https://wp-prod.icy-veins.com/?p=121628
     https://wtfdig.info/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Final Verse (Quantum)
+    https://docs.google.com/spreadsheets/d/1LMUNTwGwHffK4UK7icpdm9D73dYTYXDf3yp8W-prvcY
+    https://pastebin.com/FH64TYyW
+    https://sites.google.com/view/ffxivguide/deep-dungeons/final-verse-quantum-40
+    https://ffxiv.consolegameswiki.com/wiki/The_Final_Verse
     https://github.com/FFXIV-CombatReborn/BossmodReborn
     https://github.com/OverlayPlugin/cactbot
 
@@ -96,6 +274,21 @@ which hit. Only the facts were taken, in new words. Who and what it rests on, pe
     https://wtfdig.info
     https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/ultimates/ucob/
     https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  The Jade Stoa (Unreal)
+    https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa_(Unreal)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Shinryu's Domain (Unreal)
+    https://ffxiv.consolegameswiki.com/wiki/Shinryu's_Domain_(Unreal)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Tsukuyomi's Pain (Unreal)
+    https://ffxiv.consolegameswiki.com/wiki/Tsukuyomi's_Pain_(Unreal)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
 
   The Weapon's Refrain (Ultimate)
     https://naurffxiv.com/ultimate/uwu
