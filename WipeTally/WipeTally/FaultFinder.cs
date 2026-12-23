@@ -1151,7 +1151,23 @@ public sealed partial class FaultFinder
                 incident.Weight = incident.At > trigger ? 0.08 : 0.04;
             }
         }
+
+        // One or two fell, the rest played on, and then one mistake took three or more at once: that one ended it.
+        var fell = byDeath.GroupBy(d => d.Value).ToDictionary(g => g.Key, g => g.Select(d => d.Key.At).ToList());
+        var mass = fell.Where(f => f.Value.Count >= MassSize && f.Value.Max() - f.Value.Min() < 2.5 && f.Key.At > trigger + MassGap && f.Key.Blame.Where(b => b.Key.Length > 0).Sum(b => b.Value) >= 0.5)
+            .Select(f => f.Key).OrderBy(i => i.At).FirstOrDefault();
+        if (mass != null && ordered.Skip(start).Count(d => d.At < mass.At - 0.3) is > 0 and <= 2)
+        {
+            mass.Weight = Math.Max(mass.Weight, 1);
+            foreach (var before in incidents.Where(i => i != mass && i.At < mass.At - 0.3))
+                before.Weight *= MassKeeps;
+        }
     }
+
+    /// <summary>Set by scoring judged wipes: how many at once, how long after the first death, and what the earlier mistakes still count.</summary>
+    public static int MassSize = 3;
+    public static double MassGap = 4;
+    public static double MassKeeps = 0.4;
 
     /// <summary>
     /// Causes where the record shows who did it. Not: somebody low on HP, a wall, missing mitigation, a cleanse; there the

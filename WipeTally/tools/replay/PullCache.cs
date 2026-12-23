@@ -11,6 +11,9 @@ public static class PullCache
 
     private const string Home = @"E:\wipetally-logs";
 
+    /// <summary>Only what is kept already: for comparing runs while a log is still being written.</summary>
+    public static bool Frozen;
+
     public static List<ReplayedPull> Read(string folder)
     {
         // Other people's logs are kept apart from your own.
@@ -21,6 +24,19 @@ public static class PullCache
             files = [.. files, .. Directory.GetFiles(Path.Combine(Home, "raw"), "*.gz").Where(g => !files.Any(f => Night(f) == Night(g)))];
         if (!folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase))
             files = [.. files, .. Directory.GetFiles(folder, "*.log.gz", SearchOption.AllDirectories)];
+        if (Frozen)
+        {
+            var own = folder.EndsWith("FFXIVLogs", StringComparison.OrdinalIgnoreCase);
+            var saved = own
+                ? Directory.GetFiles(cache, "*Network_*.json").GroupBy(Night).Select(n => n.OrderByDescending(File.GetLastWriteTime).First())
+                : files.SelectMany(f => Directory.GetFiles(cache, $"{Path.GetFileName(f)}.{new FileInfo(f).Length}.*.json").OrderByDescending(File.GetLastWriteTime).Take(1)).Distinct();
+            return saved.SelectMany(path =>
+            {
+                using var o = File.OpenRead(path);
+                return JsonSerializer.Deserialize<List<ReplayedPull>>(o, Options)!;
+            }).OrderBy(p => p.Start).ToList();
+        }
+
         var sheets = new Lazy<GameSheets>(() => new GameSheets());
         var all = new List<ReplayedPull>[files.Length];
         Parallel.For(0, files.Length, new ParallelOptions { MaxDegreeOfParallelism = 3 }, i =>

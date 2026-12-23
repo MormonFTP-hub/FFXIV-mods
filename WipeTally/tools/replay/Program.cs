@@ -26,6 +26,8 @@ if (mode == "names")
 
 var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Advanced Combat Tracker\FFXIVLogs");
 var folders = options.Contains("--folder") ? options[Array.IndexOf(options, "--folder") + 1].Split(';') : [folder];
+// --frozen: only the pulls that were read before.
+PullCache.Frozen = options.Contains("--frozen");
 var pulls = mode == "fflogs" ? [] : folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
 // --fflogs <file.json> <territory> <name>: saved FFLogs events instead of combat logs.
 if (options.Contains("--fflogs"))
@@ -72,6 +74,13 @@ FightKnowledge Fresh()
 }
 
 var known = Fresh();
+
+// --tune <size;gap;keeps>: another weight for a mistake that took several people at once.
+if (options.Contains("--tune"))
+{
+    var tuned = options[Array.IndexOf(options, "--tune") + 1].Split(';').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+    (FaultFinder.MassSize, FaultFinder.MassGap, FaultFinder.MassKeeps) = ((int)tuned[0], tuned[1], tuned[2]);
+}
 
 string Option(string name, string otherwise) => options.Contains(name) ? options[Array.IndexOf(options, name) + 1] : otherwise;
 if (mode == "fflogs")
