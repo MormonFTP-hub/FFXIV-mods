@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace WipeTally;
 
@@ -58,6 +59,9 @@ public sealed class Verdict
 
     /// <summary>Most likely first.</summary>
     public List<Suspect> Suspects { get; set; } = new();
+
+    /// <summary>The numbers the order was made from (see FaultFinder.Facts.cs); not saved.</summary>
+    [JsonIgnore] public Dictionary<string, double[]> Facts { get; set; } = new();
 
     /// <summary>What went wrong, in order.</summary>
     public List<string> Story { get; set; } = new();
@@ -1076,12 +1080,26 @@ public sealed partial class FaultFinder
             Add("", 0.1, $"{Clock(onPurpose.Min(d => d.At))} the group ran into the wall to start over");
 
         var total = Math.Max(score.Values.Sum(), 0.0001);
+        var facts = Describe(score.ToDictionary(s => s.Key, s => s.Value / total), root);
+        if (known.Ranking != null)
+        {
+            foreach (var (who, chance) in known.Ranking.Chances(facts))
+            {
+                score[who] = chance;
+                if (!reasons.ContainsKey(who))
+                    reasons[who] = [(0, Aside(facts[who]))];
+            }
+
+            total = 1;
+        }
+
         return new Verdict
         {
             Cause = root?.Cause ?? Cause.Unknown,
             Text = root?.Text ?? "",
             AtSeconds = (int)(root?.At ?? 0),
             Attack = root?.Attack ?? 0,
+            Facts = facts,
             Hint = HintFor(root?.Attack ?? 0),
             Victim = root?.Victim ?? "",
             Suspects = score.OrderByDescending(s => s.Value).Select(s => new Suspect

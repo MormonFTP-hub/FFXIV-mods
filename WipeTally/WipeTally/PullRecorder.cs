@@ -20,6 +20,7 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
     private const long PlaceEveryMs = 150;
     private const long TetherLastsMs = 1_500;
     private const int MaxPlaces = 20_000;
+    private const int MaxHeals = 40_000;
 
     private sealed class Seen
     {
@@ -216,6 +217,13 @@ public sealed unsafe class PullRecorder(Func<IBattleChara, StatusKind?, List<Eff
             log.Tracks[p.Key] = track = new Track();
         if (track.Count < MaxPlaces)
             track.Add(At(now), at.X, at.Z);
+    }
+
+    /// <summary>Someone's action healed someone; only what healers do is kept.</summary>
+    public void Healed(long now, uint byId, uint onId, long amount)
+    {
+        if (Recording(now) && log!.Heals.Count < MaxHeals && party.TryGetValue(byId, out var by) && party.TryGetValue(onId, out var on) && log.Find(by.Key)?.Role == Role.Healer)
+            log.Heals.Add(new HealSeen(At(now), by.Key, on.Key, amount));
     }
 
     /// <summary>A mark appeared over someone's head.</summary>

@@ -111,6 +111,9 @@ public sealed class FightKnowledge
 
     public void LoadStrategies(Stream json) => strategies = JsonSerializer.Deserialize<Dictionary<uint, Strategy>>(json) ?? new();
 
+    /// <summary>How much each fact counts; null: by the rules alone.</summary>
+    [JsonIgnore] public Ranking? Ranking { get; set; }
+
     public Strategy? StrategyFor(uint territory) => strategies.GetValueOrDefault(territory);
 
     /// <summary>Whose job an attack is by the usual strategies: "tank", "healer", "dps" or "".</summary>

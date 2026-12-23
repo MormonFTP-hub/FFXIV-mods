@@ -102,6 +102,22 @@ public static partial class DeathLogic
         return total;
     }
 
+    /// <summary>The healing in what one action did to one target, read the same way; 0 when there is none.</summary>
+    public static long Healing(ReadOnlySpan<byte> effects)
+    {
+        long total = 0;
+        for (var at = 0; at + 8 <= effects.Length && at < 64; at += 8)
+        {
+            if (effects[at] != 4)
+                continue;
+            total += effects[at + 6] | (effects[at + 7] << 8);
+            if ((effects[at + 5] & 0x40) != 0)
+                total += effects[at + 4] << 16;
+        }
+
+        return total;
+    }
+
     /// <summary>
     /// Which of the hits before a death killed: the latest one big enough to take the HP that was left, else the
     /// latest that did damage, else the latest at all. <paramref name="hits"/> is oldest first; null when none is

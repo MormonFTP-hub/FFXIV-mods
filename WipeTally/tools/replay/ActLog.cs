@@ -342,6 +342,16 @@ public sealed class ActLog(GameSheets sheets)
 
         if (InParty(ownerId))
         {
+            if (pull != null && InParty(targetId) && Jobs.RoleOf(sheets.Job(Get(ownerId).Job)) == Role.Healer)
+            {
+                long healed = 0;
+                for (var i = 8; i + 1 < 24; i += 2)
+                    if ((Hex(f[i]) & 0xFF) == 4 && Hex(f[i + 1]) is var h)
+                        healed += (h & 0x4000) != 0 ? ((h & 0xFF) << 16) | (h >> 16) : h >> 16;
+                if (healed > 0)
+                    pull.Log.Heals.Add(new HealSeen(Math.Round(At, 1), Get(ownerId).Key, Get(targetId, f[7]).Key, healed));
+            }
+
             if (hostile && damage >= 0)
             {
                 (Get(targetId, f[7]).LastHitBy, Get(targetId).LastHitAt) = (ownerId, now);

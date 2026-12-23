@@ -7,6 +7,7 @@ using WipeTally;
 //   (add --others: know the fights from the other days; --cold: learn nothing on the way; --no-strategies; --lists-only: leave attacks.json out)
 //   misses             the answered wipes where somebody else was named first (jobs only)
 //   versus <index> <old WipeTally.dll> <verdicts.json...>   compare with somebody else's judgement of the wipes from `evidence`
+//   facts <out.jsonl>  what speaks for and against everyone, for tools/ranking (jobs only)
 //   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
 //   learn <out.json>   learn how each attack normally goes, for the plugin to start with
 // --folder <a;b>: other folders with logs than your own
@@ -50,6 +51,9 @@ FightKnowledge Fresh()
     if (!options.Contains("--no-strategies") && File.Exists(Data("strategies.json")))
         using (var strategies = File.OpenRead(Data("strategies.json")))
             fresh.LoadStrategies(strategies);
+    if (!options.Contains("--rules-only") && File.Exists(Data("ranking.json")))
+        using (var ranking = File.OpenRead(Data("ranking.json")))
+            fresh.Ranking = Ranking.Load(ranking);
     return fresh;
 }
 
@@ -99,25 +103,31 @@ if (mode == "evidence")
         var first = deaths.Count - 1;
         while (first > 0 && deaths[first].At - deaths[first - 1].At <= 10)
             first--;
-        var (t0, t1) = (deaths[first].At - 22, Math.Min(log.Length + 1, deaths[first].At + 9));
+        var (t0, t1) = (deaths[first].At - 32, Math.Min(log.Length + 1, deaths[first].At + 12));
         string Where(string key, double at) => log.IsDead(key, at) ? "dead" : log.Where(key, at) is { } s ? $"{s.X:0.0},{s.Y:0.0}" : "?";
         var lines = new List<(double At, string Text)>();
         foreach (var w in Wave.Of(log).Where(w => w.At >= t0 && w.At <= t1))
         {
             lines.Add((w.At, (w.Name.Length > 0 ? $"ATTACK {w.Name} [{w.Id:X}], time {w.Nth} in the pull: " : "auto-attack ") + string.Join(" ", w.Actions.Select(a =>
-                $"<{a.Source}{(a.From is { } o ? $" at {o.X:0},{o.Y:0}" : "")}{(a.Aimed.Length > 0 ? ", aimed at " + T(a.Aimed) : "")}{(a.Tethered.Length > 0 ? ", tethered to " + T(a.Tethered) : "")}{(a.SourceHpPercent is >= 0 and < 0.5 ? ", has no HP left, last hit by " + T(a.SourceHitBy) : "")}: " +
+                $"<{a.Source}{(a.SourceHpPercent > 0 && w.Name.Length > 0 && a.SourceMaxHp > 1000 ? $" ({a.SourceHpPercent:0.0}% HP)" : "")}{(a.From is { } o ? $" at {o.X:0},{o.Y:0}" : "")}{(a.Aimed.Length > 0 ? ", aimed at " + T(a.Aimed) : "")}{(a.Tethered.Length > 0 ? ", tethered to " + T(a.Tethered) : "")}{(a.SourceHpPercent is >= 0 and < 0.5 ? ", has no HP left, last hit by " + T(a.SourceHitBy) : "")}: " +
                 (a.Targets.Count == 0 ? "hit nobody" : string.Join(", ", a.Targets.Select(t => $"{T(t.Who)} {(t.Damage < 0 ? "no damage" : $"{100 * t.Damage / Math.Max(1, t.MaxHp)}% dmg at {100 * t.Hp / Math.Max(1, t.MaxHp)}% HP")}{(w.Name.Length > 0 && t.Mitigation.Count > 0 ? " (" + string.Join("/", t.Mitigation.Select(m => m.Name).Distinct().Take(5)) + ")" : "")}"))) + ">"))));
             if (w.Name.Length > 0)
                 lines.Add((w.At + 0.001, "    stood: " + string.Join("  ", log.Party.Select(x => $"{T(x.Key)} {Where(x.Key, w.At)}"))));
         }
 
-        lines.AddRange(log.Deaths.Where(d => d.At <= t1).Select(d => (d.At, $"*** {T(d.Who)} DIED at {Where(d.Who, d.At - 0.02)}, HP before {100 * d.Hp / Math.Max(1, d.MaxHp)}%, debuffs: {string.Join(", ", d.Debuffs.Select(e => $"{e.Name} {e.Seconds:0}s"))}")));
+        lines.AddRange(log.Deaths.Where(d => d.At <= t1).Select(d => (d.At, $"*** {T(d.Who)} DIED at {Where(d.Who, d.At - 0.02)}, HP before {100 * d.Hp / Math.Max(1, d.MaxHp)}%, debuffs: {string.Join(", ", d.Debuffs.Select(e => $"{e.Name} {e.Seconds:0}s"))}" +
+            // What hit them last, also for deaths before the part that is written out, and who healed them.
+            (d.At < t0 ? $"; last hits: {string.Join(", ", log.Actions.Where(a => a.At > d.At - 5 && a.At <= d.At + 0.1).SelectMany(a => a.Targets.Where(t => t.Who == d.Who && t.Damage > 0).Select(t => $"{(a.Name.Length > 0 ? a.Name : "auto")} {100 * t.Damage / Math.Max(1, t.MaxHp)}% at {100 * t.Hp / Math.Max(1, t.MaxHp)}% HP")).TakeLast(3))}" : "") +
+            (log.Heals.Count > 0 ? $"; healing on them in the 10 s before: {string.Join(", ", log.Party.Where(x => x.Role == Role.Healer).Select(x => $"{T(x.Key)} {100 * log.Heals.Where(h => h.Who == x.Key && h.On == d.Who && h.At > d.At - 10 && h.At <= d.At).Sum(h => h.Amount) / Math.Max(1, d.MaxHp)}% of max HP"))}" : ""))));
         lines.AddRange(log.Raises.Where(d => d.At <= t1).Select(d => (d.At, $"{T(d.Who)} was raised")));
         lines.AddRange(log.Tethers.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"tether on {T(d.Who)}{(d.Other.Length > 0 ? " with " + T(d.Other) : "")}")));
         lines.AddRange(log.Markers.Where(d => d.At >= t0 - 15 && d.At <= t1).Select(d => (d.At, $"marker {d.Id:X} over {T(d.Who)}")));
         lines.AddRange(log.Effects.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{T(d.Who)} got {d.Name} ({d.Seconds:0}s)")));
         lines.AddRange(log.Mitigation.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{T(d.Who)} used {d.Action}")));
         lines.AddRange(log.Downs.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{d.Name} was killed, last hit by {T(d.By)}")));
+        if (log.Heals.Count > 0)
+            for (var t = t0; t < t1; t += 8)
+                lines.Add((t, $"    healing done {t:0}-{t + 8:0} s: {string.Join(", ", log.Party.Where(x => x.Role == Role.Healer).Select(x => $"{T(x.Key)} {log.Heals.Where(h => h.Who == x.Key && h.At >= t && h.At < t + 8).Sum(h => h.Amount) / 1000}k"))}"));
         n++;
         File.WriteAllText(Path.Combine(args[1], $"wipe{n:00}.txt"), $"{p.Zone}, wiped after {log.Length:0} s\nParty: {string.Join(", ", log.Party.Select(x => $"{T(x.Key)} ({x.Role})"))}\nMiddle of the arena: 100,100 (north is a smaller second number)\n\n" +
             string.Join("\n", lines.OrderBy(l => l.At).Select(l => $"{l.At,6:0.0} {l.Text}")) + "\n");
@@ -167,6 +177,7 @@ var split = new DateTime(2026, 12, 21, 6, 0, 0);
 var sweep = new SortedDictionary<string, (int N, int Top1, int Top2)>(StringComparer.Ordinal);
 if (mode == "versus")
     Versus.Start(args[1], args[2], args[3..], Data("mistakes.json"), Data("attacks.json"));
+var factLines = new List<string>();
 var times = new List<double>();
 var day = DateTime.MinValue;
 foreach (var pull in pulls)
@@ -278,6 +289,18 @@ foreach (var pull in pulls)
         }
     }
 
+    if (mode == "facts" && judged is { } described)
+    {
+        // For tools/ranking: the numbers for everyone, by job. No names.
+        var tags = pull.Log.Party.Select((p, i) => (p.Key, Tag: pull.Log.Party.Count(q => q.Job == p.Job) == 1 ? p.Job : p.Job + (pull.Log.Party.Take(i + 1).Count(q => q.Job == p.Job)))).ToDictionary(p => p.Key, p => p.Tag);
+        tags[""] = "nobody";
+        factLines.Add(System.Text.Json.JsonSerializer.Serialize(new
+        {
+            start = pull.Start.ToString("o"), zone = pull.Zone, territory = pull.Log.Territory, cause = described.Cause.ToString(), attack = described.Attack, text = Hide(pull, described.Text),
+            answer = answer.Select(a => tags.GetValueOrDefault(a, "?")).ToArray(), facts = described.Facts.ToDictionary(f => tags[f.Key], f => f.Value.Select(v => Math.Round(v, 4)).ToArray()),
+        }));
+    }
+
     if (mode == "versus")
         Versus.Add(pull, judged, answer, known);
     if (!cold)
@@ -287,6 +310,13 @@ foreach (var pull in pulls)
 if (mode == "versus")
 {
     Versus.Print();
+    return;
+}
+
+if (mode == "facts")
+{
+    File.WriteAllLines(args[1], factLines.Prepend(System.Text.Json.JsonSerializer.Serialize(new { names = FaultFinder.FactNames })));
+    Console.WriteLine($"{factLines.Count} wipes -> {args[1]}");
     return;
 }
 

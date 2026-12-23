@@ -406,6 +406,13 @@ public sealed unsafe class DeathTracker : IDisposable
                     hit.Add(enemy);
             }
 
+            for (var i = 0; i < count; i++)
+            {
+                if (byEntity.ContainsKey(targets[i].ObjectId)
+                    && DeathLogic.Healing(new ReadOnlySpan<byte>((byte*)effects + (i * sizeof(ActionEffectHandler.TargetEffects)), 64)) is > 0 and var healed)
+                    recorder.Healed(now, member, targets[i].ObjectId, healed);
+            }
+
             recorder.PartyActed(now, member, member != casterId, EnglishName((byte)header->ActionType, header->ActionId), hit,
                 count > 0 ? targets[0].ObjectId : 0);
             return;

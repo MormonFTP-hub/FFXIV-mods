@@ -18,6 +18,8 @@
     <Compile Include="..\..\WipeTally\FaultFinder.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.Places.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.Strategy.cs" />
+    <Compile Include="..\..\WipeTally\FaultFinder.Facts.cs" />
+    <Compile Include="..\..\WipeTally\Ranking.cs" />
     <Compile Include="..\..\WipeTally\Lessons.cs" />
     <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath></Reference>
     <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath></Reference>

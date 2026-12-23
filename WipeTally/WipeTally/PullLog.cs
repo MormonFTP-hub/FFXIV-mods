@@ -137,6 +137,9 @@ public sealed record EffectGained(double At, string Who, uint Id, string Name, d
 /// <summary>A party member used an action that lowers damage (English name), on <see cref="On"/> ("" when not on one person).</summary>
 public sealed record MitigationUsed(double At, string Who, string Action, string On = "");
 
+/// <summary>Healing somebody got from somebody's action (not from effects that tick).</summary>
+public sealed record HealSeen(double At, string Who, string On, long Amount);
+
 /// <summary>A harmful effect went away before its time was up, or because it was.</summary>
 public sealed record EffectLost(double At, string Who, uint Id);
 
@@ -189,6 +192,7 @@ public sealed class PullLog
     public Dictionary<string, Track> Tracks = new();
     public List<MitigationUsed> Mitigation = new();
     public List<EnemyDown> Downs = new();
+    public List<HealSeen> Heals = new();
     public List<DeathSeen> Deaths = new();
 
     /// <summary>Someone got back up.</summary>
@@ -201,7 +205,7 @@ public sealed class PullLog
     public PullLog Copy() => new()
     {
         Territory = Territory, Length = Length, PulledBy = PulledBy, Party = [.. Party], Actions = [.. Actions], Effects = [.. Effects], Lost = [.. Lost],
-        Tethers = [.. Tethers], Markers = [.. Markers], Mitigation = [.. Mitigation], Downs = [.. Downs], Deaths = [.. Deaths], Raises = [.. Raises],
+        Tethers = [.. Tethers], Markers = [.. Markers], Mitigation = [.. Mitigation], Downs = [.. Downs], Heals = [.. Heals], Deaths = [.. Deaths], Raises = [.. Raises],
         Tracks = Tracks.ToDictionary(t => t.Key, t => new Track { Data = [.. t.Value.Data] }),
     };
 
