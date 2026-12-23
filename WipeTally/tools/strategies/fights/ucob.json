@@ -1,0 +1,522 @@
+{
+ "territory": 733,
+ "fight": "The Unending Coil of Bahamut (Ultimate)",
+ "sources": [
+  "https://naurffxiv.com/ultimate/ucob",
+  "https://docs.google.com/spreadsheets/d/1t4gHDNxppxK1rdYIjZyAEabNUREq5lK-KQLwuV3W77A",
+  "https://wtfdig.info",
+  "https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/ultimates/ucob/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn"
+ ],
+ "attacks": {
+  "26A8": {
+   "name": "Plummet",
+   "for": "tank",
+   "say": "A tank turns Twintania away from the party"
+  },
+  "26A9": {
+   "name": "Death Sentence",
+   "for": "tank",
+   "say": "One tank takes it, the other provokes right after"
+  },
+  "26AB": {
+   "name": "Twister",
+   "means": "Someone touched a twister",
+   "blame": {
+    "near": 0.9,
+    "nobody": 0.1
+   },
+   "say": "Keep moving when the cast ends, then stay off the twisters"
+  },
+  "26AC": {
+   "name": "Fireball",
+   "share": 4,
+   "say": "First one: tanks and one healer stay out for the limit break; later ones: everybody in"
+  },
+  "26AD": {
+   "name": "Liquid Hell",
+   "say": "The physical ranged baits all five far out; everyone else stays close to the boss"
+  },
+  "26AF": {
+   "name": "Hatch",
+   "say": "Marked: meet the orb inside a neurolink; everyone else stays out of its way"
+  },
+  "26B0": {
+   "name": "Deep Hatch",
+   "means": "A hatch orb was not taken inside a neurolink",
+   "blame": {
+    "near": 0.45,
+    "dps": 0.25,
+    "nobody": 0.3
+   },
+   "say": "Marked players take their orb inside a neurolink"
+  },
+  "26B5": {
+   "name": "Bahamut's Claw",
+   "for": "tank",
+   "say": "A tank takes all five hits"
+  },
+  "26B6": {
+   "name": "Ravensbeak",
+   "for": "tank",
+   "say": "One tank takes it, the other provokes right after"
+  },
+  "26C1": {
+   "name": "Dalamud Dive",
+   "for": "tank",
+   "say": "A tank takes it away from everyone"
+  },
+  "26B8": {
+   "name": "Heavensfall",
+   "say": "Take the knockback towards your own spot; the wall kills"
+  },
+  "26BB": {
+   "name": "Iron Chariot",
+   "say": "Get out, away from Nael"
+  },
+  "26BC": {
+   "name": "Lunar Dynamo",
+   "say": "Get in, close to Nael"
+  },
+  "26BD": {
+   "name": "Thermionic Beam",
+   "share": 8,
+   "say": "Everybody stacks"
+  },
+  "26BE": {
+   "name": "Raven Dive",
+   "say": "Spread: whoever stands next to the target is thrown off"
+  },
+  "26C0": {
+   "name": "Meteor Stream",
+   "say": "Spread out"
+  },
+  "26BF": {
+   "name": "Hypernova",
+   "say": "Drop these where nobody has to stand later"
+  },
+  "26C5": {
+   "name": "Fireball",
+   "say": "Fires 1, 3 and 4: stack; fire 2: out, away from anyone who still has Firescorched"
+  },
+  "26C6": {
+   "name": "Iceball",
+   "say": "Take a fire to clear Icebitten before the next ice"
+  },
+  "26C8": {
+   "name": "Chain Lightning",
+   "say": "Thunderstruck: more than 5 yalms away from everyone else"
+  },
+  "26C9": {
+   "name": "Deathstorm",
+   "say": "Doomed: step into the white puddles in the order your timers run out"
+  },
+  "26CB": {
+   "name": "Cauterize",
+   "say": "Marked: bait the dragons at the edge; everyone else keeps out of the lines"
+  },
+  "26CC": {
+   "name": "Cauterize",
+   "say": "Marked: bait the dragons at the edge; everyone else keeps out of the lines"
+  },
+  "26CD": {
+   "name": "Cauterize",
+   "say": "Marked: bait the dragons at the edge; everyone else keeps out of the lines"
+  },
+  "26CE": {
+   "name": "Cauterize",
+   "say": "Marked: bait the dragons at the edge; everyone else keeps out of the lines"
+  },
+  "26CF": {
+   "name": "Cauterize",
+   "say": "Marked: bait the dragons at the edge; everyone else keeps out of the lines"
+  },
+  "26D1": {
+   "name": "Seventh Umbral Era",
+   "say": "Stand on the south neurolink for the knockback"
+  },
+  "26D3": {
+   "name": "Calamitous Blaze",
+   "means": "The tank limit break for the last hit was missing or too late",
+   "blame": {
+    "tank": 0.6,
+    "healer": 0.1,
+    "nobody": 0.3
+   },
+   "say": "A tank uses the limit break before the last hit"
+  },
+  "26D4": {
+   "name": "Flare Breath",
+   "for": "tank",
+   "say": "A tank turns Bahamut away from the party"
+  },
+  "26D5": {
+   "name": "Flatten",
+   "for": "tank"
+  },
+  "26D7": {
+   "name": "Tempest Wing",
+   "for": "tank",
+   "say": "Each tank takes one tether, away from everyone"
+  },
+  "26D8": {
+   "name": "Tempest Wing",
+   "for": "tank",
+   "say": "Each tank takes one tether, away from everyone"
+  },
+  "26DA": {
+   "name": "Earth Shaker",
+   "say": "Marked: point your cone away from everyone; the cones must not overlap"
+  },
+  "26DC": {
+   "name": "Megaflare",
+   "say": "Spread out"
+  },
+  "26DD": {
+   "name": "Megaflare",
+   "say": "Bait these at the edge, then move"
+  },
+  "26DE": {
+   "name": "Megaflare",
+   "say": "Only the people with the white ring stack; everyone else stays out"
+  },
+  "26DF": {
+   "name": "Megaflare",
+   "say": "One person in every tower"
+  },
+  "26E0": {
+   "name": "Megaflare Strike",
+   "means": "A Megaflare tower was left empty",
+   "blame": {
+    "near": 0.65,
+    "nobody": 0.35
+   },
+   "say": "One person in every tower; at Heavensfall that is all eight"
+  },
+  "26B1": {
+   "name": "Aetheric Profusion",
+   "say": "Everyone stands in a neurolink, each tank in their own with the tether"
+  },
+  "26B3": {
+   "name": "Twin Fury",
+   "means": "Twintania and Nael were not killed together, or not in time",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Twintania and Nael must die together"
+  },
+  "26C4": {
+   "name": "White Fury",
+   "means": "Twintania and Nael were not killed together, or not in time",
+   "blame": {
+    "dps": 0.3,
+    "nobody": 0.7
+   },
+   "say": "Twintania and Nael must die together"
+  },
+  "26EA": {
+   "name": "Akh Morn",
+   "for": "tank",
+   "say": "First and fourth: both tanks share it; second and third: an invulnerability each"
+  },
+  "26EB": {
+   "name": "Akh Morn",
+   "for": "tank",
+   "say": "First and fourth: both tanks share it; second and third: an invulnerability each"
+  },
+  "26EC": {
+   "name": "Morn Afah",
+   "share": 8,
+   "say": "All eight stack"
+  }
+ },
+ "plan": [
+  {
+   "name": "First Fireball",
+   "ids": [
+    "26AC"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second Fireball",
+   "ids": [
+    "26AC"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Death Sentence",
+   "ids": [
+    "26A9"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "First Dalamud Dive",
+   "ids": [
+    "26C1"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Bahamut's Claw",
+   "ids": [
+    "26B5"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Ravensbeak",
+   "ids": [
+    "26B6"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "First Thermionic Beam",
+   "ids": [
+    "26BD"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Seventh Umbral Era",
+   "ids": [
+    "26D2",
+    "26D3"
+   ],
+   "nth": 0,
+   "press": {
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Flare Breath",
+   "ids": [
+    "26D4"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Flatten",
+   "ids": [
+    "26D5"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Gigaflare after Blackfire",
+   "ids": [
+    "26D6"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Gigaflare after Fellruin",
+   "ids": [
+    "26D6"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Gigaflare after Heavensfall",
+   "ids": [
+    "26D6"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Addle": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Gigaflare after Tenstrike",
+   "ids": [
+    "26D6"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Megaflare of the adds",
+   "ids": [
+    "26BA"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 2,
+    "Healer": 1,
+    "Addle": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second Megaflare of the adds",
+   "ids": [
+    "26BA"
+   ],
+   "nth": 2,
+   "press": {
+    "Healer": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Morn Afah 1",
+   "ids": [
+    "26EC"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Morn Afah 2",
+   "ids": [
+    "26EC"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Morn Afah 3",
+   "ids": [
+    "26EC"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Morn Afah 4",
+   "ids": [
+    "26EC"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Morn Afah 5",
+   "ids": [
+    "26EC"
+   ],
+   "nth": 5,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Akh Morn 1",
+   "ids": [
+    "26EA"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Akh Morn 2",
+   "ids": [
+    "26EA"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Akh Morn 3",
+   "ids": [
+    "26EA"
+   ],
+   "nth": 3,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Akh Morn 4",
+   "ids": [
+    "26EA"
+   ],
+   "nth": 4,
+   "press": {
+    "Tank cooldown": 2
+   }
+  }
+ ]
+}

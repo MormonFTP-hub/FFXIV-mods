@@ -82,6 +82,9 @@ if (mode == "evidence")
     var pool = wipes.Where(p => p.OwnedUp.Count == 0 && !picked.ContainsKey(p) && p.Log.Deaths.Count >= 3 && p.Log.Party.Count == 8 && p.Log.Tracks.Count == 8 && p.Log.Length > 25).ToList();
     var dice = new Random(20261223);
     var some = pool.GroupBy(p => p.Log.Territory).SelectMany(g => g.OrderBy(_ => dice.Next()).Take((int)Math.Ceiling(int.Parse(args[2]) * (g.Key == 887 ? 0.5 : g.Key == 1238 ? 0.4 : 0.05)))).ToList();
+    // A few with a known answer among them, not marked as such, to see how far that somebody can be trusted.
+    some.AddRange(wipes.Where(p => (p.OwnedUp.Count > 0 || picked.ContainsKey(p)) && p.Log.Party.Count == 8 && p.Log.Tracks.Count == 8 && p.Log.Deaths.Count >= 3 && p.Log.Length > 25).OrderBy(_ => dice.Next()).Take(int.Parse(args[2]) / 4));
+    some = some.OrderBy(_ => dice.Next()).ToList();
     Directory.CreateDirectory(args[1]);
     var n = 0;
     foreach (var p in some)

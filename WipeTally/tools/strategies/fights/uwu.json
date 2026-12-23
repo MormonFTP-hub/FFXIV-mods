@@ -1,0 +1,712 @@
+{
+ "territory": 777,
+ "fight": "The Weapon's Refrain (Ultimate)",
+ "sources": [
+  "https://naurffxiv.com/ultimate/uwu",
+  "https://docs.google.com/spreadsheets/d/1Aebpp_26RpVMYL3vLzahu461BbrwXkMENNRVSoqbxYw",
+  "https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/ultimates/uwu/",
+  "https://www.thebalanceffxiv.com/jobs/tanks/dark-knight/fight-tips/the-weapons-refrain-ultimate-drk-guide/",
+  "https://www.thebalanceffxiv.com/jobs/healers/sage/fight-tips/sge-uwu-fight-tips/",
+  "https://github.com/FFXIV-CombatReborn/BossmodReborn"
+ ],
+ "attacks": {
+  "2B42": {
+   "name": "Mistral Song",
+   "for": "tank",
+   "say": "The off-tank stands between Garuda and the marked player"
+  },
+  "2B4B": {
+   "name": "Mistral Song",
+   "for": "tank",
+   "say": "Each tank stands in front of one sister; everyone else behind them"
+  },
+  "2B45": {
+   "name": "Cyclone",
+   "for": "tank",
+   "say": "The off-tank hits the Spiny Plume first; kill it after its second hit on them"
+  },
+  "2B46": {
+   "name": "Gigastorm",
+   "say": "Step away from the Spiny Plume when it dies"
+  },
+  "2B50": {
+   "name": "Downburst",
+   "for": "tank",
+   "say": "The main tank takes it alone; once Garuda has awakened the party shares it"
+  },
+  "2B48": {
+   "name": "Friction",
+   "say": "Everybody stacks beside the bubble; go in only when it is your turn"
+  },
+  "2BB5": {
+   "name": "Super Cyclone",
+   "say": "Cleanse one at a time, with everyone healed up in between"
+  },
+  "2BB6": {
+   "name": "Super Cyclone",
+   "means": "Someone cleansed three stacks of Thermal Low at once",
+   "blame": {
+    "aimed": 0.65,
+    "nobody": 0.35
+   },
+   "say": "Never cleanse three stacks of Thermal Low"
+  },
+  "2B52": {
+   "name": "Eye of the Storm",
+   "say": "Stay inside the ring, near the middle"
+  },
+  "2B4F": {
+   "name": "Wicked Tornado",
+   "say": "Awakened Garuda: out first, then in, close to her"
+  },
+  "2B49": {
+   "name": "Mesohigh",
+   "say": "Take the tether only with Thermal Low, away from the others; without it, it kills"
+  },
+  "2B43": {
+   "name": "Featherlance",
+   "say": "Do not walk into the razor plumes"
+  },
+  "2B44": {
+   "name": "Thermal Tumult",
+   "means": "The Satin Plumes were not killed in time",
+   "blame": {
+    "dps": 0.6,
+    "nobody": 0.4
+   },
+   "say": "Kill all the Satin Plumes"
+  },
+  "2B55": {
+   "name": "Aerial Blast",
+   "say": "Everyone at full HP, with shields, before the cast ends"
+  },
+  "2B5E": {
+   "name": "Hellfire",
+   "say": "Everyone at full HP, with shields; the nails must be dead before the second one"
+  },
+  "2B57": {
+   "name": "Vulcan Burst",
+   "say": "Shields, or a knockback immunity"
+  },
+  "2B56": {
+   "name": "Incinerate",
+   "for": "tank",
+   "say": "A tank takes all three, with an invulnerability"
+  },
+  "2B58": {
+   "name": "Infernal Surge",
+   "say": "Kill the nails one at a time and heal up in between"
+  },
+  "2B5B": {
+   "name": "Inferno Howl",
+   "for": "healer",
+   "say": "The marked healer goes to the wall and stays away from everyone"
+  },
+  "2B5C": {
+   "name": "Searing Wind",
+   "say": "The marked healer stays 14 yalms away from everyone"
+  },
+  "2B5A": {
+   "name": "Eruption",
+   "say": "The two furthest from Ifrit bait these and keep moving"
+  },
+  "2C19": {
+   "name": "Infernal Fetters",
+   "say": "The two in chains stay close together"
+  },
+  "2B60": {
+   "name": "Crimson Cyclone",
+   "say": "Awakened Ifrit leaves a cross behind after his charge"
+  },
+  "2B5D": {
+   "name": "Flaming Crush",
+   "share": 6,
+   "say": "Six people stack; whoever has Searing Wind stays out"
+  },
+  "2CFD": {
+   "name": "Geocrush",
+   "say": "Stand at the wall, far from the middle"
+  },
+  "2B66": {
+   "name": "Geocrush",
+   "say": "Run to the side opposite Titan"
+  },
+  "2B62": {
+   "name": "Rock Buster",
+   "for": "tank",
+   "say": "A tank turns Titan away from the party"
+  },
+  "2B63": {
+   "name": "Mountain Buster",
+   "for": "tank",
+   "say": "A tank turns Titan away from the party"
+  },
+  "2B65": {
+   "name": "Weight of the Land",
+   "say": "Bait them together, then move"
+  },
+  "2B67": {
+   "name": "Upheaval",
+   "say": "Stand next to Titan so the knockback takes you into the gap between the boulders"
+  },
+  "2B6A": {
+   "name": "Burst",
+   "say": "Only the people in gaols are near a boulder"
+  },
+  "2B6D": {
+   "name": "Granite Impact",
+   "means": "A gaol was not set off by the boulder or the gaol before it",
+   "blame": {
+    "near": 0.6,
+    "nobody": 0.4
+   },
+   "say": "The three line up so that each gaol sets off the next"
+  },
+  "2CB8": {
+   "name": "Granite Impact",
+   "means": "The gaol was not broken in time",
+   "blame": {
+    "dps": 0.4,
+    "nobody": 0.6
+   },
+   "say": "Everyone breaks the gaol at once"
+  },
+  "2B6E": {
+   "name": "Freefire",
+   "say": "Stay 6 yalms away from a gaol that is about to break"
+  },
+  "2B71": {
+   "name": "Landslide",
+   "say": "Awakened Titan: a second set follows in the gaps; step into the first one"
+  },
+  "2C22": {
+   "name": "Landslide",
+   "say": "Awakened Titan: a second set follows in the gaps; step into the first one"
+  },
+  "2B72": {
+   "name": "Self-detonate",
+   "means": "The Magitek Bits were not killed in time (caster Limit Break 3)",
+   "blame": {
+    "ranged": 0.6,
+    "nobody": 0.4
+   },
+   "say": "A caster uses Limit Break 3 on the Magitek Bits"
+  },
+  "2B73": {
+   "name": "Blight",
+   "say": "A healer uses Limit Break 3 right after it"
+  },
+  "2B74": {
+   "name": "Dark IV",
+   "means": "Lahabrea was not killed in time (melee Limit Break 3)",
+   "blame": {
+    "melee": 0.65,
+    "nobody": 0.35
+   },
+   "say": "A melee uses Limit Break 3 on Lahabrea"
+  },
+  "2B8B": {
+   "name": "Ultima",
+   "means": "No tank Limit Break 3 was up",
+   "blame": {
+    "tank": 0.75,
+    "nobody": 0.25
+   },
+   "say": "A tank uses Limit Break 3 before the cast ends"
+  },
+  "2B79": {
+   "name": "Viscous Aetheroplasm",
+   "for": "tank",
+   "say": "The main tank takes it alone, away from everyone"
+  },
+  "2B7A": {
+   "name": "Viscous Aetheroplasm",
+   "say": "First and last three: stack; the second: a tank alone with an invulnerability"
+  },
+  "2B7B": {
+   "name": "Homing Lasers",
+   "for": "tank",
+   "say": "The tank who is second in aggro takes it, away from everyone"
+  },
+  "2B78": {
+   "name": "Diffractive Laser",
+   "for": "tank",
+   "say": "A tank turns Ultima away from the party"
+  },
+  "2B81": {
+   "name": "Aetheroplasm",
+   "say": "The tanks take the green orbs; everyone else stays away from them"
+  },
+  "2B83": {
+   "name": "Light Pillar",
+   "say": "Whoever it follows leads it away from the others"
+  },
+  "2B89": {
+   "name": "Aetheroplasm",
+   "say": "Party: southeast, then northeast orbs; tanks: southwest, then northwest"
+  },
+  "2B8A": {
+   "name": "Fusion Burst",
+   "means": "Two orbs met before they were taken",
+   "blame": {
+    "near": 0.4,
+    "tank": 0.25,
+    "nobody": 0.35
+   },
+   "say": "Take each pair of orbs before the two meet"
+  }
+ },
+ "plan": [
+  {
+   "name": "First Downburst",
+   "ids": [
+    "2B50"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Cyclone",
+   "ids": [
+    "2B45"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "First Mistral Shriek",
+   "ids": [
+    "2B54"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Addle": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Friction",
+   "ids": [
+    "2B48"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second Friction",
+   "ids": [
+    "2B48"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Mistral Song of the sisters",
+   "ids": [
+    "2B4B"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 2
+   }
+  },
+  {
+   "name": "Cleanse from the sister tethers",
+   "ids": [
+    "2BB5"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "First Hellfire",
+   "ids": [
+    "2B5E"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Incinerate",
+   "ids": [
+    "2B56"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Third nail",
+   "ids": [
+    "2B58"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Tank party": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Fourth nail",
+   "ids": [
+    "2B58"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Tank party": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Nails",
+   "ids": [
+    "2B58"
+   ],
+   "nth": 0,
+   "press": {
+    "Healer": 1,
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "First Flaming Crush",
+   "ids": [
+    "2B5D"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "First Earthen Fury",
+   "ids": [
+    "2B90"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Earthen Fury in the primal roulette",
+   "ids": [
+    "2B90"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Mountain Buster",
+   "ids": [
+    "2B63"
+   ],
+   "nth": 0,
+   "press": {
+    "Tank cooldown": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 3,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 4,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 5,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 6,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 7,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "First set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 8,
+   "press": {
+    "Reprisal": 1,
+    "Tank party": 1,
+    "Healer": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 9,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 10,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 11,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 12,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 13,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "Second set of Tumults",
+   "ids": [
+    "2C18"
+   ],
+   "nth": 14,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Ranged party": 1
+   }
+  },
+  {
+   "name": "First Tank Purge",
+   "ids": [
+    "2B87"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank party": 1,
+    "Healer": 1
+   }
+  },
+  {
+   "name": "Tank Purge at the end of Annihilation",
+   "ids": [
+    "2B87"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1,
+    "Feint": 1
+   }
+  },
+  {
+   "name": "Second Mistral Shriek",
+   "ids": [
+    "2B54"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank party": 1
+   }
+  },
+  {
+   "name": "First Homing Lasers",
+   "ids": [
+    "2B7B"
+   ],
+   "nth": 1,
+   "press": {
+    "Tank cooldown": 1
+   }
+  },
+  {
+   "name": "Second Homing Lasers",
+   "ids": [
+    "2B7B"
+   ],
+   "nth": 2,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Third Homing Lasers",
+   "ids": [
+    "2B7B"
+   ],
+   "nth": 3,
+   "press": {
+    "Tank invulnerability": 1
+   }
+  },
+  {
+   "name": "Second Ultima",
+   "ids": [
+    "2B8B"
+   ],
+   "nth": 2,
+   "press": {
+    "Reprisal": 1,
+    "Feint": 1,
+    "Addle": 1
+   }
+  },
+  {
+   "name": "Aetheric Boom",
+   "ids": [
+    "2B88"
+   ],
+   "nth": 1,
+   "press": {
+    "Reprisal": 1,
+    "Healer": 1
+   }
+  }
+ ]
+}
