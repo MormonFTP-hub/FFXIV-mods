@@ -1,0 +1,16 @@
+{
+ "segments": [
+  [4033, 4070],
+  [4243, 4250],
+  [4703, 4710],
+  [6923, 6940],
+  [10883, 10890],
+  [11663, 11670],
+  [11913, 11920],
+  [13013, 13060]
+ ],
+ "method": "candidate frames labelled by eye; play under talk counted as story",
+ "markedWrong": "0 of 8 marked frames are story; play with a radio portrait or subtitles was kept at normal speed",
+ "missed": "most: what play the cut keeps is mostly play with someone talking over it, which is left at normal speed on purpose",
+ "share": "0.9% of the video"
+}

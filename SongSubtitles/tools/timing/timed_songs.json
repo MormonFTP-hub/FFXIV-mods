@@ -1,0 +1,935 @@
+[
+ {
+  "key": "132",
+  "source": "lrclib-timed:3334543",
+  "ids": [
+   132,
+   237,
+   238,
+   240,
+   844,
+   898
+  ],
+  "title": "Answers",
+  "status": "TIMED",
+  "timeline": 132
+ },
+ {
+  "key": "155",
+  "source": "lrclib-timed:25016460",
+  "ids": [
+   155,
+   268
+  ],
+  "title": "Fallen Angel",
+  "status": "TIMED",
+  "timeline": 155
+ },
+ {
+  "key": "156",
+  "source": "lrclib-timed:33759691",
+  "ids": [
+   156,
+   267
+  ],
+  "title": "Under the Weight",
+  "status": "TIMED",
+  "timeline": 156
+ },
+ {
+  "key": "179",
+  "source": "lrclib-timed:26643273",
+  "ids": [
+   179,
+   200,
+   396
+  ],
+  "title": "Good King Moggle Mog XII",
+  "status": "TIMED",
+  "timeline": 179
+ },
+ {
+  "key": "196",
+  "source": "lrclib-timed:14964138",
+  "ids": [
+   196
+  ],
+  "title": "Pa-Paya",
+  "status": "TIMED",
+  "timeline": 196
+ },
+ {
+  "key": "221",
+  "source": "lrclib-timed:31366788",
+  "ids": [
+   221,
+   265
+  ],
+  "title": "Thunder Rolls",
+  "status": "TIMED",
+  "timeline": 221
+ },
+ {
+  "key": "226",
+  "source": "lrclib-timed:3714778",
+  "ids": [
+   226,
+   426
+  ],
+  "title": "Answers - Reprise",
+  "status": "TIMED",
+  "timeline": 226
+ },
+ {
+  "key": "231",
+  "source": "lrclib-timed:963719",
+  "ids": [
+   231,
+   264
+  ],
+  "title": "Oblivion",
+  "status": "TIMED",
+  "timeline": 231
+ },
+ {
+  "key": "272",
+  "source": "lrclib-timed:4797504",
+  "ids": [
+   272,
+   382,
+   926
+  ],
+  "title": "Dragonsong",
+  "status": "TIMED",
+  "timeline": 272
+ },
+ {
+  "key": "279",
+  "source": "lrclib-timed:23153154",
+  "ids": [
+   279
+  ],
+  "title": "Against the Wind",
+  "status": "TIMED",
+  "timeline": 279
+ },
+ {
+  "key": "325",
+  "source": "lrclib-timed:34915058",
+  "ids": [
+   325,
+   372
+  ],
+  "title": "Unbending Steel",
+  "status": "TIMED",
+  "timeline": 325
+ },
+ {
+  "key": "327",
+  "source": "lrclib-timed:38514775",
+  "ids": [
+   327
+  ],
+  "title": "Metal",
+  "status": "TIMED",
+  "timeline": 327
+ },
+ {
+  "key": "366",
+  "source": "lrclib-timed:11349335",
+  "ids": [
+   366
+  ],
+  "title": "Fiend",
+  "status": "TIMED",
+  "timeline": 366
+ },
+ {
+  "key": "369",
+  "source": "lrclib-timed:11349392",
+  "ids": [
+   369,
+   503
+  ],
+  "title": "Metal - Brute Justice Mode",
+  "status": "TIMED",
+  "timeline": 369
+ },
+ {
+  "key": "384",
+  "source": "lrclib-timed:11199380",
+  "ids": [
+   384
+  ],
+  "title": "Revenge of the Horde",
+  "status": "TIMED",
+  "timeline": 384
+ },
+ {
+  "key": "402",
+  "source": "lrclib-timed:3337008",
+  "ids": [
+   402,
+   415
+  ],
+  "title": "Equilibrium",
+  "status": "TIMED",
+  "timeline": 402
+ },
+ {
+  "key": "411",
+  "source": "lrclib-timed:25076434",
+  "ids": [
+   411,
+   502,
+   812
+  ],
+  "title": "Exponential Entropy",
+  "status": "TIMED",
+  "timeline": 411
+ },
+ {
+  "key": "413",
+  "source": "lrclib-timed:35235597",
+  "ids": [
+   413
+  ],
+  "title": "Rise",
+  "status": "TIMED",
+  "timeline": 413
+ },
+ {
+  "key": "422",
+  "source": "lrclib-timed:20134136",
+  "ids": [
+   422
+  ],
+  "title": "Promises",
+  "status": "TIMED",
+  "timeline": 422
+ },
+ {
+  "key": "466",
+  "source": "lrclib-timed:18738745",
+  "ids": [
+   466
+  ],
+  "title": "Revelation",
+  "status": "TIMED",
+  "timeline": 466
+ },
+ {
+  "key": "467",
+  "source": "lrclib-timed:3322158",
+  "ids": [
+   467,
+   494
+  ],
+  "title": "Beauty's Wicked Wiles",
+  "status": "TIMED",
+  "timeline": 467
+ },
+ {
+  "key": "470",
+  "source": "lrclib-timed:11544783",
+  "ids": [
+   470
+  ],
+  "title": "Triumph",
+  "status": "TIMED",
+  "timeline": 470
+ },
+ {
+  "key": "473",
+  "source": "lrclib-timed:19559477",
+  "ids": [
+   473
+  ],
+  "title": "Most Unworthy",
+  "status": "TIMED",
+  "timeline": 473
+ },
+ {
+  "key": "523",
+  "source": "lrclib-timed:34463151",
+  "ids": [
+   523,
+   536
+  ],
+  "title": "Amatsu Kaze",
+  "status": "TIMED",
+  "timeline": 523
+ },
+ {
+  "key": "543",
+  "source": "lrclib-timed:35038694",
+  "ids": [
+   543,
+   552
+  ],
+  "title": "Wayward Daughter",
+  "status": "TIMED",
+  "timeline": 543
+ },
+ {
+  "key": "546",
+  "source": "lrclib-timed:35038651",
+  "ids": [
+   546
+  ],
+  "title": "Under the Weight (From Astral to Umbral)",
+  "status": "TIMED",
+  "timeline": 546
+ },
+ {
+  "key": "582",
+  "source": "lrclib-timed:7382729",
+  "ids": [
+   582,
+   588
+  ],
+  "title": "Sunrise",
+  "status": "TIMED",
+  "timeline": 582
+ },
+ {
+  "key": "586",
+  "source": "lrclib-timed:7382656",
+  "ids": [
+   586,
+   964
+  ],
+  "title": "eScape",
+  "status": "TIMED",
+  "timeline": 586
+ },
+ {
+  "key": "613",
+  "source": "lrclib-timed:7198019",
+  "ids": [
+   613
+  ],
+  "title": "Apocalypsis Noctis",
+  "status": "TIMED",
+  "timeline": 613
+ },
+ {
+  "key": "660",
+  "source": "lrclib-timed:962136",
+  "ids": [
+   660
+  ],
+  "title": "Knowledge Never Sleeps",
+  "status": "TIMED",
+  "timeline": 660
+ },
+ {
+  "key": "684",
+  "source": "lrclib-timed:7383179",
+  "ids": [
+   684,
+   701
+  ],
+  "title": "Insanity",
+  "status": "TIMED",
+  "timeline": 684
+ },
+ {
+  "key": "685",
+  "source": "lrclib-timed:30501573",
+  "ids": [
+   685
+  ],
+  "title": "Who Brings Shadow",
+  "status": "TIMED",
+  "timeline": 685
+ },
+ {
+  "key": "695",
+  "source": "lrclib-timed:7383045",
+  "ids": [
+   695
+  ],
+  "title": "Insatiable",
+  "status": "TIMED",
+  "timeline": 695
+ },
+ {
+  "key": "698",
+  "source": "lrclib-timed:7383331",
+  "ids": [
+   698,
+   702
+  ],
+  "title": "Landslide",
+  "status": "TIMED",
+  "timeline": 698
+ },
+ {
+  "key": "700",
+  "source": "lrclib-timed:7383116",
+  "ids": [
+   683,
+   700
+  ],
+  "title": "What Angel Wakes Me",
+  "status": "TIMED",
+  "timeline": 700
+ },
+ {
+  "key": "704",
+  "source": "lrclib-timed:962061",
+  "ids": [
+   704,
+   813
+  ],
+  "title": "Four-fold Knowing",
+  "status": "TIMED",
+  "timeline": 704
+ },
+ {
+  "key": "706",
+  "source": "lrclib-timed:6575514",
+  "ids": [
+   324,
+   397,
+   501
+  ],
+  "title": "Locus",
+  "status": "TIMED",
+  "timeline": 706
+ },
+ {
+  "key": "706-37149188",
+  "source": "lrclib-timed:37149188",
+  "ids": [
+   706
+  ],
+  "title": "Locus (The Primals)",
+  "status": "TIMED",
+  "timeline": 706
+ },
+ {
+  "key": "717",
+  "source": "lrclib-timed:38502939",
+  "ids": [
+   717
+  ],
+  "title": "Blinding Indigo",
+  "status": "TIMED",
+  "timeline": 717
+ },
+ {
+  "key": "723",
+  "source": "lrclib-timed:27486461",
+  "ids": [
+   723
+  ],
+  "title": "Metal - Brute Justice Mode (The Primals)",
+  "status": "TIMED",
+  "timeline": 723
+ },
+ {
+  "key": "725",
+  "source": "lrclib-timed:34812759",
+  "ids": [
+   725
+  ],
+  "title": "Rise (The Primals)",
+  "status": "TIMED",
+  "timeline": 725
+ },
+ {
+  "key": "733",
+  "source": "lrclib-timed:18446114",
+  "ids": [
+   733
+  ],
+  "title": "City Ruins - Rays of Light",
+  "status": "TIMED",
+  "timeline": 733
+ },
+ {
+  "key": "737",
+  "source": "lrclib-timed:34049159",
+  "ids": [
+   737
+  ],
+  "title": "Alien Manifestation",
+  "status": "TIMED",
+  "timeline": 737
+ },
+ {
+  "key": "748",
+  "source": "lrclib-timed:31453614",
+  "ids": [
+   748
+  ],
+  "title": "Insatiable (The Primals)",
+  "status": "TIMED",
+  "timeline": 748
+ },
+ {
+  "key": "752",
+  "source": "lrclib-timed:13080843",
+  "ids": [
+   752
+  ],
+  "title": "Return to Oblivion",
+  "status": "TIMED",
+  "timeline": 752
+ },
+ {
+  "key": "762",
+  "source": "lrclib-timed:38968388",
+  "ids": [
+   646,
+   655,
+   707
+  ],
+  "title": "Tomorrow and Tomorrow",
+  "status": "TIMED",
+  "timeline": 762
+ },
+ {
+  "key": "762-17566055",
+  "source": "lrclib-timed:17566055",
+  "ids": [
+   708
+  ],
+  "title": "Tomorrow and Tomorrow",
+  "status": "TIMED",
+  "timeline": 762
+ },
+ {
+  "key": "762-22697008",
+  "source": "lrclib-timed:22697008",
+  "ids": [
+   647
+  ],
+  "title": "Tomorrow and Tomorrow - Reprise",
+  "status": "TIMED",
+  "timeline": 762
+ },
+ {
+  "key": "762-38758183",
+  "source": "lrclib-timed:38758183",
+  "ids": [
+   762
+  ],
+  "title": "Tomorrow and Tomorrow",
+  "status": "TIMED",
+  "timeline": 762
+ },
+ {
+  "key": "771",
+  "source": "lrclib-timed:8812929",
+  "ids": [
+   768,
+   778
+  ],
+  "title": "To The Edge",
+  "status": "TIMED",
+  "timeline": 771
+ },
+ {
+  "key": "771-31158232",
+  "source": "lrclib-timed:31158232",
+  "ids": [
+   771
+  ],
+  "title": "To The Edge",
+  "status": "TIMED",
+  "timeline": 771
+ },
+ {
+  "key": "782",
+  "source": "lrclib-timed:24634004",
+  "ids": [
+   782
+  ],
+  "title": "Amusement Park",
+  "status": "TIMED",
+  "timeline": 782
+ },
+ {
+  "key": "789",
+  "source": "lrclib-timed:4022409",
+  "ids": [
+   789,
+   925
+  ],
+  "title": "Heavensward",
+  "status": "TIMED",
+  "timeline": 789
+ },
+ {
+  "key": "816",
+  "source": "lrclib-timed:34049237",
+  "ids": [
+   816
+  ],
+  "title": "Mourning",
+  "status": "TIMED",
+  "timeline": 816
+ },
+ {
+  "key": "830",
+  "source": "lrclib-timed:7341652",
+  "ids": [
+   830
+  ],
+  "title": "Flow",
+  "status": "TIMED",
+  "timeline": 830
+ },
+ {
+  "key": "845",
+  "source": "lrclib-timed:26543916",
+  "ids": [
+   845
+  ],
+  "title": "The Ewer Brimmeth",
+  "status": "TIMED",
+  "timeline": 845
+ },
+ {
+  "key": "862",
+  "source": "lrclib-timed:18658423",
+  "ids": [
+   862
+  ],
+  "title": "Close in the Distance",
+  "status": "TIMED",
+  "timeline": 862
+ },
+ {
+  "key": "870",
+  "source": "lrclib-timed:22471810",
+  "ids": [
+   870,
+   889
+  ],
+  "title": "Endcaller",
+  "status": "TIMED",
+  "timeline": 870
+ },
+ {
+  "key": "871",
+  "source": "lrclib-timed:10156382",
+  "ids": [
+   871,
+   890
+  ],
+  "title": "Your Answer",
+  "status": "TIMED",
+  "timeline": 871
+ },
+ {
+  "key": "873",
+  "source": "lrclib-timed:3325207",
+  "ids": [
+   873
+  ],
+  "title": "With Hearts Aligned",
+  "status": "TIMED",
+  "timeline": 873
+ },
+ {
+  "key": "886",
+  "source": "lrclib-timed:962103",
+  "ids": [
+   886,
+   891
+  ],
+  "title": "Hic Svnt Leones",
+  "status": "TIMED",
+  "timeline": 886
+ },
+ {
+  "key": "894",
+  "source": "lrclib-timed:27175212",
+  "ids": [
+   840,
+   894
+  ],
+  "title": "Home Beyond the Horizon",
+  "status": "TIMED",
+  "timeline": 894
+ },
+ {
+  "key": "899",
+  "source": "lrclib-timed:7341597",
+  "ids": [
+   899
+  ],
+  "title": "Flow Together",
+  "status": "TIMED",
+  "timeline": 899
+ },
+ {
+  "key": "915",
+  "source": "lrclib-timed:11544761",
+  "ids": [
+   915
+  ],
+  "title": "In the Balance",
+  "status": "TIMED",
+  "timeline": 915
+ },
+ {
+  "key": "938",
+  "source": "lrclib-timed:11544765",
+  "ids": [
+   938
+  ],
+  "title": "Scream",
+  "status": "TIMED",
+  "timeline": 938
+ },
+ {
+  "key": "940",
+  "source": "lrclib-timed:4809399",
+  "ids": [
+   940,
+   942
+  ],
+  "title": "White Stone Black",
+  "status": "TIMED",
+  "timeline": 940
+ },
+ {
+  "key": "950",
+  "source": "lrclib-timed:40533466",
+  "ids": [
+   950
+  ],
+  "title": "From The Heavens (Orchestral Version)",
+  "status": "TIMED",
+  "timeline": 950
+ },
+ {
+  "key": "954",
+  "source": "lrclib-timed:24176291",
+  "ids": [
+   954
+  ],
+  "title": "Equilibrium (Pulse)",
+  "status": "TIMED",
+  "timeline": 954
+ },
+ {
+  "key": "955",
+  "source": "lrclib-timed:37869244",
+  "ids": [
+   955
+  ],
+  "title": "Oblivion (Pulse)",
+  "status": "TIMED",
+  "timeline": 955
+ },
+ {
+  "key": "956",
+  "source": "lrclib-timed:19129565",
+  "ids": [
+   956
+  ],
+  "title": "A Long Fall (Pulse)",
+  "status": "TIMED",
+  "timeline": 956
+ },
+ {
+  "key": "958",
+  "source": "lrclib-timed:21087246",
+  "ids": [
+   958
+  ],
+  "title": "Favor",
+  "status": "TIMED",
+  "timeline": 958
+ },
+ {
+  "key": "960",
+  "source": "lrclib-timed:13698070",
+  "ids": [
+   960
+  ],
+  "title": "Dedicated to Moonlight",
+  "status": "TIMED",
+  "timeline": 960
+ },
+ {
+  "key": "973",
+  "source": "lrclib-timed:25020665",
+  "ids": [
+   973
+  ],
+  "title": "Storm of Blood",
+  "status": "TIMED",
+  "timeline": 973
+ },
+ {
+  "key": "977",
+  "source": "lrclib-timed:10276049",
+  "ids": [
+   977,
+   980
+  ],
+  "title": "Athena, the Tireless One",
+  "status": "TIMED",
+  "timeline": 977
+ },
+ {
+  "key": "20008",
+  "source": "lrclib-timed:18313115",
+  "ids": [
+   20008
+  ],
+  "title": "To Sail Forbidden Seas",
+  "status": "TIMED",
+  "timeline": 20008
+ },
+ {
+  "key": "20011",
+  "source": "lrclib-timed:3322858",
+  "ids": [
+   20011
+  ],
+  "title": "Find the Flame",
+  "status": "TIMED",
+  "timeline": 20011
+ },
+ {
+  "key": "20023",
+  "source": "lrclib-timed:18449669",
+  "ids": [
+   20023,
+   20138
+  ],
+  "title": "Dawntrail",
+  "status": "TIMED",
+  "timeline": 20023
+ },
+ {
+  "key": "20090",
+  "source": "lrclib-timed:16159129",
+  "ids": [
+   20090
+  ],
+  "title": "Bee My Honey",
+  "status": "TIMED",
+  "timeline": 20090
+ },
+ {
+  "key": "20092",
+  "source": "lrclib-timed:38502888",
+  "ids": [
+   20092,
+   20098
+  ],
+  "title": "Give It All",
+  "status": "TIMED",
+  "timeline": 20092
+ },
+ {
+  "key": "20099",
+  "source": "lrclib-timed:4023795",
+  "ids": [
+   20099
+  ],
+  "title": "Return to Oblivion (Scions & Sinners: Band)",
+  "status": "TIMED",
+  "timeline": 20099
+ },
+ {
+  "key": "20143",
+  "source": "lrclib-timed:38749829",
+  "ids": [
+   20143
+  ],
+  "title": "Ride the Rhythm",
+  "status": "TIMED",
+  "timeline": 20143
+ },
+ {
+  "key": "20147",
+  "source": "lrclib-timed:24684939",
+  "ids": [
+   20147
+  ],
+  "title": "Back to the Drawing Board",
+  "status": "TIMED",
+  "timeline": 20147
+ },
+ {
+  "key": "20148",
+  "source": "lrclib-timed:30680404",
+  "ids": [
+   20148
+  ],
+  "title": "Not Afraid",
+  "status": "TIMED",
+  "timeline": 20148
+ },
+ {
+  "key": "20156",
+  "source": "lrclib-timed:37033421",
+  "ids": [
+   20149,
+   20156
+  ],
+  "title": "Unleashed",
+  "status": "TIMED",
+  "timeline": 20156
+ },
+ {
+  "key": "20205",
+  "source": "lrclib-timed:23468640",
+  "ids": [
+   20205
+  ],
+  "title": "A Long Fall (Scions & Sinners: Piano)",
+  "status": "TIMED",
+  "timeline": 20205
+ },
+ {
+  "key": "20209",
+  "source": "lrclib-timed:38131274",
+  "ids": [
+   20209
+  ],
+  "title": "A Long Fall (Scions & Sinners: Band)",
+  "status": "TIMED",
+  "timeline": 20209
+ },
+ {
+  "key": "20209-38500821",
+  "source": "lrclib-timed:38500821",
+  "ids": [
+   694
+  ],
+  "title": "A Long Fall",
+  "status": "TIMED",
+  "timeline": 20209
+ },
+ {
+  "key": "20210",
+  "source": "lrclib-timed:17064258",
+  "ids": [
+   20210
+  ],
+  "title": "Shadowbringers",
+  "status": "TIMED",
+  "timeline": 20210
+ },
+ {
+  "key": "20241",
+  "source": "lrclib-timed:42106386",
+  "ids": [
+   20241
+  ],
+  "title": "Everything Burns",
+  "status": "TIMED",
+  "timeline": 20241
+ }
+]

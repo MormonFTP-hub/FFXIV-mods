@@ -2,6 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "pf-secrets",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["PfMercBot/worker/tools/secrets.js"],
+      "port": 8791,
+      "autoPort": false
+    },
+    {
       "name": "pmp-viewer",
       "runtimeExecutable": "C:\\Users\\hltil\\AppData\\Local\\Microsoft\\WindowsApps\\python3.11.exe",
       "runtimeArgs": [
@@ -220,6 +227,128 @@
         "ArknightsCalc"
       ],
       "port": 8823
+    },
+    {
+      "name": "raid-night",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npx",
+        "--yes",
+        "wrangler@4.156.0",
+        "dev",
+        "--config",
+        "RaidNight/wrangler.jsonc",
+        "--port",
+        "8831",
+        "--ip",
+        "127.0.0.1"
+      ],
+      "port": 8831,
+      "autoPort": false
+    },
+    {
+      "name": "mgs-watch",
+      "runtimeExecutable": "C:\\Users\\hltil\\AppData\\Local\\Microsoft\\WindowsApps\\python3.11.exe",
+      "runtimeArgs": [
+        "-P",
+        "-E",
+        "MetalGearSolid/serve.py",
+        "--no-browser",
+        "--stay"
+      ],
+      "port": 8642,
+      "autoPort": false
+    },
+    {
+      "name": "mgs-watch-cf",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npx",
+        "--yes",
+        "wrangler@4.156.0",
+        "dev",
+        "--config",
+        "MetalGearSolid/wrangler.jsonc",
+        "--port",
+        "8643",
+        "--ip",
+        "127.0.0.1"
+      ],
+      "port": 8643,
+      "autoPort": false
+    },
+    {
+      "name": "gt5-lobby",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npx",
+        "--yes",
+        "wrangler@4.156.0",
+        "dev",
+        "--config",
+        "E:/Games/gt5-recomp/lobby/wrangler.jsonc",
+        "--port",
+        "8845",
+        "--ip",
+        "127.0.0.1",
+        "--test-scheduled",
+        "--var",
+        "DISCORD_TOKEN:local-test-not-a-token",
+        "--var",
+        "DISCORD_API:http://127.0.0.1:8846"
+      ],
+      "port": 8845,
+      "autoPort": false
+    },
+    {
+      "name": "gt5-lobby-page",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npx",
+        "--yes",
+        "wrangler@4.156.0",
+        "dev",
+        "--config",
+        "E:/Games/gt5-recomp/lobby/wrangler.jsonc",
+        "--port",
+        "8847",
+        "--ip",
+        "127.0.0.1",
+        "--persist-to",
+        "C:/Users/hltil/AppData/Local/Temp/claude/eb84d0f154997db9/83b04845-ef5e-489e-b149-b83717c22f49/scratchpad/lobbystate"
+      ],
+      "port": 8847,
+      "autoPort": false
+    },
+    {
+      "name": "gt5-lobby-link",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npx",
+        "--yes",
+        "wrangler@4.156.0",
+        "dev",
+        "--config",
+        "E:/Games/gt5-recomp/lobby/wrangler.jsonc",
+        "--port",
+        "8848",
+        "--ip",
+        "127.0.0.1",
+        "--persist-to",
+        "E:/Games/gt5-recomp/lobby/.wrangler/linkstate",
+        "--test-scheduled",
+        "--var",
+        "DISCORD_TOKEN:local-test-not-a-token",
+        "--var",
+        "DISCORD_API:http://127.0.0.1:8849"
+      ],
+      "port": 8848,
+      "autoPort": false
     },
     {
       "name": "blm-site",

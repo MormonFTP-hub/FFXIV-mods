@@ -1,0 +1,286 @@
+/* Raid Night: the ten themes. Each sets the tokens from base.css and adds a few ornaments of its own.
+   They are original designs that nod to a mood; no game artwork or logos are used. */
+
+/* ============ Eorzea (Final Fantasy XIV): night-blue glass, crystal light, gold filigree ============ */
+[data-theme="ff14"] {
+  --bg: #080f22;
+  --bg-art: radial-gradient(900px 520px at 78% -8%, rgba(86, 150, 255, .34), transparent 62%), radial-gradient(700px 480px at 4% 22%, rgba(120, 90, 220, .2), transparent 65%), radial-gradient(900px 500px at 50% 112%, rgba(227, 194, 122, .13), transparent 60%), linear-gradient(180deg, #0a1430, #070c1c);
+}
+[data-theme="ff14"] .panel::before, [data-theme="ff14"] .night::before { content: ''; position: absolute; inset: -1px -1px auto; height: 2px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(90deg, transparent, var(--accent-2) 20%, #fff3cf 50%, var(--accent-2) 80%, transparent); opacity: .75; }
+[data-theme="ff14"] .night { position: relative; }
+[data-theme="ff14"] .btn.primary { background: linear-gradient(180deg, #8cc8ff, #4d8fe6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 6px 18px rgba(77, 143, 230, .35); }
+[data-theme="ff14"] .hero h1 { background: linear-gradient(180deg, #ffffff, #b9d6ff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="ff14"] .hero h1 em { -webkit-text-fill-color: var(--accent-2); }
+
+/* ============ Limbus (Limbus Company): ink black, blood red, tarnished gold, cut corners ============ */
+[data-theme="limbus"] {
+  --bg: #0b0807;
+  --bg-art: repeating-linear-gradient(135deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 9px), radial-gradient(800px 500px at 0% 0%, rgba(200, 16, 46, .3), transparent 60%), radial-gradient(700px 600px at 100% 100%, rgba(214, 168, 74, .12), transparent 60%), linear-gradient(180deg, #120c0a, #070505);
+  --page-ink: #efe6d6; --page-ink-2: #a8977f;
+  --panel: #14100e; --panel-2: rgba(214, 168, 74, .07); --line: rgba(214, 168, 74, .26);
+  --ink: #efe6d6; --ink-2: #a8977f;
+  --accent: #d11a36; --accent-ink: #fff5e6; --accent-2: #d6a84a;
+  --good: #c9a23f; --warn: #e07b2a; --bad: #ff3b3b; --maybe: #e07b2a; --heat: #d11a36;
+  --field-bg: #0b0807; --btn-bg: #1c1512;
+  --radius: 0px; --radius-s: 0px; --blur: 0px;
+  --font-d: 'Oswald', Impact, sans-serif; --font-b: 'Barlow', system-ui, sans-serif;
+  --d-weight: 600; --d-space: .06em; --d-case: uppercase;
+  --shadow: 8px 8px 0 rgba(0, 0, 0, .55);
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+[data-theme="limbus"] .panel, [data-theme="limbus"] .night, [data-theme="limbus"] .member, [data-theme="limbus"] .pick { clip-path: var(--cut); box-shadow: none; }
+[data-theme="limbus"] .panel, [data-theme="limbus"] .night, [data-theme="limbus"] .member { border-left: 3px solid var(--accent); }
+[data-theme="limbus"] .btn, [data-theme="limbus"] .tab, [data-theme="limbus"] .rsvp-btn { clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); text-transform: uppercase; letter-spacing: .08em; font-family: var(--font-d); font-weight: 500; }
+[data-theme="limbus"] .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); line-height: .98; }
+[data-theme="limbus"] .hero h1 em { color: var(--accent); text-shadow: 3px 3px 0 #000; }
+[data-theme="limbus"] .eyebrow { border-left: 3px solid var(--accent); padding-left: .6rem; }
+[data-theme="limbus"] .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+[data-theme="limbus"] .tag { border-radius: 0; } [data-theme="limbus"] .av { border-radius: 0; } [data-theme="limbus"] .seg, [data-theme="limbus"] .top-btn { border-radius: 0; }
+[data-theme="limbus"] .band { border-inline-color: var(--accent); background: linear-gradient(180deg, rgba(209, 26, 54, .34), rgba(209, 26, 54, .08)); box-shadow: 0 0 26px rgba(209, 26, 54, .5); }
+[data-theme="limbus"] .band-label { background: var(--accent); color: #fff; border-radius: 0; }
+
+/* ============ Midgar (Final Fantasy VII): mako glow, steel dark, the classic blue menu window ============ */
+[data-theme="ff7"] {
+  --bg: #020a0e;
+  --bg-art: linear-gradient(rgba(53, 240, 180, .045) 1px, transparent 1px) 0 0 / 100% 34px, linear-gradient(90deg, rgba(53, 240, 180, .045) 1px, transparent 1px) 0 0 / 34px 100%, radial-gradient(1000px 520px at 50% 108%, rgba(53, 240, 180, .34), transparent 62%), radial-gradient(700px 420px at 88% 0%, rgba(42, 87, 201, .3), transparent 65%), linear-gradient(180deg, #03141b, #010608);
+  --page-ink: #e9fff8; --page-ink-2: #8fbdb0;
+  --panel: linear-gradient(180deg, #2147b4 0%, #10257a 46%, #070f45 100%); --panel-2: rgba(255, 255, 255, .1); --line: rgba(223, 232, 250, .34);
+  --ink: #ffffff; --ink-2: #b9c8ef;
+  --accent: #35f0b4; --accent-ink: #012a1d; --accent-2: #9df9dc;
+  --good: #35f0b4; --warn: #ffd23f; --bad: #ff5c6c; --maybe: #ffd23f; --heat: #35f0b4;
+  --field-bg: rgba(2, 8, 40, .55); --btn-bg: rgba(255, 255, 255, .1); --btn-line: rgba(223, 232, 250, .5);
+  --radius: 9px; --radius-s: 6px; --blur: 0px;
+  --font-d: 'Rajdhani', system-ui, sans-serif; --font-b: 'Rajdhani', system-ui, sans-serif;
+  --d-weight: 700; --d-space: .05em; --d-case: uppercase;
+  --shadow: 0 0 0 1px #05103a, 0 14px 30px rgba(0, 0, 0, .55);
+}
+[data-theme="ff7"] body { font-size: 17px; font-weight: 500; }
+[data-theme="ff7"] .panel, [data-theme="ff7"] .modal, [data-theme="ff7"] .pop, [data-theme="ff7"] .night, [data-theme="ff7"] .member, [data-theme="ff7"] .fight { border: 2px solid #dfe8fa; box-shadow: inset 0 0 0 2px #0a1550, var(--shadow); text-shadow: 1px 1px 0 rgba(0, 0, 0, .55); }
+[data-theme="ff7"] .sticky-foot { background: #070f45; }
+[data-theme="ff7"] .hero h1 em, [data-theme="ff7"] .pick-count b, [data-theme="ff7"] .cd b { text-shadow: 0 0 18px rgba(53, 240, 180, .7); }
+[data-theme="ff7"] .btn.primary { box-shadow: 0 0 18px rgba(53, 240, 180, .45); text-shadow: none; }
+[data-theme="ff7"] .tab.on, [data-theme="ff7"] .seg button.on { text-shadow: none; }
+[data-theme="ff7"] .pick { background: rgba(2, 8, 40, .45); border-color: var(--accent); }
+[data-theme="ff7"] .toast { text-shadow: none; }
+
+/* ============ Moonlight (Sailor Moon): starry dusk, pastel pink and lavender, gold crescents ============ */
+[data-theme="sailor"] {
+  --bg: #1d1647;
+  --bg-art: radial-gradient(520px 520px at 86% 12%, rgba(255, 243, 190, .5), rgba(255, 226, 122, .14) 26%, transparent 60%), radial-gradient(900px 480px at 50% 110%, rgba(255, 143, 199, .55), transparent 65%), linear-gradient(180deg, #17123f 0%, #2d1f6b 45%, #6a3a8c 82%, #c05c9c 100%);
+  --page-ink: #fff5fb; --page-ink-2: #e3c8f2;
+  --panel: rgba(255, 246, 252, .95); --panel-2: rgba(255, 143, 199, .13); --line: #f7bfe0;
+  --ink: #43275f; --ink-2: #86689c;
+  --accent: #f25fa8; --accent-ink: #ffffff; --accent-2: #f0b93a;
+  --good: #3fb98a; --warn: #f0a23a; --bad: #e0457a; --maybe: #c58bff; --heat: #f25fa8;
+  --field-bg: #ffffff; --field-ink: #43275f; --field-line: #efc2e0;
+  --btn-bg: #ffffff; --btn-ink: #6a3a8c; --btn-line: #f2b6da;
+  --radius: 24px; --radius-s: 14px; --blur: 0px;
+  --font-d: 'Fredoka', system-ui, sans-serif; --font-b: 'Quicksand', system-ui, sans-serif;
+  --d-weight: 600; --d-space: 0; --d-case: none;
+  --shadow: 0 12px 34px rgba(60, 20, 110, .35);
+  --lane-s: 78%; --lane-l: 68%;
+  color-scheme: light;
+}
+[data-theme="sailor"] body { font-weight: 500; }
+[data-theme="sailor"] .panel, [data-theme="sailor"] .night, [data-theme="sailor"] .member, [data-theme="sailor"] .modal, [data-theme="sailor"] .pop { border: 2px solid #ffd3ea; }
+[data-theme="sailor"] .panel::after { content: '\2726'; position: absolute; top: -13px; right: 22px; font-size: 22px; color: var(--accent-2); text-shadow: 0 0 10px rgba(255, 226, 122, .9); }
+[data-theme="sailor"] .btn { border-radius: 999px; } [data-theme="sailor"] .input { border-radius: 16px; }
+[data-theme="sailor"] .btn.primary, [data-theme="sailor"] .tab.on, [data-theme="sailor"] .seg button.on { background: linear-gradient(135deg, #ff7ab8, #b88cff); box-shadow: 0 6px 16px rgba(242, 95, 168, .4); }
+[data-theme="sailor"] .hero h1 em { color: #ffe27a; text-shadow: 0 0 22px rgba(255, 226, 122, .6); }
+[data-theme="sailor"] .eyebrow { color: #ffe27a; } [data-theme="sailor"] .panel .eyebrow, [data-theme="sailor"] .nd-dow { color: #d1911c; }
+[data-theme="sailor"] .top-btn, [data-theme="sailor"] .tab { color: #fff5fb; background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); } [data-theme="sailor"] .tab { background: transparent; border-color: transparent; }
+[data-theme="sailor"] #top .btn.primary { color: #fff; }
+[data-theme="sailor"] .tabs .tab:hover { color: #fff; background: rgba(255, 255, 255, .14); }
+[data-theme="sailor"] .wk.heat .c:hover { outline-color: #43275f; }
+[data-theme="sailor"] select.input option, [data-theme="sailor"] select.input optgroup { background: #fff; color: #43275f; }
+[data-theme="sailor"] .band-label { color: #43275f; }
+
+/* ============ Valley (Stardew Valley): blue sky, green hills, wood and parchment, pixel type ============ */
+[data-theme="stardew"] {
+  --bg: #7fcdf2;
+  --bg-art: radial-gradient(60px 60px at 12% 16%, #fff 48%, transparent 50%), radial-gradient(80px 46px at 17% 18%, #fff 48%, transparent 50%), radial-gradient(70px 40px at 74% 10%, #fff 48%, transparent 50%), radial-gradient(54px 54px at 79% 8%, #fff 48%, transparent 50%), radial-gradient(1100px 300px at 20% 104%, #5aa832 0 70%, transparent 70.5%), radial-gradient(1100px 340px at 82% 106%, #6dbb3c 0 70%, transparent 70.5%), linear-gradient(180deg, #58b7ea 0%, #9bdcf7 62%, #d9f3d0 100%);
+  --page-ink: #fffbe8; --page-ink-2: #f4f0cf;
+  --panel: #f8e6b8; --panel-2: rgba(106, 61, 28, .1); --line: #b98a52;
+  --ink: #4a2a12; --ink-2: #7d5a36;
+  --accent: #4c9a2a; --accent-ink: #ffffff; --accent-2: #d9661f;
+  --good: #4c9a2a; --warn: #d9861f; --bad: #c8322b; --maybe: #e0a52b; --heat: #3f8f2a;
+  --field-bg: #fff5d6; --field-ink: #4a2a12; --field-line: #a8793f;
+  --btn-bg: #f0d190; --btn-ink: #4a2a12; --btn-line: #6a3d1c;
+  --radius: 4px; --radius-s: 3px; --blur: 0px;
+  --font-d: 'Pixelify Sans', 'Courier New', monospace; --font-b: 'Pixelify Sans', 'Courier New', monospace;
+  --d-weight: 700; --d-space: .01em; --d-case: none;
+  --shadow: 0 6px 0 rgba(61, 34, 15, .55);
+  --lane-s: 62%; --lane-l: 50%;
+  color-scheme: light;
+}
+[data-theme="stardew"] body { font-size: 17px; }
+[data-theme="stardew"] .panel, [data-theme="stardew"] .modal, [data-theme="stardew"] .pop, [data-theme="stardew"] .night, [data-theme="stardew"] .member, [data-theme="stardew"] .fight { border: 4px solid #6a3d1c; box-shadow: inset 0 0 0 3px #d9a35a, inset 0 0 0 4px #f8e6b8, 0 6px 0 rgba(61, 34, 15, .5); }
+[data-theme="stardew"] .btn { border: 3px solid #6a3d1c; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16), inset 0 3px 0 rgba(255, 255, 255, .35); }
+[data-theme="stardew"] .btn:active { box-shadow: inset 0 3px 0 rgba(0, 0, 0, .2); }
+[data-theme="stardew"] .hero h1, [data-theme="stardew"] .g-hero h1, [data-theme="stardew"] .section-title, [data-theme="stardew"] .demo h2, [data-theme="stardew"] .brand-name { text-shadow: 3px 3px 0 #3d220f; }
+[data-theme="stardew"] .hero h1 em { color: #ffe05a; }
+[data-theme="stardew"] .eyebrow, [data-theme="stardew"] .lead, [data-theme="stardew"] .g-meta, [data-theme="stardew"] .demo-copy, [data-theme="stardew"] .reset-strip, [data-theme="stardew"] .hours-tools > .muted { text-shadow: 2px 2px 0 rgba(61, 34, 15, .75); }
+[data-theme="stardew"] .panel .eyebrow, [data-theme="stardew"] .panel .lead, [data-theme="stardew"] .modal .lead { text-shadow: none; }
+[data-theme="stardew"] .eyebrow { color: #ffe05a; } [data-theme="stardew"] .panel .eyebrow, [data-theme="stardew"] .nd-dow { color: #b84e12; }
+[data-theme="stardew"] #top, [data-theme="stardew"] .tabs { background: #6a3d1c; border-color: #3d220f; backdrop-filter: none; box-shadow: inset 0 -4px 0 #4f2c12; }
+[data-theme="stardew"] .tab { color: #f8e6b8; } [data-theme="stardew"] .tab:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+[data-theme="stardew"] .top-btn { background: #f0d190; color: #4a2a12; border: 2px solid #3d220f; border-radius: 4px; }
+[data-theme="stardew"] .av { border-radius: 4px; } [data-theme="stardew"] .tag, [data-theme="stardew"] .chip, [data-theme="stardew"] .band-label { border-radius: 3px; }
+[data-theme="stardew"] #foot { background: #4f8f2c; border-color: #3a6d20; color: #f4f8dc; }
+[data-theme="stardew"] select.input option, [data-theme="stardew"] select.input optgroup { background: #fff5d6; color: #4a2a12; }
+[data-theme="stardew"] .wk.heat .c:hover { outline-color: #4a2a12; }
+[data-theme="stardew"] .tz-hint { background: #f8e6b8; color: #4a2a12; border: 3px solid #6a3d1c; }
+
+/* ============ Da'at (Shin Megami Tensei V): black, electric teal, desert gold, hard angles ============ */
+[data-theme="smt"] {
+  --bg: #05070a;
+  --bg-art: repeating-linear-gradient(115deg, rgba(39, 224, 216, .05) 0 1px, transparent 1px 46px), radial-gradient(900px 420px at 92% 4%, rgba(39, 224, 216, .26), transparent 62%), radial-gradient(1100px 380px at 30% 112%, rgba(216, 178, 106, .34), transparent 64%), radial-gradient(500px 300px at 8% 30%, rgba(255, 59, 92, .12), transparent 70%), linear-gradient(180deg, #06090d 0%, #0b0f14 60%, #1b1610 100%);
+  --page-ink: #eef7f7; --page-ink-2: #8aa3a6;
+  --panel: rgba(8, 13, 18, .86); --panel-2: rgba(39, 224, 216, .07); --line: rgba(39, 224, 216, .3);
+  --ink: #eef7f7; --ink-2: #8aa3a6;
+  --accent: #27e0d8; --accent-ink: #021716; --accent-2: #e2bf78;
+  --good: #27e0d8; --warn: #e2bf78; --bad: #ff3b5c; --maybe: #e2bf78; --heat: #27e0d8;
+  --field-bg: rgba(0, 0, 0, .5); --btn-bg: rgba(39, 224, 216, .08);
+  --radius: 2px; --radius-s: 2px; --blur: 8px;
+  --font-d: 'Chakra Petch', system-ui, sans-serif; --font-b: 'Chakra Petch', system-ui, sans-serif;
+  --d-weight: 600; --d-space: .14em; --d-case: uppercase;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 18px 40px rgba(0, 0, 0, .6);
+}
+[data-theme="smt"] .panel::before, [data-theme="smt"] .panel::after, [data-theme="smt"] .night::before, [data-theme="smt"] .night::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid var(--accent); pointer-events: none; }
+[data-theme="smt"] .panel::before, [data-theme="smt"] .night::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+[data-theme="smt"] .panel::after, [data-theme="smt"] .night::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+[data-theme="smt"] .night { position: relative; }
+[data-theme="smt"] .btn, [data-theme="smt"] .tab { clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-inline: 1.3rem; text-transform: uppercase; letter-spacing: .1em; font-size: .88rem; }
+[data-theme="smt"] .btn.small { padding-inline: 1rem; font-size: .78rem; }
+[data-theme="smt"] .hero h1 { font-weight: 700; letter-spacing: .04em; } [data-theme="smt"] .hero h1 em { text-shadow: 0 0 24px rgba(39, 224, 216, .65); }
+[data-theme="smt"] .pick-count b, [data-theme="smt"] .cd b { text-shadow: 0 0 16px rgba(39, 224, 216, .6); }
+[data-theme="smt"] .av { border-radius: 2px; transform: rotate(45deg) scale(.82); } [data-theme="smt"] .av > * { transform: rotate(-45deg) scale(1.3); }
+[data-theme="smt"] .section-title::before { content: ''; width: 9px; height: 9px; background: var(--bad); transform: rotate(45deg); }
+
+/* ============ The Unknown (Over the Garden Wall): autumn dusk, lantern light, aged paper, old type ============ */
+[data-theme="otgw"] {
+  --bg: #141713;
+  --bg-art: radial-gradient(700px 520px at 50% -6%, rgba(240, 160, 75, .34), transparent 62%), radial-gradient(1200px 700px at 50% 50%, transparent 55%, rgba(0, 0, 0, .6) 100%), repeating-linear-gradient(88deg, rgba(0, 0, 0, .22) 0 14px, transparent 14px 120px), linear-gradient(180deg, #1f2620 0%, #171a16 55%, #23160c 100%);
+  --page-ink: #efe1bd; --page-ink-2: #b8a47c;
+  --panel: #ecdcb4; --panel-2: rgba(90, 58, 24, .1); --line: #9a7b48;
+  --ink: #2a2118; --ink-2: #6b563a;
+  --accent: #b5451b; --accent-ink: #fbf0d4; --accent-2: #d9912b;
+  --good: #3d6b4f; --warn: #b9791d; --bad: #9c2c1c; --maybe: #b9791d; --heat: #b5451b;
+  --field-bg: #f6ebcd; --field-ink: #2a2118; --field-line: #a88a57;
+  --btn-bg: #e2cf9f; --btn-ink: #2a2118; --btn-line: #7a5c30;
+  --radius: 3px; --radius-s: 2px; --blur: 0px;
+  --font-d: 'IM Fell English SC', Georgia, serif; --font-b: 'EB Garamond', Georgia, serif;
+  --d-weight: 400; --d-space: .03em; --d-case: none;
+  --shadow: 0 14px 34px rgba(0, 0, 0, .55);
+  --lane-s: 46%; --lane-l: 44%;
+  color-scheme: light;
+}
+[data-theme="otgw"] body { font-size: 18px; }
+[data-theme="otgw"] .panel, [data-theme="otgw"] .modal, [data-theme="otgw"] .pop, [data-theme="otgw"] .night, [data-theme="otgw"] .member, [data-theme="otgw"] .fight { background-image: radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 230, .55), transparent 60%), repeating-linear-gradient(0deg, rgba(120, 90, 40, .035) 0 2px, transparent 2px 5px); outline: 1px solid rgba(90, 62, 26, .55); outline-offset: -6px; }
+[data-theme="otgw"] .pop, [data-theme="otgw"] .fight { outline: 0; }
+[data-theme="otgw"] .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); } [data-theme="otgw"] .hero h1 em { color: #f0a04b; font-style: italic; font-family: 'EB Garamond', serif; }
+[data-theme="otgw"] .eyebrow { font-style: italic; letter-spacing: .08em; text-transform: none; font-size: .95rem; color: #f0a04b; } [data-theme="otgw"] .panel .eyebrow, [data-theme="otgw"] .nd-dow { color: #8a3b12; }
+[data-theme="otgw"] .btn { font-family: var(--font-d); letter-spacing: .05em; }
+[data-theme="otgw"] .tab { color: #cdb98d; } [data-theme="otgw"] .tab:hover { color: #efe1bd; background: rgba(239, 225, 189, .1); }
+[data-theme="otgw"] .top-btn { background: rgba(239, 225, 189, .1); color: #efe1bd; border-color: rgba(239, 225, 189, .3); }
+[data-theme="otgw"] .section-title::after { content: '\2767'; color: var(--accent-2); font-size: 1.1em; }
+[data-theme="otgw"] select.input option, [data-theme="otgw"] select.input optgroup { background: #f6ebcd; color: #2a2118; }
+[data-theme="otgw"] .wk.heat .c:hover { outline-color: #2a2118; }
+[data-theme="otgw"] .tz-hint { color: #efe1bd; }
+
+/* ============ Girly Pop: bubblegum, gingham, hard sticker shadows, gloss ============ */
+[data-theme="girly"] {
+  --bg: #ffd3ea;
+  --bg-art: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .9) 0 3px, transparent 4px) 0 0 / 120px 120px, radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .8) 0 2px, transparent 3px) 0 0 / 90px 90px, linear-gradient(90deg, rgba(255, 105, 180, .16) 50%, transparent 50%) 0 0 / 44px 44px, linear-gradient(rgba(255, 105, 180, .16) 50%, transparent 50%) 0 0 / 44px 44px, linear-gradient(160deg, #ffe3f3 0%, #ffc4e4 55%, #e7c6ff 100%);
+  --page-ink: #6d0f4c; --page-ink-2: #a2417f;
+  --panel: #ffffff; --panel-2: rgba(255, 63, 164, .09); --line: #ff9ed0;
+  --ink: #5a1040; --ink-2: #a05088;
+  --accent: #ff3fa4; --accent-ink: #ffffff; --accent-2: #a45cff;
+  --good: #19b98b; --warn: #ff9a2e; --bad: #f0325f; --maybe: #a45cff; --heat: #ff3fa4;
+  --field-bg: #fff6fb; --field-ink: #5a1040; --field-line: #ffb3da;
+  --btn-bg: #ffffff; --btn-ink: #c2187c; --btn-line: #ff3fa4;
+  --radius: 20px; --radius-s: 13px; --blur: 0px;
+  --font-d: 'Baloo 2', system-ui, sans-serif; --font-b: 'Baloo 2', system-ui, sans-serif;
+  --d-weight: 800; --d-space: 0; --d-case: none;
+  --shadow: 5px 5px 0 #ff3fa4;
+  --lane-s: 85%; --lane-l: 66%;
+  color-scheme: light;
+}
+[data-theme="girly"] body { font-weight: 500; }
+[data-theme="girly"] .panel, [data-theme="girly"] .modal, [data-theme="girly"] .pop, [data-theme="girly"] .night, [data-theme="girly"] .member, [data-theme="girly"] .fight { border: 2.500px solid #ff3fa4; }
+[data-theme="girly"] .panel.soft { box-shadow: none; }
+[data-theme="girly"] .btn { border-width: 2px; border-radius: 999px; box-shadow: 3px 3px 0 #ff3fa4; }
+[data-theme="girly"] .btn:active { box-shadow: 1px 1px 0 #ff3fa4; transform: translate(2px, 2px); }
+[data-theme="girly"] .btn.primary { background: linear-gradient(180deg, #ff8ccb 0%, #ff3fa4 55%, #f01f8f 100%); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .5), 3px 3px 0 #a45cff; border: 2px solid #c2187c; }
+[data-theme="girly"] .btn.small { box-shadow: 2px 2px 0 #ff3fa4; }
+[data-theme="girly"] .hero h1 { font-family: 'Pacifico', cursive; font-weight: 400; line-height: 1.25; color: #ff3fa4; text-shadow: 2px 2px 0 #fff, 5px 5px 0 #a45cff; padding-bottom: .1em; }
+[data-theme="girly"] .hero h1 em { color: #a45cff; text-shadow: 2px 2px 0 #fff, 5px 5px 0 #ff3fa4; }
+[data-theme="girly"] .g-hero h1 { color: #ff3fa4; text-shadow: 2px 2px 0 #fff, 4px 4px 0 #a45cff; }
+[data-theme="girly"] .brand-name { font-family: 'Pacifico', cursive; font-weight: 400; color: #ff3fa4; }
+[data-theme="girly"] .eyebrow { color: #a45cff; }
+[data-theme="girly"] .tab.on, [data-theme="girly"] .seg button.on { background: linear-gradient(180deg, #ff8ccb, #ff3fa4); }
+[data-theme="girly"] #top, [data-theme="girly"] .tabs { background: rgba(255, 255, 255, .86); border-color: #ff9ed0; }
+[data-theme="girly"] .section-title::before { content: '\2665'; color: #ff3fa4; }
+[data-theme="girly"] select.input option, [data-theme="girly"] select.input optgroup { background: #fff; color: #5a1040; }
+[data-theme="girly"] .wk.heat .c:hover { outline-color: #5a1040; }
+[data-theme="girly"] .band-label { color: #fff; }
+
+/* ============ Memento (death): black, bone, ash, one line of blood ============ */
+[data-theme="death"] {
+  --bg: #050505;
+  --bg-art: radial-gradient(900px 520px at 50% -12%, rgba(232, 226, 212, .13), transparent 62%), radial-gradient(700px 420px at 12% 96%, rgba(140, 16, 16, .22), transparent 66%), radial-gradient(1300px 800px at 50% 50%, transparent 50%, #000 100%), linear-gradient(180deg, #0b0b0b, #030303);
+  --page-ink: #dcd6c8; --page-ink-2: #7f7a6e;
+  --panel: rgba(13, 13, 13, .92); --panel-2: rgba(232, 226, 212, .05); --line: rgba(232, 226, 212, .2);
+  --ink: #dcd6c8; --ink-2: #7f7a6e;
+  --accent: #e8e2d4; --accent-ink: #0a0a0a; --accent-2: #a31515;
+  --good: #b9b3a4; --warn: #8a8272; --bad: #c21d1d; --maybe: #6f695d; --heat: #c21d1d;
+  --field-bg: #000; --btn-bg: rgba(232, 226, 212, .05);
+  --radius: 2px; --radius-s: 2px; --blur: 6px;
+  --font-d: 'Pirata One', 'Old English Text MT', serif; --font-b: 'EB Garamond', Georgia, serif;
+  --d-weight: 400; --d-space: .02em; --d-case: none;
+  --shadow: 0 20px 50px #000;
+  --tank: #8f9bb0; --healer: #9aa890; --dps: #b0605a;
+  --lane-s: 5%; --lane-l: 66%;
+}
+[data-theme="death"] body { font-size: 18px; }
+[data-theme="death"] .panel, [data-theme="death"] .night, [data-theme="death"] .member { border-top: 1px solid #e8e2d4; }
+[data-theme="death"] .hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.02; } [data-theme="death"] .hero h1 em { color: #c21d1d; }
+[data-theme="death"] .g-hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.8rem); }
+[data-theme="death"] .eyebrow { color: #a31515; letter-spacing: .3em; }
+[data-theme="death"] .av img { filter: grayscale(1) contrast(1.1); }
+[data-theme="death"] .member-art { filter: grayscale(1) contrast(1.15) brightness(.85); }
+[data-theme="death"] .btn { font-family: var(--font-b); letter-spacing: .12em; text-transform: uppercase; font-size: .84rem; }
+[data-theme="death"] .band { border-inline-color: #c21d1d; background: linear-gradient(180deg, rgba(194, 29, 29, .3), rgba(194, 29, 29, .05)); box-shadow: 0 0 30px rgba(194, 29, 29, .4); }
+[data-theme="death"] .band-label { background: #c21d1d; color: #fff; }
+[data-theme="death"] .section-title::before { content: '\2020'; color: #a31515; }
+[data-theme="death"] .c.v1 { background: #dcd6c8 !important; }
+[data-theme="death"] .tag.live { color: #fff; background: #c21d1d; }
+
+/* ============ Pride (LGBTQ+): deep violet night, every colour, flag of your choice ============ */
+[data-theme="pride"] {
+  --bg: #130f22;
+  --bg-art: radial-gradient(520px 380px at 6% 4%, rgba(228, 3, 3, .3), transparent 65%), radial-gradient(520px 380px at 34% -6%, rgba(255, 140, 0, .24), transparent 65%), radial-gradient(520px 380px at 66% -6%, rgba(0, 166, 81, .22), transparent 65%), radial-gradient(520px 380px at 96% 6%, rgba(57, 160, 255, .3), transparent 65%), radial-gradient(800px 420px at 50% 112%, rgba(142, 68, 214, .4), transparent 65%), linear-gradient(180deg, #171129, #0e0a1b);
+  --page-ink: #ffffff; --page-ink-2: #c3b9dc;
+  --panel: rgba(30, 23, 50, .84); --panel-2: rgba(255, 255, 255, .07); --line: rgba(255, 255, 255, .18);
+  --ink: #ffffff; --ink-2: #c3b9dc;
+  --accent: #ffd23f; --accent-ink: #1a1230; --accent-2: #ff6fa8;
+  --good: #3ddc97; --warn: #ffb347; --bad: #ff5d73; --maybe: #b58cff; --heat: #b58cff;
+  --radius: 18px; --radius-s: 12px;
+  --font-d: 'Outfit', system-ui, sans-serif; --font-b: 'Outfit', system-ui, sans-serif;
+  --d-weight: 800; --d-space: -.01em; --d-case: none;
+  --lane-s: 85%; --lane-l: 64%;
+}
+[data-theme="pride"] #top::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--flag); }
+[data-theme="pride"] .panel::before, [data-theme="pride"] .night::before { content: ''; position: absolute; inset: -1px -1px auto; height: 3px; border-radius: var(--radius) var(--radius) 0 0; background: var(--flag-soft); }
+[data-theme="pride"] .night { position: relative; }
+[data-theme="pride"] .hero h1 em { background: var(--flag-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="pride"] .btn.primary { background: #fff; color: #1a1230; border: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, .0), 0 6px 22px rgba(181, 140, 255, .45); position: relative; }
+[data-theme="pride"] .btn.primary::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 3px; border-radius: 3px; background: var(--flag-soft); }
+[data-theme="pride"] .tab.on { background: #fff; color: #1a1230; box-shadow: inset 0 -3px 0 #ff6fa8; }
+[data-theme="pride"] .progress-bar i { background: var(--flag-soft); }
+[data-theme="pride"] .band { border-image: var(--flag-soft) 1; border-inline-width: 3px; border-radius: 0; }
+[data-theme="pride"] .logo .l-moon { fill: #ff6fa8; } [data-theme="pride"] .logo .l-star { fill: #ffd23f; }
+
+/* Top bar text on the light-page themes. */
+[data-theme="girly"] .top-btn { background: #fff; color: #c2187c; border-color: #ff9ed0; }
+[data-theme="girly"] .tab { color: #a2417f; } [data-theme="girly"] .tab:hover { color: #6d0f4c; background: rgba(255, 63, 164, .1); }

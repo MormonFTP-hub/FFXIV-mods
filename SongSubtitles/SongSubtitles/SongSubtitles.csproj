@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.2.1.0</Version>
+    <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
+    <Author>MormonFTP</Author>
+    <Name>Song Subtitles</Name>
+    <Punchline>Shows the words of the song the game is playing, line by line, like subtitles.</Punchline>
+    <Description>When the game's music has words, this shows them on screen in time with the song: boss themes, cutscene songs, credits.
+It sees which song is playing, looks its words up on LRCLIB (a free lyrics site) and shows each line as it is sung.
+If a song's words run early or late, click the line being sung in the window and it lines up from then on. You can also drop your own .lrc file in for any song.</Description>
+    <Tags>music;lyrics;subtitles;bgm;song;orchestrion;karaoke;accessibility</Tags>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Where each version of a song sits inside the full song; made by tools/scdtest "align". -->
+    <EmbeddedResource Include="Data\versions.json" LogicalName="SongSubtitles.versions.json" />
+    <!-- Line times for songs whose words have none that fit; made by tools/timing "table". Numbers only. -->
+    <EmbeddedResource Include="Data\timings.json" LogicalName="SongSubtitles.timings.json" />
+    <!-- Which entry of the lyrics site each song ends up with; made by tools/scdtest "audit ... -entries". -->
+    <EmbeddedResource Include="Data\entries.json" LogicalName="SongSubtitles.entries.json" />
+    <!-- How far those entries' times are off the game's own audio; made by tools/timing "calib". -->
+    <EmbeddedResource Include="Data\shifts.json" LogicalName="SongSubtitles.shifts.json" />
+    <!-- Game files measured to hold no singing; made by tools/timing "voices". -->
+    <EmbeddedResource Include="Data\silent.json" LogicalName="SongSubtitles.silent.json" />
+  </ItemGroup>
+</Project>

@@ -8,15 +8,14 @@ Each alert shows the duty, the listing text, the pay, the data center, open slot
 `/tell Name@World`. The message updates as the party fills and greys out when the listing is gone.
 If the recruiter reposts the same party, the old alert comes back instead of a second ping.
 
-There are two ways to run it:
+There are two ways to run it (a third, [`apps-script/`](apps-script/README.md) on Google, is switched off):
 
-- **On Google's servers, free (recommended):** [`apps-script/`](apps-script/README.md). Your PC can be
-  off, and it uses a channel webhook, so you don't need a bot account. Settings live at the top of the
-  script instead of in slash commands.
+- **On Cloudflare, free (this is the one that's running):** [`worker/`](worker/README.md). Your PC can be off.
+  Settings live at the top of `worker/src/bot.js` instead of in slash commands.
 - **On your PC:** the Python bot described below. It has slash commands (`/merc ...`, `/mercs`) but
   only runs while your PC is on.
 
-Both use the same detection rules (`pf.py` and `apps-script/Code.gs`). Keep them in sync when tuning.
+Both started from the same detection rules (`pf.py` and `worker/src/bot.js`).
 
 ## PC bot setup (one time, ~3 minutes)
 

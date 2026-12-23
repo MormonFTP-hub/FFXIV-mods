@@ -1,0 +1,211 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace WipeTally;
+
+/// <summary>What is known about one enemy attack from pulls where it went right.</summary>
+public sealed class AttackFacts
+{
+    public string Name { get; set; } = "";
+
+    /// <summary>Times it was seen with the whole party up and nobody dying to it.</summary>
+    public int Clean { get; set; }
+
+    /// <summary>Of those: how many people one hit reached (index = people), and how many the whole attack reached.</summary>
+    public int[] PerHit { get; set; } = new int[9];
+    public int[] Reach { get; set; } = new int[9];
+
+    /// <summary>Of those: how often somebody was hit by it more than once.</summary>
+    public int Twice { get; set; }
+
+    public int OnTanks { get; set; }
+    public int Hits { get; set; }
+
+    /// <summary>Damage as a percentage of the target's HP, latest last.</summary>
+    public List<int> Damage { get; set; } = new();
+
+    /// <summary>Party mitigation that was up, by English name.</summary>
+    public Dictionary<string, int> Mitigation { get; set; } = new();
+
+    /// <summary>Seconds into the pull at which it killed the whole party.</summary>
+    public List<int> WipedAt { get; set; } = new();
+
+    [JsonIgnore] public int UsualPerHit => Usual(PerHit);
+    [JsonIgnore] public int UsualReach => Usual(Reach);
+    [JsonIgnore] public double TankShare => Hits > 0 ? (double)OnTanks / Hits : 0;
+
+    /// <summary>The most common count, when it is clearly the usual one; else 0.</summary>
+    private int Usual(int[] counts)
+    {
+        var total = counts.Sum();
+        if (total < 3)
+            return 0;
+        var best = Array.IndexOf(counts, counts.Max());
+        return counts[best] >= total * 0.6 ? best : 0;
+    }
+}
+
+/// <summary>What the lists and the earlier pulls say about the attacks of each fight. Holds no names of players.</summary>
+public sealed class FightKnowledge
+{
+    private const int DamageKept = 24;
+    private const int WipesKept = 12;
+
+    private static readonly JsonSerializerOptions Options = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+
+    /// <summary>Territory, then attack number.</summary>
+    public Dictionary<uint, Dictionary<uint, AttackFacts>> Fights { get; set; } = new();
+
+    /// <summary>Territory, then attack number and which time it was in the pull ("4834#2").</summary>
+    public Dictionary<uint, Dictionary<string, MomentFacts>> Moments { get; set; } = new();
+
+    private readonly Dictionary<uint, Listed> listed = new();
+
+    /// <summary>What an attack is for, by attack number, for any duty. Less certain than the lists.</summary>
+    private Dictionary<uint, string> attacks = new();
+
+    private sealed class Listed
+    {
+        [JsonPropertyName("actions")] public Dictionary<uint, string> Actions { get; set; } = new();
+        [JsonPropertyName("effects")] public Dictionary<uint, string> Effects { get; set; } = new();
+    }
+
+    /// <summary>"avoid" (nobody should be hit), "fail" (only happens when something went wrong), "single" (for one person), "stack" (to be shared) or "".</summary>
+    public string ListedAs(uint territory, uint action) =>
+        listed.TryGetValue(territory, out var fight) && fight.Actions.TryGetValue(action, out var kind) ? kind : "";
+
+    /// <summary>
+    /// The same from the second source, where the lists say nothing and the earlier pulls do not disagree. Also knows
+    /// "maybe" (looks avoidable), "tank", "tankshare", "raid", "near" (worse up close), "gaze", "tower" and "enrage".
+    /// </summary>
+    public string KindOf(uint territory, uint action)
+    {
+        if (ListedAs(territory, action) is { Length: > 0 } sure)
+            return sure;
+        var kind = attacks.GetValueOrDefault(action, "").TrimEnd('2', '3', '4', '5', '6', '7', '8');
+        if (Facts(territory, action) is not { Clean: >= 4 } facts)
+            return kind;
+        return kind switch
+        {
+            // It reaches people in pulls that go well, so being hit by it is part of the fight.
+            "avoid" or "gaze" when facts.UsualReach >= 3 => "",
+            "maybe" => "",
+            "single" when facts.UsualPerHit >= 2 => "",
+            "tank" when facts.TankShare < 0.6 => "",
+            _ => kind,
+        };
+    }
+
+    /// <summary>How many people the second source says should share this attack (0 when it does not say).</summary>
+    public int SharedBy(uint action) =>
+        attacks.TryGetValue(action, out var kind) && kind.StartsWith("stack", StringComparison.Ordinal) && char.IsDigit(kind[^1]) ? kind[^1] - '0' : 0;
+
+    /// <summary>True for an effect that only comes from a mistake in this fight.</summary>
+    public bool IsMistakeEffect(uint territory, uint effect) =>
+        listed.TryGetValue(territory, out var fight) && fight.Effects.ContainsKey(effect);
+
+    public MomentFacts? Moment(uint territory, Wave wave) =>
+        Moments.TryGetValue(territory, out var fight) && fight.TryGetValue(wave.Key, out var facts) ? facts : null;
+
+    public AttackFacts? Facts(uint territory, uint action) =>
+        Fights.TryGetValue(territory, out var fight) && fight.TryGetValue(action, out var facts) ? facts : null;
+
+    public void LoadLists(Stream json)
+    {
+        foreach (var (territory, fight) in JsonSerializer.Deserialize<Dictionary<uint, Listed>>(json) ?? new())
+            listed[territory] = fight;
+    }
+
+    public void LoadAttacks(Stream json) => attacks = JsonSerializer.Deserialize<Dictionary<uint, string>>(json) ?? new();
+
+    /// <summary>Learn how each attack normally goes.</summary>
+    public void Learn(PullLog pull)
+    {
+        if (!Fights.TryGetValue(pull.Territory, out var fight))
+            Fights[pull.Territory] = fight = new();
+
+        foreach (var wave in Wave.Of(pull))
+        {
+            if (wave.Name.Length > 0)
+                LearnMoment(pull, wave);
+            if (wave.Name.Length == 0 || wave.People.Count == 0)
+                continue;
+            var alive = pull.Alive(wave.At);
+            if (!fight.TryGetValue(wave.Id, out var facts))
+                fight[wave.Id] = facts = new AttackFacts { Name = wave.Name };
+
+            if (wave.KillsParty(alive.Count))
+            {
+                facts.WipedAt.Add((int)wave.At);
+                Trim(facts.WipedAt, WipesKept);
+                continue;
+            }
+
+            if (alive.Count < pull.Party.Count || pull.Deaths.Any(d => d.At >= wave.At - 0.5 && d.At <= wave.End + 3))
+                continue;
+
+            facts.Clean++;
+            facts.Reach[Math.Min(8, wave.People.Count)]++;
+            foreach (var action in wave.Actions)
+            {
+                var hit = action.Targets.Count(t => t.Damage >= 0);
+                if (hit > 0)
+                    facts.PerHit[Math.Min(8, hit)]++;
+            }
+
+            if (wave.People.Values.Any(n => n > 1))
+                facts.Twice++;
+            foreach (var target in wave.Hits)
+            {
+                facts.Hits++;
+                if (pull.Find(target.Who)?.Role == Role.Tank)
+                    facts.OnTanks++;
+                if (target.MaxHp > 0)
+                    facts.Damage.Add((int)Math.Min(999, 100 * target.Damage / target.MaxHp));
+            }
+
+            Trim(facts.Damage, DamageKept);
+            foreach (var name in wave.PartyMitigation())
+                facts.Mitigation[name] = facts.Mitigation.GetValueOrDefault(name) + 1;
+        }
+    }
+
+    /// <summary>Where everyone stood for it, who it hit and what was pressed, when everybody was up and stayed up.</summary>
+    private void LearnMoment(PullLog pull, Wave wave)
+    {
+        if (pull.Tracks.Count == 0 || pull.Alive(wave.At).Count < pull.Party.Count || pull.Deaths.Any(d => d.At >= wave.At - 0.5 && d.At <= wave.End + 3.5))
+            return;
+        // It caught more people than it should have: not how it goes.
+        if (Facts(pull.Territory, wave.Id) is { Clean: >= 4, UsualPerHit: > 0 } facts && wave.Actions.Any(a => a.Targets.Count(t => t.Damage >= 0) is > 0 and var n && n != facts.UsualPerHit))
+            return;
+        if (!Moments.TryGetValue(pull.Territory, out var fight))
+            Moments[pull.Territory] = fight = new();
+        if (!fight.TryGetValue(wave.Key, out var moment))
+            fight[wave.Key] = moment = new MomentFacts();
+
+        moment.Clean++;
+        var centre = pull.Centre();
+        var from = wave.FromDegrees(centre);
+        foreach (var p in pull.Party)
+        {
+            var kinds = Kinds.WithRole(pull, p, wave.At).ToList();
+            if (pull.Where(p.Key, wave.At) is { } spot)
+                foreach (var kind in kinds.Where(k => k[0] != 'r'))
+                    moment.AddSpot(kind, spot, centre, from);
+            foreach (var kind in kinds)
+                moment.There[kind] = moment.There.GetValueOrDefault(kind) + 1;
+            if (wave.People.ContainsKey(p.Key) && wave.People.Count <= 2)
+                foreach (var kind in kinds)
+                    moment.Hit[kind] = moment.Hit.GetValueOrDefault(kind) + 1;
+            moment.JobsThere[p.Job] = moment.JobsThere.GetValueOrDefault(p.Job) + 1;
+        }
+
+        foreach (var key in pull.Mitigation.Where(m => m.At <= wave.At && m.At >= wave.At - Jobs.Lasts(m.Action)).Select(m => $"{pull.Find(m.Who)?.Job}:{m.Action}").Distinct())
+            moment.Pressed[key] = moment.Pressed.GetValueOrDefault(key) + 1;
+    }
+
+    pr

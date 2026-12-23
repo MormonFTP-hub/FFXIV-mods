@@ -73,7 +73,7 @@ for _, n in ipairs({ "SetPoint", "ClearAllPoints", "SetAllPoints", "SetFrameStra
 	"SetBackdropBorderColor", "SetFont", "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTexture", "SetColorTexture", "SetTexCoord",
 	"SetVertexColor", "SetStatusBarTexture", "SetStatusBarColor", "SetMinMaxValues", "SetValue", "SetTimerDuration",
 	"SetMovable", "SetClampedToScreen", "EnableMouse", "RegisterForDrag", "SetAttribute", "RegisterForClicks",
-	"StartMoving", "StopMovingOrSizing", "SetScale", "SetDrawEdge", "SetReverse", "SetCooldown", "SetCooldownFromDurationObject",
+	"StartMoving", "StopMovingOrSizing", "SetDrawEdge", "SetReverse", "SetCooldown", "SetCooldownFromDurationObject",
 	"SetAlphaFromBoolean", "SetShadowOffset", "SetShadowColor", "SetMaskTexture", "RemoveMaskTexture", "SetUnit",
 	"SetUseMaskTexture", "SetDontSavePosition", "SetUserPlaced", "SetHideCountdownNumbers", "SetDrawSwipe", "SetEnabled",
 	"SetOwner", "SetUnitAuraByAuraInstanceID", "SetCenterColor", "SetBorderColor", "SetNormalFontObject", "SetFrameLevel",
@@ -82,7 +82,13 @@ for _, n in ipairs({ "SetPoint", "ClearAllPoints", "SetAllPoints", "SetFrameStra
 		local st = rawget(self, "__state")
 		if not st then error("method " .. n .. " called on non-frame", 2) end
 		if n == "SetSize" then st.w, st.h = ... elseif n == "SetWidth" then st.w = ... elseif n == "SetHeight" then st.h = ...
-		elseif n == "SetFrameLevel" then st.level = ... elseif n == "SetPoint" then table.insert(st.points, { ... }) end
+		elseif n == "SetFrameLevel" then st.level = ... elseif n == "SetPoint" then
+			table.insert(st.points, { ... })
+			local point, rel, relPoint, x, y = ...
+			-- enough layout for the tests: a top-left corner pinned to the screen's bottom-left
+			if point == "TOPLEFT" and rel == UIParent and relPoint == "BOTTOMLEFT" then st.left, st.top = x, y end
+		elseif n == "ClearAllPoints" then st.points = {}
+		elseif n == "SetAllPoints" then st.points = { { ... } } end
 		if n == "SetValue" or n == "SetMinMaxValues" or n == "SetStatusBarColor" or n == "SetVertexColor" then
 			for i = 1, select("#", ...) do
 				local v = select(i, ...)
@@ -91,6 +97,7 @@ for _, n in ipairs({ "SetPoint", "ClearAllPoints", "SetAllPoints", "SetFrameStra
 		end
 	end
 end
+function M:SetScale(v) self.__state.scale = v end
 function M:SetText(t) self.__state.text = t end
 function M:SetFormattedText(fmt, ...) self.__state.text = string.format(fmt, ...) end
 function M:GetText() return self.__state.text end
@@ -98,8 +105,8 @@ function M:GetFont() return "Fonts\\FRIZQT__.TTF", 14, "" end
 function M:GetFrameLevel() return self.__state.level end
 function M:GetWidth() return self.__state.w end
 function M:GetHeight() return self.__state.h end
-function M:GetScale() return 1 end
-function M:GetEffectiveScale() return 1.15 end
+function M:GetScale() return self.__state.scale or 1 end
+function M:GetEffectiveScale() return 1.15 * (self.__state.scale or 1) end
 function M:GetName() return self.__state.name end
 function M:GetParent() return self.__state.parent end
 function M:SetParent(p) self.__state.parent = p end
@@ -107,8 +114,8 @@ function M:GetChildren() return unpack(self.__state.children) end
 function M:GetPoint() return "CENTER", UIParent, "BOTTOMLEFT", 10, 20 end
 function M:IsMouseOver() return false end
 function M:GetCenter() local st = self.__state; return st.cx or 300, st.cy or 600 end
-function M:GetLeft() return 0 end
-function M:GetTop() return 0 end
+function M:GetLeft() return self.__state.left or 0 end
+function M:GetTop() return self.__state.top or 0 end
 function M:IsShown() return self.__state.shown end
 function M:IsVisible() return self.__state.shown end
 function M:Show() if not self.__state.shown then self.__state.shown = true; runScript(self, "OnShow") end end
@@ -121,7 +128,21 @@ function M:GetScript(name) return self.__state.scripts[name] end
 function M:HookScript(name, fn) local h = self.__state.hooks; h[name] = h[name] or {}; table.insert(h[name], fn) end
 function M:RegisterEvent(e) self.__state.events[e] = true end
 function M:RegisterUnitEvent(e, ...) self.__state.events[e] = { ... } end
-function M:UnregisterAllEvents() self.__state.events = {} end
+-- 12.1.7: a frame can refuse this outright, and one successful call locks it against the next
+function M:UnregisterAllEvents()
+	local st = self.__state
+	if st.eventsLocked then error("Frame:UnregisterAllEvents(): Function call not permitted due to forbidden aspect 'EventRegistrations'", 2) end
+	st.events = {}
+	st.eventsLocked = true
+end
+function M:SetRolesets(r) self.__state.roleset = r end
+function M:SetResizable() end
+function M:SetResizeBounds() end
+function M:StartSizing() end
+function M:SetNormalTexture() end
+function M:SetHighlightTexture() end
+function M:GetRight() return (self.__state.left or 0) + self.__state.w end
+function M:GetBottom() return (self.__state.top or 0) - self.__state.h end
 local function makeTex(self) local t = newFrame("Texture", nil, self, false); t.__state.shown = true; return t end
 function M:CreateTexture() return makeTex(self) end
 function M:CreateFontString() return makeTex(self) end
@@ -263,6 +284,19 @@ end
 Constants.EditModeLayoutConsts.EditModeDefaultLayout = Enum.EditModePresetLayouts.Modern
 
 -- Blizzard frames with real-shaped children
+function GetBuildInfo() return "12.1.7", "71586", "Dec 1 2026", 120107 end
+C_AddOns.GetAddOnMetadata = function() return "test" end
+-- the real hierarchy that broke 1.1: the pet frame lives inside the player frame, so a
+-- walk over PlayerFrame's children plus a visit to PetFrame touches it twice
+PlayerFrame = NewLoose("PlayerFrame")
+PetFrame = NewLoose("PetFrame")
+table.insert(PlayerFrame.__state.children, PetFrame)
+-- and some Blizzard children refuse from the start
+do local locked = NewLoose("TargetAuraContainer"); locked.__state.eventsLocked = true
+   TargetFrame = NewLoose("TargetFrame"); table.insert(TargetFrame.__state.children, locked) end
+ObjectiveTrackerFrame = NewLoose("ObjectiveTrackerFrame")
+ObjectiveTrackerFrame.__state.w, ObjectiveTrackerFrame.__state.h = 260, 800
+ObjectiveTrackerFrame.__state.left, ObjectiveTrackerFrame.__state.top = 900, 400
 GameTooltip = NewLoose("GameTooltip")
 function GameTooltip.SetUnitAuraByAuraInstanceID() end
 Minimap = NewLoose("Minimap")
@@ -272,7 +306,15 @@ local anchor = NewLoose("privateAnchor"); anchor.isAuraAnchor = true; table.inse
 SAVED_LAYOUTS = nil
 C_EditMode = {
 	GetLayouts = function() return { activeLayout = ACTIVE_LAYOUT or 1, layouts = CopyTable(USER_LAYOUTS or {}) } end,
-	SaveLayouts = function(info) SAVED_LAYOUTS = info end,
+	-- saved layouts are what the next GetLayouts returns (presets are never stored)
+	SaveLayouts = function(info)
+		SAVED_LAYOUTS = info
+		USER_LAYOUTS = {}
+		for _, l in ipairs(info.layouts) do
+			if l.layoutType ~= Enum.EditModeLayoutType.Preset then USER_LAYOUTS[#USER_LAYOUTS + 1] = l end
+		end
+		ACTIVE_LAYOUT = info.activeLayout
+	end,
 	SetActiveLayout = function(i) ACTIVE_SET = i end,
 	IsValidLayoutName = function(n) return type(n) == "string" and #n > 0 end,
 }

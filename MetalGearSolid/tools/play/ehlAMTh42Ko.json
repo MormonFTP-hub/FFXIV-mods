@@ -1,0 +1,27 @@
+{
+ "segments": [
+  [3, 20],
+  [73, 250],
+  [273, 310],
+  [333, 560],
+  [583, 620],
+  [643, 1100],
+  [1123, 2230],
+  [2253, 2800],
+  [2823, 3010],
+  [3033, 3200],
+  [3223, 3800],
+  [3833, 4090],
+  [4113, 4340],
+  [4363, 5140],
+  [5163, 5220],
+  [5243, 5400],
+  [5423, 5730],
+  [5753, 5880],
+  [5903, 5940]
+ ],
+ "method": "existing HUD map (detect_gameplay.js), checked against frames; the classifier found nothing to add",
+ "markedWrong": "0 of 132 marked frames were story",
+ "missed": "about 8% of gameplay: single 10-20 s bits between transceiver calls, too short to map safely",
+ "share": "90.6% of the video"
+}

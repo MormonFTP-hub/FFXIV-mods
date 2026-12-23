@@ -1,0 +1,29 @@
+{
+ "segments": [
+  [453, 470],
+  [853, 870],
+  [1093, 1100],
+  [1303, 1310],
+  [1493, 1510],
+  [1653, 1680],
+  [1853, 1910],
+  [2073, 2100],
+  [2143, 2150],
+  [3753, 3800],
+  [4163, 4220],
+  [4763, 4780],
+  [5193, 5220],
+  [5543, 5550],
+  [5603, 5620],
+  [5953, 5990],
+  [6233, 6280],
+  [6503, 6540],
+  [6613, 6620],
+  [6833, 6860],
+  [7723, 7850]
+ ],
+ "method": "candidate frames labelled by eye (HUD on screen = gameplay); the classifier only proposes",
+ "markedWrong": "0 of 49 marked frames are story (every marked frame looked at)",
+ "missed": "about 20-30% of the gameplay in this cut: short boss and stage glimpses under 20 s, and boss fights without a visible HUD",
+ "share": "7.7% of the video"
+}

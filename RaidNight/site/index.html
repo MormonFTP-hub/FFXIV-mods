@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="ff14">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raid Night · find the night everyone can raid</title>
+<meta name="description" content="A sign-up page for FFXIV raid groups: friends mark when they could raid, in any time zone, and the page shows the time everyone is converging on.">
+<meta name="theme-color" content="#0c1630">
+<meta property="og:title" content="Raid Night">
+<meta property="og:description" content="Find the night everyone can raid. Mark your hours, see where they overlap, lock it in.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;500;600&family=Fredoka:wght@500;600;700&family=IM+Fell+English+SC&family=Jost:wght@400;500;600&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;800&family=Pacifico&family=Pirata+One&family=Pixelify+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/themes.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
+<script>
+  // Set the saved theme before the first paint so the page does not flash the default one.
+  try { var t = JSON.parse(localStorage.getItem('rn:theme')); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="backdrop" aria-hidden="true"></div>
+<header id="top"></header>
+<main id="app"><div class="center"><div class="spinner"></div></div></main>
+<footer id="foot">
+  <p><b>Raid Night</b> is a fan-made scheduling page and is not affiliated with Square Enix. FINAL FANTASY XIV © SQUARE ENIX CO., LTD. Theme names are nods by fans; all other names belong to their owners.</p>
+  <p>Character details come from the Lodestone, and optionally FF Logs and Tomestone, only when a person adds their own character.</p>
+</footer>
+<noscript><p style="padding:2rem;text-align:center">Raid Night needs JavaScript to work.</p></noscript>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

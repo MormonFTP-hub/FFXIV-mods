@@ -384,3 +384,264 @@ ns.Module(function()
 		end
 	end
 end)
+
+---------------------------------------------------------------------------
+-- Quest list: move and resize it from /slim move
+-- (lives in this file, not its own, because the game only picks up a new
+-- addon file after a full restart)
+---------------------------------------------------------------------------
+do
+	local Plain = ns.Plain
+
+	-- The quest list stays Blizzard's own frame. Where it sits and how long it
+	-- may get are written into your current Edit Mode layout (the same record
+	-- Edit Mode writes when you drag the list there), so the game itself places
+	-- it and nothing fights over it. Size is the one thing Edit Mode has no
+	-- setting for, so SlimUI scales the frame. No tracker code is ever called,
+	-- which keeps quest item buttons free of addon taint.
+	local MIN_LENGTH, MAX_LENGTH = 400, 1000 -- the game's own limits for the list length
+	local MIN_SCALE, MAX_SCALE = 0.5, 1.5
+
+	local box
+	local lastLayoutEvent = 0
+
+	local function Tracker()
+		return _G.ObjectiveTrackerFrame
+	end
+
+	local function TrackerInfo()
+		return ns.ActiveSystem(Enum.EditModeSystem.ObjectiveTracker)
+	end
+
+	-- Scale the list, then re-anchor it exactly the way Edit Mode does (offsets
+	-- divided by the frame's scale) so the saved spot holds at any size.
+	local function Place()
+		local tracker, scale = Tracker(), ns.db.questScale
+		if not (tracker and scale) then return end
+		tracker:SetScale(scale)
+		local info = TrackerInfo()
+		if info and not info.isInDefaultPosition then
+			local a = info.anchorInfo
+			tracker:ClearAllPoints()
+			tracker:SetPoint(a.point, _G[a.relativeTo] or UIParent, a.relativePoint, a.offsetX / scale, a.offsetY / scale)
+		end
+	end
+
+	---------------------------------------------------------------------------
+	-- The green box shown by /slim move
+	---------------------------------------------------------------------------
+	local function Read()
+		local scale = math.max(MIN_SCALE, math.min(MAX_SCALE, box:GetWidth() / box.baseWidth))
+		local length = math.floor(box:GetHeight() / scale / 10 + 0.5) * 10
+		return scale, math.max(MIN_LENGTH, math.min(MAX_LENGTH, length))
+	end
+
+	local function Label()
+		if box.reset then
+			box.label:SetText("Quest list\nback to the game's default spot when you lock")
+			return
+		end
+		local scale, length = Read()
+		box.label:SetFormattedText("Quest list\n%d%% size, room for %d\ndrag = move, corner = resize\nright-click = default",
+			math.floor(scale * 100 + 0.5), length)
+	end
+
+	-- snap the box to sizes the game accepts, keeping its top-left corner
+	local function Settle()
+		local scale, length = Read()
+		local left, top = box:GetLeft(), box:GetTop()
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+		box:SetSize(box.baseWidth * scale, length * scale)
+		box.changed, box.reset = true, false
+		Label()
+	end
+
+	local function Build()
+		box = CreateFrame("Frame", "SlimUI_QuestBox", UIParent, "BackdropTemplate")
+		box:SetFrameStrata("DIALOG")
+		box:SetBackdrop({ bgFile = ns.WHITE, edgeFile = ns.WHITE, edgeSize = ns.px })
+		box:SetBackdropColor(0.15, 0.6, 0.3, 0.45)
+		box:SetBackdropBorderColor(0.3, 0.9, 0.45, 1)
+		box:SetMovable(true)
+		box:SetResizable(true)
+		box:SetClampedToScreen(true)
+		box:EnableMouse(true)
+		box:RegisterForDrag("LeftButton")
+		box:SetScript("OnDragStart", function(self) self:StartMoving() end)
+		box:SetScript("OnDragStop", function(self)
+			self:StopMovingOrSizing()
+			Settle()
+		end)
+		box:SetScript("OnMouseUp", function(_, button)
+			if button == "RightButton" then
+				box.changed, box.reset = true, true
+				Label()
+			end
+		end)
+
+		box.label = ns.Text(box, 11, "CENTER")
+		box.label:SetPoint("TOPLEFT", 4, -8)
+		box.label:SetPoint("TOPRIGHT", -4, -8)
+		box.label:SetWordWrap(true)
+
+		local grip = CreateFrame("Button", nil, box)
+		grip:SetSize(18, 18)
+		grip:SetPoint("BOTTOMRIGHT", -1, 1)
+		grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+		grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+		grip:SetScript("OnMouseDown", function() box:StartSizing("BOTTOMRIGHT") end)
+		grip:SetScript("OnMouseUp", function()
+			box:StopMovingOrSizing()
+			Settle()
+		end)
+
+		box:SetScript("OnSizeChanged", function() if box.baseWidth then Label() end end)
+		box:Hide()
+	end
+
+	-- put the box over the list as it is right now
+	local function Open()
+		if not box then Build() end
+		local tracker = Tracker()
+		if not tracker then return end
+
+		local W, H = UIParent:GetWidth(), UIParent:GetHeight()
+		local base = Plain(tracker:GetWidth())
+		box.baseWidth = (base and base > 0) and base or 260
+
+		local scale = Plain(tracker:GetEffectiveScale())
+		scale = scale and scale / UIParent:GetEffectiveScale() or ns.db.questScale or 1
+		scale = math.max(MIN_SCALE, math.min(MAX_SCALE, scale))
+
+		local left, top, height = Plain(tracker:GetLeft()), Plain(tracker:GetTop()), Plain(tracker:GetHeight())
+		if left and top and height then
+			left, top, height = left * scale, top * scale, height * scale
+		else
+			-- nothing tracked yet, so the list has no spot: start at the right edge
+			left, top, height = W - box.baseWidth * scale - 20, H - 200, MIN_LENGTH * scale
+		end
+		local length = math.max(MIN_LENGTH, math.min(MAX_LENGTH, math.floor(height / scale / 10 + 0.5) * 10))
+
+		box:SetResizeBounds(box.baseWidth * MIN_SCALE, 80, box.baseWidth * MAX_SCALE, H)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+		box:SetSize(box.baseWidth * scale, length * scale)
+		box.changed, box.reset = false, false
+		Label()
+		box:Show()
+	end
+
+	---------------------------------------------------------------------------
+	-- Saving: into the active Edit Mode layout, like Edit Mode itself would
+	---------------------------------------------------------------------------
+	local function Commit()
+		local layouts, active = ns.Layouts()
+		local layout = layouts and layouts[active]
+		if not layout then return false, "Edit Mode data isn't available right now." end
+		if layout.layoutType == Enum.EditModeLayoutType.Preset then
+			return false, "your Edit Mode layout is one of the game's presets, which can't be changed. "
+				.. "Make your own in Edit Mode (Layout > New Layout), then move the quest list again."
+		end
+		local info = ns.FindSystem(layout.systems, Enum.EditModeSystem.ObjectiveTracker)
+		if not info then return false, "this Edit Mode layout has no quest list entry." end
+
+		if box.reset then
+			info.anchorInfo = EditModePresetLayoutManager:GetDefaultSystemAnchorInfo(Enum.EditModeSystem.ObjectiveTracker)
+			info.anchorInfo2 = nil
+			info.isInDefaultPosition = true
+			ns.db.questScale = nil
+		else
+			local scale, length = Read()
+			local W, H = UIParent:GetWidth(), UIParent:GetHeight()
+			local left, right, top = box:GetLeft(), box:GetRight(), box:GetTop()
+			-- anchor to the nearer screen edge so it keeps its place if the resolution changes
+			if (left + right) / 2 > W / 2 then
+				info.anchorInfo = { point = "TOPRIGHT", relativeTo = "UIParent", relativePoint = "TOPRIGHT", offsetX = right - W, offsetY = top - H }
+			else
+				info.anchorInfo = { point = "TOPLEFT", relativeTo = "UIParent", relativePoint = "TOPLEFT", offsetX = left, offsetY = top - H }
+			end
+			info.anchorInfo2 = nil
+			info.isInDefaultPosition = false
+			for _, s in ipairs(info.settings) do
+				if s.setting == Enum.EditModeObjectiveTrackerSetting.Height then
+					s.value = (length - MIN_LENGTH) / 10 -- sliders store steps above their minimum
+				end
+			end
+			ns.db.questScale = scale
+		end
+
+		C_EditMode.SaveLayouts({ layouts = layouts, activeLayout = active })
+		return true, active
+	end
+
+	local prompt
+	local function AskReload()
+		if not prompt then
+			prompt = CreateFrame("Frame", "SlimUI_ReloadPrompt", UIParent, "BackdropTemplate")
+			prompt:SetSize(330, 84)
+			prompt:SetPoint("TOP", 0, -140)
+			prompt:SetFrameStrata("DIALOG")
+			prompt:SetBackdrop({ bgFile = ns.WHITE, edgeFile = ns.WHITE, edgeSize = ns.px })
+			prompt:SetBackdropColor(0.06, 0.06, 0.06, 0.95)
+			prompt:SetBackdropBorderColor(0, 0, 0, 1)
+			local text = prompt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+			text:SetPoint("TOP", 0, -14)
+			text:SetText("Quest list saved. Reload to lock it in.")
+			local reload = CreateFrame("Button", nil, prompt, "UIPanelButtonTemplate")
+			reload:SetSize(130, 24)
+			reload:SetPoint("BOTTOMLEFT", 22, 12)
+			reload:SetText("Reload now")
+			reload:SetScript("OnClick", ReloadUI)
+			local later = CreateFrame("Button", nil, prompt, "UIPanelButtonTemplate")
+			later:SetSize(130, 24)
+			later:SetPoint("BOTTOMRIGHT", -22, 12)
+			later:SetText("Later")
+			later:SetScript("OnClick", function() prompt:Hide() end)
+		end
+		prompt:Show()
+	end
+
+	local function Save()
+		local ok, result = Commit()
+		if not ok then
+			ns.Print("quest list not saved: " .. tostring(result))
+			return
+		end
+		local tracker = Tracker()
+		if tracker and not ns.db.questScale then tracker:SetScale(1) end
+		Place()
+
+		-- ask the game to read its layouts again so it places the list itself;
+		-- if it doesn't answer, a reload does the same
+		local asked = GetTime()
+		pcall(C_EditMode.SetActiveLayout, result)
+		C_Timer.After(0.7, function()
+			if lastLayoutEvent >= asked then
+				ns.Print("quest list saved.")
+			else
+				AskReload()
+			end
+		end)
+	end
+
+	function ns.QuestBox(show, discard)
+		if show then
+			ns.Try(Open)
+		elseif box and box:IsShown() then
+			box:Hide()
+			if box.changed and not discard then ns.Try(Save) end
+		end
+	end
+
+	ns.Module(function()
+		ns.On("EDIT_MODE_LAYOUTS_UPDATED", function()
+			lastLayoutEvent = GetTime()
+			ns.OutOfCombat(Place)
+		end)
+		ns.On("PLAYER_ENTERING_WORLD", function()
+			ns.OutOfCombat(Place)
+		end)
+		ns.OutOfCombat(Place)
+	end)
+end

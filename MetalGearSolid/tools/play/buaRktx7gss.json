@@ -1,0 +1,22 @@
+{
+ "segments": [
+  [553, 580],
+  [2063, 2080],
+  [2923, 2950],
+  [3343, 3360],
+  [4203, 4260],
+  [4303, 4310],
+  [6193, 6290],
+  [9053, 9070],
+  [13423, 13430],
+  [16623, 16630],
+  [18413, 18420],
+  [18803, 18810],
+  [19323, 19440],
+  [20943, 21650]
+ ],
+ "method": "battles only, picked by eye on thumbnails with the classifier as a finder (its own error on this video is too high to trust alone)",
+ "markedWrong": "0 of 102 marked frames are story (every marked frame was looked at); a battle line of dialogue inside a fight can be sped up",
+ "missed": "little: this cut is nearly all story; only boss battles are gameplay, single 10-20 s battle glimpses are left out",
+ "share": "4.8% of the video"
+}

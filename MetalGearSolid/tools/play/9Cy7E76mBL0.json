@@ -1,0 +1,25 @@
+{
+ "segments": [
+  [1023, 1030],
+  [1273, 1280],
+  [2513, 2550],
+  [2633, 2670],
+  [4753, 4760],
+  [4953, 5050],
+  [5073, 5100],
+  [5933, 5940],
+  [6353, 6360],
+  [6423, 6500],
+  [7233, 7250],
+  [7273, 7290],
+  [8393, 8400],
+  [8993, 9000],
+  [9033, 9040],
+  [9073, 9080],
+  [9493, 9500]
+ ],
+ "method": "candidate frames labelled by eye, every marked frame checked enlarged; threshold 0.95",
+ "markedWrong": "0 of 39 marked frames are story: every marked frame was looked at enlarged (boss fights with the AI's subtitles are left at normal speed)",
+ "missed": "most of the play in this cut: the boss fights have subtitle chatter nearly all the time, and that stays at normal speed by the rule",
+ "share": "3.3% of the video"
+}

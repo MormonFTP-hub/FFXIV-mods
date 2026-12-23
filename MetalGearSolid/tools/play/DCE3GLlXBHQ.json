@@ -1,0 +1,28 @@
+{
+ "segments": [
+  [533, 690],
+  [723, 730],
+  [803, 810],
+  [833, 1280],
+  [1453, 1680],
+  [1753, 1950],
+  [1973, 1980],
+  [2073, 2370],
+  [2493, 2540],
+  [2573, 4370],
+  [4423, 4780],
+  [4823, 4890],
+  [4913, 5520],
+  [5563, 7850],
+  [8003, 8150],
+  [8243, 8270],
+  [8603, 8610],
+  [8653, 8670],
+  [8913, 9220],
+  [9513, 9660]
+ ],
+ "method": "old HUD map joined with the classifier map; both checked against frames",
+ "markedWrong": "about 1%: 0 of 156 old marked frames were story apart from 2 doubtful; 10 added frames all play",
+ "missed": "about 5-10% of gameplay (labelled gameplay found ~91%)",
+ "share": "70.4% of the video"
+}

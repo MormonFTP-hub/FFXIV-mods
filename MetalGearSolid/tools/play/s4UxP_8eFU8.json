@@ -1,0 +1,19 @@
+{
+ "segments": [
+  [213, 230],
+  [253, 260],
+  [533, 840],
+  [973, 1060],
+  [1113, 1150],
+  [1293, 1670],
+  [1743, 1890],
+  [1913, 1920],
+  [1953, 2030],
+  [2213, 2220],
+  [2463, 2470]
+ ],
+ "method": "candidate frames labelled by eye, every marked frame checked enlarged",
+ "markedWrong": "0 of about 105 marked frames are story: every marked frame was looked at enlarged (the Chico rescue, iDroid tape menus and a subtitled truck ride are left out)",
+ "missed": "little: the play in this cut is one infiltration run, mapped nearly whole; the cassette tapes that fill the second half are story",
+ "share": "21.6% of the video"
+}

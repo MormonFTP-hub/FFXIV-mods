@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reads every music file of the installed game and prints its length and loop points.
+     Run it with "dotnet run" from this folder; arguments: the game's sqpack folder, then any song ids to show. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DalamudLibPath>$(AppData)\XIVLauncher\addon\Hooks\dev\</DalamudLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\SongSubtitles\ScdInfo.cs" />
+    <Compile Include="..\..\SongSubtitles\Lrc.cs" />
+    <Compile Include="..\..\SongSubtitles\LyricsMatch.cs" />
+    <Compile Include="..\..\SongSubtitles\LyricsSearch.cs" />
+    <Compile Include="..\..\SongSubtitles\Csv.cs" />
+    <Compile Include="..\..\SongSubtitles\SongVersions.cs" />
+    <Compile Include="..\..\SongSubtitles\SongTimings.cs" />
+    <Compile Include="..\..\SongSubtitles\SongEntries.cs" />
+    <Compile Include="..\..\SongSubtitles\WordsSource.cs" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <Reference Include="Iced"><HintPath>$(DalamudLibPath)Iced.dll</HintPath></Reference>
+    <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath></Reference>
+    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

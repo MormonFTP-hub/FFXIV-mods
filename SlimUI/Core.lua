@@ -111,16 +111,23 @@ end
 -- Lua errors are hidden in-game by default, so SlimUI says them in chat and
 -- keeps them for the /reload snapshot
 ns.errors = {}
+local reported = {}
 function ns.Report(err)
 	err = tostring(err)
-	if #ns.errors < 20 then table.insert(ns.errors, err) end
+	-- once per distinct error, so a failing event handler can't flood chat
+	if reported[err] then return end
+	reported[err] = true
+	if #ns.errors < 30 then table.insert(ns.errors, err) end
 	ns.Print("|cffff5555error:|r " .. err)
 end
 
-local function Run(fn)
-	local ok, err = pcall(fn)
+-- run fn, report instead of raising; true when it went through
+function ns.Try(fn, ...)
+	local ok, err = pcall(fn, ...)
 	if not ok then ns.Report(err) end
+	return ok
 end
+local Run = ns.Try
 
 -- protected work (secure frames, Edit Mode frames) waits for combat to end
 local queue = {}
@@ -193,28 +200,49 @@ end
 -- /reload snapshot so problems can be read from SavedVariables
 ---------------------------------------------------------------------------
 local WATCH = {
-	"PlayerCastingBarFrame", "MainActionBar", "BuffFrame", "DebuffFrame", "MicroMenuContainer",
+	"PlayerFrame", "TargetFrame", "FocusFrame", "PetFrame", "PlayerCastingBarFrame", "ObjectiveTrackerFrame",
+	"BuffFrame", "DebuffFrame", "MainActionBar",
 	"SlimUI_player", "SlimUI_target", "SlimUI_focus", "SlimUI_targettarget", "SlimUI_pet", "SlimUI_focustarget",
 }
 
+ns.hideLog = {} -- what happened when each Blizzard unit frame was put away
+
+-- the active layout is per character and already gone at logout, so note it while playing
+local function NoteLayout()
+	local layouts, active = ns.Layouts()
+	local layout = layouts and layouts[active]
+	if layout then ns.layoutSeen = active .. ":" .. tostring(layout.layoutName) end
+end
+ns.On("PLAYER_ENTERING_WORLD", NoteLayout)
+ns.On("EDIT_MODE_LAYOUTS_UPDATED", NoteLayout)
+
+local function Describe(f)
+	local P = ns.Plain
+	local point, rel, relPoint, x, y = f:GetPoint(1)
+	local parent = f:GetParent()
+	return string.format("shown=%s visible=%s alpha=%s scale=%s parent=%s point=%s,%s,%s,%s,%s left=%s top=%s w=%s h=%s",
+		tostring(P(f:IsShown())), tostring(P(f:IsVisible())), tostring(P(f:GetAlpha())), tostring(P(f:GetScale())),
+		tostring(parent and P(parent:GetName())), tostring(P(point)), tostring(rel and rel.GetName and P(rel:GetName())),
+		tostring(P(relPoint)), tostring(P(x)), tostring(P(y)), tostring(P(f:GetLeft())), tostring(P(f:GetTop())),
+		tostring(P(f:GetWidth())), tostring(P(f:GetHeight())))
+end
+
 ns.On("PLAYER_LOGOUT", function()
 	if not ns.db then return end
-	local snap = { errors = ns.errors, frames = {} }
-	local layouts, active = ns.Layouts()
+	local snap = { errors = ns.errors, frames = {}, hide = ns.hideLog, layout = ns.layoutSeen }
+	local version, _, _, toc = GetBuildInfo()
+	snap.game = tostring(version) .. " / " .. tostring(toc)
+	snap.addon = C_AddOns.GetAddOnMetadata(ADDON, "Version")
+	local layouts = ns.Layouts()
 	if layouts then
-		snap.active = active
 		snap.layouts = {}
 		for i, l in ipairs(layouts) do snap.layouts[i] = l.layoutName end
 	end
 	for _, name in ipairs(WATCH) do
 		local f = _G[name]
 		if f and f.GetPoint then
-			local point, rel, relPoint, x, y = f:GetPoint(1)
-			local parent = f:GetParent()
-			snap.frames[name] = string.format("shown=%s visible=%s alpha=%.2f parent=%s point=%s,%s,%s,%s,%s left=%s top=%s",
-				tostring(f:IsShown()), tostring(f:IsVisible()), f:GetAlpha(), tostring(parent and parent:GetName()),
-				tostring(point), tostring(rel and rel.GetName and rel:GetName()), tostring(relPoint), tostring(x), tostring(y),
-				tostring(f:GetLeft()), tostring(f:GetTop()))
+			local ok, text = pcall(Describe, f)
+			snap.frames[name] = ok and text or ("unreadable: " .. tostring(text))
 		end
 	end
 	ns.db.debug = snap
@@ -252,7 +280,7 @@ function ns.Holder(key, width, height, default, fallback)
 end
 
 local moversShown = false
-function ns.ToggleMovers()
+function ns.ToggleMovers(fromCombat)
 	if InCombatLockdown() then
 		ns.Print("can't move frames in combat.")
 		return
@@ -289,13 +317,14 @@ function ns.ToggleMovers()
 		end
 		holder.mover:SetShown(moversShown)
 	end
+	if ns.QuestBox then ns.QuestBox(moversShown, fromCombat) end
 	if moversShown then
-		ns.Print("drag frames to move them, right-click resets one. |cffffff00/slim move|r again to lock.")
+		ns.Print("drag frames to move them, right-click resets one. The green box is the quest list: drag it, or drag its corner to resize. |cffffff00/slim move|r again to lock.")
 	end
 end
 
 ns.On("PLAYER_REGEN_DISABLED", function()
-	if moversShown then ns.ToggleMovers() end
+	if moversShown then ns.ToggleMovers(true) end
 end)
 
 ---------------------------------------------------------------------------
@@ -305,7 +334,7 @@ SLASH_SLIMUI1 = "/slim"
 SLASH_SLIMUI2 = "/slimui"
 SlashCmdList.SLIMUI = function(msg)
 	local cmd = (msg or ""):lower():match("^%s*(%S*)")
-	if cmd == "move" or cmd == "unlock" or cmd == "lock" then
+	if cmd == "move" or cmd == "unlock" or cmd == "lock" or cmd == "quests" then
 		ns.ToggleMovers()
 	elseif cmd == "install" or cmd == "layout" then
 		ns.ShowInstall()
@@ -324,7 +353,7 @@ SlashCmdList.SLIMUI = function(msg)
 		ns.Print("micro menu/bag fade " .. (ns.db.fadeMenus and "on" or "off") .. " after /reload.")
 	else
 		ns.Print("commands:")
-		print("  /slim move - unlock frames to drag them")
+		print("  /slim move - unlock frames and the quest list to drag/resize them")
 		print("  /slim reset - put frames back to default")
 		print("  /slim install - apply the SlimUI Edit Mode layout + dock Details")
 		print("  /slim details - dock Details windows in the right panel again")

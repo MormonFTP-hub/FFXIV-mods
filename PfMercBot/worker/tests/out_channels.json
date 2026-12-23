@@ -1,0 +1,1118 @@
+{
+ "1563652844240896081": [
+  {
+   "id": "1580000000000072100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi"
+  },
+  {
+   "id": "1580000000000073100",
+   "webhook_id": "111222333",
+   "author": {
+    "id": "111222333",
+    "bot": true
+   },
+   "content": "",
+   "embeds": [
+    {
+     "title": "💰  NA + EU Merc Board",
+     "url": "https://xivpf.com/listings",
+     "color": 15844367,
+     "thumbnail": {
+      "url": "https://cdn.discordapp.com/attachments/1/1580000000000084100/icon065002.png?ex=1&hm=2"
+     },
+     "footer": {
+      "text": "Paying Party Finder listings · data from xivpf.com, FFLogs and the Lodestone"
+     },
+     "description": "### 3 parties paying for help\nBest offer **8M**\n🇺🇸 Aether **0**  ·  Crystal **0**  ·  Dynamis **0**  ·  Primal **1**\n🇪🇺 Chaos **0**  ·  Light **2**\n-# 🆕 new in the last 10 min"
+    },
+    {
+     "title": "Dancing Mad (Ultimate)",
+     "color": 10181046,
+     "description": "-# 1 party  ·  best offer 8M\n\n**💰 8M  ·  1/2  ·  🇺🇸 Primal**\n> 7/8 Static LF Sub for Tonight for P4+ \\|12/4 @3pm EST - 7pm EST - m2 melee or fake melee \\| Disc: rivvysenpai C…\nNeeds ⚔️  ·  spotted <t:1796414400:R>\n`/tell Ignis Viserion@Ultros`\n### [FFLogs](https://www.fflogs.com/character/na/ultros/Ignis%20Viserion)",
+     "image": {
+      "url": "https://cdn.discordapp.com/attachments/1/1580000000000081100/icon112269.png?ex=1&hm=2"
+     }
+    },
+    {
+     "title": "AAC Light-heavyweight M4 (Savage)",
+     "color": 15277667,
+     "description": "-# 1 party  ·  best offer 1M\n\n**💰 1M  ·  6/8  ·  🇪🇺 Light**\n> Speedprog for Friend into clear 500k per person; if you stay for 5 more clears after that 1mil per person; MT…\nNeeds 💚 ⚔️  ·  spotted <t:1796414400:R>\n`/tell Eldis Bliss@Shiva`\n### [FFLogs](https://www.fflogs.com/character/eu/shiva/Eldis%20Bliss)",
+     "image": {
+      "url": "https://cdn.discordapp.com/attachments/1/1580000000000082100/icon112192.png?ex=1&hm=2"
+     }
+    },
+    {
+     "title": "Futures Rewritten (Ultimate)",
+     "color": 3066993,
+     "description": "-# 1 party  ·  best offer 1M\n\n**💰 1M  ·  1/8  ·  🇪🇺 Light**\n> LPDU 7-1, p4 enrage into P5 kill, 1 mil for your help (please!!!)\nNeeds 🛡️×2 💚 ⚔️×4  ·  spotted <t:1796414400:R>\n`/tell Roninnl Denboer@Phoenix`\n### [FFLogs](https://www.fflogs.com/character/eu/phoenix/Roninnl%20Denboer)",
+     "image": {
+      "url": "https://cdn.discordapp.com/attachments/1/1580000000000083100/icon112639.png?ex=1&hm=2"
+     }
+    }
+   ],
+   "allowed_mentions": {
+    "parse": []
+   },
+   "attachments": [],
+   "username": "PF Mercs",
+   "files": [
+    {
+     "id": "1580000000000084100",
+     "filename": "icon065002.png"
+    },
+    {
+     "id": "1580000000000081100",
+     "filename": "icon112269.png"
+    },
+    {
+     "id": "1580000000000082100",
+     "filename": "icon112192.png"
+    },
+    {
+     "id": "1580000000000083100",
+     "filename": "icon112639.png"
+    }
+   ]
+  },
+  {
+   "id": "1580000000000078100",
+   "webhook_id": "111222333",
+   "author": {
+    "id": "111222333",
+    "bot": true
+   },
+   "content": "<@161345179222147072> 💰 **8M**  ·  Dancing Mad (Ultimate)  ·  🇺🇸 Primal  ·  1/2\n> 7/8 Static LF Sub for Tonight for P4+ \\|12/4 @3pm EST - 7pm EST - m2 melee or fake melee \\| Disc: rivvysenpai C…\n`/tell Ignis Viserion@Ultros`",
+   "username": "PF Mercs",
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000079100",
+   "webhook_id": "111222333",
+   "author": {
+    "id": "111222333",
+    "bot": true
+   },
+   "content": "-# 🔄 Next refresh <t:1796425058:R>  ·  last refreshed <t:1796424998:T>",
+   "username": "PF Mercs",
+   "allowed_mentions": {
+    "parse": []
+   }
+  }
+ ],
+ "1580000000000000001": [
+  {
+   "id": "1580000000000017100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi"
+  },
+  {
+   "id": "1580000000000037100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hey"
+  },
+  {
+   "id": "1580000000000057100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi deletes"
+  },
+  {
+   "id": "1580000000000087100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi again"
+  },
+  {
+   "id": "1580000000000101100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi 3"
+  },
+  {
+   "id": "1580000000000129100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "hi 4"
+  },
+  {
+   "id": "1580000000000184100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 0"
+  },
+  {
+   "id": "1580000000000185100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 1"
+  },
+  {
+   "id": "1580000000000186100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 2"
+  },
+  {
+   "id": "1580000000000187100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 3"
+  },
+  {
+   "id": "1580000000000188100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 4"
+  },
+  {
+   "id": "1580000000000189100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 5"
+  },
+  {
+   "id": "1580000000000190100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 6"
+  },
+  {
+   "id": "1580000000000191100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 7"
+  },
+  {
+   "id": "1580000000000192100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 8"
+  },
+  {
+   "id": "1580000000000193100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 9"
+  },
+  {
+   "id": "1580000000000194100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 10"
+  },
+  {
+   "id": "1580000000000195100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 11"
+  },
+  {
+   "id": "1580000000000196100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 12"
+  },
+  {
+   "id": "1580000000000197100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 13"
+  },
+  {
+   "id": "1580000000000198100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 14"
+  },
+  {
+   "id": "1580000000000199100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 15"
+  },
+  {
+   "id": "1580000000000200100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 16"
+  },
+  {
+   "id": "1580000000000201100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 17"
+  },
+  {
+   "id": "1580000000000202100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 18"
+  },
+  {
+   "id": "1580000000000203100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 19"
+  },
+  {
+   "id": "1580000000000204100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 20"
+  },
+  {
+   "id": "1580000000000205100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 21"
+  },
+  {
+   "id": "1580000000000206100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 22"
+  },
+  {
+   "id": "1580000000000207100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 23"
+  },
+  {
+   "id": "1580000000000208100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 24"
+  },
+  {
+   "id": "1580000000000209100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 25"
+  },
+  {
+   "id": "1580000000000210100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 26"
+  },
+  {
+   "id": "1580000000000211100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 27"
+  },
+  {
+   "id": "1580000000000212100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 28"
+  },
+  {
+   "id": "1580000000000213100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 29"
+  },
+  {
+   "id": "1580000000000214100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 30"
+  },
+  {
+   "id": "1580000000000215100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 31"
+  },
+  {
+   "id": "1580000000000216100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 32"
+  },
+  {
+   "id": "1580000000000217100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 33"
+  },
+  {
+   "id": "1580000000000218100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 34"
+  },
+  {
+   "id": "1580000000000219100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 35"
+  },
+  {
+   "id": "1580000000000220100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 36"
+  },
+  {
+   "id": "1580000000000221100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 37"
+  },
+  {
+   "id": "1580000000000222100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 38"
+  },
+  {
+   "id": "1580000000000223100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 39"
+  },
+  {
+   "id": "1580000000000224100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 40"
+  },
+  {
+   "id": "1580000000000225100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 41"
+  },
+  {
+   "id": "1580000000000226100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 42"
+  },
+  {
+   "id": "1580000000000227100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 43"
+  },
+  {
+   "id": "1580000000000228100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 44"
+  },
+  {
+   "id": "1580000000000229100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 45"
+  },
+  {
+   "id": "1580000000000230100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 46"
+  },
+  {
+   "id": "1580000000000231100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 47"
+  },
+  {
+   "id": "1580000000000232100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 48"
+  },
+  {
+   "id": "1580000000000233100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 49"
+  },
+  {
+   "id": "1580000000000234100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 50"
+  },
+  {
+   "id": "1580000000000235100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 51"
+  },
+  {
+   "id": "1580000000000236100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 52"
+  },
+  {
+   "id": "1580000000000237100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 53"
+  },
+  {
+   "id": "1580000000000238100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 54"
+  },
+  {
+   "id": "1580000000000239100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 55"
+  },
+  {
+   "id": "1580000000000240100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 56"
+  },
+  {
+   "id": "1580000000000241100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 57"
+  },
+  {
+   "id": "1580000000000242100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 58"
+  },
+  {
+   "id": "1580000000000243100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 59"
+  },
+  {
+   "id": "1580000000000244100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 60"
+  },
+  {
+   "id": "1580000000000245100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 61"
+  },
+  {
+   "id": "1580000000000246100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 62"
+  },
+  {
+   "id": "1580000000000247100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 63"
+  },
+  {
+   "id": "1580000000000248100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 64"
+  },
+  {
+   "id": "1580000000000249100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 65"
+  },
+  {
+   "id": "1580000000000250100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 66"
+  },
+  {
+   "id": "1580000000000251100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 67"
+  },
+  {
+   "id": "1580000000000252100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 68"
+  },
+  {
+   "id": "1580000000000253100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 69"
+  },
+  {
+   "id": "1580000000000254100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 70"
+  },
+  {
+   "id": "1580000000000255100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 71"
+  },
+  {
+   "id": "1580000000000256100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 72"
+  },
+  {
+   "id": "1580000000000257100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 73"
+  },
+  {
+   "id": "1580000000000258100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 74"
+  },
+  {
+   "id": "1580000000000259100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 75"
+  },
+  {
+   "id": "1580000000000260100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 76"
+  },
+  {
+   "id": "1580000000000261100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 77"
+  },
+  {
+   "id": "1580000000000262100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 78"
+  },
+  {
+   "id": "1580000000000263100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 79"
+  },
+  {
+   "id": "1580000000000264100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 80"
+  },
+  {
+   "id": "1580000000000265100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 81"
+  },
+  {
+   "id": "1580000000000266100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 82"
+  },
+  {
+   "id": "1580000000000267100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 83"
+  },
+  {
+   "id": "1580000000000268100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 84"
+  },
+  {
+   "id": "1580000000000269100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 85"
+  },
+  {
+   "id": "1580000000000270100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 86"
+  },
+  {
+   "id": "1580000000000271100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 87"
+  },
+  {
+   "id": "1580000000000272100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 88"
+  },
+  {
+   "id": "1580000000000273100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 89"
+  },
+  {
+   "id": "1580000000000274100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 90"
+  },
+  {
+   "id": "1580000000000275100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 91"
+  },
+  {
+   "id": "1580000000000276100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 92"
+  },
+  {
+   "id": "1580000000000277100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 93"
+  },
+  {
+   "id": "1580000000000278100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 94"
+  },
+  {
+   "id": "1580000000000279100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 95"
+  },
+  {
+   "id": "1580000000000280100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 96"
+  },
+  {
+   "id": "1580000000000281100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 97"
+  },
+  {
+   "id": "1580000000000282100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 98"
+  },
+  {
+   "id": "1580000000000283100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 99"
+  },
+  {
+   "id": "1580000000000284100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 100"
+  },
+  {
+   "id": "1580000000000285100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 101"
+  },
+  {
+   "id": "1580000000000286100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 102"
+  },
+  {
+   "id": "1580000000000287100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 103"
+  },
+  {
+   "id": "1580000000000288100",
+   "author": {
+    "id": "999",
+    "bot": false
+   },
+   "content": "chat 104"
+  },
+  {
+   "id": "1580000000000298100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "-# 🛑 = stop <@161345179222147072> pings  ·  ⛔ = stop <@222333444555666777> pings\n-# Stop a fight: 1️⃣ UCoB  2️⃣ FRU  3️⃣ Dancing Mad  4️⃣ DSR  5️⃣ TOP  6️⃣ UwU  7️⃣ TEA",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000299100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "## ⚔️ Ultimate parties  ·  NA + EU\n-# Every ultimate in Party Finder ([xivpf.com](<https://xivpf.com/listings>)), earliest phase first  ·  Open: T tank, H healer, M melee, R phys ranged, C caster, D any DPS, * anyone  ·  🆕 up under 10 min\n**UCoB**  ·  🇪🇺 EU  ·  4 parties\n```\nProg  Point          DC     Fill  Open    Leader        Description\nP3    Blackfire      Chaos  7/8   H       Frisian Dew   P3 Blackfire Prog · LPDU\nP3    Heavensfall    Light  2/8   TTHHMD  Cookie Panda  P3 from Heavensfall Trio - 2nd Range needs…\nP4    Adds -> clear  Chaos  2/8   THHRCD  Natsu Kasaki  P4 into kill · LPDU · helpers welcome · 3rd…\n      Clear party    Light  7/8   M       Soul Dg       cob\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000300100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**TEA**  ·  🇪🇺 EU  ·  3 parties\n```\nProg   Point                          DC     Fill  Open     Leader          Description\nP2     Nisi                           Light  1/8   THHMMRC  Nero Mikoshiba  help me prog pls · second nisi pass…\nP3-P4  Wormhole -> Perfect Alexander  Light  6/8   HR       Kiki Nomini     wormhole cleanup into p4 · LPDU\n       Clear party                    Light  4/8   HMMC     Fernern Demayj  c41 · lpdu · ot taken\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000301100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**Dancing Mad**  ·  🇺🇸 NA  ·  1 party\n```\nProg  Point              DC      Fill  Open    Pay  Leader             Description\nP4                       Primal  1/2   D       8M   Ignis Viserion     7/8 Static LF Sub for Tonight for P4…\n```\n**Dancing Mad**  ·  🇪🇺 EU  ·  6 parties\n```\nProg  Point              DC      Fill  Open    Pay  Leader             Description\nP3                       Light   1/2   C            Sunflower Beam     7/8 LF 1 caster • starts at 2 p.m. ST • P3…\nP4                       Light   2/8   TTHHMR       Yerentai Adarkim   P4 · LPDU - Role Stomps · M2 taken\nP4    -> clear           Chaos   1/2   H            Ibuki Harashi      7/8 static lf barrier healer for end of p4…\nP5    -> clear           Light   5/8   THR          Holypaiin Akihiko  p5 prog surely into clear , no memes · Full…\n      Clear party        Chaos   3/7   TTMM         Ava Nightbloom     Kill · have seen enrage · Lpdu+G1 G2…\n      Reclears / totems  Light   2/7   THHMC        Sayo Tama          totem · buddy, group stomps · prange joins…\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000302100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**DSR**  ·  🇺🇸 NA  ·  2 parties\n```\nProg  Point                   DC      Fill  Open    Leader          Description\nP6    Double Dragons (fresh)  Aether  4/8   HHRC    Sae Yun         p6 fresh 2nd caster fake melee\n      Reclears / totems       Aether  4/8   HMRC    Hyetta Xoxo     dsr? Yes, please.\n```\n**DSR**  ·  🇪🇺 EU  ·  2 parties\n```\nProg  Point                   DC      Fill  Open    Leader          Description\nP6    Wyrmsbreath 2           Light   2/8   THMMRC  Perlica Fae     p6 wb2 · lpdu · mt taken\n      Clear party             Chaos   2/8   TTHMMC  Sanda Kurokami  dwagon\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000303100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**TOP**  ·  🇪🇺 EU  ·  8 parties\n```\nProg   Point                        DC     Fill  Open     Leader            Description\nP1     Pantokrator                  Chaos  2/8   THHRCD   Jay Keshin        P1 pantokrator cleanup lpdu\nP2     Omega-M/F                    Light  6/8   TR       Serious Not       p2\nP2     Party Synergy                Light  1/8   TTHHMRC  Nakano Miku       'Party synergy m1 taken\nP3-P5  Hello World -> Run: Dynamis  Light  4/8   THRC     Alan Chorrux      hello world + monitors? p5 copium???\nP5     Delta                        Chaos  1/8   TTHDDDD  Xell Dincht       golden twins delta prog - H2 taken,3rd…\nP5     Sigma                        Chaos  3/8   THHMC    Pyrka Szlachetna  P5 sigma Helpers welcome\n       Clear party                  Chaos  6/8   MC       Larexis Avenn     c42 · OT taken · LPDU\n       Static recruiting            Chaos  1/2   *        Woot A'           [WHM/SGE or DRG/VPR] I'm looking for a…\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000304100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**UwU**  ·  🇺🇸 NA  ·  2 parties\n```\nProg  Point                 DC       Fill  Open    Leader              Description\nP3    Titan                 Primal   2/8   THHMMR  Ayzo Highwind       Titan Prog - Naur\nP4    Suppression -> clear  Dynamis  7/8   T       Kamui Apollo        supp prog to end hopefully! · caster can…\n```\n**UwU**  ·  🇪🇺 EU  ·  2 parties\n```\nProg  Point                 DC       Fill  Open    Leader              Description\n      Reclears / totems     Light    1/2   T       Albin Shadowstrike  casual static looking for standin tomorrow…\n      Reclears / totems     Light    5/8   THM     Berot Ornitier      chill totem, or not idk · ot taken\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000305100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**FRU**  ·  🇺🇸 NA  ·  1 party\n```\nProg   Point                       DC      Fill  Open     Pay  Leader               Description\nP1-P2  Enrage -> Usurper of Frost  Aether  1/8   TTHHMRC       Reinhard Delztus     P1 enrage into P2 prog! · Bring…\n```\n**FRU**  ·  🇪🇺 EU  ·  7 parties\n```\nProg   Point                       DC      Fill  Open     Pay  Leader               Description\nP3     Ultimate Relativity         Light   2/6   TMMC          Sole Veritas         UR prog, LPDU (Healer + Phys will…\nP3     Apocalypse                  Chaos   6/8   TM            Maybelle Esquire     APOC Completion pretty please…\nP3     Apocalypse                  Light   4/8   TTHD          Asriella Lilith      apoc derust lpdu\nP4     Crystallize Time -> clear   Light   3/8   TTHMC         Danielle Aequilleux  LPDU · CT Cleanup into C41 pwetty…\nP4     Crystallize Time -> clear   Light   4/8   THHM          Noble Peasant        CT Clean up into P5 prog into…\nP4     Enrage -> clear             Light   1/8   TTHDDDD  1M   Roninnl Denboer      LPDU 7-1, p4 enrage into P5 kill…\n       Reclears / totems           Chaos   6/8   TH            Ruby Tokoyami        fur mt taken\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000306100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "-# 🔔 <@161345179222147072>: UCoB, FRU, Dancing Mad, DSR, UwU, TEA  ·  🔔 <@222333444555666777>: every fight  ·  [⬆ switches](<https://discord.com/channels/278401450995089411/1580000000000000001/1580000000000298100>)\n-# (the switches were posted again: to undo one from before, put it on and take it off again)\n**UCoB**  ·  🇪🇺 EU  ·  1 party with 🔮 caster + 🏹 phys ranged open\n```\nProg  Point          DC     Fill  Leader        Description\nP4    Adds -> clear  Chaos  2/8   Natsu Kasaki  P4 into kill · LPDU · helpers welcome · 3rd…\n```\n**TEA**  ·  🇪🇺 EU  ·  1 party with 🔮 caster + 🏹 phys ranged open\n```\nProg  Point  DC     Fill  Leader          Description\nP2    Nisi   Light  1/8   Nero Mikoshiba  help me prog pls · second nisi pass · lpdu…\n```\n**DSR**  ·  🇺🇸 NA  ·  2 parties with 🔮 caster + 🏹 phys ranged open\n```\nProg  Point                   DC      Fill  Leader       Description\nP6    Double Dragons (fresh)  Aether  4/8   Sae Yun      p6 fresh 2nd caster fake melee\n      Reclears / totems       Aether  4/8   Hyetta Xoxo  dsr? Yes, please.\n```\n**DSR**  ·  🇪🇺 EU  ·  1 party with 🔮 caster + 🏹 phys ranged open\n```\nProg  Point                   DC      Fill  Leader       Description\nP6    Wyrmsbreath 2           Light   2/8   Perlica Fae  p6 wb2 · lpdu · mt taken\n```\n**TOP**  ·  🇪🇺 EU  ·  4 parties with 🔮 caster + 🏹 phys ranged open\n```\nProg   Point                        DC     Fill  Leader        Description\nP1     Pantokrator                  Chaos  2/8   Jay Keshin    P1 pantokrator cleanup lpdu\nP2     Party Synergy                Light  1/8   Nakano Miku   'Party synergy m1 taken\nP3-P5  Hello World -> Run: Dynamis  Light  4/8   Alan Chorrux  hello world + monitors? p5 copium???\nP5     Delta                        Chaos  1/8   Xell Dincht   golden twins delta prog - H2 taken,3rd…\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  },
+  {
+   "id": "1580000000000307100",
+   "author": {
+    "id": "1570476999628030112",
+    "bot": true
+   },
+   "content": "**FRU**  ·  🇺🇸 NA  ·  1 party with 🔮 caster + 🏹 phys ranged open\n```\nProg   Point                       DC      Fill  Leader            Description\nP1-P2  Enrage -> Usurper of Frost  Aether  1/8   Reinhard Delztus  P1 enrage into P2 prog! · Bring markers…\n```\n**FRU**  ·  🇪🇺 EU  ·  1 party with 🔮 caster + 🏹 phys ranged open\n```\nProg   Point                       DC      Fill  Leader            Description\nP4     Enrage -> clear             Light   1/8   Roninnl Denboer   LPDU 7-1, p4 enrage into P5 kill, 1 mil for…\n```",
+   "embeds": [],
+   "allowed_mentions": {
+    "parse": []
+   }
+  }
+ ]
+}

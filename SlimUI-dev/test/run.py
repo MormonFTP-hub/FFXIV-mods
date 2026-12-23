@@ -4,7 +4,7 @@ ADDON = r"E:\FFXIV-mods\SlimUI"
 BLIZZ = os.path.join(os.path.dirname(__file__), "..", "blizz")
 FILES = ["Core.lua", "Units.lua", "ActionBars.lua", "Chat.lua", "Minimap.lua", "Skins.lua", "Layout.lua"]
 
-def run(label, secret=False, cls="PALADIN", user_layouts="", active=1, script=""):
+def run(label, secret=False, cls="PALADIN", user_layouts="", active=1, script="", files=None, addon=None):
     L = lua51.LuaRuntime(unpack_returned_tuples=True)
     g = L.globals()
     def ex(code, name):
@@ -20,11 +20,12 @@ def run(label, secret=False, cls="PALADIN", user_layouts="", active=1, script=""
         ex(user_layouts, "user_layouts")()
     g.ACTIVE_LAYOUT = active
     ns = L.table()
-    for f in FILES:
-        ex(open(os.path.join(ADDON, f), encoding="utf-8").read(), f)("SlimUI", ns)
+    for f in (files or FILES):
+        ex(open(os.path.join(addon or ADDON, f), encoding="utf-8").read(), f)("SlimUI", ns)
     ex(script, "script")()
-    errs = list(g.ERRORS.values())
     logs = list(g.LOG.values())
+    # SlimUI reports its own failures in chat instead of raising: count those too
+    errs = list(g.ERRORS.values()) + [l for l in logs if "error:" in l]
     print("=== %s: %d errors" % (label, len(errs)))
     for e in errs: print("  ERR", e)
     for l in logs: print("  ", l)

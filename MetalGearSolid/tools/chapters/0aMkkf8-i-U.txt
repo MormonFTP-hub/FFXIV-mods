@@ -1,0 +1,5 @@
+Diablo, all cinematics (Nox). Times are h:mm, placed from one frame every 5 seconds.
+
+0:00  The ruined village
+0:02  Below the cathedral
+0:06  Ending

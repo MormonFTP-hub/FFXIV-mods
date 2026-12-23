@@ -1,0 +1,30 @@
+{
+ "segments": [
+  [433, 470],
+  [503, 520],
+  [693, 750],
+  [993, 1000],
+  [1023, 1070],
+  [1113, 1120],
+  [1173, 1200],
+  [1273, 1290],
+  [1383, 1400],
+  [1433, 1460],
+  [1663, 1720],
+  [2083, 2090],
+  [2313, 2330],
+  [2373, 2410],
+  [2433, 2450],
+  [2503, 2510],
+  [2733, 2750],
+  [2833, 2910],
+  [3133, 3140],
+  [3273, 3320],
+  [3413, 3430],
+  [3453, 3470]
+ ],
+ "method": "candidate frames found by the classifier, every one labelled by eye; stretches only over runs of gameplay frames",
+ "markedWrong": "0 of 80 marked frames are story; every marked frame was looked at by eye (play with a dialogue box kept at normal speed)",
+ "missed": "about 15% of the gameplay (single 10-20 s glimpses left out)",
+ "share": "15% of the video"
+}

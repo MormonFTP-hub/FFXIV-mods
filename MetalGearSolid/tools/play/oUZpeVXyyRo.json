@@ -1,0 +1,19 @@
+{
+ "segments": [
+  [2673, 2680],
+  [10143, 10150],
+  [10943, 10970],
+  [22283, 22650],
+  [23353, 23380],
+  [23473, 23500],
+  [23563, 23590],
+  [23743, 23790],
+  [23833, 23870],
+  [25783, 26820],
+  [27773, 27990]
+ ],
+ "method": "battles only: candidates labelled by eye; unlabelled frames need a 0.95 score and none reach it",
+ "markedWrong": "0 of 182 marked frames are story: with a strict threshold every marked frame is one a person labelled as a battle",
+ "missed": "field walking and battles shorter than 20 s; most of this cut is story anyway",
+ "share": "6.3% of the video"
+}

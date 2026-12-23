@@ -60,6 +60,16 @@ local function Skin(button)
 	border:SetAllPoints()
 	border:SetColorTexture(0, 0, 0, 1)
 
+	-- Blizzard insets the cooldown sweep 2-3px to sit inside its rounded art;
+	-- on a square icon that leaves an undimmed rim, so the sweeps cover the icon
+	for _, key in ipairs({ "cooldown", "chargeCooldown", "lossOfControlCooldown" }) do
+		local sweep = button[key]
+		if sweep then
+			sweep:ClearAllPoints()
+			sweep:SetAllPoints(icon)
+		end
+	end
+
 	FlattenArt(button)
 	if button.UpdateButtonArt then hooksecurefunc(button, "UpdateButtonArt", FlattenArt) end
 
@@ -113,7 +123,7 @@ local function SkinButtons()
 	for _, prefix in ipairs(BUTTONS) do
 		for i = 1, 12 do
 			local button = _G[prefix .. i]
-			if button then Skin(button) end
+			if button then ns.Try(Skin, button) end
 		end
 	end
 end

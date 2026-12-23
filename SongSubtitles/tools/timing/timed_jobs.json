@@ -1,0 +1,892 @@
+[
+ {
+  "key": "132",
+  "ogg": 844,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\132.txt",
+  "language": "en",
+  "lrclib": 3334543,
+  "album": 429,
+  "timeline": 132,
+  "unroll": 429
+ },
+ {
+  "key": "155",
+  "ogg": 155,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\155.txt",
+  "language": "en",
+  "lrclib": 25016460,
+  "album": 430.315102,
+  "timeline": 155,
+  "unroll": 430.315102
+ },
+ {
+  "key": "156",
+  "ogg": 156,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\156.txt",
+  "language": "en",
+  "lrclib": 33759691,
+  "album": 695,
+  "timeline": 156,
+  "unroll": 695
+ },
+ {
+  "key": "179",
+  "ogg": 179,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\179.txt",
+  "language": "en",
+  "lrclib": 26643273,
+  "album": 337.92,
+  "timeline": 179,
+  "unroll": 337.92
+ },
+ {
+  "key": "196",
+  "ogg": 196,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\196.txt",
+  "language": "en",
+  "lrclib": 14964138,
+  "album": 280,
+  "timeline": 196,
+  "unroll": 280
+ },
+ {
+  "key": "221",
+  "ogg": 221,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\221.txt",
+  "language": "en",
+  "lrclib": 31366788,
+  "album": 638,
+  "timeline": 221,
+  "unroll": 638
+ },
+ {
+  "key": "226",
+  "ogg": 226,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\226.txt",
+  "language": "en",
+  "lrclib": 3714778,
+  "album": 117,
+  "timeline": 226,
+  "unroll": 117
+ },
+ {
+  "key": "231",
+  "ogg": 231,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\231.txt",
+  "language": "en",
+  "lrclib": 963719,
+  "album": 480,
+  "timeline": 231,
+  "unroll": 480
+ },
+ {
+  "key": "272",
+  "ogg": 382,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\272.txt",
+  "language": "en",
+  "lrclib": 4797504,
+  "album": 343,
+  "timeline": 272,
+  "unroll": 343
+ },
+ {
+  "key": "279",
+  "ogg": 279,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\279.txt",
+  "language": "en",
+  "lrclib": 23153154,
+  "album": 128.914286,
+  "timeline": 279,
+  "unroll": 128.914286
+ },
+ {
+  "key": "325",
+  "ogg": 325,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\325.txt",
+  "language": "en",
+  "lrclib": 34915058,
+  "album": 447,
+  "timeline": 325,
+  "unroll": 447
+ },
+ {
+  "key": "327",
+  "ogg": 327,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\327.txt",
+  "language": "en",
+  "lrclib": 38514775,
+  "album": 321,
+  "timeline": 327,
+  "unroll": 321
+ },
+ {
+  "key": "366",
+  "ogg": 366,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\366.txt",
+  "language": "en",
+  "lrclib": 11349335,
+  "album": 496,
+  "timeline": 366,
+  "unroll": 496
+ },
+ {
+  "key": "369",
+  "ogg": 369,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\369.txt",
+  "language": "en",
+  "lrclib": 11349392,
+  "album": 273,
+  "timeline": 369,
+  "unroll": 273
+ },
+ {
+  "key": "384",
+  "ogg": 384,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\384.txt",
+  "language": "en",
+  "lrclib": 11199380,
+  "album": 215,
+  "timeline": 384,
+  "unroll": 215
+ },
+ {
+  "key": "402",
+  "ogg": 402,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\402.txt",
+  "language": "en",
+  "lrclib": 3337008,
+  "album": 407,
+  "timeline": 402,
+  "unroll": 407
+ },
+ {
+  "key": "411",
+  "ogg": 411,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\411.txt",
+  "language": "en",
+  "lrclib": 25076434,
+  "album": 385.933061,
+  "timeline": 411,
+  "unroll": 385.933061
+ },
+ {
+  "key": "413",
+  "ogg": 413,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\413.txt",
+  "language": "en",
+  "lrclib": 35235597,
+  "album": 258,
+  "timeline": 413,
+  "unroll": 258
+ },
+ {
+  "key": "422",
+  "ogg": 422,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\422.txt",
+  "language": "en",
+  "lrclib": 20134136,
+  "album": 271.12,
+  "timeline": 422,
+  "unroll": 271.12
+ },
+ {
+  "key": "466",
+  "ogg": 466,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\466.txt",
+  "language": "en",
+  "lrclib": 18738745,
+  "album": 148.747778,
+  "timeline": 466,
+  "unroll": 148.747778
+ },
+ {
+  "key": "467",
+  "ogg": 467,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\467.txt",
+  "language": "en",
+  "lrclib": 3322158,
+  "album": 346,
+  "timeline": 467,
+  "unroll": 346
+ },
+ {
+  "key": "470",
+  "ogg": 470,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\470.txt",
+  "language": "en",
+  "lrclib": 11544783,
+  "album": 196,
+  "timeline": 470,
+  "unroll": 196
+ },
+ {
+  "key": "473",
+  "ogg": 473,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\473.txt",
+  "language": "en",
+  "lrclib": 19559477,
+  "album": 177.946122,
+  "timeline": 473,
+  "unroll": 177.946122
+ },
+ {
+  "key": "523",
+  "ogg": 523,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\523.txt",
+  "language": "en",
+  "lrclib": 34463151,
+  "album": 331,
+  "timeline": 523,
+  "unroll": 331
+ },
+ {
+  "key": "543",
+  "ogg": 543,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\543.txt",
+  "language": "en",
+  "lrclib": 35038694,
+  "album": 347,
+  "timeline": 543,
+  "unroll": 347
+ },
+ {
+  "key": "546",
+  "ogg": 546,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\546.txt",
+  "language": "en",
+  "lrclib": 35038651,
+  "album": 309,
+  "timeline": 546,
+  "unroll": 309
+ },
+ {
+  "key": "582",
+  "ogg": 582,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\582.txt",
+  "language": "ja",
+  "lrclib": 7382729,
+  "album": 289,
+  "timeline": 582,
+  "unroll": 289
+ },
+ {
+  "key": "586",
+  "ogg": 586,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\586.txt",
+  "language": "en",
+  "lrclib": 7382656,
+  "album": 291,
+  "timeline": 586,
+  "unroll": 291
+ },
+ {
+  "key": "613",
+  "ogg": 613,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\613.txt",
+  "language": "en",
+  "lrclib": 7198019,
+  "album": 255,
+  "timeline": 613,
+  "unroll": 255
+ },
+ {
+  "key": "660",
+  "ogg": 660,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\660.txt",
+  "language": "en",
+  "lrclib": 962136,
+  "album": 517,
+  "timeline": 660,
+  "unroll": 517
+ },
+ {
+  "key": "684",
+  "ogg": 684,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\684.txt",
+  "language": "en",
+  "lrclib": 7383179,
+  "album": 435,
+  "timeline": 684,
+  "unroll": 435
+ },
+ {
+  "key": "685",
+  "ogg": 685,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\685.txt",
+  "language": "en",
+  "lrclib": 30501573,
+  "album": 561,
+  "timeline": 685,
+  "unroll": 561
+ },
+ {
+  "key": "695",
+  "ogg": 695,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\695.txt",
+  "language": "en",
+  "lrclib": 7383045,
+  "album": 305,
+  "timeline": 695,
+  "unroll": 305
+ },
+ {
+  "key": "698",
+  "ogg": 698,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\698.txt",
+  "language": "en",
+  "lrclib": 7383331,
+  "album": 468,
+  "timeline": 698,
+  "unroll": 468
+ },
+ {
+  "key": "700",
+  "ogg": 700,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\700.txt",
+  "language": "en",
+  "lrclib": 7383116,
+  "album": 323,
+  "timeline": 700,
+  "unroll": 323
+ },
+ {
+  "key": "704",
+  "ogg": 704,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\704.txt",
+  "language": "en",
+  "lrclib": 962061,
+  "album": 182,
+  "timeline": 704,
+  "unroll": 182
+ },
+ {
+  "key": "706",
+  "ogg": 706,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\706.txt",
+  "language": "en",
+  "lrclib": 6575514,
+  "album": 536,
+  "timeline": 706,
+  "unroll": 536
+ },
+ {
+  "key": "706-37149188",
+  "ogg": 706,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\706-37149188.txt",
+  "language": "en",
+  "lrclib": 37149188,
+  "album": 287,
+  "timeline": 706,
+  "unroll": 287
+ },
+ {
+  "key": "717",
+  "ogg": 717,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\717.txt",
+  "language": "en",
+  "lrclib": 38502939,
+  "album": 433,
+  "timeline": 717,
+  "unroll": 433
+ },
+ {
+  "key": "723",
+  "ogg": 723,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\723.txt",
+  "language": "en",
+  "lrclib": 27486461,
+  "album": 215.172993,
+  "timeline": 723,
+  "unroll": 215.172993
+ },
+ {
+  "key": "725",
+  "ogg": 725,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\725.txt",
+  "language": "en",
+  "lrclib": 34812759,
+  "album": 226,
+  "timeline": 725,
+  "unroll": 226
+ },
+ {
+  "key": "733",
+  "ogg": 733,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\733.txt",
+  "language": "en",
+  "lrclib": 18446114,
+  "album": 246.700408,
+  "timeline": 733,
+  "unroll": 246.700408
+ },
+ {
+  "key": "737",
+  "ogg": 737,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\737.txt",
+  "language": "en",
+  "lrclib": 34049159,
+  "album": 277,
+  "timeline": 737,
+  "unroll": 277
+ },
+ {
+  "key": "748",
+  "ogg": 748,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\748.txt",
+  "language": "en",
+  "lrclib": 31453614,
+  "album": 327,
+  "timeline": 748,
+  "unroll": 327
+ },
+ {
+  "key": "752",
+  "ogg": 752,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\752.txt",
+  "language": "en",
+  "lrclib": 13080843,
+  "album": 335.786667,
+  "timeline": 752,
+  "unroll": 335.786667
+ },
+ {
+  "key": "762",
+  "ogg": 646,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\762.txt",
+  "language": "en",
+  "lrclib": 38968388,
+  "album": 270,
+  "timeline": 762,
+  "unroll": 270
+ },
+ {
+  "key": "762-17566055",
+  "ogg": 646,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\762-17566055.txt",
+  "language": "en",
+  "lrclib": 17566055,
+  "album": 272,
+  "timeline": 762,
+  "unroll": 272
+ },
+ {
+  "key": "762-22697008",
+  "ogg": 646,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\762-22697008.txt",
+  "language": "en",
+  "lrclib": 22697008,
+  "album": 270.654694,
+  "timeline": 762,
+  "unroll": 270.654694
+ },
+ {
+  "key": "762-38758183",
+  "ogg": 762,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\762-38758183.txt",
+  "language": "en",
+  "lrclib": 38758183,
+  "album": 361,
+  "timeline": 762,
+  "unroll": 361
+ },
+ {
+  "key": "771",
+  "ogg": 768,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\771.txt",
+  "language": "en",
+  "lrclib": 8812929,
+  "album": 452,
+  "timeline": 771,
+  "unroll": 452
+ },
+ {
+  "key": "771-31158232",
+  "ogg": 771,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\771-31158232.txt",
+  "language": "en",
+  "lrclib": 31158232,
+  "album": 459,
+  "timeline": 771,
+  "unroll": 459
+ },
+ {
+  "key": "782",
+  "ogg": 782,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\782.txt",
+  "language": "en",
+  "lrclib": 24634004,
+  "album": 154,
+  "timeline": 782,
+  "unroll": 154
+ },
+ {
+  "key": "789",
+  "ogg": 789,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\789.txt",
+  "language": "en",
+  "lrclib": 4022409,
+  "album": 259,
+  "timeline": 789,
+  "unroll": 259
+ },
+ {
+  "key": "816",
+  "ogg": 816,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\816.txt",
+  "language": "en",
+  "lrclib": 34049237,
+  "album": 178,
+  "timeline": 816,
+  "unroll": 178
+ },
+ {
+  "key": "830",
+  "ogg": 831,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\830.txt",
+  "language": "en",
+  "lrclib": 7341652,
+  "album": 328,
+  "timeline": 830,
+  "unroll": 328
+ },
+ {
+  "key": "845",
+  "ogg": 845,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\845.txt",
+  "language": "en",
+  "lrclib": 26543916,
+  "album": 518.6612239,
+  "timeline": 845,
+  "unroll": 518.6612239
+ },
+ {
+  "key": "862",
+  "ogg": 862,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\862.txt",
+  "language": "en",
+  "lrclib": 18658423,
+  "album": 449.097143,
+  "timeline": 862,
+  "unroll": 449.097143
+ },
+ {
+  "key": "870",
+  "ogg": 870,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\870.txt",
+  "language": "en",
+  "lrclib": 22471810,
+  "album": 360.437551,
+  "timeline": 870,
+  "unroll": 360.437551
+ },
+ {
+  "key": "871",
+  "ogg": 871,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\871.txt",
+  "language": "en",
+  "lrclib": 10156382,
+  "album": 374,
+  "timeline": 871,
+  "unroll": 374
+ },
+ {
+  "key": "873",
+  "ogg": 873,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\873.txt",
+  "language": "en",
+  "lrclib": 3325207,
+  "album": 334,
+  "timeline": 873,
+  "unroll": 334
+ },
+ {
+  "key": "886",
+  "ogg": 886,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\886.txt",
+  "language": "en",
+  "lrclib": 962103,
+  "album": 277,
+  "timeline": 886,
+  "unroll": 277
+ },
+ {
+  "key": "894",
+  "ogg": 894,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\894.txt",
+  "language": "en",
+  "lrclib": 27175212,
+  "album": 243.800816,
+  "timeline": 894,
+  "unroll": 243.800816
+ },
+ {
+  "key": "899",
+  "ogg": 899,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\899.txt",
+  "language": "en",
+  "lrclib": 7341597,
+  "album": 263,
+  "timeline": 899,
+  "unroll": 263
+ },
+ {
+  "key": "915",
+  "ogg": 915,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\915.txt",
+  "language": "en",
+  "lrclib": 11544761,
+  "album": 270,
+  "timeline": 915,
+  "unroll": 270
+ },
+ {
+  "key": "938",
+  "ogg": 938,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\938.txt",
+  "language": "en",
+  "lrclib": 11544765,
+  "album": 259,
+  "timeline": 938,
+  "unroll": 259
+ },
+ {
+  "key": "940",
+  "ogg": 940,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\940.txt",
+  "language": "en",
+  "lrclib": 4809399,
+  "album": 386,
+  "timeline": 940,
+  "unroll": 386
+ },
+ {
+  "key": "950",
+  "ogg": 950,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\950.txt",
+  "language": "en",
+  "lrclib": 40533466,
+  "album": 278,
+  "timeline": 950,
+  "unroll": 278
+ },
+ {
+  "key": "954",
+  "ogg": 954,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\954.txt",
+  "language": "en",
+  "lrclib": 24176291,
+  "album": 138.919184,
+  "timeline": 954,
+  "unroll": 138.919184
+ },
+ {
+  "key": "955",
+  "ogg": 955,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\955.txt",
+  "language": "en",
+  "lrclib": 37869244,
+  "album": 139,
+  "timeline": 955,
+  "unroll": 139
+ },
+ {
+  "key": "956",
+  "ogg": 956,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\956.txt",
+  "language": "en",
+  "lrclib": 19129565,
+  "album": 194.3742399,
+  "timeline": 956,
+  "unroll": 194.3742399
+ },
+ {
+  "key": "958",
+  "ogg": 958,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\958.txt",
+  "language": "en",
+  "lrclib": 21087246,
+  "album": 301,
+  "timeline": 958,
+  "unroll": 301
+ },
+ {
+  "key": "960",
+  "ogg": 960,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\960.txt",
+  "language": "en",
+  "lrclib": 13698070,
+  "album": 314,
+  "timeline": 960,
+  "unroll": 314
+ },
+ {
+  "key": "973",
+  "ogg": 973,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\973.txt",
+  "language": "en",
+  "lrclib": 25020665,
+  "album": 237.818776,
+  "timeline": 973,
+  "unroll": 237.818776
+ },
+ {
+  "key": "977",
+  "ogg": 977,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\977.txt",
+  "language": "en",
+  "lrclib": 10276049,
+  "album": 343,
+  "timeline": 977,
+  "unroll": 343
+ },
+ {
+  "key": "20008",
+  "ogg": 20008,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20008.txt",
+  "language": "en",
+  "lrclib": 18313115,
+  "album": 364,
+  "timeline": 20008,
+  "unroll": 364
+ },
+ {
+  "key": "20011",
+  "ogg": 20011,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20011.txt",
+  "language": "en",
+  "lrclib": 3322858,
+  "album": 211,
+  "timeline": 20011,
+  "unroll": 211
+ },
+ {
+  "key": "20023",
+  "ogg": 20023,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20023.txt",
+  "language": "en",
+  "lrclib": 18449669,
+  "album": 333.897143,
+  "timeline": 20023,
+  "unroll": 333.897143
+ },
+ {
+  "key": "20090",
+  "ogg": 20090,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20090.txt",
+  "language": "en",
+  "lrclib": 16159129,
+  "album": 269,
+  "timeline": 20090,
+  "unroll": 269
+ },
+ {
+  "key": "20092",
+  "ogg": 20092,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20092.txt",
+  "language": "en",
+  "lrclib": 38502888,
+  "album": 330,
+  "timeline": 20092,
+  "unroll": 330
+ },
+ {
+  "key": "20099",
+  "ogg": 20099,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20099.txt",
+  "language": "en",
+  "lrclib": 4023795,
+  "album": 294,
+  "timeline": 20099,
+  "unroll": 294
+ },
+ {
+  "key": "20143",
+  "ogg": 20143,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20143.txt",
+  "language": "en",
+  "lrclib": 38749829,
+  "album": 332,
+  "timeline": 20143,
+  "unroll": 332
+ },
+ {
+  "key": "20147",
+  "ogg": 20147,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20147.txt",
+  "language": "en",
+  "lrclib": 24684939,
+  "album": 222.513946,
+  "timeline": 20147,
+  "unroll": 222.513946
+ },
+ {
+  "key": "20148",
+  "ogg": 20148,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20148.txt",
+  "language": "en",
+  "lrclib": 30680404,
+  "album": 213,
+  "timeline": 20148,
+  "unroll": 213
+ },
+ {
+  "key": "20156",
+  "ogg": 20156,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20156.txt",
+  "language": "en",
+  "lrclib": 37033421,
+  "album": 338,
+  "timeline": 20156,
+  "unroll": 338
+ },
+ {
+  "key": "20205",
+  "ogg": 20205,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20205.txt",
+  "language": "en",
+  "lrclib": 23468640,
+  "album": 264.021333,
+  "timeline": 20205,
+  "unroll": 264.021333
+ },
+ {
+  "key": "20209",
+  "ogg": 694,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20209.txt",
+  "language": "en",
+  "lrclib": 38131274,
+  "album": 263,
+  "timeline": 20209,
+  "unroll": 263
+ },
+ {
+  "key": "20209-38500821",
+  "ogg": 694,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20209-38500821.txt",
+  "language": "en",
+  "lrclib": 38500821,
+  "album": 284,
+  "timeline": 20209,
+  "unroll": 284
+ },
+ {
+  "key": "20210",
+  "ogg": 20210,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20210.txt",
+  "language": "en",
+  "lrclib": 17064258,
+  "album": 381,
+  "timeline": 20210,
+  "unroll": 381
+ },
+ {
+  "key": "20241",
+  "ogg": 20241,
+  "lines": "E:\\FFXIV-mods\\SongSubtitles\\work\\timing\\timedwords\\20241.txt",
+  "language": "en",
+  "lrclib": 42106386,
+  "album": 181,
+  "timeline": 20241,
+  "unroll": 181
+ }
+]

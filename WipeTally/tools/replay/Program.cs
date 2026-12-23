@@ -1,0 +1,149 @@
+using WipeTally;
+
+// usage: dotnet run -- <score|report|show|learn> [options]
+//   report             one line for every wipe: the cause and who (jobs only)
+//   score              judge every wipe with what was known before it, compare with who owned up
+//   show <n> [day]     print wipes that have an answer: what happened, the prediction, who it was (jobs only)
+//   (add --cold: learn nothing on the way; --lists-only: leave attacks.json out)
+//   look <"Dec 18 18:36"> [from to]   every attack of one pull, and where everyone stood (jobs only)
+//   learn <out.json>   learn how each attack normally goes, for the plugin to start with
+// --folder <a;b>: other folders with logs than your own
+var options = args;
+args = args.TakeWhile(a => !a.StartsWith("--")).ToArray();
+var mode = args.Length > 0 ? args[0] : "score";
+var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Advanced Combat Tracker\FFXIVLogs");
+var folders = options.Contains("--folder") ? options[Array.IndexOf(options, "--folder") + 1].Split(';') : [folder];
+var pulls = folders.SelectMany(PullCache.Read).OrderBy(p => p.Start).ToList();
+
+// The picks made by hand in the plugin.
+var bookFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"XIVLauncher\pluginConfigs\WipeTally\wipes.json");
+var picked = new Dictionary<ReplayedPull, HashSet<string>>();
+foreach (var record in TallyBook.Load(bookFile).Records.Where(r => r.Blamed.Count > 0))
+{
+    var pull = pulls.Where(p => p.Wiped).MinBy(p => Math.Abs((p.End - record.Time).TotalSeconds));
+    if (pull != null && Math.Abs((pull.End - record.Time).TotalSeconds) < 90)
+        picked[pull] = record.Blamed.ToHashSet();
+}
+
+var known = new FightKnowledge();
+using (var lists = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", "mistakes.json")))
+    known.LoadLists(lists);
+// --cold: as in a fight nobody here has logged yet. --lists-only: without the attack kinds from BossMod Reborn.
+var cold = options.Contains("--cold");
+if (!options.Contains("--lists-only"))
+    using (var attacks = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data", "attacks.json")))
+        known.LoadAttacks(attacks);
+
+var wipes = pulls.Where(p => p.Wiped).ToList();
+Console.WriteLine($"{pulls.Count} pulls, {wipes.Count} wipes, {pulls.Count(p => p.Cleared)} clears; " +
+                  $"{wipes.Count(p => p.OwnedUp.Count > 0)} wipes where someone owned up, {picked.Count} picked by hand");
+
+if (mode == "learn")
+{
+    foreach (var pull in pulls)
+        known.Learn(pull.Log);
+    using var o = File.Create(args[1]);
+    known.Save(o);
+    Console.WriteLine($"{known.Fights.Count} fights, {known.Fights.Sum(f => f.Value.Count)} attacks -> {args[1]} ({o.Length:N0} bytes)");
+    return;
+}
+
+string Job(ReplayedPull p, string key) => key.Length == 0 ? "(nobody)" : p.Log.Find(key)?.Job ?? "?";
+string Hide(ReplayedPull p, string text)
+{
+    foreach (var x in p.Log.Party)
+        text = text.Replace(x.Short, x.Job).Replace(x.Name, x.Job);
+    return text;
+}
+
+if (mode == "look")
+{
+    // look "Dec 18 18:36" [from to]: every attack of one pull in that stretch, and where everyone stood (jobs only)
+    var chosen = pulls.First(p => p.Start.ToString("MMM d HH:mm") == args[1]);
+    var (a0, a1) = args.Length > 3 ? (double.Parse(args[2]), double.Parse(args[3])) : (chosen.Log.Length - 25, chosen.Log.Length);
+    string Place(string key, double at) => chosen.Log.IsDead(key, at) ? "dead" : chosen.Log.Where(key, at) is { } s ? $"{s.X:0.0},{s.Y:0.0}" : "?";
+    var lines = new List<(double At, string Text)>();
+    foreach (var w in Wave.Of(chosen.Log).Where(w => w.At >= a0 && w.At <= a1))
+    {
+        lines.Add((w.At, $"{(w.Name.Length > 0 ? w.Name : "auto")}#{w.Id:X} [{known.KindOf(chosen.Log.Territory, w.Id)}] " + string.Join(" ", w.Actions.Select(a =>
+            $"<{(a.From is { } o ? $"{o.X:0},{o.Y:0} f{a.Facing:0.0}" : "")}{(a.Aimed.Length > 0 ? " aim " + Job(chosen, a.Aimed) : "")}{(a.Tethered.Length > 0 ? " tether " + Job(chosen, a.Tethered) : "")}: " +
+            string.Join(",", a.Targets.Select(t => $"{Job(chosen, t.Who)} {(t.Damage < 0 ? "-" : t.MaxHp > 0 ? 100 * t.Damage / t.MaxHp : 0)}")) + ">"))));
+        if (w.Name.Length > 0)
+            lines.Add((w.At + 0.001, "    at: " + string.Join("  ", chosen.Log.Party.Select(p => $"{p.Job}({Place(p.Key, w.At)})"))));
+    }
+
+    lines.AddRange(chosen.Log.Deaths.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"** {Job(chosen, d.Who)} DIED at {Place(d.Who, d.At - 0.01)}")));
+    lines.AddRange(chosen.Log.Tethers.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"-- tether {Job(chosen, d.Who)} to {(d.Other.Length > 0 ? Job(chosen, d.Other) : $"{d.Enemy:X}")}")));
+    lines.AddRange(chosen.Log.Markers.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"-- marker {d.Id:X} on {Job(chosen, d.Who)}")));
+    lines.AddRange(chosen.Log.Downs.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"-- {d.Name} killed by {Job(chosen, d.By)}, last hit {d.SinceHit:0.0} s before")));
+    lines.AddRange(chosen.Log.Effects.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"-- {Job(chosen, d.Who)} got {d.Name}#{d.Id:X} {d.Seconds:0}s")));
+    lines.AddRange(chosen.Log.Mitigation.Where(d => d.At >= a0 && d.At <= a1).Select(d => (d.At, $"-- {Job(chosen, d.Who)} used {d.Action}")));
+    foreach (var (at, text) in lines.OrderBy(l => l.At))
+        Console.WriteLine($"{at,6:0.0} {text}");
+    return;
+}
+
+var from = args.Length > 2 && mode == "show" ? DateTime.Parse(args[2]) : DateTime.MinValue;
+var limit = mode == "show" && args.Length > 1 ? int.Parse(args[1]) : 0;
+var taught = new List<WipeRecord>();
+var withLessons = (First: 0, Two: 0);
+var byAttack = new Dictionary<string, int>();
+var causes = new Dictionary<Cause, int>();
+var tests = new Dictionary<string, (int N, int Top1, int Top2, int Top3, int First, int Second, double Chance)>();
+var split = new DateTime(2026, 12, 21, 6, 0, 0);
+var sweep = new SortedDictionary<string, (int N, int Top1, int Top2)>(StringComparer.Ordinal);
+foreach (var pull in pulls)
+{
+    // Weights are only ever compared on the tuning days.
+    var answer = picked.GetValueOrDefault(pull) ?? pull.OwnedUp;
+    if (mode == "sweep" && pull.Wiped && pull.Start < split && answer.Count > 0)
+    {
+        var (halves, slips) = (FaultFinder.HalvesIn, FaultFinder.SlipWeight);
+        foreach (var h in new[] { 0.5, 1, 2, 4 })
+        foreach (var w in new[] { 0.2, 0.45, 0.8 })
+        {
+            (FaultFinder.HalvesIn, FaultFinder.SlipWeight) = (h, w);
+            var order = FaultFinder.Judge(pull.Log, known)?.Suspects.Where(x => x.Who.Length > 0).Select(x => x.Who).ToList() ?? new();
+            var key = $"halves in {h} s, slip {w}";
+            var t = sweep.GetValueOrDefault(key);
+            sweep[key] = (t.N + 1, t.Top1 + (order.Take(1).Any(answer.Contains) ? 1 : 0), t.Top2 + (order.Take(2).Any(answer.Contains) ? 1 : 0));
+        }
+
+        (FaultFinder.HalvesIn, FaultFinder.SlipWeight) = (halves, slips);
+    }
+
+    if (pull.Wiped && FaultFinder.Judge(pull.Log, known) is { } verdict)
+    {
+        causes[verdict.Cause] = causes.GetValueOrDefault(verdict.Cause) + 1;
+        var attackKey = $"{verdict.Cause}:{known.Facts(pull.Log.Territory, verdict.Attack)?.Name ?? pull.Log.Actions.FirstOrDefault(a => a.Id == verdict.Attack)?.Name}#{verdict.Attack:X}";
+        byAttack[attackKey] = byAttack.GetValueOrDefault(attackKey) + 1;
+        var truth = picked.GetValueOrDefault(pull) ?? pull.OwnedUp;
+        if (mode == "report")
+        {
+            Console.WriteLine($"{pull.Start:MMM d HH:mm} {pull.Log.Length,4:0}s  {verdict.Cause}: {Hide(pull, verdict.Text)}");
+            Console.WriteLine($"      {string.Join(", ", verdict.Suspects.Take(3).Select(x => $"{Job(pull, x.Who)} {x.Percent}%"))}  | died: {string.Join(" ", pull.Log.Deaths.OrderBy(d => d.At).Take(5).Select(d => $"{Job(pull, d.Who)}@{d.At:0.0}"))}");
+        }
+
+        if (truth.Count > 0)
+        {
+            var named = verdict.Suspects.Where(s => s.Who.Length > 0).Select(s => s.Who).ToList();
+            var first = pull.Log.Deaths.OrderBy(d => d.At).FirstOrDefault()?.Who ?? "";
+            // The same wipes again, with what was learned from the earlier answers.
+            var lesson = new WipeRecord { Territory = pull.Log.Territory, Party = pull.Log.Party.Select(p => new Person { Name = p.Key, Job = p.Job }).ToList(), Blamed = truth.ToList(), Guess = verdict };
+            var leaned = FaultFinder.Judge(pull.Log, known)!;
+            Lessons.Apply(leaned, pull.Log.Territory, pull.Log.Party.Select(p => (p.Key, p.Job)).ToList(), taught);
+            taught.Add(lesson);
+            var after = Lessons.Named(leaned);
+            withLessons = (withLessons.First + (after.Take(1).Any(truth.Contains) ? 1 : 0), withLessons.Two + (after.Take(2).Any(truth.Contains) ? 1 : 0));
+            void Count(string set)
+            {
+                var t = tests.GetValueOrDefault(set);
+                tests[set] = (t.N + 1, t.Top1 + (named.Take(1).Any(truth.Contains) ? 1 : 0), t.Top2 + (named.Take(2).Any(truth.Contains) ? 1 : 0),
+                    t.Top3 + (named.Take(3).Any(truth.Contains) ? 1 : 0), t.First + (truth.Contains(first) ? 1 : 0),
+                    t.Second + (pull.Log.Deaths.OrderBy(d => d.At).Select(d => d.Who).Distinct().Take(2).Any(truth.Contains) ? 1 : 0), t.Chance + ((double)truth.Count / pull.Log.Party.Count));
+            }
+
+            Count(pull.Start < split ? "tuned on (18-20 Dec)" : "held back (21-22 Dec)");
+            Count("all");
+            var top = verdict.Suspects.FirstOrDefault(x => x.Who.Length > 0)?.Percent ?? 0;
+            Count(top >= 50 ? "top suspect 50%+" : to

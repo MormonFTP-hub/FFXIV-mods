@@ -1,0 +1,24 @@
+// Cloudflare settings for Raid Night, the raid sign-up site.
+// From the repo root: npx wrangler deploy --config RaidNight/wrangler.jsonc   (or RaidNight/tools/publish.ps1)
+{
+  "name": "raid-night",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": true,
+  // No per-version preview addresses: only the current upload is reachable.
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    // Every page address (/g/abc123, ...) serves index.html; the page reads the address itself.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "raid-night", "database_id": "ee9e4094-86de-499e-a6eb-99971979dcca" }
+  ]
+  // Optional sign-ins for the character lookups, set once with `wrangler secret put <NAME>`:
+  //   FFLOGS_CLIENT_ID, FFLOGS_CLIENT_SECRET   (https://www.fflogs.com/api/clients)
+  //   TOMESTONE_TOKEN                          (tomestone.gg account settings -> API access token)
+  // Without them the site still works; the roster links out to FF Logs and Tomestone instead.
+}

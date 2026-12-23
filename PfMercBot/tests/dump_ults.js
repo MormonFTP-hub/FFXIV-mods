@@ -1,0 +1,10 @@
+const gas = require('./gas');
+const fs = require('fs');
+const ctx = gas.load({fetch: () => { throw new Error('no net'); }});
+const html = fs.readFileSync(__dirname + '/samples/listings_1204.html', 'utf8');
+const ls = ctx.parseListings(html, ['Aether','Crystal','Dynamis','Primal','Chaos','Light']);
+const ult = ls.filter(l => /Ultimate/.test(l.duty));
+const duties = {};
+for (const l of ls) if (/Ultimate|Unreal/.test(l.duty)) duties[l.duty] = (duties[l.duty]||0)+1;
+console.log(duties);
+for (const l of ult.sort((a,b)=>a.duty.localeCompare(b.duty))) console.log(`${l.duty.slice(0,14)} | ${l.dc} | ${l.category} | ${l.tags} | ${l.description} | ${l.seenAgo}m | merc=${ctx.isMerc(l)}`);

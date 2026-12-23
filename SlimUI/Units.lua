@@ -24,7 +24,11 @@ local function HealthText(unit, percentOnly)
 		if Has(pct) then return format("%d%%", pct) end
 		return ""
 	end
-	local cur = Abbrev(UnitHealth(unit))
+	local ok, cur = pcall(Abbrev, UnitHealth(unit))
+	if not ok then
+		if Has(pct) then return format("%d%%", pct) end
+		return ""
+	end
 	if Has(pct) then return format("%s | %d%%", cur, pct) end
 	return cur
 end
@@ -63,7 +67,10 @@ local function UpdatePower(f)
 	pw:SetValue(UnitPower(u))
 	local c = PowerBarColor[Plain(pToken)] or PowerBarColor[Plain(pType)] or PowerBarColor.MANA
 	pw:SetStatusBarColor(c.r, c.g, c.b)
-	if f.PowerText then f.PowerText:SetText(Abbrev(UnitPower(u))) end
+	if f.PowerText then
+		local ok, text = pcall(Abbrev, UnitPower(u))
+		f.PowerText:SetText(ok and text or "")
+	end
 end
 
 local function UpdateName(f)
@@ -364,10 +371,10 @@ local function CreateCastbar(f, height, classColor)
 		cb.color = { c.r, c.g, c.b }
 	end
 	for _, event in ipairs(CAST_EVENTS) do
-		cb:RegisterUnitEvent(event, f.unit)
+		if not pcall(cb.RegisterUnitEvent, cb, event, f.unit) then ns.Report(f.unit .. " cast bar: can't watch " .. event) end
 	end
-	cb:SetScript("OnEvent", Cast_OnEvent)
-	cb:SetScript("OnUpdate", Cast_OnUpdate)
+	cb:SetScript("OnEvent", function(...) ns.Try(Cast_OnEvent, ...) end)
+	cb:SetScript("OnUpdate", function(...) ns.Try(Cast_OnUpdate, ...) end)
 	cb:SetScript("OnHide", Cast_OnHide)
 	cb:Hide()
 	f.Castbar = cb
@@ -520,16 +527,18 @@ end
 ---------------------------------------------------------------------------
 -- Frames
 ---------------------------------------------------------------------------
+-- each part runs on its own, so one failing part can't blank the whole frame
 local function UpdateAll(f)
 	if not Plain(UnitExists(f.unit)) then return end
-	UpdateColor(f)
-	UpdateHealth(f)
-	UpdatePower(f)
-	UpdateName(f)
-	UpdateRaidIcon(f)
-	if f.Auras then UpdateAuras(f) end
-	if f.Castbar then CastRefresh(f.Castbar) end
-	if f.ClassPower then UpdateClassPower(f) end
+	local Try = ns.Try
+	Try(UpdateColor, f)
+	Try(UpdateHealth, f)
+	Try(UpdatePower, f)
+	Try(UpdateName, f)
+	Try(UpdateRaidIcon, f)
+	if f.Auras then Try(UpdateAuras, f) end
+	if f.Castbar then Try(CastRefresh, f.Castbar) end
+	if f.ClassPower then Try(UpdateClassPower, f) end
 end
 
 local function PlayerPower(f)
@@ -551,7 +560,7 @@ local UNIT_EVENTS = {
 
 local function Unit_OnEvent(f, event)
 	local fn = f.handlers[event]
-	if fn then fn(f) end
+	if fn then ns.Try(fn, f) end
 end
 
 -- unit tooltips only out of combat: cheaper, and keeps tainted code away
@@ -658,7 +667,8 @@ local function Spawn(unit, key, width, height, powerHeight, default, fallback, o
 		end)
 	else
 		for event in pairs(f.handlers) do
-			f:RegisterUnitEvent(event, unit)
+			-- an event name the game no longer knows must not cost the whole frame
+			if not pcall(f.RegisterUnitEvent, f, event, unit) then ns.Report(key .. ": can't watch " .. event) end
 		end
 	end
 	f:SetScript("OnEvent", Unit_OnEvent)
@@ -705,11 +715,12 @@ end
 
 local function IsTop(region)
 	local _, y = region:GetCenter()
+	y = Plain(y)
 	return y ~= nil and y > UIParent:GetHeight() / 2
 end
 
 local function IsRight(region)
-	local x = region:GetCenter()
+	local x = Plain((region:GetCenter()))
 	return x ~= nil and x > UIParent:GetWidth() / 2
 end
 
@@ -770,95 +781,133 @@ end
 
 local ORDER = { "player", "target", "focus", "pet", "targettarget", "focustarget" }
 
+-- A holder that ended up anchored to a Blizzard frame (focus follows the
+-- debuff frame in some layouts) is re-pinned to the same screen spot, so
+-- SlimUI frames never depend on, or inherit restrictions from, Blizzard ones.
+local function Detach(holder)
+	local _, rel = holder:GetPoint(1)
+	if not rel or rel == UIParent then return end
+	local name = rel.GetName and Plain(rel:GetName())
+	if name and name:find("^SlimUI_") then return end
+	local left, bottom = Plain(holder:GetLeft()), Plain(holder:GetBottom())
+	local p = holder.fallback
+	holder:ClearAllPoints()
+	if left and bottom then
+		holder:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
+	else
+		holder:SetPoint(p[1], _G[p[2]] or UIParent, p[3], p[4], p[5])
+	end
+end
+
 function ns.RefreshUnits()
-	if InCombatLockdown() or not frames.player then return end
+	if InCombatLockdown() or not next(frames) then return end
 	-- twice, so frames anchored to each other settle whatever the order
 	for _ = 1, 2 do
 		for _, key in ipairs(ORDER) do
 			local holder = ns.holders[key]
-			if holder then ns.PlaceHolder(holder) end
+			if holder then
+				ns.Try(ns.PlaceHolder, holder)
+				if not ns.db.pos[key] then ns.Try(Detach, holder) end
+			end
 		end
 	end
 	for _, f in pairs(frames) do
-		Orient(f)
+		ns.Try(Orient, f)
 	end
 end
 
 ---------------------------------------------------------------------------
--- Blizzard frames we replace: silence every event so they cost nothing
+-- Putting Blizzard's frames away. 12.1.7 can refuse any of these calls on a
+-- given frame ("forbidden aspects"), and unregistering a frame's events locks
+-- it against a second attempt, so every step is tried on its own and the
+-- outcome is kept for the /reload snapshot. Nothing here may stop the build.
 ---------------------------------------------------------------------------
-local function Silence(frame)
-	frame:UnregisterAllEvents()
-	for _, child in ipairs({ frame:GetChildren() }) do
-		Silence(child)
+local function Quiet(frame, tally)
+	if pcall(frame.UnregisterAllEvents, frame) then
+		tally.ok = tally.ok + 1
+	else
+		tally.refused = tally.refused + 1
+	end
+	local children = { frame:GetChildren() }
+	for i = 1, #children do
+		if not pcall(Quiet, children[i], tally) then tally.refused = tally.refused + 1 end
 	end
 end
 
-local function Kill(frame)
+local function Kill(name)
+	local frame = _G[name]
 	if not frame then return end
-	Silence(frame)
-	frame:Hide()
-	frame:SetParent(ns.hidden)
+	local tally = { ok = 0, refused = 0 }
+	pcall(Quiet, frame, tally)
+	-- the UI mode system's own way of keeping a frame hidden (what oUF uses now)
+	local roleset = frame.SetRolesets and pcall(frame.SetRolesets, frame, "alwaysBlocked")
+	local hidden = pcall(frame.Hide, frame)
+	local parked = pcall(frame.SetParent, frame, ns.hidden)
+	local shown = "?"
+	pcall(function() shown = tostring(Plain(frame:IsVisible())) end)
+	ns.hideLog[name] = string.format("events %d ok / %d refused, roleset=%s, hide=%s, parked=%s, still visible=%s",
+		tally.ok, tally.refused, tostring(roleset), tostring(hidden), tostring(parked), shown)
 end
 
 local function HideBlizzard(ownCastbar)
-	Kill(PlayerFrame)
-	-- same as oUF: keep vehicle events so Blizzard's vehicle handling still resolves
-	for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "UNIT_ENTERING_VEHICLE", "UNIT_ENTERED_VEHICLE",
-		"UNIT_EXITING_VEHICLE", "UNIT_EXITED_VEHICLE" }) do
-		pcall(PlayerFrame.RegisterEvent, PlayerFrame, event)
-	end
-	Kill(TargetFrame)
-	Kill(FocusFrame)
-	Kill(PetFrame)
+	Kill("PlayerFrame")
+	Kill("TargetFrame")
+	Kill("FocusFrame")
+	Kill("PetFrame")
 	-- Blizzard's own player cast bar stays unless it was locked inside the player frame
-	if ownCastbar and PlayerCastingBarFrame then PlayerCastingBarFrame:SetUnit(nil) end
-	if PetCastingBarFrame then PetCastingBarFrame:SetUnit(nil) end
+	if ownCastbar and PlayerCastingBarFrame then pcall(PlayerCastingBarFrame.SetUnit, PlayerCastingBarFrame, nil) end
+	if PetCastingBarFrame then pcall(PetCastingBarFrame.SetUnit, PetCastingBarFrame, nil) end
 end
 
 ---------------------------------------------------------------------------
--- Build
+-- Build: each frame on its own, so a problem with one never costs the others
 ---------------------------------------------------------------------------
 local function Build()
 	local castInfo = ns.ActiveSystem(Enum.EditModeSystem.CastBar)
 	local ownCastbar = ns.SettingValue(castInfo, Enum.EditModeCastBarSetting.LockToPlayerFrame) == 1
-	HideBlizzard(ownCastbar)
+	ns.Try(HideBlizzard, ownCastbar)
 
-	local w, h = SizeFor("player", 210, 40)
-	local player = Spawn("player", "player", w, h, 8,
-		function() return BlizzardSpot("player") end,
-		{ "BOTTOMRIGHT", "UIParent", "BOTTOM", -30, 186 },
-		{ health = true, powerText = true })
-	if ownCastbar then CreateCastbar(player, 18, true) end
-	CreateClassPower(player)
+	ns.Try(function()
+		local w, h = SizeFor("player", 210, 40)
+		local player = Spawn("player", "player", w, h, 8,
+			function() return BlizzardSpot("player") end,
+			{ "BOTTOMRIGHT", "UIParent", "BOTTOM", -30, 186 },
+			{ health = true, powerText = true })
+		if ownCastbar then ns.Try(CreateCastbar, player, 18, true) end
+		ns.Try(CreateClassPower, player)
+	end)
 
-	w, h = SizeFor("target", 210, 40)
-	local target = Spawn("target", "target", w, h, 8,
-		function() return BlizzardSpot("target") end,
-		{ "BOTTOMLEFT", "UIParent", "BOTTOM", 30, 186 },
-		{ name = "LEFT", health = true, raidIcon = true, auras = "HARMFUL|PLAYER" })
-	CreateCastbar(target, 18)
+	ns.Try(function()
+		local w, h = SizeFor("target", 210, 40)
+		local target = Spawn("target", "target", w, h, 8,
+			function() return BlizzardSpot("target") end,
+			{ "BOTTOMLEFT", "UIParent", "BOTTOM", 30, 186 },
+			{ name = "LEFT", health = true, raidIcon = true, auras = "HARMFUL|PLAYER" })
+		ns.Try(CreateCastbar, target, 18)
+	end)
 
-	w, h = SizeFor("focus", 180, 30)
-	local focus = Spawn("focus", "focus", w, h, 5,
-		function() return BlizzardSpot("focus") end,
-		{ "BOTTOMRIGHT", "UIParent", "BOTTOM", -260, 290 },
-		{ name = "LEFT", health = true, percentOnly = true, raidIcon = true, fontSize = 11 })
-	CreateCastbar(focus, 14)
+	ns.Try(function()
+		local w, h = SizeFor("focus", 180, 30)
+		local focus = Spawn("focus", "focus", w, h, 5,
+			function() return BlizzardSpot("focus") end,
+			{ "BOTTOMRIGHT", "UIParent", "BOTTOM", -260, 290 },
+			{ name = "LEFT", health = true, percentOnly = true, raidIcon = true, fontSize = 11 })
+		ns.Try(CreateCastbar, focus, 14)
+	end)
 
-	Spawn("pet", "pet", 120, 26, 4, PetSpot,
+	ns.Try(Spawn, "pet", "pet", 120, 26, 4, PetSpot,
 		{ "BOTTOMRIGHT", "SlimUI_playerHolder", "BOTTOMLEFT", -8, 0 },
 		{ name = "CENTER", fontSize = 11 })
 
-	Spawn("targettarget", "targettarget", 120, 26, 0, Beside("target"),
+	ns.Try(Spawn, "targettarget", "targettarget", 120, 26, 0, Beside("target"),
 		{ "BOTTOMLEFT", "SlimUI_targetHolder", "BOTTOMRIGHT", 8, 0 },
 		{ name = "CENTER", fontSize = 11 })
 
-	Spawn("focustarget", "focustarget", 110, 22, 0, Beside("focus"),
+	ns.Try(Spawn, "focustarget", "focustarget", 110, 22, 0, Beside("focus"),
 		{ "BOTTOMLEFT", "SlimUI_focusHolder", "BOTTOMRIGHT", 8, 0 },
 		{ name = "CENTER", fontSize = 10 })
 
-	ns.RefreshUnits()
+	ns.Try(ns.RefreshUnits)
 
 	local function refresh(unit)
 		local f = frames[unit]
@@ -890,10 +939,13 @@ local function Build()
 	end)
 	ns.On("RAID_TARGET_UPDATE", function()
 		for _, f in pairs(frames) do
-			if f.RaidIcon and f:IsShown() then UpdateRaidIcon(f) end
+			if f.RaidIcon and f:IsShown() then ns.Try(UpdateRaidIcon, f) end
 		end
 	end)
-	local function classPower() UpdateClassPower(player) end
+	local function classPower()
+		local player = frames.player
+		if player and player.ClassPower then ns.Try(UpdateClassPower, player) end
+	end
 	ns.On("PLAYER_SPECIALIZATION_CHANGED", classPower)
 	ns.On("UPDATE_SHAPESHIFT_FORM", classPower)
 	ns.On("RUNE_POWER_UPDATE", classPower)

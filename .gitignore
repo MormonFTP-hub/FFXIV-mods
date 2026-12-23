@@ -60,3 +60,12 @@ desktop.ini
 
 # Cloudflare's wrangler cache (BlackMageSim website deploys)
 .wrangler/
+
+# Raid Night's 3D figures: exported from the mods with RaidNight/tools/export_glb.py, uploaded to Cloudflare only
+/RaidNight/site/models/*.glb
+
+# Raid Night export scratch (three.js unpack, validator, held figures)
+/RaidNight/tools/work/
+
+# Raid Night: 3D models of linked characters, built on this PC with RaidNight/tools/characters.py
+/RaidNight/site/models/chars/*.glb

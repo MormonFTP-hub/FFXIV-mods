@@ -1,0 +1,42 @@
+{
+ "fzGn-OEW2oM": {
+  "threshold": 0.8,
+  "keep": 0.65
+ },
+ "buaRktx7gss": {
+  "threshold": 0.97,
+  "keep": 0.9
+ },
+ "STYPVr8IQj4": {
+  "threshold": 0.95,
+  "keep": 0.9
+ },
+ "oUZpeVXyyRo": {
+  "threshold": 0.95,
+  "keep": 0.9
+ },
+ "083D9MO6Ths": {
+  "threshold": 0.9,
+  "keep": 0.75
+ },
+ "wD0UlTTfZNk": {
+  "threshold": 0.9,
+  "keep": 0.75
+ },
+ "fvqeEYEtXAk": {
+  "threshold": 0.95,
+  "keep": 0.9
+ },
+ "9Cy7E76mBL0": {
+  "threshold": 0.95,
+  "keep": 0.9
+ },
+ "5ljUp_4Crf0": {
+  "threshold": 0.97,
+  "keep": 0.95
+ },
+ "fPbNi_UxNBw": {
+  "threshold": 0.97,
+  "keep": 0.95
+ }
+}

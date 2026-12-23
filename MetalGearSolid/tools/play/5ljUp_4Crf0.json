@@ -1,0 +1,16 @@
+{
+ "segments": [
+  [483, 500],
+  [2603, 2620],
+  [4253, 4300],
+  [4903, 4920],
+  [5263, 5270],
+  [5293, 5320],
+  [5473, 5480],
+  [6003, 6020]
+ ],
+ "method": "fights picked frame by frame by eye; threshold 0.97 so only hand-labelled frames are marked",
+ "markedWrong": "0 of 23 marked frames are story: every marked frame was looked at enlarged",
+ "missed": "little: this cut is comic panels and codec calls; its few short fights are mapped except 10-20 s glimpses and moments with subtitles",
+ "share": "2.2% of the video"
+}

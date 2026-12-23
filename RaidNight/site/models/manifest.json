@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "warrior-of-light",
+    "title": "Warrior of Light",
+    "kind": "vanilla",
+    "file": "warrior-of-light.glb",
+    "poster": "warrior-of-light.webp",
+    "bytes": 1896160,
+    "height": 1.837,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "gregor",
+    "title": "Gregor (Limbus Company)",
+    "kind": "mod",
+    "file": "gregor.glb",
+    "poster": "gregor.webp",
+    "bytes": 3760860,
+    "height": 1.822,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "cloud",
+    "title": "Cloud Strife (FF7 Remake)",
+    "kind": "mod",
+    "file": "cloud.glb",
+    "poster": "cloud.webp",
+    "bytes": 5543912,
+    "height": 1.86,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "aerith",
+    "title": "Aerith Gainsborough (FF7 Remake)",
+    "kind": "mod",
+    "file": "aerith.glb",
+    "poster": "aerith.webp",
+    "bytes": 5871060,
+    "height": 1.676,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "farmer",
+    "title": "Farmer",
+    "kind": "vanilla",
+    "file": "farmer.glb",
+    "poster": "farmer.webp",
+    "bytes": 2811452,
+    "height": 1.775,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "nahobino",
+    "title": "Nahobino",
+    "kind": "vanilla",
+    "file": "nahobino.glb",
+    "poster": "nahobino.webp",
+    "bytes": 4467136,
+    "height": 1.769,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "wanderer",
+    "title": "Wanderer",
+    "kind": "vanilla",
+    "file": "wanderer.glb",
+    "poster": "wanderer.webp",
+    "bytes": 2176072,
+    "height": 2.113,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "popstar",
+    "title": "Pop Star",
+    "kind": "vanilla",
+    "file": "popstar.glb",
+    "poster": "popstar.webp",
+    "bytes": 2399132,
+    "height": 1.663,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "lich-king",
+    "title": "The Lich King (World of Warcraft)",
+    "kind": "mod",
+    "file": "lich-king.glb",
+    "poster": "lich-king.webp",
+    "bytes": 4802916,
+    "height": 1.939,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "pride",
+    "title": "Pride",
+    "kind": "vanilla",
+    "file": "pride.glb",
+    "poster": "pride.webp",
+    "bytes": 2354780,
+    "height": 1.662,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "sinner",
+    "title": "Sinner",
+    "kind": "vanilla",
+    "file": "sinner.glb",
+    "poster": "sinner.webp",
+    "bytes": 2132892,
+    "height": 1.77,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "sailor",
+    "title": "Sailor",
+    "kind": "vanilla",
+    "file": "sailor.glb",
+    "poster": "sailor.webp",
+    "bytes": 2246532,
+    "height": 1.663,
+    "animated": true,
+    "animation": "idle"
+  },
+  {
+    "slug": "reaper",
+    "title": "Reaper",
+    "kind": "vanilla",
+    "file": "reaper.glb",
+    "poster": "reaper.webp",
+    "bytes": 5738596,
+    "height": 1.847,
+    "animated": true,
+    "animation": "idle"
+  }
+]

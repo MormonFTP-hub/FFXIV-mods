@@ -1,0 +1,454 @@
+[
+ {
+  "key": "147",
+  "source": "wiki:Calamity Unbound (theme)#Eorzean Symphony version",
+  "ids": [
+   147,
+   357
+  ],
+  "title": "Calamity Unbound",
+  "status": "NONE"
+ },
+ {
+  "key": "547",
+  "source": "wiki:Ultima (song)#Eorzean Symphony version",
+  "ids": [
+   150,
+   321,
+   404,
+   547
+  ],
+  "title": "Ultima",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "154",
+  "source": "wiki:Thunderer",
+  "ids": [
+   154,
+   173
+  ],
+  "title": "Thunderer",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "162",
+  "source": "wiki:The Maker's Ruin",
+  "ids": [
+   162
+  ],
+  "title": "The Maker's Ruin",
+  "status": "NONE"
+ },
+ {
+  "key": "199",
+  "source": "wiki:Rise of the White Raven",
+  "ids": [
+   199
+  ],
+  "title": "Rise of the White Raven",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "204",
+  "source": "wiki:Through the Maelstrom (song)#Through the Maelstrom",
+  "ids": [
+   204
+  ],
+  "title": "Through The Maelstrom",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "311",
+  "source": "lrclib:29233548",
+  "ids": [
+   311
+  ],
+  "title": "Limitless Blue",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "312",
+  "source": "wiki:Heroes (Final Fantasy XIV)#Eorzean Symphony version",
+  "ids": [
+   312,
+   373,
+   921
+  ],
+  "title": "Heroes",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "322",
+  "source": "lrclib:23211378",
+  "ids": [
+   322
+  ],
+  "title": "What is Love?",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "406",
+  "source": "wiki:Revenge Twofold#Eorzean Symphony version",
+  "ids": [
+   406
+  ],
+  "title": "Revenge Twofold",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "429",
+  "source": "wiki:Revolutions",
+  "ids": [
+   429
+  ],
+  "title": "Revolutions / A Father's Pride / The Measure of ",
+  "status": "NONE"
+ },
+ {
+  "key": "460",
+  "source": "wiki:The Measure of Our Reach",
+  "ids": [
+   460
+  ],
+  "title": "The Measure of Our Reach",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "469",
+  "source": "wiki:The Worm's Tail#Eorzean Symphony version",
+  "ids": [
+   469,
+   505
+  ],
+  "title": "The Worm's Tail",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "541",
+  "source": "lrclib:24905303",
+  "ids": [
+   541,
+   790
+  ],
+  "title": "Nightbloom",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "542",
+  "source": "wiki:Wayward Daughter#Tsukuyomi's Pain",
+  "ids": [
+   542
+  ],
+  "title": "Lunacy",
+  "status": "NONE"
+ },
+ {
+  "key": "544",
+  "source": "wiki:Fallen Angel (song)",
+  "ids": [
+   544
+  ],
+  "title": "Fallen Angel (From Astral to Umbral)",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "580",
+  "source": "wiki:Starlight, Starbright",
+  "ids": [
+   580
+  ],
+  "title": "Starlight, Starbright",
+  "status": "NONE"
+ },
+ {
+  "key": "645",
+  "source": "wiki:Revolutions",
+  "ids": [
+   645
+  ],
+  "title": "Revolutions / The Measure of Our Reach",
+  "status": "NONE"
+ },
+ {
+  "key": "671",
+  "source": "lrclib:29775385",
+  "ids": [
+   671
+  ],
+  "title": "Civilizations",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "686",
+  "source": "wiki:Invincible (theme)#Eorzean Symphony version",
+  "ids": [
+   686,
+   728
+  ],
+  "title": "Invincible",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "738",
+  "source": "lrclib:19576377",
+  "ids": [
+   738
+  ],
+  "title": "Song of the Ancients - Atonement [FFXIV x NieR c",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "739",
+  "source": "wiki:Bipolar Nightmare",
+  "ids": [
+   739
+  ],
+  "title": "Bipolar Nightmare [FFXIV x NieR crossover]",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "746",
+  "source": "wiki:Ultima (song)#Scions & Sinners version",
+  "ids": [
+   746,
+   753
+  ],
+  "title": "Ultima (The Primals)",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "748",
+  "source": "lrclib:7383045",
+  "ids": [
+   748
+  ],
+  "title": "Insatiable (The Primals)",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "750",
+  "source": "lrclib:34480316",
+  "ids": [
+   750,
+   754
+  ],
+  "title": "Twice Stricken",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "755",
+  "source": "wiki:Rise of the White Raven",
+  "ids": [
+   755
+  ],
+  "title": "Rise of The White Raven (Orchestral Version) [Th",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "761",
+  "source": "wiki:Shadowbringers (song)#English",
+  "ids": [
+   761
+  ],
+  "title": "Shadowbringers [Short portion of Shadowbringers]",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "763",
+  "source": "wiki:Dawn of a New Era (Final Fantasy XIV)",
+  "ids": [
+   763
+  ],
+  "title": "Dawn of a New Era",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "784",
+  "source": "lrclib:2615063",
+  "ids": [
+   784
+  ],
+  "title": "Grandma (Destruction) [From FFXIV x NieR crossov",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "829",
+  "source": "wiki:Endwalker (song)#English",
+  "ids": [
+   829
+  ],
+  "title": "Endwalker [Heavy start]",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "872",
+  "source": "wiki:The Final Day (theme)",
+  "ids": [
+   872,
+   917
+  ],
+  "title": "The Final Day",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "881",
+  "source": "wiki:EScape#eScape",
+  "ids": [
+   881
+  ],
+  "title": "eScape (Journeys Version)",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "902",
+  "source": "wiki:Endwalker (song)#English",
+  "ids": [
+   902
+  ],
+  "title": "Endwalker (short)",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "907",
+  "source": "wiki:Revenge Twofold#Eorzean Symphony version",
+  "ids": [
+   907
+  ],
+  "title": "Revenge Twofold (Orchestral Version)",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "740",
+  "source": "wiki:Weight of the World (song)#English version",
+  "ids": [
+   919
+  ],
+  "title": "Weight of the World (Prelude Version)",
+  "status": "SITE-SAYS-NO-WORDS"
+ },
+ {
+  "key": "928",
+  "source": "lrclib:30616304",
+  "ids": [
+   928
+  ],
+  "title": "Sorrow and Loss (Endwalker)",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "975",
+  "source": "wiki:Athena, the Tireless One#One Amongst the Weary",
+  "ids": [
+   975
+  ],
+  "title": "One Amongst the Weary",
+  "status": "NONE"
+ },
+ {
+  "key": "20007",
+  "source": "lrclib:7271496",
+  "ids": [
+   20007
+  ],
+  "title": "Away (Refrain)",
+  "status": "RELATED-NOT-USED"
+ },
+ {
+  "key": "20009",
+  "source": "lrclib:3322858",
+  "ids": [
+   20009
+  ],
+  "title": "Find the Flame",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "20025",
+  "source": "wiki:Smile (song)#English",
+  "ids": [
+   20025,
+   20100,
+   20102
+  ],
+  "title": "Smile",
+  "status": "NONE"
+ },
+ {
+  "key": "20079",
+  "source": "lrclib:17542774",
+  "ids": [
+   20079
+  ],
+  "title": "In Fulgur and Fire",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "20141",
+  "source": "wiki:Ride the Rhythm",
+  "ids": [
+   20141,
+   20144,
+   20145,
+   20176
+  ],
+  "title": "Ride the Rhythm",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "20146",
+  "source": "wiki:Ride the Rhythm",
+  "ids": [
+   20142,
+   20146
+  ],
+  "title": "Ride the Rhythm",
+  "status": "OTHER-LENGTH"
+ },
+ {
+  "key": "20212",
+  "source": "lrclib:20777123",
+  "ids": [
+   20212
+  ],
+  "title": "Civilizations (Pulse 2)",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "20213",
+  "source": "lrclib:39824580",
+  "ids": [
+   20213
+  ],
+  "title": "Insatiable (Pulse 2)",
+  "status": "UNTIMED"
+ },
+ {
+  "key": "20238",
+  "source": "wiki:Sinister (song)",
+  "ids": [
+   20238
+  ],
+  "title": "Sinister",
+  "status": "NONE"
+ },
+ {
+  "key": "20239",
+  "source": "wiki:The Mirror",
+  "ids": [
+   20239
+  ],
+  "title": "The Mirror",
+  "status": "NONE"
+ },
+ {
+  "key": "20240",
+  "source": "wiki:Absolute Tyranny",
+  "ids": [
+   20240,
+   20243
+  ],
+  "title": "Absolute Tyranny",
+  "status": "NONE"
+ }
+]

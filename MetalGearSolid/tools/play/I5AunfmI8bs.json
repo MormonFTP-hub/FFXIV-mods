@@ -1,0 +1,27 @@
+{
+ "segments": [
+  [603, 610],
+  [953, 990],
+  [1163, 1200],
+  [1293, 1310],
+  [5133, 5140],
+  [5223, 5230],
+  [6083, 6100],
+  [6403, 6410],
+  [6603, 6610],
+  [6633, 6640],
+  [8333, 8350],
+  [8783, 8840],
+  [9463, 9470],
+  [9573, 9580],
+  [11263, 11280],
+  [15043, 15060],
+  [15343, 15390],
+  [17953, 17970],
+  [18053, 18060]
+ ],
+ "method": "candidate frames labelled by eye; the classifier only proposes",
+ "markedWrong": "0 of 25 marked frames are story after the recheck (a radio portrait over play and the Fission Mailed gag were taken out)",
+ "missed": "most of it: only about a third of the visible gameplay is in runs long enough to map; MGS2's small HUD defeats the classifier",
+ "share": "1.8% of the video"
+}

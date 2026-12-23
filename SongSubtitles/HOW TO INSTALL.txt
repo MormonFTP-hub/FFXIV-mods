@@ -1,0 +1,73 @@
+SONG SUBTITLES
+Shows the words of the song the game is playing, line by line, like subtitles.
+
+You need XIVLauncher with Dalamud, the launcher that runs plugins. If you already use any plugin, you have it.
+
+
+=== INSTALL (updates install themselves) ===
+
+1. In game, type  /xlsettings  and open the "Experimental" tab.
+2. Find "Custom Plugin Repositories". Paste this link into the empty box, then click the + next to it:
+
+      https://raw.githubusercontent.com/MormonFTP-hub/FFXIV-mods/main/repo.json
+
+3. Click "Save and Close" at the bottom.
+4. Type  /xlplugins , search for "Song Subtitles" and click Install.
+
+
+=== USING THE ZIP INSTEAD ===
+
+1. Make a folder you won't delete, for example  C:\FFXIV Plugins\Song Subtitles , and unzip this file into it.
+2. In game, type  /xlsettings  and open the "Experimental" tab.
+3. Under "Dev Plugin Locations", paste the full path to the DLL, for example
+      C:\FFXIV Plugins\Song Subtitles\SongSubtitles.dll
+   click the + next to it, then "Save and Close".
+4. Type  /xlplugins , open "Dev Tools", then "Installed Dev Plugins", and turn on Song Subtitles.
+
+
+=== USING IT ===
+
+There is nothing to press. When a song with words plays (many boss themes, cutscene songs, the credits), the
+words show near the bottom of the screen, and a chat line (only you see it) says so. Most of the game's music has
+no words; then nothing shows.
+
+Type  /songsubs  for the window:
+
+  Now playing   the song, its words, and where they came from.
+                Words early or late? Click the line being sung, the moment it is sung. The plugin remembers
+                that for the song.
+                Wrong words? Pick another entry in the list under them, or "No words for this song".
+  Settings      text size and colours, where the subtitles sit ("Let me drag the subtitles"), when they show.
+
+Other commands:  /songsubs off ,  /songsubs on ,  /songsubs toggle ,  /songsubs move ,  /songsubs lock ,
+                 /songsubs test ,  /songsubs search
+
+
+=== GOOD TO KNOW ===
+
+- The words come from LRCLIB (lrclib.net), a free lyrics site. The plugin sends it the song's name, or the number
+  of an entry, and nothing else, once per song, and keeps the answer. The names of the songs come from a public
+  sheet the Orchestrion plugin's community keeps. You can turn all of this off in Settings.
+- For some songs the site has the words but no times, or nothing at all. The plugin carries its own line times for
+  a number of those, worked out from the game's music itself. Their words are read from the lyrics site or from the
+  Final Fantasy Wiki (finalfantasy.fandom.com) the first time the song plays; the window then says "timed by the
+  plugin". Lines the plugin could not place with certainty are left out, so such a song can show gaps.
+- The game does not tell plugins how far into a song it is, so the plugin keeps its own clock that follows the
+  game's music player. After a wipe the game often carries the song on from where it stopped instead of starting
+  it again; the clock follows that. The words on the site are timed to the soundtrack album, which often runs a
+  second or two behind the game's own file. For the songs where that was measured against the game's music the
+  plugin corrects it by itself (the window says so). If words still run early or late, click the line being sung
+  once to line them up.
+- When you enter a duty the plugin fetches the words of that duty's songs ahead of time, so they are there from the
+  first pull even if the lyrics site is slow at that moment.
+- If the plugin is loaded in the middle of a song it cannot know how far in the song is. It shows nothing until the
+  song starts again; clicking the line being sung puts it right at once.
+- The chat line comes once per song in a duty, not at every phase or wipe. In a fight the subtitle box never takes
+  clicks, even if you left it unlocked.
+- Versions: many songs come as several files (the full song, the cut one phase of a fight plays). The plugin knows
+  which one is on and where it sits inside the full song, so each phase gets its own part of the words. The window
+  shows the duty, the version, and where it starts.
+- A few songs (like "Metal" in Alexander) only sing during a fight. The words wait until the singing starts.
+- Raids only? Settings has "Only inside duties".
+- Your own words: put a timed lyrics file (.lrc) in the folder the "My lyrics folder" button opens, named with the
+  song's number (shown after # in the window) or its name. It wins over anything looked up.

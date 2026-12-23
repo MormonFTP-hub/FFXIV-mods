@@ -1,0 +1,16 @@
+// Cloudflare settings for the PF Mercs bot: https://pf-mercs.lack-age-im.workers.dev
+// From the repo root: npx wrangler deploy --config PfMercBot/worker/wrangler.jsonc
+{
+  "name": "pf-mercs",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // RUN "1" = check every minute; "0" = do nothing (the messages stay as they are).
+  "vars": {"RUN": "1"},
+  // Starts the checks again should they ever stop.
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "preview_urls": false,
+  "durable_objects": {"bindings": [{"name": "BOARDS", "class_name": "Boards"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Boards"]}]
+}

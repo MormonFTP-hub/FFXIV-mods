@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Watch</title>
+<meta name="description" content="Watch the whole story of a game series without playing it: every cutscene in order, with spoiler-free chapters, alone or together with friends.">
+<meta name="theme-color" content="#121419">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Story Watch">
+<meta property="og:title" content="Story Watch: the whole story, no controller">
+<meta property="og:description" content="Eleven game series as something you can simply watch. Every cutscene in order, alone or together.">
+<meta property="og:image" content="https://mgs-watch.lack-age-im.workers.dev/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="js/main.js" type="module"></script>
+</head>
+<body data-view="home" data-theme="house">
+<a class="skip" href="#main" id="skip">Skip to the content</a>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="Story Watch, all series">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v18H3z" fill="currentColor"/><path d="M13 9.500v9l8-4.500z" fill="#121419"/><path d="M3 26h15v2.500H3z" fill="currentColor"/></svg>
+    <span>Story Watch</span>
+  </a>
+  <nav aria-label="Site">
+    <button class="topbtn" id="party" type="button" hidden><i class="lamp" aria-hidden="true"></i><span id="partytext"></span></button>
+    <button class="topbtn" id="searchopen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 4 11.600l4.700 4.700 1.500-1.500-4.700-4.700A6.500 6.500 0 0 0 10.500 4zm0 2.200a4.300 4.300 0 1 1 0 8.600 4.300 4.300 0 0 1 0-8.600z"/></svg><span>Search</span></button>
+    <button class="topbtn" id="helpopen" type="button" aria-label="Help and shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1.200 13.200h2.300v2.200h-2.300zm1.200-10c2.200 0 3.700 1.300 3.700 3.200 0 1.500-.8 2.300-1.700 3-.8.6-1 .9-1 1.700v.5h-2.100v-.7c0-1.500.6-2.200 1.600-3 .7-.5 1.100-.8 1.100-1.500 0-.8-.6-1.300-1.600-1.300s-1.700.6-1.800 1.700H8c.1-2.200 1.700-3.600 4-3.600z"/></svg></button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <noscript><p class="wrap">Story Watch needs JavaScript to play videos and remember your place.</p></noscript>
+  <div class="status" id="status" role="status"></div>
+  <!-- Replaced as soon as the page starts. If a file fails to load, this appears after a few seconds instead of nothing. -->
+  <div class="starting" id="starting"><p>Story Watch did not start properly.</p><p class="fine">This can happen for a minute after an update.</p><a class="btn main" href="">Reload</a></div>
+  <div id="home"></div>
+  <div id="series"></div>
+
+  <div id="watch">
+    <div class="watchgrid">
+      <div class="column">
+        <!-- Stays in the page when you leave Watch, so a playing video can go on in the corner. -->
+        <div class="theatre" id="theatre">
+          <div class="screen">
+            <div id="player"></div>
+            <div class="problem" id="problem" hidden><p id="problemtext"></p><a class="btn main" id="problemlink" target="_blank" rel="noopener">Watch on YouTube</a></div>
+          </div>
+          <div class="miniaction">
+            <button type="button" id="miniPlay" aria-label="Play"></button>
+            <button type="button" id="miniOpen"><span id="miniTitle"></span></button>
+            <button type="button" id="miniClose" aria-label="Stop watching"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5L12 10.500 17.500 5 19 6.500 13.500 12l5.500 5.500-1.500 1.500-5.500-5.500L6.500 19 5 17.500l5.500-5.500L5 6.500z"/></svg></button>
+          </div>
+          <div class="dock" role="group" aria-label="Playback">
+            <div class="track" id="track" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuenow="0">
+              <span class="rail"><i class="seen"></i><i class="fill"></i><span id="marks"></span></span><i class="knob"></i>
+              <span class="tip" id="tip" hidden></span>
+            </div>
+            <div class="times"><span><b id="now">0:00:00</b> / <span id="total"></span></span><span id="where"></span><span id="left"></span></div>
+            <div class="controls">
+              <button type="button" id="prev" aria-label="Previous chapter" title="Previous chapter ([)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6h2.500v12H6z"/></svg></button>
+              <button type="button" id="back10" aria-label="Back 10 seconds" title="Back 10 seconds (←)">−10</button>
+              <button type="button" id="play" class="big" aria-label="Play" title="Play or pause (Space)"></button>
+              <button type="button" id="fwd10" aria-label="Forward 10 seconds" title="Forward 10 seconds (→)">+10</button>
+              <button type="button" id="next" aria-label="Next chapter" title="Next chapter (])"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM15.500 6H18v12h-2.500z"/></svg></button>
+              <span class="gap"></span>
+              <button type="button" id="fast" class="switch" role="switch" aria-checked="false" title="Play gameplay at 2× (G)"><i aria-hidden="true"></i>Fast gameplay</button>
+              <label class="speed"><span class="sr">Speed</span><select id="speed" title="Speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+              <button type="button" id="wide" aria-label="Wide view" aria-pressed="false" title="Wide view (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zm2 2v8h14V8z"/></svg></button>
+              <button type="button" id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2.200H6.200V10H4zM14 4h6v6h-2.200V6.200H14zM4 14h2.200v3.800H10V20H4zM17.800 14H20v6h-6v-2.200h3.800z"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="info">
+          <p class="crumb" id="crumb"></p>
+          <h1 id="title" tabindex="-1"></h1>
+          <p class="facts" id="facts"></p>
+          <nav class="versions" id="versions" aria-label="Versions of this game"></nav>
+          <p class="lead" id="blurb"></p>
+          <p class="fine" id="credit"></p>
+          <p class="fine" id="fastnote"></p>
+          <div class="actions"><button class="btn slim" type="button" id="sharemoment">Copy link to this moment</button><a class="btn slim" id="youtube" target="_blank" rel="noopener">Open on YouTube</a></div>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Chapters and more">
+        <div class="tabs" role="tablist"><button type="button" role="tab" id="tab-chapters" aria-controls="panel-chapters" aria-selected="true">Chapters</button><button type="button" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" tabindex="-1">In this series</button></div>
+        <div role="tabpanel" id="panel-chapters" aria-labelledby="tab-chapters">
+          <div class="panelhead"><p class="fine" id="chapternote"></p><button class="btn slim" type="button" id="names" hidden>Show names</button></div>
+          <ol class="chapterlist" id="chapterlist"></ol>
+        </div>
+        <div role="tabpanel" id="panel-more" aria-labelledby="tab-more" hidden><ol class="morelist" id="morelist"></ol></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Story Watch is a fan-made guide. It is not connected to any of the games’ makers.</p>
+  <p>Videos play from YouTube and belong to the people who uploaded them and to the games’ owners. The artwork here is our own. Your place is kept on this device and in the room you share.</p>
+</div></footer>
+
+<dialog id="search" aria-label="Search">
+  <div class="dialoghead"><input id="query" type="search" placeholder="Series, game, year or chapter" aria-label="Search" autocomplete="off" spellcheck="false"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5L12 10.500 17.500 5 19 6.500 13.500 12l5.500 5.500-1.500 1.500-5.500-5.500L6.500 19 5 17.500l5.500-5.500L5 6.500z"/></svg></button></div>
+  <p class="fine" id="resultcount" role="status"></p>
+  <ul class="morelist" id="results"></ul>
+</dialog>
+
+<dialog id="room" aria-labelledby="roomtitle">
+  <div class="dialoghead"><h2 id="roomtitle">Watch together</h2><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5L12 10.500 17.500 5 19 6.500 13.500 12l5.500 5.500-1.500 1.500-5.500-5.500L6.500 19 5 17.500l5.500-5.500L5 6.500z"/></svg></button></div>
+  <p id="roomcount"></p>
+  <p class="fine" id="roomname"></p>
+  <button type="button" id="together" class="switch row" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Stay in step with everyone<small>Play, pause, jumps and speed are shared. Off, you watch on your own.</small></span></button>
+  <div class="actions"><button class="btn main" type="button" id="copyroom">Copy room link</button><button class="btn" type="button" id="newroom">Start a private room</button><button class="btn" type="button" id="mainroom" hidden>Back to the main room</button></div>
+  <p class="fine">Everyone in a room can play, pause and jump. Each room remembers its own place in every video.</p>
+</dialog>
+
+<dialog id="help" aria-labelledby="helptitle">
+  <div class="dialoghead"><h2 id="helptitle">Shortcuts</h2><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5L12 10.500 17.500 5 19 6.500 13.500 12l5.500 5.500-1.500 1.500-5.500-5.500L6.500 19 5 17.500l5.500-5.500L5 6.500z"/></svg></button></div>
+  <dl class="keys">
+    <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Back or forward 10 seconds</dd></div>
+    <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next chapter</dd></div><div><dt><kbd>G</kbd></dt><dd>Fast gameplay</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Wide view</dd></div><div><dt><kbd>F</kbd></dt><dd>Full screen</dd></div>
+    <div><dt><kbd>/</kbd></dt><dd>Search</dd></div><div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+  </dl>
+  <p class="fine">If the keys do nothing, click the page outside the video first: while the video has the focus, YouTube gets the keys.</p>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

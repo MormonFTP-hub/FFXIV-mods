@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLB test</title>
+<style>
+  :root { --bg: #1b1d22; --fg: #e8e8ea; --muted: #9aa0aa; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, sans-serif; }
+  body.clear { background: transparent; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #ui { position: fixed; left: 8px; top: 8px; max-width: 46ch; background: rgba(0,0,0,.55); padding: 8px 10px; border-radius: 6px; }
+  #ui button { margin: 2px 2px 0 0; }
+  #info { white-space: pre-wrap; color: var(--muted); margin-top: 6px; }
+  body.clean #ui { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui"><div id="list"></div><div>
+  <button data-cam="front">front</button><button data-cam="three">3/4</button><button data-cam="side">side</button>
+  <button data-cam="back">back</button><button data-cam="head">head</button><button id="play">pause</button>
+  <button id="wire">wire</button></div><div id="info">loading...</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ?m=<slug> &cam=front|three|side|back|head &t=<seconds, paused> &clean=1 (no panel) &clear=1 (transparent)
+const q = new URLSearchParams(location.search);
+if (q.get('clean')) document.body.classList.add('clean');
+if (q.get('clear')) document.body.classList.add('clear');
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !!q.get('clear'), preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+if (!q.get('clear')) scene.background = new THREE.Color(0x1b1d22);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.6;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x403a33, 0.8));
+const sun = new THREE.DirectionalLight(0xfff1e0, 2.2);
+sun.position.set(1.2, 2.5, 2.0);
+scene.add(sun);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
+const controls = new OrbitControls(camera, canvas);
+const clock = new THREE.Clock();
+const info = document.getElementById('info');
+let current = null, mixer = null, playing = !q.get('t'), box = null;
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function frame(view) {
+  if (!box) return;
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const yaw = { front: 0, three: -35, side: -90, back: 180, head: 0 }[view] ?? 0;
+  let target = new THREE.Vector3(0, c.y, 0), dist = size.y / 2 * 1.08 / Math.tan(THREE.MathUtils.degToRad(15));
+  dist = Math.max(dist, Math.max(size.x, size.z) / 2 * 1.1 / Math.tan(THREE.MathUtils.degToRad(15)) / camera.aspect);
+  if (view === 'head') { target = new THREE.Vector3(0, box.max.y - 0.16, 0); dist = 0.9; }
+  const t = THREE.MathUtils.degToRad(yaw);
+  camera.position.set(target.x + Math.sin(t) * dist, target.y + 0.05 * dist, target.z + Math.cos(t) * dist);
+  controls.target.copy(target); controls.update();
+}
+
+async function load(slug) {
+  if (current) { scene.remove(current); current = null; }
+  info.textContent = 'loading ' + slug + '...';
+  const url = slug.includes('/') ? slug : `../site/models/${slug}.glb`;     // a slug, or a path like work/x.glb
+  const t0 = performance.now();
+  const head = await fetch(url, { method: 'HEAD' });
+  const gltf = await new GLTFLoader().loadAsync(url);
+  current = gltf.scene; scene.add(current);
+  let verts = 0, tris = 0, skinned = 0; const mats = new Set();
+  current.traverse((o) => {
+    if (o.isMesh) {
+      o.frustumCulled = false;
+      verts += o.geometry.attributes.position.count; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      if (o.isSkinnedMesh) skinned++;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m));
+    }
+  });
+  mixer = null;
+  if (gltf.animations.length) {
+    mixer = new THREE.AnimationMixer(current);
+    mixer.clipAction(gltf.animations[0]).play();
+    if (q.get('t')) mixer.setTime(parseFloat(q.get('t')));
+  }
+  current.updateMatrixWorld(true);
+  if (mixer) mixer.update(0);
+  box = new THREE.Box3();
+  current.traverse((o) => { if (o.isMesh) { const b = new THREE.Box3(); if (o.isSkinnedMesh) { o.skeleton.update(); o.computeBoundingBox(); b.copy(o.boundingBox).applyMatrix4(o.matrixWorld); } else b.setFromObject(o); box.union(b); } });
+  frame(q.get('cam') || 'three');
+  const modes = [...mats].map((m) => `${m.name}: ${m.transparent ? 'blend' : m.alphaTest ? 'mask ' + m.alphaTest : 'opaque'}${m.side === THREE.DoubleSide ? ' 2s' : ''}${m.vertexColors ? ' vc' : ''}`);
+  info.textContent = `${slug}  ${(+head.headers.get('content-length') / 1048576).toFixed(2)} MB  loaded in ${((performance.now() - t0) / 1000).toFixed(1)} s
+${verts} vertices, ${tris} triangles, ${skinned} skinned meshes, ${mats.size} materials
+height ${(box.max.y - box.min.y).toFixed(3)} m (y ${box.min.y.toFixed(3)}..${box.max.y.toFixed(3)})
+animations: ${gltf.animations.map((a) => `${a.name} ${a.duration.toFixed(2)} s, ${a.tracks.length} tracks`).join('; ') || 'none'}
+${modes.join('\n')}`;
+  window.__loaded = { slug, verts, tris, box: [box.min.toArray(), box.max.toArray()], animations: gltf.animations.map((a) => a.name) };
+}
+
+document.querySelectorAll('[data-cam]').forEach((b) => b.onclick = () => frame(b.dataset.cam));
+document.getElementById('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? 'pause' : 'play'; };
+document.getElementById('wire').onclick = () => current?.traverse((o) => { if (o.isMesh) o.material.wireframe = !o.material.wireframe; });
+fetch('../site/models/manifest.json').then((r) => r.json()).then((list) => {
+  const el = document.getElementById('list');
+  for (const e of list) { const b = document.createElement('button'); b.textContent = e.slug; b.onclick = () => load(e.slug); el.append(b); }
+}).catch(() => {});
+load(q.get('m') || 'gregor').catch((e) => { info.textContent = 'failed: ' + e.message; console.error(e); });
+
+// for scripted checks (a hidden pane doesn't run animation frames): __api.show(slug, cam, t) loads, poses and draws once
+window.__api = {
+  renderer, scene, camera, frame, load,
+  async show(slug, cam = 'three', t = 0) {
+    if (!window.__loaded || window.__loaded.slug !== slug) await load(slug);
+    if (mixer) mixer.setTime(t);
+    frame(cam); controls.update(); renderer.render(scene, camera);
+    return window.__loaded;
+  },
+  draw() { controls.update(); renderer.render(scene, camera); },
+  // render one view at w x h and save it through the check server (work/serve.py: tools/work/fit/shots/<name>)
+  async snap(name, slug, cam = 'front', w = 480, h = 640) {
+    await this.show(slug, cam, 0);
+    await new Promise((r) => setTimeout(r, 300));
+    renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    frame(cam); controls.update(); renderer.render(scene, camera);
+    const url = canvas.toDataURL('image/png');
+    await fetch('/save?name=' + encodeURIComponent(name), { method: 'POST', body: url });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); resize();
+    return name;
+  },
+};
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (mixer && playing) mixer.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
