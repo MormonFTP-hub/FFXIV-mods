@@ -84,6 +84,11 @@ People do `attack` in turn, by an effect that numbers them. `order`: the effect 
 holder belongs at least this far from the middle. `what`: "tower", "tether"... for the text. `also`: other attacks people die to
 when this went wrong.
 
+## `teams`
+
+Towers (`attack`) two halves of the party take in a fixed `order` like AAABBBBA; whoever is in the first set is A. `each`: people
+per tower. `failed`: what comes when one had too few.
+
 ## `carried` and `cones`
 
 - `carried`: stack `attack` goes off on whoever carries `effect` (its number in hex) when it runs out, and their own half of the

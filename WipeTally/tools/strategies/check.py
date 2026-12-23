@@ -76,6 +76,11 @@ def check(path, names):
             ident(i, "inTurn")
         if not t.get("order") or not t.get("what"):
             wrong.append("inTurn: order and what are needed")
+    for t in d.get("teams", []):
+        for i in (t.get("attack", ""), t.get("failed", "")):
+            ident(i, "teams")
+        if not re.fullmatch(r"[AB]{2,}", t.get("order", "")) or not t.get("what"):
+            wrong.append("teams: order is made of A and B, and what is needed")
     for c in d.get("cones", []):
         for i in [c.get("attack", ""), c.get("tower", ""), *c.get("others", [])]:
             ident(i, "cones")

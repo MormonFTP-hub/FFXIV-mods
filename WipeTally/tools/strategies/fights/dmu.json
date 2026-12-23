@@ -1359,5 +1359,14 @@
         "ranged"
       ]
     }
+  ],
+  "teams": [
+    {
+      "attack": "BABE",
+      "order": "AAABBBBA",
+      "each": 2,
+      "failed": "BABF",
+      "what": "Forsaken tower"
+    }
   ]
 }

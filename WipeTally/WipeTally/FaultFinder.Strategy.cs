@@ -381,6 +381,16 @@ public sealed partial class FaultFinder
         var hit = attack.ToString("X");
         if (OutOfTurn(at, attack == 0 ? "" : hit) is { } turn)
             return turn;
+        foreach (var rule in Plan?.Teams ?? [])
+        {
+            if (hit != rule.Failed || waves.LastOrDefault(w => w.Id == attack && Math.Abs(w.At - at) < 1) is not { } failed)
+                continue;
+            if (!misplaced.TryGetValue(failed, out var told))
+                misplaced[failed] = told = NotTheirTeam(rule, failed);
+            if (told != null)
+                return told;
+        }
+
         foreach (var rule in Plan?.Carried ?? [])
         {
             if (attack != 0 && hit != rule.Attack)
@@ -476,6 +486,53 @@ public sealed partial class FaultFinder
         incident.Give("", 0.15);
         // Two of them into each other: whoever was further from where they usually stand.
         return caught.Count > 1 && caught.Any(c => c.Others.Any(o => caught.Any(d => d.Holder == o))) ? ByPlace(incident, wave, 0) : incident;
+    }
+
+    /// <summary>A tower had too few people in it: who of the four due was in none, or one too many in the other.</summary>
+    private Incident? NotTheirTeam(TwoTeams rule, Wave failed)
+    {
+        var sets = waves.Where(w => w.Id.ToString("X") == rule.Attack && w.At <= failed.At + 0.2).ToList();
+        if (sets.Count == 0 || sets[^1].At < failed.At - 4 || sets[^1].Nth > rule.Order.Length)
+            return null;
+        var set = sets[^1];
+        var incident = new Incident { At = set.At, Cause = Cause.FailedMechanic, Attack = failed.Id };
+        var a = sets[0].People.Keys.ToHashSet();
+        if (set.Nth > 1 && a.Count == 2 * rule.Each)
+        {
+            var due = pull.Party.Where(p => a.Contains(p.Key) == (rule.Order[set.Nth - 1] == rule.Order[0])).ToList();
+            var missing = due.Where(p => !set.People.ContainsKey(p.Key)).ToList();
+            var up = missing.Where(p => !pull.IsDead(p.Key, set.At - 0.1)).ToList();
+            if (up.Count is 1 or 2)
+            {
+                incident.Text = $"{Names(up.Select(p => p.Key))} had to be in a {rule.What} in set {set.Nth} and was not";
+                return incident.Give(up, 0.85).Give("", 0.15);
+            }
+
+            // Somebody due was down: back to that.
+            if (up.Count == 0 && missing.Count > 0 && pull.Deaths.Where(d => d.At < set.At && missing.Any(p => p.Key == d.Who)).OrderBy(d => d.At).LastOrDefault() is { } gone)
+            {
+                incident.Cause = Cause.KnockOn;
+                incident.Text = $"{Name(gone.Who)} was dead and had to be in a {rule.What} in set {set.Nth}";
+                return Back(incident, gone, 0.85).Give("", 0.15);
+            }
+        }
+
+        // All four were in one, but not two and two: the one of the crowded tower who was nearest to the other.
+        var crowded = set.Actions.FirstOrDefault(x => x.Targets.Count(t => t.Damage >= 0) > rule.Each);
+        var other = set.Actions.Where(x => x != crowded && x.From != null).Select(x => x.From!.Value).ToList();
+        if (crowded == null || other.Count == 0 && failed.Actions.All(x => x.From == null))
+            return null;
+        if (other.Count == 0)
+            other = failed.Actions.Where(x => x.From != null).Select(x => x.From!.Value).ToList();
+        var near = crowded.Targets.Where(t => t.Damage >= 0 && pull.Where(t.Who, set.At + 0.4) != null)
+            .Select(t => (t.Who, Far: other.Min(o => o.To(pull.Where(t.Who, set.At + 0.4)!.Value)))).OrderBy(t => t.Far).ToList();
+        if (near.Count < 2)
+            return null;
+        incident.Text = $"{near.Count} people were in one {rule.What} and too few in the other; {Name(near[0].Who)} was nearest to it";
+        incident.Give(near[0].Who, 0.55);
+        foreach (var (who, _) in near.Skip(1))
+            incident.Give(who, 0.25 / (near.Count - 1));
+        return incident.Give("", 0.2);
     }
 
     /// <summary>The carrier of a stack stood far from their own half of the party.</summary>

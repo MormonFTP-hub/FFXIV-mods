@@ -156,6 +156,21 @@ public sealed class InTurn
 }
 
 /// <summary>
+/// Towers two halves of the party take by a fixed order (Forsaken, "AAABBBBA"): whoever stood in the first ones is A, and with
+/// that it is known who is due in every later set.
+/// </summary>
+public sealed class TwoTeams
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+    [JsonPropertyName("order")] public string Order { get; set; } = "";
+    [JsonPropertyName("each")] public int Each { get; set; } = 2;
+
+    /// <summary>What comes when one of them had too few people in it.</summary>
+    [JsonPropertyName("failed")] public string Failed { get; set; } = "";
+    [JsonPropertyName("what")] public string What { get; set; } = "";
+}
+
+/// <summary>
 /// A cone from somebody in a tower at whoever is nearest, who should be one person without a tower (Spellwave): when it hits
 /// someone in a tower, the one who should have drawn it was not there, or the cone was in the wrong tower.
 /// </summary>
@@ -193,6 +208,7 @@ public sealed class Strategy
     [JsonPropertyName("sides")] public List<TwoSides> Sides { get; set; } = new();
     [JsonPropertyName("carried")] public List<CarriedStack> Carried { get; set; } = new();
     [JsonPropertyName("inTurn")] public List<InTurn> InTurn { get; set; } = new();
+    [JsonPropertyName("teams")] public List<TwoTeams> Teams { get; set; } = new();
     [JsonPropertyName("cones")] public List<BaitedCone> Cones { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();
