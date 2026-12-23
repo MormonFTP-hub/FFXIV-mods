@@ -65,10 +65,16 @@ reviewers who did not see the plugin's answer. A part of them was kept apart and
 | own logs (TEA, FRU, UWU, TOP), two reviewers each | 42 | 83% | 93% | 95% |
 | the same with version 0.4 / 0.3 | 42 | 71% / 62% | 83% / 81% | 86% / 83% |
 | other groups' logs (UCoB, UWU, DSR, TOP, FRU, savage) | 59 | 69% | 81% | 86% |
+| version 0.6, new wipes (TOP, DSR, FRU; 8 own, 34 from other groups) | 42 | 76% | 83% | |
 
 The own wipes were looked at a second time after a few late changes; the first time it was 81%, 90% and 93%. "Almost certain" is
-said for about one wipe in eight. On the wipes kept apart it was right 12 of 13 times. The reviewers are a yardstick, not the
+said for about one wipe in eight. On wipes it had not seen it was right 17 of 18 times. The reviewers are a yardstick, not the
 truth: they do not always agree with each other or with the person who owned up.
+
+Version 0.6 has strict rules for things every strategy does the same way: who is due by number in Program Loop and Pantokrator,
+which four take which Forsaken tower, how far apart the meteors in Sanctity of the Ward must fall. On the 34 new wipes from other
+groups that was worth one wipe more than 0.5.1 (74% against 71%): right when they apply, but each is one mechanic. By fight: TOP
+92%, DSR 71%, FRU 50%.
 
 Dancing Mad is the weakest. From 18 pulls of another group, without tethers and markers in the data, the right person came first
 in 47% and among the first two in 67%. Then there are 13 wipes from raid-replay's test files, where a person wrote down the cause;
