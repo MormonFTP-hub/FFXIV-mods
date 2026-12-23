@@ -96,7 +96,11 @@ if (mode == "evidence")
     var seen = args.Length > 3 ? File.ReadAllLines(args[3]).Select(l => l.Split('|')[1]).ToHashSet() : new();
     var pool = wipes.Where(p => !seen.Contains(p.Start.ToString("o")) && p.OwnedUp.Count == 0 && !picked.ContainsKey(p) && p.Log.Deaths.Count >= 3 && p.Log.Party.Count == 8 && p.Log.Tracks.Count == 8 && p.Log.Length > 25).ToList();
     var dice = new Random(args.Length > 3 ? 7 : 20261223);
-    var some = pool.GroupBy(p => p.Log.Territory).SelectMany(g => g.OrderBy(_ => dice.Next()).Take((int)Math.Ceiling(int.Parse(args[2]) * (g.Key == 887 ? 0.5 : g.Key == 1238 ? 0.4 : 0.05)))).ToList();
+    // --per: that many of each fight, fights with strategies only.
+    var per = options.Contains("--per");
+    if (per)
+        pool = pool.GroupBy(p => (p.Log.Territory, Math.Round(p.Log.Length, 1), p.Log.Deaths.Count)).Select(g => g.First()).Where(p => known.StrategyFor(p.Log.Territory) != null).ToList();
+    var some = per ? pool.GroupBy(p => p.Log.Territory).SelectMany(g => g.OrderBy(_ => dice.Next()).Take(int.Parse(args[2]))).ToList() : pool.GroupBy(p => p.Log.Territory).SelectMany(g => g.OrderBy(_ => dice.Next()).Take((int)Math.Ceiling(int.Parse(args[2]) * (g.Key == 887 ? 0.5 : g.Key == 1238 ? 0.4 : 0.05)))).ToList();
     // A few with a known answer among them, not marked as such, to see how far that somebody can be trusted.
     some.AddRange(wipes.Where(p => !seen.Contains(p.Start.ToString("o")) && (p.OwnedUp.Count > 0 || picked.ContainsKey(p)) && p.Log.Party.Count == 8 && p.Log.Tracks.Count == 8 && p.Log.Deaths.Count >= 3 && p.Log.Length > 25).OrderBy(_ => dice.Next()).Take(int.Parse(args[2]) / 4));
     some = some.OrderBy(_ => dice.Next()).ToList();
