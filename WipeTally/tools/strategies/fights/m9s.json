@@ -1,0 +1,268 @@
+{
+  "territory": 1321,
+  "fight": "AAC Heavyweight M1 (Savage)",
+  "sources": [
+    "https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/",
+    "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M1_(Savage)",
+    "https://wp-prod.icy-veins.com/?p=121628",
+    "https://wtfdig.info/",
+    "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+    "https://github.com/OverlayPlugin/cactbot"
+  ],
+  "attacks": {
+    "B37F": {
+      "name": "Hardcore",
+      "for": "tank",
+      "say": "One on each tank: apart from each other and from the party"
+    },
+    "B380": {
+      "name": "Hardcore",
+      "for": "tank",
+      "say": "One on each tank: apart from each other and from the party"
+    },
+    "B374": {
+      "name": "Vamp Stomp",
+      "say": "Get out of the middle"
+    },
+    "B375": {
+      "name": "Blast Beat",
+      "say": "Away from the bats when the ring reaches them"
+    },
+    "B376": {
+      "name": "Blast Beat",
+      "say": "Let the ring reach you alone: nobody within 8 yalms"
+    },
+    "B383": {
+      "name": "Brutal Rain",
+      "say": "Everyone stacks; it hits three times or more"
+    },
+    "B367": {
+      "name": "Dead Wake",
+      "say": "Off the row in front of the Coffinmaker: being hit kills"
+    },
+    "B368": {
+      "name": "Coffinfiller",
+      "say": "Stand in the columns that do not glow"
+    },
+    "B369": {
+      "name": "Coffinfiller",
+      "say": "Stand in the columns that do not glow"
+    },
+    "B36A": {
+      "name": "Coffinfiller",
+      "say": "Stand in the columns that do not glow"
+    },
+    "B378": {
+      "name": "Half Moon",
+      "say": "The other half follows at once: cross over after the first cleave"
+    },
+    "B37A": {
+      "name": "Half Moon",
+      "say": "The other half follows at once: cross over after the first cleave"
+    },
+    "B37C": {
+      "name": "Half Moon",
+      "say": "The other half follows at once: cross over after the first cleave"
+    },
+    "B37E": {
+      "name": "Half Moon",
+      "say": "The other half follows at once: cross over after the first cleave"
+    },
+    "B392": {
+      "name": "Aetherletting",
+      "say": "Drop it at your own spot on the edge, nobody near you"
+    },
+    "B393": {
+      "name": "Aetherletting",
+      "say": "Stack in the middle, between the crosses"
+    },
+    "B38B": {
+      "name": "Plummet",
+      "for": "tank",
+      "say": "One tank in each of the two towers, nobody else"
+    },
+    "B38C": {
+      "name": "Massive Impact",
+      "means": "A tank tower (Plummet) had nobody in it",
+      "blame": {
+        "tank": 0.9,
+        "nobody": 0.1
+      }
+    },
+    "B709": {
+      "name": "Electrocution",
+      "say": "Stay out of the doornail's circle; it grows until the doornail is dead"
+    },
+    "B38D": {
+      "name": "Barbed Burst",
+      "means": "A Fatal Flail was not killed before its cast ended",
+      "blame": {
+        "tank": 0.35,
+        "melee": 0.35,
+        "nobody": 0.3
+      }
+    },
+    "B396": {
+      "name": "Bloody Bondage",
+      "say": "One person per tower; the four who took the first set stay out of the second"
+    },
+    "B397": {
+      "name": "Unmitigated Explosion",
+      "means": "A Hell in a Cell tower had nobody in it",
+      "blame": {
+        "near": 0.6,
+        "nobody": 0.4
+      }
+    },
+    "B883": {
+      "name": "Ultrasonic Spread",
+      "for": "tank",
+      "say": "The tank not in a cell takes it alone in the widest gap"
+    },
+    "B39E": {
+      "name": "Ultrasonic Spread",
+      "say": "One healer and one DPS are aimed at: each in their own gap between the cells"
+    },
+    "B39F": {
+      "name": "Ultrasonic Amp",
+      "share": 4,
+      "say": "The four not in a cell stack in the widest gap"
+    },
+    "B3A1": {
+      "name": "Bloody Bondage",
+      "share": 4,
+      "say": "Four people per tower; afterwards stay close to the bat you are tied to"
+    },
+    "B3A2": {
+      "name": "Unmitigated Explosion",
+      "means": "An Undead Deathmatch tower was short of its four people",
+      "blame": {
+        "near": 0.7,
+        "nobody": 0.3
+      }
+    },
+    "B3A5": {
+      "name": "Sanguine Scratch",
+      "say": "The cones alternate: step into the part that was just hit"
+    },
+    "B3A7": {
+      "name": "Sanguine Scratch",
+      "say": "The cones alternate: step into the part that was just hit"
+    },
+    "B3A8": {
+      "name": "Breakdown Drop",
+      "say": "Circle around the bat: get away from it"
+    },
+    "B3AA": {
+      "name": "Breakdown Drop",
+      "say": "Circle around the bat: get away from it"
+    },
+    "B3A9": {
+      "name": "Breakwing Beat",
+      "say": "Ring around the bat: stand right under it"
+    },
+    "B3AB": {
+      "name": "Breakwing Beat",
+      "say": "Ring around the bat: stand right under it"
+    }
+  },
+  "enraged": [],
+  "plan": [
+    {
+      "name": "Killer Voice 1",
+      "ids": [
+        "B384"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1
+      }
+    },
+    {
+      "name": "Brutal Rain 1",
+      "ids": [
+        "B383"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Sadistic Screech 1",
+      "ids": [
+        "B366"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Sadistic Screech 2",
+      "ids": [
+        "B366"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Insatiable Thirst 1",
+      "ids": [
+        "B372"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Hell in a Cell, first set",
+      "ids": [
+        "B39E",
+        "B39F",
+        "B883"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1
+      }
+    },
+    {
+      "name": "Hell in a Cell, second set",
+      "ids": [
+        "B39E",
+        "B39F",
+        "B883"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1
+      }
+    },
+    {
+      "name": "Insatiable Thirst 2",
+      "ids": [
+        "B372"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1
+      }
+    }
+  ]
+}

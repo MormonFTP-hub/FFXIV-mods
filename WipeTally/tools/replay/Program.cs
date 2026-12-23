@@ -76,6 +76,53 @@ string Hide(ReplayedPull p, string text)
     return text;
 }
 
+if (mode == "evidence")
+{
+    // evidence <out folder> <how many>: wipes nobody owned up to, as text for somebody else to judge. No verdicts, no names.
+    var pool = wipes.Where(p => p.OwnedUp.Count == 0 && !picked.ContainsKey(p) && p.Log.Deaths.Count >= 3 && p.Log.Party.Count == 8 && p.Log.Tracks.Count == 8 && p.Log.Length > 25).ToList();
+    var dice = new Random(20261223);
+    var some = pool.GroupBy(p => p.Log.Territory).SelectMany(g => g.OrderBy(_ => dice.Next()).Take((int)Math.Ceiling(int.Parse(args[2]) * (g.Key == 887 ? 0.5 : g.Key == 1238 ? 0.4 : 0.05)))).ToList();
+    Directory.CreateDirectory(args[1]);
+    var n = 0;
+    foreach (var p in some)
+    {
+        var log = p.Log;
+        var tag = log.Party.ToDictionary(x => x.Key, x => log.Party.Count(y => y.Job == x.Job) == 1 ? x.Job : x.Job + (log.Party.Where(y => y.Job == x.Job).ToList().IndexOf(x) + 1));
+        string T(string key) => tag.GetValueOrDefault(key, "?");
+        var deaths = log.Deaths.OrderBy(d => d.At).ToList();
+        var first = deaths.Count - 1;
+        while (first > 0 && deaths[first].At - deaths[first - 1].At <= 10)
+            first--;
+        var (t0, t1) = (deaths[first].At - 22, Math.Min(log.Length + 1, deaths[first].At + 9));
+        string Where(string key, double at) => log.IsDead(key, at) ? "dead" : log.Where(key, at) is { } s ? $"{s.X:0.0},{s.Y:0.0}" : "?";
+        var lines = new List<(double At, string Text)>();
+        foreach (var w in Wave.Of(log).Where(w => w.At >= t0 && w.At <= t1))
+        {
+            lines.Add((w.At, (w.Name.Length > 0 ? $"ATTACK {w.Name} [{w.Id:X}], time {w.Nth} in the pull: " : "auto-attack ") + string.Join(" ", w.Actions.Select(a =>
+                $"<{a.Source}{(a.From is { } o ? $" at {o.X:0},{o.Y:0}" : "")}{(a.Aimed.Length > 0 ? ", aimed at " + T(a.Aimed) : "")}{(a.Tethered.Length > 0 ? ", tethered to " + T(a.Tethered) : "")}{(a.SourceHpPercent is >= 0 and < 0.5 ? ", has no HP left, last hit by " + T(a.SourceHitBy) : "")}: " +
+                (a.Targets.Count == 0 ? "hit nobody" : string.Join(", ", a.Targets.Select(t => $"{T(t.Who)} {(t.Damage < 0 ? "no damage" : $"{100 * t.Damage / Math.Max(1, t.MaxHp)}% dmg at {100 * t.Hp / Math.Max(1, t.MaxHp)}% HP")}{(w.Name.Length > 0 && t.Mitigation.Count > 0 ? " (" + string.Join("/", t.Mitigation.Select(m => m.Name).Distinct().Take(5)) + ")" : "")}"))) + ">"))));
+            if (w.Name.Length > 0)
+                lines.Add((w.At + 0.001, "    stood: " + string.Join("  ", log.Party.Select(x => $"{T(x.Key)} {Where(x.Key, w.At)}"))));
+        }
+
+        lines.AddRange(log.Deaths.Where(d => d.At <= t1).Select(d => (d.At, $"*** {T(d.Who)} DIED at {Where(d.Who, d.At - 0.02)}, HP before {100 * d.Hp / Math.Max(1, d.MaxHp)}%, debuffs: {string.Join(", ", d.Debuffs.Select(e => $"{e.Name} {e.Seconds:0}s"))}")));
+        lines.AddRange(log.Raises.Where(d => d.At <= t1).Select(d => (d.At, $"{T(d.Who)} was raised")));
+        lines.AddRange(log.Tethers.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"tether on {T(d.Who)}{(d.Other.Length > 0 ? " with " + T(d.Other) : "")}")));
+        lines.AddRange(log.Markers.Where(d => d.At >= t0 - 15 && d.At <= t1).Select(d => (d.At, $"marker {d.Id:X} over {T(d.Who)}")));
+        lines.AddRange(log.Effects.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{T(d.Who)} got {d.Name} ({d.Seconds:0}s)")));
+        lines.AddRange(log.Mitigation.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{T(d.Who)} used {d.Action}")));
+        lines.AddRange(log.Downs.Where(d => d.At >= t0 && d.At <= t1).Select(d => (d.At, $"{d.Name} was killed, last hit by {T(d.By)}")));
+        n++;
+        File.WriteAllText(Path.Combine(args[1], $"wipe{n:00}.txt"), $"{p.Zone}, wiped after {log.Length:0} s\nParty: {string.Join(", ", log.Party.Select(x => $"{T(x.Key)} ({x.Role})"))}\nMiddle of the arena: 100,100 (north is a smaller second number)\n\n" +
+            string.Join("\n", lines.OrderBy(l => l.At).Select(l => $"{l.At,6:0.0} {l.Text}")) + "\n");
+        // Which wipe it was, for scoring later.
+        File.AppendAllText(Path.Combine(args[1], "..", "evidence_index.txt"), $"wipe{n:00}|{p.Start:o}|{string.Join(",", tag.Values)}\n");
+    }
+
+    Console.WriteLine($"{n} wipes out of {pool.Count}: {string.Join(", ", some.GroupBy(p => p.Zone).Select(g => $"{g.Key} {g.Count()}"))}");
+    return;
+}
+
 if (mode == "look")
 {
     // look "Dec 18 18:36" [from to]: every attack of one pull in that stretch, and where everyone stood (jobs only)

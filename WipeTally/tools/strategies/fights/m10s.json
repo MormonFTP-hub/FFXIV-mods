@@ -1,0 +1,379 @@
+{
+  "territory": 1323,
+  "fight": "AAC Heavyweight M2 (Savage)",
+  "sources": [
+    "https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/",
+    "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M2_(Savage)",
+    "https://wp-prod.icy-veins.com/?p=124452",
+    "https://wowcarry.com/blog/final-fantasy-xiv/guides/guide-to-aac-m10s-heavyweight-m2-savage-by-the-xtremes",
+    "https://wtfdig.info/",
+    "https://github.com/FFXIV-CombatReborn/BossmodReborn",
+    "https://github.com/OverlayPlugin/cactbot"
+  ],
+  "attacks": {
+    "B5B6": {
+      "name": "Hot Impact",
+      "for": "tank",
+      "share": 2,
+      "say": "Both tanks share it, away from the party"
+    },
+    "B580": {
+      "name": "Hot Impact",
+      "for": "tank",
+      "share": 2,
+      "say": "Both tanks share it, away from the party"
+    },
+    "B5BB": {
+      "name": "Flame Floater",
+      "say": "Numbers 1 to 4 take it in order and lead the fire along the wall"
+    },
+    "B5BC": {
+      "name": "Flame Floater",
+      "say": "Numbers 1 to 4 take it in order and lead the fire along the wall"
+    },
+    "B5BD": {
+      "name": "Flame Floater",
+      "say": "Numbers 1 to 4 take it in order and lead the fire along the wall"
+    },
+    "B5BE": {
+      "name": "Flame Floater",
+      "say": "Numbers 1 to 4 take it in order and lead the fire along the wall"
+    },
+    "B5C1": {
+      "name": "Alley-oop Inferno",
+      "say": "Spread out and leave the fire at the edge"
+    },
+    "B5CA": {
+      "name": "Cutback Blaze",
+      "say": "It turns to whoever is furthest from Red Hot; everyone else stays together"
+    },
+    "B5C3": {
+      "name": "Pyrotation",
+      "say": "Everyone stacks for all three hits; step out of each puddle together"
+    },
+    "B5CE": {
+      "name": "Sickest Take-off",
+      "say": "Leave the lane the wave comes down"
+    },
+    "B5CC": {
+      "name": "Sick Swell",
+      "say": "Knockback: use Arm's Length or Surecast, or stand where the push is safe"
+    },
+    "B5CF": {
+      "name": "Awesome Splash",
+      "say": "Many orbs: spread out"
+    },
+    "B5D7": {
+      "name": "Awesome Splash",
+      "say": "Many orbs: spread out"
+    },
+    "B5D0": {
+      "name": "Awesome Slab",
+      "for": "healer",
+      "share": 4,
+      "say": "Few orbs: four people around a healer"
+    },
+    "B5D8": {
+      "name": "Awesome Slab",
+      "for": "healer",
+      "share": 4,
+      "say": "Few orbs: four people around a healer"
+    },
+    "B5DE": {
+      "name": "Alley-oop Double-dip",
+      "say": "Clock spots: one cone each"
+    },
+    "B5E1": {
+      "name": "Reverse Alley-oop",
+      "say": "Clock spots: one cone each"
+    },
+    "B5DF": {
+      "name": "Alley-oop Double-dip",
+      "say": "Double-dip: move into a gap after the first hit"
+    },
+    "B5E2": {
+      "name": "Reverse Alley-oop",
+      "say": "Reverse: stay where you were for the first hit"
+    },
+    "ADC6": {
+      "name": "Deep Impact",
+      "for": "tank",
+      "say": "A tank stands furthest from Deep Blue; everyone else stays close"
+    },
+    "B5A4": {
+      "name": "Xtreme Spectacular",
+      "say": "Go to the north or south edge"
+    },
+    "B5F1": {
+      "name": "Blasting Snap",
+      "say": "Board down: the four closest take one cone each, spread out"
+    },
+    "B5F2": {
+      "name": "Plunging Snap",
+      "say": "Board down: the four closest take one cone each, spread out"
+    },
+    "B5F5": {
+      "name": "Re-entry Blast",
+      "share": 4,
+      "say": "Board sideways: four people stack in one cone"
+    },
+    "B5F6": {
+      "name": "Re-entry Plunge",
+      "share": 4,
+      "say": "Board sideways: four people stack in one cone"
+    },
+    "B5F9": {
+      "name": "Vertical Blast",
+      "for": "tank",
+      "say": "Board up: only a tank stands closest, everyone else backs off"
+    },
+    "B5FA": {
+      "name": "Vertical Plunge",
+      "for": "tank",
+      "say": "Board up: only a tank stands closest, everyone else backs off"
+    },
+    "B5FB": {
+      "name": "Steam Burst",
+      "say": "Fire and water explode where they meet: keep the two apart"
+    },
+    "B5D3": {
+      "name": "Deep Varial",
+      "say": "Get out of the wide cone in front of Deep Blue"
+    },
+    "B91E": {
+      "name": "Hot Aerial",
+      "for": "tank",
+      "say": "First jump: the tank with fire stands furthest away"
+    },
+    "B91F": {
+      "name": "Hot Aerial",
+      "for": "healer",
+      "say": "Second jump: the healer with fire stands furthest away"
+    },
+    "B920": {
+      "name": "Hot Aerial",
+      "for": "dps",
+      "say": "Last two jumps: the two DPS with fire, one after the other"
+    },
+    "B921": {
+      "name": "Hot Aerial",
+      "for": "dps",
+      "say": "Last two jumps: the two DPS with fire, one after the other"
+    },
+    "B5E4": {
+      "name": "Deep Aerial",
+      "share": 2,
+      "say": "The agreed two (often the healers) go into the tower"
+    },
+    "B5E5": {
+      "name": "Unmitigated Explosion",
+      "means": "The Deep Aerial tower was short of its two people",
+      "blame": {
+        "near": 0.5,
+        "healer": 0.2,
+        "nobody": 0.3
+      }
+    },
+    "B5D1": {
+      "name": "Xtreme Wave",
+      "say": "Red tether: stretch it and lead the charge through the water bubble"
+    },
+    "B5D2": {
+      "name": "Xtreme Wave",
+      "say": "Blue tether: stretch it and keep the charge off the water bubble"
+    },
+    "B5EB": {
+      "name": "Impact Zone",
+      "means": "The water bubble was not destroyed before the last charge",
+      "blame": {
+        "dps": 0.4,
+        "nobody": 0.6
+      }
+    },
+    "B5EC": {
+      "name": "Impact Zone",
+      "means": "The water bubble was not destroyed before the last charge",
+      "blame": {
+        "dps": 0.4,
+        "nobody": 0.6
+      }
+    },
+    "B5BF": {
+      "name": "Flame Floater",
+      "say": "Light parties west and east, nobody in the middle"
+    },
+    "B597": {
+      "name": "Freaky Pyrotation",
+      "share": 2,
+      "say": "Pairs: one tank or healer with one DPS from your side"
+    }
+  },
+  "enraged": [],
+  "plan": [
+    {
+      "name": "Hot Impact 1",
+      "ids": [
+        "B5B6"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Tank cooldown": 1
+      }
+    },
+    {
+      "name": "Pyrotation 1, hit 1",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Pyrotation 1, hit 2",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 2,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Pyrotation 1, hit 3",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 3,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Ranged party": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Firesnaking and Watersnaking",
+      "ids": [
+        "B381",
+        "B382"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Divers' Dare after the snaking",
+      "ids": [
+        "B5B8",
+        "B5B9"
+      ],
+      "nth": 3,
+      "press": {
+        "Ranged party": 1
+      }
+    },
+    {
+      "name": "Deep Aerial",
+      "ids": [
+        "B5E4"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1
+      }
+    },
+    {
+      "name": "Divers' Dare after the split arena",
+      "ids": [
+        "B5B8",
+        "B5B9"
+      ],
+      "nth": 5,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Addle": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Xtreme Firesnaking and Watersnaking",
+      "ids": [
+        "B5AE",
+        "B5AF"
+      ],
+      "nth": 1,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    },
+    {
+      "name": "Pyrotation 2, hit 1",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 4,
+      "press": {
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2
+      }
+    },
+    {
+      "name": "Pyrotation 2, hit 2",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 5,
+      "press": {
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2
+      }
+    },
+    {
+      "name": "Pyrotation 2, hit 3",
+      "ids": [
+        "B5C3"
+      ],
+      "nth": 6,
+      "press": {
+        "Feint": 1,
+        "Addle": 1,
+        "Tank party": 2
+      }
+    },
+    {
+      "name": "Divers' Dare before the enrage",
+      "ids": [
+        "B5B8",
+        "B5B9"
+      ],
+      "nth": 7,
+      "press": {
+        "Reprisal": 1,
+        "Feint": 1,
+        "Healer": 1
+      }
+    }
+  ]
+}
