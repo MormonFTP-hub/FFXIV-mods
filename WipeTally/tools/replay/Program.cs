@@ -119,6 +119,9 @@ if (mode == "fflogs")
     // Where fights were found before (the tier's number and the week): there first, the search takes long for old ones.
     var placesFile = Path.Combine(home, "fflogs_places.txt");
     var known2 = File.Exists(placesFile) ? File.ReadAllLines(placesFile).Select(l => l.Split('|')).Where(p => wanted.Contains(uint.Parse(p[0]))).Select(p => long.Parse(p[1])).Distinct().ToList() : [];
+    api.Waits = blind.Length == 0;
+    try
+    {
     foreach (var (zone, name) in api.Zones().OrderByDescending(z => known2.Contains(z.Id)).ToList())
     {
         if (count.All(c => c.Value >= per))
@@ -189,7 +192,12 @@ if (mode == "fflogs")
         }
 
         if (found)
-            Console.WriteLine($"{name}: done");
+            Console.WriteLine($"{name}: done ({api.Searching:0} points for searching, {api.Reading:0} for reading so far)");
+    }
+    }
+    catch (OperationCanceledException e)
+    {
+        Console.WriteLine($"stopped: {e.Message}");
     }
 
     Console.WriteLine($"{api.Points.Spent:0} of {api.Points.Limit:0} points used");

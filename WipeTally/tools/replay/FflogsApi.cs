@@ -19,6 +19,13 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     /// <summary>Everything but what players do to enemies, and what comes twice: that is most of a pull, and nobody's mistake.</summary>
     private const string Needed = "type in (\\\"heal\\\", \\\"cast\\\", \\\"applybuff\\\", \\\"removebuff\\\", \\\"applydebuff\\\", \\\"applydebuffstack\\\", \\\"refreshdebuff\\\", \\\"removedebuff\\\", \\\"tether\\\", \\\"headmarker\\\", \\\"death\\\", \\\"begincast\\\") or (type = \\\"damage\\\" and target.type = \\\"player\\\")";
 
+    /// <summary>At the limit: wait for the next hour, or stop with an <see cref="OperationCanceledException"/>.</summary>
+    public bool Waits { get; set; } = true;
+
+    /// <summary>Points that went into looking for reports, and into reading pulls.</summary>
+    public double Searching { get; private set; }
+    public double Reading { get; private set; }
+
     /// <summary>Points of the hourly allowance used so far, and how many there are.</summary>
     public (double Spent, double Limit) Points { get; private set; }
 
@@ -67,9 +74,14 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
                 throw new InvalidOperationException("FFLogs: " + errors[0].GetProperty("message").GetString());
             var rate = body.RootElement.GetProperty("data").GetProperty("rateLimitData");
             var (limit, spent, left) = (rate.GetProperty("limitPerHour").GetDouble(), rate.GetProperty("pointsSpentThisHour").GetDouble(), rate.GetProperty("pointsResetIn").GetDouble());
+            var cost = spent - Points.Spent;
+            if (cost is > 0 and < 500 && Points.Limit > 0)
+                (Searching, Reading) = query.Contains("events(") || query.Contains("masterData") ? (Searching, Reading + cost) : (Searching + cost, Reading);
             Points = (spent, limit);
             if (spent > limit * Allowance)
             {
+                if (!Waits)
+                    throw new OperationCanceledException($"{spent:0} of {limit:0} points used; again in {left / 60:0} minutes");
                 say($"{spent:0} of {limit:0} points used this hour: waiting {left / 60:0} minutes");
                 Thread.Sleep(TimeSpan.FromSeconds(left + 5));
             }
@@ -90,7 +102,7 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     public (List<Fight> Fights, bool More) Reports(long zone, DateTime from, DateTime to, int page, ICollection<uint> territories)
     {
         long Ms(DateTime t) => new DateTimeOffset(t).ToUnixTimeMilliseconds();
-        using var d = Ask($"reportData {{ reports(zoneID: {zone}, startTime: {Ms(from)}, endTime: {Ms(to)}, limit: 25, page: {page}) {{ has_more_pages data {{ code " +
+        using var d = Ask($"reportData {{ reports(zoneID: {zone}, startTime: {Ms(from)}, endTime: {Ms(to)}, limit: 12, page: {page}) {{ has_more_pages data {{ code " +
                           "fights(killType: Encounters) { id startTime endTime kill gameZone { id name } } } } }");
         var reports = d.RootElement.GetProperty("data").GetProperty("reportData").GetProperty("reports");
         var found = new List<Fight>();
