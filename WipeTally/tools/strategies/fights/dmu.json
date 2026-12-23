@@ -434,8 +434,6 @@
       ],
       "nth": 1,
       "press": {
-        "Feint": 1,
-        "Addle": 1,
         "Healer": 2
       }
     },
@@ -503,7 +501,6 @@
       "nth": 2,
       "press": {
         "Reprisal": 1,
-        "Tank party": 1,
         "Ranged party": 1,
         "Healer": 1
       }
@@ -515,8 +512,7 @@
       ],
       "nth": 2,
       "press": {
-        "Tank party": 1,
-        "Healer": 1
+        "Tank party": 1
       }
     },
     {
@@ -609,17 +605,6 @@
       }
     },
     {
-      "name": "Forsaken towers 4",
-      "ids": [
-        "BAC1",
-        "BAC2"
-      ],
-      "nth": 4,
-      "press": {
-        "Healer": 1
-      }
-    },
-    {
       "name": "Forsaken towers 5",
       "ids": [
         "BAC1",
@@ -654,17 +639,6 @@
       }
     },
     {
-      "name": "Forsaken towers 8",
-      "ids": [
-        "BAC1",
-        "BAC2"
-      ],
-      "nth": 8,
-      "press": {
-        "Healer": 1
-      }
-    },
-    {
       "name": "Light of Judgment in phase 2",
       "ids": [
         "BABD"
@@ -675,8 +649,7 @@
         "Feint": 1,
         "Addle": 1,
         "Tank party": 1,
-        "Ranged party": 1,
-        "Healer": 1
+        "Ranged party": 1
       }
     },
     {
@@ -687,7 +660,6 @@
       "nth": 1,
       "press": {
         "Reprisal": 1,
-        "Feint": 1,
         "Tank cooldown": 2
       }
     },
@@ -700,7 +672,6 @@
       "press": {
         "Reprisal": 1,
         "Feint": 1,
-        "Healer": 1,
         "Tank cooldown": 2
       }
     },
@@ -723,7 +694,6 @@
       "nth": 1,
       "press": {
         "Reprisal": 1,
-        "Addle": 1,
         "Healer": 1,
         "Tank cooldown": 1
       }
@@ -736,7 +706,6 @@
       "nth": 2,
       "press": {
         "Reprisal": 1,
-        "Addle": 1,
         "Healer": 1,
         "Tank cooldown": 1
       }
@@ -748,7 +717,6 @@
       ],
       "nth": 1,
       "press": {
-        "Ranged party": 1,
         "Healer": 1
       }
     },
@@ -831,18 +799,6 @@
         "BAFA"
       ],
       "nth": 3,
-      "press": {
-        "Tank party": 1,
-        "Healer": 2
-      }
-    },
-    {
-      "name": "Black holes, fourth beams",
-      "ids": [
-        "BAFC",
-        "BAFA"
-      ],
-      "nth": 4,
       "press": {
         "Healer": 1
       }
@@ -1377,4 +1333,7 @@
       "nth": 4,
       "press": {
         "Healer": 1
-    
+      }
+    }
+  ]
+}

@@ -157,20 +157,29 @@ public sealed partial class FaultFinder
         var spots = wave.Actions.Select(a => a.From).OfType<Spot>().Where(s => s.To(pull.Centre()) > 3).ToList();
         if (spots.Count is 0 or > 2)
             return ByPlace(incident.Give("", 0.9), wave, 1);
-        // Who was in one of those just before: there, or in another of the same kind.
-        var earlier = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && w != wave && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))).ToList();
+        var free = Free(wave, spots, "");
+        if (free.Count == 0)
+            return ByPlace(incident.Give("", 0.9), wave, 1);
+        incident.Text = $"{attack} went off: one too few in it; {Name(free[0].Key)} was the nearest one free, {free[0].Far:0} yalms away";
+        foreach (var (who, _, share) in free)
+            incident.Give(who, 0.75 * share);
+        return ByPlace(incident.Give("", 0.25), wave, 0.7);
+    }
+
+    /// <summary>
+    /// Who had nothing to do when something at these places was left undone, nearest first, with shares adding up to 1:
+    /// not the people who were in one of them, or in another of the same kind (known by the attacks that came from there).
+    /// </summary>
+    private List<(string Key, double Far, double Share)> Free(Wave wave, List<Spot> spots, string without)
+    {
+        var earlier = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && w != wave && w.Name.Length > 0 && w.Actions.Any(a => a.From is { } f && spots.Any(s => s.To(f) < 1.5))).ToList();
         var names = earlier.Select(w => w.Name).ToHashSet();
         var did = waves.Where(w => w.At <= wave.At && w.At > wave.At - 5 && names.Contains(w.Name)).SelectMany(w => w.People.Keys).ToHashSet();
         var when = earlier.Count > 0 ? earlier.Max(w => w.At) : wave.At;
-        var free = pull.Alive(when).Where(p => !did.Contains(p.Key) && pull.Where(p.Key, when) != null)
+        var free = pull.Alive(when).Where(p => !did.Contains(p.Key) && (without.Length == 0 || !Is(p, without)) && pull.Where(p.Key, when) != null)
             .Select(p => (p.Key, Far: spots.Min(s => s.To(pull.Where(p.Key, when)!.Value)))).OrderBy(p => p.Far).ToList();
-        if (free.Count == 0 || did.Count == 0)
-            return ByPlace(incident.Give("", 0.9), wave, 1);
-        incident.Text = $"{attack} went off: one too few in it; {Name(free[0].Key)} was the nearest one free, {free[0].Far:0} yalms away";
         var sum = free.Sum(f => 1 / (1 + (f.Far * f.Far / 16)));
-        foreach (var (who, far) in free)
-            incident.Give(who, 0.75 / (1 + (far * far / 16)) / sum);
-        return ByPlace(incident.Give("", 0.25), wave, 0.7);
+        return free.Select(f => (f.Key, f.Far, 1 / (1 + (f.Far * f.Far / 16)) / sum)).ToList();
     }
 
     /// <summary>An add tied to someone went off on more people than it usually does: whoever dragged it there.</summary>

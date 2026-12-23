@@ -297,4 +297,6 @@ foreach (var (key, t) in sweep)
 if (mode is "causes" or "sweep")
     Console.WriteLine(string.Join("\n", byAttack.OrderByDescending(c => c.Value).Take(30).Select(c => $"  {c.Value,3} {c.Key}")));
 foreach (var (set, t) in tests.OrderBy(t => t.Key))
-    Console.WriteLine($"{set,-22} {t.N,3} wipes with an answer: named first {100.0 * t.Top1 / t.N:0}%, in the first two {100.0 * t.Top2 / t.N:0}%
+    Console.WriteLine($"{set,-22} {t.N,3} wipes with an answer: named first {100.0 * t.Top1 / t.N:0}%, in the first two {100.0 * t.Top2 / t.N:0}%, in the first three {100.0 * t.Top3 / t.N:0}%  " +
+                      $"(going by who died first {100.0 * t.First / t.N:0}%, first two to die {100.0 * t.Second / t.N:0}%, picking at random {100.0 * t.Chance / t.N:0}%)");
+Console.WriteLine($"with lessons from the earlier answers: named first {withLessons.First}/{taught.Count}, in the first two {withLessons.Two}/{taught.Count}");

@@ -403,4 +403,10 @@
       "ids": [
         "B45E"
       ],
-      "nth"
+      "nth": 6,
+      "press": {
+        "Tank invulnerability": 1
+      }
+    }
+  ]
+}

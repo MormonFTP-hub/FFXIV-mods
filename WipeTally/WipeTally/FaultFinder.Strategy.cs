@@ -40,9 +40,9 @@ public sealed partial class FaultFinder
                 "near" => [],
                 _ => alive.Where(p => Is(p, group)).ToList(),
             };
-            if (group == "near" && Nearest(wave, alive) is { Count: > 0 } near)
+            if (group == "near" && Free(wave, wave.Actions.Select(a => a.From).OfType<Spot>().ToList(), known.Duty(pull.Territory, wave.Id)?.Without ?? "") is { Count: > 0 } near)
             {
-                foreach (var (who, much) in near)
+                foreach (var (who, _, much) in near)
                     incident.Give(who, share * much);
             }
             else if (people.Count == 0)
@@ -67,17 +67,6 @@ public sealed partial class FaultFinder
     /// <summary>The tank this enemy was hitting.</summary>
     private string HeldBy(Wave wave) =>
         pull.Actions.LastOrDefault(a => a.Name.Length == 0 && a.At <= wave.At && a.Source == wave.Actions[0].Source && RoleOf(a.Aimed) == Role.Tank)?.Aimed ?? "";
-
-    /// <summary>People by how near they were to where an attack came from, leaving out those with something else to do; shares adding up to 1.</summary>
-    private Dictionary<string, double> Nearest(Wave wave, List<Fighter> people)
-    {
-        var spots = wave.Actions.Select(a => a.From).OfType<Spot>().ToList();
-        var without = known.Duty(pull.Territory, wave.Id)?.Without ?? "";
-        var far = people.Where(p => without.Length == 0 || !Is(p, without)).Select(p => (p.Key, Spot: pull.Where(p.Key, wave.At))).Where(p => p.Spot != null && spots.Count > 0)
-            .ToDictionary(p => p.Key, p => 1 / (1 + (spots.Min(s => s.To(p.Spot!.Value)) / 4)));
-        var sum = far.Values.Sum();
-        return far.ToDictionary(p => p.Key, p => p.Value / sum);
-    }
 
     /// <summary>Some of these also come when all is well, only weaker: then somebody dying to one means nothing special.</summary>
     private bool WentWrong(Wave wave, AttackDuty duty)
