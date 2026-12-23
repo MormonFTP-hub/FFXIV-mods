@@ -9,7 +9,101 @@ attack numbers and what each attack is for by tools/mistakes/bossmod.py. Licence
 
 fights.json was learned by tools/replay from the author's own combat logs and from the
 sample log of WipeScope (https://github.com/Ushi-Osushi/WipeScope), licence below. It holds
-attack numbers, attack names and counts only: no player names.
+attack numbers, attack names, counts, and where people stood by job, head marker and effect:
+no player names.
+
+strategies.json was written for this plugin from public guides and mitigation sheets: whose
+job each mechanic is, what it means when it goes wrong, and which mitigation is planned for
+which hit. Only the facts were taken, in new words. Who and what it rests on, per fight:
+
+  Dancing Mad (Ultimate)
+    https://tinyurl.com/ikuyamittydmu
+    https://tinyurl.com/LPDUmitsheet
+    https://wtfdig.info/ultimates/umad
+    https://naurffxiv.com/ultimate/kefka
+    https://github.com/OverlayPlugin/cactbot
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  Dragonsong's Reprise (Ultimate)
+    https://naurffxiv.com/ultimate/dsr
+    https://docs.google.com/document/d/1QHG3AFZ2yGZV5dgXmqvrz-F4wjsAroHTk-cnkuD32Iw
+    https://docs.google.com/spreadsheets/d/1YJX933Fe6MeNv06QVQfRUI3oJVfCvm4OqOyLCSjcAJk
+    https://docs.google.com/spreadsheets/d/1o3H2j46Q5ZVKB6OxhOO8__DV2zRues1etuOabxlJA_8
+    https://pastebin.com/2dHaS4dh
+    https://pastebin.com/Dq01vvZ4
+    https://ffxiv.consolegameswiki.com/wiki/Dragonsong%27s_Reprise_(Ultimate)
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  Futures Rewritten (Ultimate)
+    http://mit.lesb.in/
+    https://naurffxiv.com/ultimate/fru
+    https://ffxiv.consolegameswiki.com/wiki/Futures_Rewritten_(Ultimate)
+    https://wtfdig.info/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Heavyweight M2 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M2_(Savage)
+    https://wp-prod.icy-veins.com/?p=124452
+    https://wowcarry.com/blog/final-fantasy-xiv/guides/guide-to-aac-m10s-heavyweight-m2-savage-by-the-xtremes
+    https://wtfdig.info/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  AAC Heavyweight M3 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/
+    https://wtfdig.info/74/m11s
+    https://wowcarry.com/blog/final-fantasy-xiv/guides/m11s-guide-to-aac-heavyweight-m3-savage-tyrant
+    https://github.com/OverlayPlugin/cactbot
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  AAC Heavyweight M4 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/
+    https://wtfdig.info/74/m12s
+    https://wowcarry.com/blog/final-fantasy-xiv/guides/m12s-phase-1-guide-master-aac-heavyweight-m4-savage
+    https://wowcarry.com/blog/final-fantasy-xiv/guides/m12s-phase-2-guide-aac-heavyweight-m4-savage-lindwurm
+    https://github.com/OverlayPlugin/cactbot
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  AAC Heavyweight M1 (Savage)
+    https://na.finalfantasyxiv.com/lodestone/character/30004232/blog/5650059/
+    https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M1_(Savage)
+    https://wp-prod.icy-veins.com/?p=121628
+    https://wtfdig.info/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Epic of Alexander (Ultimate)
+    https://naurffxiv.com/ultimate/tea
+    https://docs.google.com/spreadsheets/d/1A58RflNeNq9mesuvSEcQzIvQ3MwOGyvPRi5khNACrc8
+    https://materiaraiding.pages.dev/ultimate/tea
+    https://wtfdig.info
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  The Omega Protocol (Ultimate)
+    https://naurffxiv.com/ultimate/top
+    https://docs.google.com/spreadsheets/d/1G0q0PHNFAFbJqE2ftparUyAcqCY-Dw9Hlzh6PpjRCKc
+    https://ffxiv.consolegameswiki.com/wiki/The_Omega_Protocol_(Ultimate)
+    https://ffxiv.tuufless.com/elemental/top
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+    https://github.com/OverlayPlugin/cactbot
+
+  The Unending Coil of Bahamut (Ultimate)
+    https://naurffxiv.com/ultimate/ucob
+    https://docs.google.com/spreadsheets/d/1t4gHDNxppxK1rdYIjZyAEabNUREq5lK-KQLwuV3W77A
+    https://wtfdig.info
+    https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/ultimates/ucob/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
+
+  The Weapon's Refrain (Ultimate)
+    https://naurffxiv.com/ultimate/uwu
+    https://docs.google.com/spreadsheets/d/1Aebpp_26RpVMYL3vLzahu461BbrwXkMENNRVSoqbxYw
+    https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/ultimates/uwu/
+    https://www.thebalanceffxiv.com/jobs/tanks/dark-knight/fight-tips/the-weapons-refrain-ultimate-drk-guide/
+    https://www.thebalanceffxiv.com/jobs/healers/sage/fight-tips/sge-uwu-fight-tips/
+    https://github.com/FFXIV-CombatReborn/BossmodReborn
 
 ---- BossMod Reborn ----
 

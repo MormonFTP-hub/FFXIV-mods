@@ -93,6 +93,9 @@ public sealed partial class FaultFinder
         public double FromShare;
         public double Weight;
 
+        /// <summary>A failed mechanic that hurt nearly everyone but killed nobody by itself.</summary>
+        public bool Big;
+
         /// <summary>Someone out of place, not known to have caused anything.</summary>
         public bool Aside;
 
@@ -275,7 +278,7 @@ public sealed partial class FaultFinder
         foreach (var death in unhit)
         {
             var together = unhit.Where(d => Math.Abs(d.At - death.At) <= 6).ToList();
-            if (together.Count < 3 || together.Max(d => d.At) - together.Min(d => d.At) <= 0.6)
+            if (together.Count < Math.Max(3, pull.Alive(together.Min(t => t.At) - 0.1).Count * 0.5) || together.Max(d => d.At) - together.Min(d => d.At) <= 0.6)
                 continue;
             // Attacks killed as many others in that time: that is a wipe, not a decision.
             var all = pull.Deaths.Count(d => d.At >= together.Min(t => t.At) - 0.1 && d.At <= together.Max(t => t.At) + 0.1);
@@ -373,6 +376,8 @@ public sealed partial class FaultFinder
                 return Is(Cause.LostAggro, $"{action.Source} was hitting {me} instead of a tank").Give(tanks, 0.6).Give(who, 0.25).Give("", 0.15);
         }
 
+        if (kind == "avoid" && action.Tethered.Length > 0 && action.Tethered != who && action.Targets.Any(t => t.Who == action.Tethered && t.Damage >= 0))
+            return Is(Cause.AvoidableHit, $"{me} was caught by {attack}, which was on {Name(action.Tethered)}").Give(action.Tethered, 0.6).Give(who, 0.35).Give("", 0.05);
         if (kind == "avoid")
             return Is(Cause.AvoidableHit, $"{me} was hit by {attack}, which should be avoided").Give(who, 0.95).Give("", 0.05);
         if (kind == "gaze")
@@ -394,7 +399,7 @@ public sealed partial class FaultFinder
             return shared[wave.Actions[0]] = missed;
 
         // For one person, but it caught several, or one person took several of them.
-        var singles = kind == "single" || (duty is { Marked.Count: > 0 } && duty.Marked[0] is not ("own" or "none")) || (facts is { UsualPerHit: 1 } && facts.PerHit[1] >= facts.PerHit.Sum() * 0.8 && facts.Clean >= 4);
+        var singles = kind == "single" || duty is { Marked.Count: > 0 } || (facts is { UsualPerHit: 1 } && facts.PerHit[1] >= facts.PerHit.Sum() * 0.8 && facts.Clean >= 4);
         if (singles && struck > 1)
             return Same(wave, action, () => ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave));
         if (wave.People.GetValueOrDefault(who) > 1 && struck < 3 && (facts == null || facts.Twice <= facts.Clean * 0.2))
@@ -571,7 +576,9 @@ public sealed partial class FaultFinder
                 Text = $"{me} and {Name(other[0].Who)} died at the same moment without a hit (what they carried touched)" + (moved.Length > 0 ? $"; {Name(moved)} walked into the other" : ""),
             }.Give(who, moved.Length == 0 ? 0.45 : moved == who ? 0.65 : 0.25).Give(other[0].Who, moved.Length == 0 ? 0.45 : moved == who ? 0.25 : 0.65).Give("", 0.1);
             touching[other[0]] = touch;
-            return touch;
+            // Lined up by what they carry: whoever was not in their place.
+            var line = waves.Where(w => w.Name.Length > 0 && Math.Abs(w.At - at) < 4).OrderBy(w => Math.Abs(w.At - at)).Take(4).FirstOrDefault(w => Places(w).Count > 0);
+            return line != null ? ByPlace(touch, line, 0) : touch;
         }
 
         // Hit by something just before that did not kill: knocked away.
@@ -660,7 +667,8 @@ public sealed partial class FaultFinder
     private Incident Short(EnemyAction action, Wave wave, int needed, int struck, string attack, double at, Func<Cause, string, Incident> make)
     {
         var without = known.Duty(pull.Territory, action.Id)?.Without ?? "";
-        var missing = pull.Alive(at).Where(p => !wave.People.ContainsKey(p.Key) && (without.Length == 0 || !Is(p, without))).ToList();
+        var spare = Surplus(wave, needed);
+        var missing = pull.Alive(at).Where(p => (!wave.People.ContainsKey(p.Key) || spare.Contains(p.Key)) && (without.Length == 0 || !Is(p, without))).ToList();
         var down = pull.Party.Count - pull.Alive(at).Count;
         var text = $"{attack} was shared by {struck}, too few";
         if (down >= needed - struck && down > 0 && LastDeath(at, null) is { } dead)
@@ -860,6 +868,19 @@ public sealed partial class FaultFinder
             var sure = known.ListedAs(pull.Territory, wave.Id).Length > 0;
             var kind = known.KindOf(pull.Territory, wave.Id);
             var facts = known.Facts(pull.Territory, wave.Id);
+
+            // Something was not done and nearly everyone was hurt by it: that is often what the wipe comes from.
+            if (wave.People.Count >= Math.Max(3, pull.Alive(wave.At).Count * 0.6)
+                && wave.Hits.Count(t => t.MaxHp > 0 && t.Damage > t.MaxHp * 0.35) >= wave.People.Count * 0.5 && !incidents.Any(i => i.Attack == wave.Id && Math.Abs(i.At - wave.At) < 5)
+                && (known.Duty(pull.Territory, wave.Id) is { Means.Length: > 0 } duty ? WentWrong(wave, duty) : kind == "fail" && sure))
+            {
+                var failed = Meaning(wave, wave.Name) ?? NotDone(wave, wave.Name, (cause, text) => new Incident { Cause = cause, Text = text, Attack = wave.Id });
+                failed.At = wave.At;
+                failed.Big = true;
+                incidents.Add(failed);
+                continue;
+            }
+
             var struck = wave.Actions.Select(a => a.Targets.Where(t => t.Damage >= 0).ToList()).ToList();
 
             if (kind is "avoid" or "maybe")
@@ -962,6 +983,12 @@ public sealed partial class FaultFinder
         if (killer != null)
             trigger = Math.Min(trigger, killer.At);
 
+        // A mechanic that failed for everyone shortly before counts as the start, unless the group got over it.
+        var big = incidents.Where(i => i.Big && i.At <= trigger + 0.5 && i.At > trigger - 25 && i.At > ordered.Take(start).Select(d => d.At).DefaultIfEmpty(-99).Max())
+            .OrderBy(i => i.At).FirstOrDefault();
+        if (big != null)
+            trigger = Math.Min(trigger, big.At);
+
         FindAstray(trigger);
         // What set it off is clear: then somebody standing oddly elsewhere matters less.
         var explained = incidents.Any(i => !i.Aside && i.At <= trigger + 1.5 && i.At >= trigger - 0.1 && i.Blame.Where(b => b.Key.Length > 0).Sum(b => b.Value) >= 0.6);
@@ -975,7 +1002,7 @@ public sealed partial class FaultFinder
                 continue;
             }
 
-            if (incident.IsDeath || incident == killer)
+            if (incident.IsDeath || incident.Big || incident == killer)
             {
                 if (incident.At < trigger - 0.01)
                 {
@@ -985,6 +1012,9 @@ public sealed partial class FaultFinder
                 }
 
                 incident.Weight = Math.Pow(0.5, (incident.At - trigger) / HalvesIn);
+                // The first deaths after it may still be mistakes of their own.
+                if (big != null && incident != big && incident.At - trigger is > 1 and < 12)
+                    incident.Weight = Math.Max(incident.Weight, 0.35 * Math.Pow(0.5, (incident.At - ordered[start].At) / HalvesIn));
                 if (pull.Alive(incident.At - 0.05).Count <= 2)
                     incident.Weight *= 0.2;
                 if (incident == killer)

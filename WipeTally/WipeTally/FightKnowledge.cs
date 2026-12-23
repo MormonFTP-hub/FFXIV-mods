@@ -86,6 +86,8 @@ public sealed class FightKnowledge
     {
         if (ListedAs(territory, action) is { Length: > 0 } sure)
             return sure;
+        if (Duty(territory, action)?.For == "nobody")
+            return "avoid";
         var kind = attacks.GetValueOrDefault(action, "").TrimEnd('2', '3', '4', '5', '6', '7', '8');
         if (Facts(territory, action) is not { Clean: >= 4 } facts)
             return kind;

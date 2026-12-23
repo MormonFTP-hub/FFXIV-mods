@@ -135,7 +135,8 @@
   },
   "4844": {
    "name": "Drainage",
-   "say": "Stay clear of the water tornado"
+   "say": "Stay clear of the water tornado",
+   "for": "nobody"
   },
   "484E": {
    "name": "Earth Missile",
@@ -171,8 +172,9 @@
    "name": "Severe Contamination",
    "means": "The water tornado was not frozen or burnt away in time",
    "blame": {
-    "tank": 0.6,
-    "nobody": 0.4
+    "mark:43": 0.6,
+    "tank": 0.15,
+    "nobody": 0.25
    },
    "say": "Freeze the first tornado with the ice, burn the second with Flarethrower"
   },
@@ -206,7 +208,8 @@
   },
   "484C": {
    "name": "Apocalyptic Ray",
-   "say": "Stay on the far side; Brute Justice faces whoever baited the jump"
+   "say": "Stay on the far side; Brute Justice faces whoever baited the jump",
+   "for": "nobody"
   },
   "4861": {
    "name": "Plaint of Severity",

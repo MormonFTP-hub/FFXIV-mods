@@ -157,35 +157,35 @@
       "say": "One tank nearest, one tank farthest; the party stays in between"
     },
     "BAF3": {
-      "name": "_rsv_47859_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Flames",
       "say": "Fire effect: away from the others, nobody within 5 yalms"
     },
     "BAF6": {
-      "name": "_rsv_47862_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Spray",
       "say": "Water effect: stand close together with whoever carries it"
     },
     "BB0C": {
-      "name": "_rsv_47884_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Thunder III",
       "for": "tank",
       "say": "Two hits on whoever is nearest to Exdeath: only a tank may be close"
     },
     "BAF8": {
-      "name": "_rsv_47864_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Cyclone",
       "say": "Wind: all eight together under tank limit break 3, or in pairs"
     },
     "BAF7": {
-      "name": "_rsv_47863_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Gusts",
       "means": "Someone faced the wrong way when Headwind or Tailwind went off",
       "blame": {
         "hit": 1
       }
     },
     "BAFA": {
-      "name": "_rsv_47866_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Earthquake",
       "say": "Comes whenever an Earth effect is cleared: never clear two at once"
     },
     "BAF9": {
-      "name": "_rsv_47865_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Earth",
       "means": "An Earth effect was not cleared in time",
       "blame": {
         "hit": 0.7,
@@ -193,40 +193,40 @@
       }
     },
     "BAFC": {
-      "name": "_rsv_47868_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Nothingness",
       "say": "Black hole tethers: take yours in your turn, one beam per person, pointed away"
     },
     "BCCD": {
-      "name": "_rsv_48333_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Black Spark",
       "means": "Someone stood in a black hole",
       "blame": {
         "hit": 1
       }
     },
     "BAEA": {
-      "name": "_rsv_47850_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Shocking Impact",
       "say": "Everyone in one stack on the safe side"
     },
     "BAEB": {
-      "name": "_rsv_47851_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Shockwave",
       "say": "Three cones, one per role: stand with your own role, apart from the others"
     },
     "BD66": {
-      "name": "_rsv_48486_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "White Hole",
       "say": "Everyone has to be at full HP when it lands"
     },
     "BAF0": {
-      "name": "_rsv_47856_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stomp-a-Mole",
       "share": 2,
       "say": "Two in each tower: the role that does not have the Knock Down stack"
     },
     "BB03": {
-      "name": "_rsv_47875_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Knock Down",
       "share": 4,
       "say": "Stack of four in the middle: the role of the one it is on"
     },
     "BAF1": {
-      "name": "_rsv_47857_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Unmitigated Impact",
       "means": "A Stomp-a-Mole tower had too few people in it",
       "blame": {
         "near": 0.8,
@@ -234,60 +234,60 @@
       }
     },
     "BB18": {
-      "name": "_rsv_47896_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Bolt",
       "say": "Real lightning: spread, nobody within 8 yalms"
     },
     "BB1B": {
-      "name": "_rsv_47899_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Wave",
       "say": "Fake water: spread, nobody within 8 yalms"
     },
     "BB19": {
-      "name": "_rsv_47897_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Bolt",
       "share": 3,
       "say": "Fake lightning: stack of three, tanks and healers north, DPS south"
     },
     "BB1A": {
-      "name": "_rsv_47898_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Wave",
       "share": 3,
       "say": "Real water: stack of three, tanks and healers north, DPS south"
     },
     "BB15": {
-      "name": "_rsv_47893_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Bomb",
       "means": "Someone moved with a real Acceleration Bomb, or stood still with a fake one",
       "blame": {
         "hit": 1
       }
     },
     "BB16": {
-      "name": "_rsv_47894_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Shriek",
       "say": "Real: look away from the two who carry it"
     },
     "BB17": {
-      "name": "_rsv_47895_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Death Shriek",
       "say": "Fake: look at the two who carry it"
     },
     "C394": {
-      "name": "_rsv_50068_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "White Antilight",
       "say": "Allagan Field: the other colour. Beyond Death: your own. A fake cast swaps sides"
     },
     "C395": {
-      "name": "_rsv_50069_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Black Antilight",
       "say": "Allagan Field: the other colour. Beyond Death: your own. A fake cast swaps sides"
     },
     "BB22": {
-      "name": "_rsv_47906_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Flames",
       "say": "Puddles where people stood: walk out of yours at once"
     },
     "BB25": {
-      "name": "_rsv_47909_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Spray",
       "say": "Puddles where people stood: walk out of yours at once"
     },
     "BB23": {
-      "name": "_rsv_47907_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Flames",
       "say": "Rings: stay inside, in the middle, until they are gone"
     },
     "BB24": {
-      "name": "_rsv_47908_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Spray",
       "say": "Rings: stay inside, in the middle, until they are gone"
     },
     "C653": {
@@ -308,51 +308,51 @@
       "say": "Shared by the four DPS, apart from the others"
     },
     "BB4F": {
-      "name": "_rsv_47951_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Chaotic Flood",
       "say": "Everyone stays in one stack, four hits, while dodging the lines"
     },
     "BB52": {
-      "name": "_rsv_47954_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Flare",
       "for": "tank",
       "say": "First wave on the tanks: one each, apart"
     },
     "BB54": {
-      "name": "_rsv_47956_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Holy",
       "say": "One each. Whoever was hit in the first wave goes far out for the second"
     },
     "BB53": {
-      "name": "_rsv_47955_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Chaotic Flare",
       "for": "tank",
       "share": 2,
       "say": "Second wave on the tanks: they share it"
     },
     "BB55": {
-      "name": "_rsv_47957_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Flare Diffusion",
       "for": "tank",
       "say": "This tank runs to the wall; everyone else to the other side"
     },
     "BB56": {
-      "name": "_rsv_47958_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Chaotic Holy",
       "for": "tank",
       "say": "This tank takes it alone, with invulnerability"
     },
     "BB43": {
-      "name": "_rsv_47939_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Fire III",
       "share": 2,
       "say": "Two in each tower, never an element you are already weak to"
     },
     "BB44": {
-      "name": "_rsv_47940_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Blizzard III",
       "share": 2,
       "say": "Two in each tower, never an element you are already weak to"
     },
     "BB45": {
-      "name": "_rsv_47941_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Thunder III",
       "share": 2,
       "say": "Two in each tower, never an element you are already weak to"
     },
     "BB46": {
-      "name": "_rsv_47942_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stardust Fire III",
       "means": "A fire tower of Celestriad was not taken",
       "blame": {
         "near": 0.8,
@@ -360,7 +360,7 @@
       }
     },
     "BB47": {
-      "name": "_rsv_47943_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stardust Blizzard III",
       "means": "An ice tower of Celestriad was not taken",
       "blame": {
         "near": 0.8,
@@ -368,7 +368,7 @@
       }
     },
     "BB48": {
-      "name": "_rsv_47944_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stardust Thunder III",
       "means": "A lightning tower of Celestriad was not taken",
       "blame": {
         "near": 0.8,
@@ -376,19 +376,19 @@
       }
     },
     "BB4A": {
-      "name": "_rsv_47946_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Quake",
       "say": "Circle around the boss: be outside while you take your tower"
     },
     "BB4B": {
-      "name": "_rsv_47947_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Tornado",
       "say": "Ring: be close to the boss while you take your tower"
     },
     "BB3F": {
-      "name": "_rsv_47935_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Stray Entropy",
       "say": "Spread over the whole arena: nobody within 5 yalms"
     },
     "BB39": {
-      "name": "_rsv_47929_-1_1_0_0_SE2DC5B04_EE2DC5B04",
+      "name": "Forsaken Bonds",
       "say": "All eight in one stack; stay until the next puddles are placed"
     }
   },

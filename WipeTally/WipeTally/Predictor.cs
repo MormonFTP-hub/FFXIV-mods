@@ -43,8 +43,15 @@ public sealed class Predictor
             var learned = FightKnowledge.Load(own);
             foreach (var (territory, fight) in start.Fights)
                 learned.Fights.TryAdd(territory, fight);
+            // Of two views of the same mechanic, the one that rests on more good pulls.
             foreach (var (territory, moments) in start.Moments)
-                learned.Moments.TryAdd(territory, moments);
+            {
+                if (!learned.Moments.TryGetValue(territory, out var here))
+                    learned.Moments[territory] = here = new();
+                foreach (var (key, moment) in moments)
+                    if (!here.TryGetValue(key, out var mine) || mine.Layouts.Count < Math.Min(8, moment.Layouts.Count))
+                        here[key] = moment;
+            }
             return learned;
         }
         catch (Exception e)

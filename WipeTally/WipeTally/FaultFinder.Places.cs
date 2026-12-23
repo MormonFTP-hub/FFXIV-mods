@@ -47,6 +47,9 @@ public sealed partial class FaultFinder
         if (off.Count == 0)
             return incident;
         var named = incident.Blame.Where(b => b.Key.Length > 0).ToDictionary(b => b.Key, b => b.Value);
+        // Not the ones who have no business in it.
+        if (known.Duty(pull.Territory, wave.Id)?.Without is { Length: > 0 } without)
+            off = off.Where(o => pull.Find(o.Key) is { } p && !Is(p, without)).ToDictionary(o => o.Key, o => o.Value);
         // Someone the attack reached need not be far off to be the one; someone else does.
         var astray = off.Where(o => named.ContainsKey(o.Key) ? o.Value > 1.5 : others > 0 && o.Value > Astray)
             .ToDictionary(o => o.Key, o => named.ContainsKey(o.Key) ? Math.Min(1.2, (o.Value - 0.5) / 6) : others * Math.Min(1.2, (o.Value - Astray + 1) / 6));
@@ -81,7 +84,9 @@ public sealed partial class FaultFinder
     /// </summary>
     private Incident? TankMissed(Wave wave, string attack, AttackFacts? facts, Func<Cause, string, Incident> make)
     {
-        if (facts is not { TankShare: >= 0.85, Hits: >= 8 } && known.Moment(pull.Territory, wave)?.For() != "r:Tank" && known.JobFor(pull.Territory, wave.Id) != "tank")
+        // The strategies decide where they know the attack; a few good pulls can hit tanks by chance.
+        if (known.Duty(pull.Territory, wave.Id) is { } duty ? duty.For != "tank"
+            : facts is not { TankShare: >= 0.85, Hits: >= 12 } && !(known.Moment(pull.Territory, wave) is { Clean: >= 10 } moment && moment.For() == "r:Tank"))
             return null;
         // Whose it was: the tether, or whoever stood in the middle of it.
         var had = wave.Actions.Select(a => a.Tethered.Length > 0 ? a.Tethered : a.Aimed).Where(k => k.Length > 0 && pull.Find(k) != null).Distinct().ToList();
@@ -229,6 +234,13 @@ public sealed partial class FaultFinder
         {
             var spot = pull.Where(p.Key, at);
             var much = spot is { } s ? 1 / (1 + (Math.Max(0, s.To(middle) - 4) / 4)) : 0.3;
+            // One too many in another one of these: that is where the missing one was.
+            if (Surplus(wave, known.Duty(pull.Territory, action.Id)?.Share ?? 0).Contains(p.Key))
+            {
+                share[p.Key] = much + 1;
+                continue;
+            }
+
             // In another one of the same kind, or hit by something else at that moment: busy.
             if (spot is { } here && wave.Actions.Any(a => a != action && a.From is { } o && o.To(here) < 4.5))
                 much *= 0.1;
@@ -240,6 +252,21 @@ public sealed partial class FaultFinder
 
         var sum = share.Values.Sum();
         return share.ToDictionary(x => x.Key, x => x.Value / sum);
+    }
+
+    /// <summary>People in a copy of this attack that had more in it than it needed, while another had too few; not the ones it was on.</summary>
+    private HashSet<string> Surplus(Wave wave, int needed)
+    {
+        var found = new HashSet<string>();
+        if (needed < 2 || wave.Actions.Count < 2)
+            return found;
+        var counts = wave.Actions.Select(a => a.Targets.Where(t => t.Damage >= 0).Select(t => t.Who).Distinct().ToList()).ToList();
+        if (!counts.Any(c => c.Count > 0 && c.Count < needed))
+            return found;
+        for (var i = 0; i < counts.Count; i++)
+            if (counts[i].Count > needed)
+                found.UnionWith(counts[i].Where(w => w != wave.Actions[i].Aimed));
+        return found;
     }
 
     /// <summary>People who were far from their place shortly before it went wrong and are not in the story yet.</summary>

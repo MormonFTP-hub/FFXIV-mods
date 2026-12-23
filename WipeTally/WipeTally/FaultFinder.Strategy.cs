@@ -40,7 +40,21 @@ public sealed partial class FaultFinder
                 "near" => [],
                 _ => alive.Where(p => Is(p, group)).ToList(),
             };
-            if (group == "near" && Free(wave, wave.Actions.Select(a => a.From).OfType<Spot>().ToList(), known.Duty(pull.Territory, wave.Id)?.Without ?? "") is { Count: > 0 } near)
+            if (group.StartsWith("mark:", StringComparison.Ordinal))
+            {
+                // Whoever last had that mark.
+                var holder = pull.Markers.Where(m => m.At <= at && m.At > at - 40 && m.Id.ToString("X") == group[5..]).Select(m => pull.Find(m.Who)).OfType<Fighter>().LastOrDefault();
+                incident.Give(holder?.Key ?? "", share);
+            }
+            else if (group == "near" && Surplus(wave, known.Duty(pull.Territory, wave.Id)?.Share ?? 0) is { Count: > 0 } spare)
+            {
+                // Nearest to the copy that was short.
+                var shorts = wave.Actions.Where(a => a.Targets.Count(t => t.Damage >= 0) < known.Duty(pull.Territory, wave.Id)!.Share).Select(a => a.From).OfType<Spot>().ToList();
+                var much = spare.ToDictionary(w => w, w => pull.Where(w, at) is { } s && shorts.Count > 0 ? 1 / (1 + (shorts.Min(o => o.To(s)) / 4)) : 0.5);
+                foreach (var (who, m) in much)
+                    incident.Give(who, share * m / much.Values.Sum());
+            }
+            else if (group == "near" && Free(wave, wave.Actions.Select(a => a.From).OfType<Spot>().ToList(), known.Duty(pull.Territory, wave.Id)?.Without ?? "") is { Count: > 0 } near)
             {
                 foreach (var (who, _, much) in near)
                     incident.Give(who, share * much);
@@ -75,10 +89,10 @@ public sealed partial class FaultFinder
             return true;
         if (known.Facts(pull.Territory, wave.Id) is not { Clean: >= 2, Damage.Count: >= 3 } facts)
             return duty.Blame.ContainsKey("near") || duty.Blame.ContainsKey("aimed") || known.KindOf(pull.Territory, wave.Id) == "fail"
-                || wave.Hits.Count(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 0.9) >= 3 || wave.Hits.All(t => t.Damage <= 0);
+                || wave.Hits.Count(t => t.MaxHp > 0 && t.Damage >= t.MaxHp * 0.9) >= 3;
         var usual = facts.Damage.OrderBy(d => d).ElementAt(facts.Damage.Count / 2);
         var now = wave.Hits.Where(t => t.MaxHp > 0).Select(t => 100.0 * t.Damage / t.MaxHp).OrderBy(d => d).ToList();
-        return now.Count == 0 || now[now.Count / 2] > Math.Max(usual * 1.8, 40) || (usual == 0 && now[now.Count / 2] == 0);
+        return now.Count > 0 && now[now.Count / 2] > Math.Max(usual * 1.8, 40);
     }
 
     /// <summary>What it means that this attack went off or killed, by the strategies; null when they do not say.</summary>

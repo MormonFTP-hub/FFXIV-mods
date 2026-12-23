@@ -36,7 +36,7 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
 
 - `name`: the action's English name (must match the game's).
 - `for`: whose it is to take, in the usual strategies: `tank`, `healer`, `support` (tanks and healers), `dps`, `melee`,
-  `ranged` (all ranged, casters included), or `""` when it is random or anyone's. Set it only if that role takes it in
+  `ranged` (all ranged, casters included), `nobody` when anyone hit by it made a mistake, or `""` when it is random or anyone's. Set it only if that role takes it in
   practically every group's strategy (tank tethers, a tank swap, a healer stack that targets healers).
 - `share`: how many people should be in one copy of it (a stack for 4, an enumeration for 3, a tower for 2). 0 when it is
   for one person, for everyone, or varies.
@@ -46,7 +46,7 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
   killer that is not the plain enrage): one short sentence about what was not done. Start with a capital, no full stop.
 - `blame`: together with `means`: who is normally responsible, shares adding up to 1. Keys: `tank`, `healer`, `dps`,
   `melee`, `ranged`, `hit` (those it hit first), `aimed` (the person it was aimed at or tied to), `missing` (those alive it
-  did not reach), `near` (whoever free was nearest to where it came from), `nobody` (not one person's fault, for example
+  did not reach), `mark:43` (whoever last had that mark over their head), `near` (whoever free was nearest to where it came from), `nobody` (not one person's fault, for example
   not enough damage).
 - `say`: a short hint about what people should do for this attack, shown to the player. At most 90 characters.
 

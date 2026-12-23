@@ -2,7 +2,7 @@
 import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROLES = {"", "tank", "healer", "support", "dps", "melee", "ranged"}
+ROLES = {"", "nobody", "tank", "healer", "support", "dps", "melee", "ranged"}
 MOVES = {"", "tank", "healer", "support", "dps"}
 BLAME = {"tank", "healer", "dps", "melee", "ranged", "hit", "aimed", "missing", "near", "nobody"}
 PRESS = {"Reprisal", "Feint", "Addle", "Tank party", "Ranged party", "Healer", "Tank invulnerability", "Tank cooldown"}
@@ -35,15 +35,18 @@ def check(path, names):
 
     def blame(b, where):
         for k in b:
-            if k not in BLAME:
+            if k not in BLAME and not re.fullmatch(r"mark:[0-9A-F]+", k):
                 wrong.append(f"{where}: blame {k}?")
         if b and abs(sum(b.values()) - 1) > 0.01:
             wrong.append(f"{where}: blame adds up to {sum(b.values()):.2f}")
 
     for i, a in d.get("attacks", {}).items():
         real = ident(i, "attacks")
-        if real and a.get("name", "").lower() != real.lower():
+        # The names of the newest fights only come with the fight itself; the game's files hold a placeholder.
+        if real and not real.startswith("_rsv_") and a.get("name", "").lower() != real.lower():
             wrong.append(f"{i}: the game calls it {real!r}, not {a.get('name')!r}")
+        if a.get("name", "").startswith("_rsv_"):
+            wrong.append(f"{i}: write the real name, not the placeholder")
         extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked"}
         if extra:
             wrong.append(f"{i}: unknown {extra}")

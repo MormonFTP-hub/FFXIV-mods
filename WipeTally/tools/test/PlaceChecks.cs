@@ -1,0 +1,247 @@
+using System.Text;
+using WipeTally;
+
+/// <summary>Made-up pulls where the one at fault is not the one who died: places, strategies and mitigation plans.</summary>
+public static class PlaceChecks
+{
+    private const uint Zone = 7;
+    private static readonly string[] JobList = ["WAR", "PLD", "WHM", "SCH", "SAM", "DRG", "DNC", "BLM"];
+
+    // Clock spots around the middle.
+    private static (double X, double Y) Usual(int i) => (100 + (12 * Math.Sin(i * Math.PI / 4)), 100 + (12 * Math.Cos(i * Math.PI / 4)));
+
+    private static PullLog Pull(Func<int, (double X, double Y)>? place = null)
+    {
+        var log = new PullLog { Territory = Zone, Length = 100 };
+        for (var i = 0; i < 8; i++)
+        {
+            var job = JobList[i];
+            log.Party.Add(new Fighter { Key = job, Name = job + " X", Job = job });
+            var track = log.Tracks[job] = new Track();
+            var (x, y) = (place ?? Usual)(i);
+            for (var t = 0.0; t < 60; t += 0.5)
+                track.Add(t, x, y);
+        }
+
+        Hit(log, 1, 99, "Opening", ["WAR"], 100, aimed: "WAR");
+        return log;
+    }
+
+    private static EnemyAction Hit(PullLog log, double at, uint id, string name, string[] who, long damage, string aimed = "", string tethered = "",
+        Spot? from = null, uint hp = 1000, string source = "Boss", double sourceHp = 80, string hitBy = "")
+    {
+        var action = new EnemyAction
+        {
+            At = at, Id = id, Name = name, Source = source, SourceMaxHp = 1_000_000, SourceId = (uint)(0x40000000 + log.Actions.Count), Aimed = aimed, Tethered = tethered,
+            From = from ?? new Spot(100, 100), SourceHpPercent = sourceHp, SourceHitBy = hitBy,
+            Targets = who.Select(w => new TargetSeen { Who = w, Damage = damage, Hp = hp, MaxHp = 1000 }).ToList(),
+        };
+        log.Actions.Add(action);
+        return action;
+    }
+
+    private static void Die(PullLog log, double at, params string[] who)
+    {
+        foreach (var w in who)
+            log.Deaths.Add(new DeathSeen { At = at, Who = w, Hp = 1000, MaxHp = 1000 });
+    }
+
+    public static void Run(Action<string, bool> check)
+    {
+        var known = new FightKnowledge();
+        known.LoadLists(new MemoryStream(Encoding.UTF8.GetBytes("""{"7":{"actions":{"20":"single","21":"fail"},"effects":{}}}""")));
+        known.LoadStrategies(new MemoryStream(Encoding.UTF8.GetBytes("""
+            {"7":{"fight":"Test","attacks":{
+              "15":{"name":"Explosion","means":"A tower was left empty","blame":{"near":0.8,"nobody":0.2},"say":"One per tower"},
+              "30":{"name":"Enumeration","share":3,"without":"tank"},
+              "32":{"name":"Tethered Blow","for":"tank"},
+              "34":{"name":"Echo","means":"The carrier was dead","blame":{"nobody":1},"carrier":"Compressed Water"},
+              "36":{"name":"Gavel","means":"Wrong colour","blame":{"nobody":1}},
+              "38":{"name":"First Cut","marked":["4F","51"]},
+              "3A":{"name":"Cone","marked":["none"]}},
+             "enraged":[{"source":"Chaser","means":"The shield was not broken","blame":{"tank":0.8,"nobody":0.2}}],
+             "match":[{"at":"36","carried":"Verdict","needs":"Colour","moves":"dps","means":"had the wrong colour"}],
+             "touch":[{"effect":"Colour","moves":"dps","means":"two colours met"}],
+             "scripted":["63"],
+             "plan":[{"name":"Big one","ids":["40"],"nth":0,"press":{"Reprisal":1,"Feint":1}}]}}
+            """)));
+        var text = new List<string>();
+
+        void Case(string name, PullLog log, string first, string mustSay = "")
+        {
+            var verdict = FaultFinder.Judge(log, known);
+            var named = verdict == null ? "" : Lessons.Named(verdict).FirstOrDefault() ?? "";
+            var ok = named == first && (mustSay.Length == 0 || verdict!.Text.Contains(mustSay, StringComparison.OrdinalIgnoreCase));
+            check($"places: {name}" + (ok ? "" : $" (got {verdict?.Cause}: {verdict?.Text} -> {string.Join(", ", verdict?.Suspects.Select(s => $"{s.Who} {s.Percent}") ?? [])})"), ok);
+        }
+
+        // Spread markers, one each, that went right six times.
+        for (var i = 0; i < 6; i++)
+        {
+            var good = Pull();
+            foreach (var job in JobList)
+                Hit(good, 50, 20, "Spread", [job], 300, aimed: job);
+            Hit(good, 55, 41, "Share", ["WAR", "PLD", "WHM", "SCH"], 300, aimed: "WHM");
+            known.Learn(good);
+        }
+
+        var spread = known.Moments[Zone]["14#1"];
+        check("places: learned where people stand, from good pulls only", spread is { Clean: 6, Layouts.Count: 6 });
+        check("places: nobody is out of place when everyone stands as usual", spread.OutOfPlace(Kinds.Standing(Pull(), 50)).Values.All(v => v < 0.1));
+
+        // DRG (5) stands with DNC (6); both are hit twice and DNC dies first.
+        (double, double) Wrong(int i) => i == 5 ? Usual(6) : Usual(i);
+        var off = spread.OutOfPlace(Kinds.Standing(Pull(Wrong), 50));
+        check("places: only the one who moved is out of place", off["DRG"] > 5 && off.Where(o => o.Key != "DRG").All(o => o.Value < 1));
+        // Everyone turned a quarter round except one: that one is wrong, though in the usual spot.
+        off = spread.OutOfPlace(Kinds.Standing(Pull(i => i == 3 ? Usual(3) : Usual(i + 2)), 50));
+        check("places: when all but one go to the other side, the one is out of place", off.Values.Count(v => v > 5) == 1);
+
+        var log = Pull(Wrong);
+        foreach (var job in JobList.Where(j => j is not ("DRG" or "DNC")))
+            Hit(log, 50, 20, "Spread", [job], 300, aimed: job);
+        Hit(log, 50, 20, "Spread", ["DNC", "DRG"], 700, aimed: "DNC");
+        Hit(log, 50, 20, "Spread", ["DNC", "DRG"], 700, aimed: "DRG");
+        Die(log, 50.5, "DNC");
+        Die(log, 50.7, "DRG");
+        Case("two overlap: the one who was in the wrong place, not the first to die", log, "DRG");
+
+        // A tank's tether on a DPS.
+        log = Pull();
+        Hit(log, 50, 0x32, "Tethered Blow", ["PLD"], 300, aimed: "PLD", tethered: "PLD");
+        Hit(log, 50, 0x32, "Tethered Blow", ["SAM"], 3000, aimed: "SAM", tethered: "SAM");
+        Die(log, 50.5, "SAM");
+        Case("a DPS had the tank's tether: the tank without one", log, "WAR", "tether");
+
+        // Enumeration for three with two in it; DNC stands nearest, but a tank even nearer.
+        log = Pull(i => i switch { 2 => (100, 88), 7 => (101, 88), 6 => (106, 90), 0 => (102, 90), _ => (80, 110 + i) });
+        Hit(log, 50, 0x30, "Enumeration", ["WHM", "BLM"], 99999, aimed: "BLM", from: new Spot(100, 88));
+        Die(log, 50.5, "WHM", "BLM");
+        Case("one short in an enumeration: the nearest who belongs there, not a tank", log, "DNC", "too few");
+
+        // An empty tower.
+        log = Pull(i => i == 4 ? (112, 92) : (90, 100 + i));
+        Hit(log, 50, 0x15, "Explosion", ["WAR", "PLD", "WHM", "SCH", "SAM", "DRG", "DNC", "BLM"], 5000, from: new Spot(115, 90));
+        Die(log, 50.5, JobList);
+        Case("an empty tower: whoever was nearest and free", log, "SAM", "tower was left empty");
+        check("places: the usual way is shown", FaultFinder.Judge(log, known)!.Hint == "One per tower");
+
+        // Limit Cut: the first cut is for mark 4F, and hits two others.
+        log = Pull();
+        log.Markers.Add(new MarkerSeen(40, "DRG", 0x4F));
+        log.Markers.Add(new MarkerSeen(40, "SAM", 0x51));
+        Hit(log, 50, 0x38, "First Cut", ["WHM", "SCH"], 2000, aimed: "WHM", from: new Spot(100, 100));
+        Die(log, 50.5, "WHM", "SCH");
+        Case("a numbered hit turned into two others: the one it was for", log, "DRG", "meant for");
+
+        // Cones for people without a mark hit someone who has one.
+        log = Pull();
+        foreach (var job in new[] { "SAM", "DRG", "DNC", "BLM" })
+            log.Markers.Add(new MarkerSeen(40, job, 0x159));
+        foreach (var job in new[] { "WAR", "PLD", "WHM" })
+            Hit(log, 50, 0x3A, "Cone", [job], 300, aimed: job);
+        Hit(log, 50, 0x3A, "Cone", ["SCH", "DRG"], 1500, aimed: "SCH");
+        Die(log, 50.5, "SCH");
+        Case("a cone for unmarked people hit someone marked", log, "DRG", "without a marker");
+
+        // Six carry a colour that fits; SAM does not.
+        log = Pull();
+        foreach (var (job, i) in JobList.Select((j, i) => (j, i)))
+        {
+            log.Effects.Add(new EffectGained(30, job, (uint)(800 + (i % 4)), "Verdict " + "ABCD"[i % 4], 60, 0));
+            log.Effects.Add(new EffectGained(30, job, (uint)(900 + (i % 4)), "Colour " + (job == "SAM" ? 'B' : "ABCD"[i % 4]), 60, 0));
+        }
+
+        Hit(log, 50, 0x36, "Gavel", JobList, 0);
+        Die(log, 52, JobList);
+        Case("a wrong colour kills everyone: whoever had it", log, "SAM", "had the wrong colour");
+
+        // The carrier died earlier because of a mistake; the echo kills others later.
+        log = Pull();
+        Hit(log, 40, 20, "Spread", ["BLM", "SAM"], 2000, aimed: "BLM");
+        log.Deaths.Add(new DeathSeen { At = 40.5, Who = "BLM", Hp = 1000, MaxHp = 1000, Debuffs = [new EffectSeen(1, "Compressed Water", "", 5)] });
+        Hit(log, 46, 0x34, "Echo", ["WAR", "PLD", "WHM", "SCH", "DRG", "DNC"], 5000);
+        Die(log, 46.5, "WAR", "PLD", "WHM", "SCH", "DRG", "DNC");
+        Case("set off by a dead carrier: back to what killed the carrier", log, FaultFinder.Judge(log, known)!.Suspects[0].Who is "BLM" or "SAM" ? FaultFinder.Judge(log, known)!.Suspects[0].Who : "BLM or SAM");
+
+        // An enemy starts to hit five times as hard.
+        log = Pull();
+        for (var t = 5; t < 40; t += 3)
+            Hit(log, t, 98, "", ["WAR"], 200, aimed: "WAR", source: "Chaser");
+        Hit(log, 50, 98, "", ["WAR"], 1500, aimed: "WAR", source: "Chaser");
+        Die(log, 50.5, "WAR");
+        Case("an enemy got stronger: what the strategies say about it", log, "WAR", "shield was not broken");
+
+        // An add killed that must live.
+        log = Pull();
+        var add = Hit(log, 50, 0x50, "Self-destruct", JobList, 9000, tethered: "BLM", from: new Spot(110, 100), source: "Doll", sourceHp: 0.001, hitBy: "SAM");
+        add.SourceMaxHp = 40_000;
+        Die(log, 50.5, JobList);
+        Case("an add that must live was killed: whoever hit it last", log, "SAM", "was killed");
+
+        // A raidwide without what the plan asks for.
+        log = Pull();
+        log.Mitigation.Add(new MitigationUsed(48, "WAR", "Reprisal"));
+        log.Mitigation.Add(new MitigationUsed(30, "DRG", "Feint"));
+        Hit(log, 50, 0x40, "Big One", JobList, 1050);
+        Die(log, 50.5, "BLM");
+        Case("a planned Feint was missing: whoever still had it", log, "SAM", "Feint");
+
+        // Not cleansed, and one healer did more than the other.
+        log = Pull();
+        for (var t = 41; t < 45; t++)
+            log.Mitigation.Add(new MitigationUsed(t, "WHM", "Esuna"));
+        foreach (var job in new[] { "SAM", "DRG", "DNC", "BLM" })
+            log.Deaths.Add(new DeathSeen { At = 50, Who = job, Hp = 1000, MaxHp = 1000, Debuffs = [new EffectSeen(700, "Throttle", "", 0.1, 0, true)] });
+        Case("not cleansed: the healer who cleansed less", log, "SCH", "not cleansed");
+
+        // Deaths that belong to the story.
+        log = Pull();
+        Hit(log, 50, 0x63, "Teraflare", JobList, 99999);
+        Die(log, 50.5, JobList);
+        check("places: scripted deaths are nobody's fault", FaultFinder.Judge(log, known) == null);
+
+        // Stands somewhere else every time, and it goes well: a habit, not a mistake.
+        var own = new FightKnowledge();
+        for (var i = 0; i < 6; i++)
+            own.Learn(With(Pull()));
+        (double, double) Elsewhere(int i) => i == 3 ? (100, 100) : Usual(i);
+        own.Learn(With(Pull(Elsewhere)));
+        var again = With(Pull(Elsewhere));
+        var wave = Wave.Of(again).First(w => w.Name == "Share");
+        check("places: a person's own habit is not held against them",
+            own.WithoutHabits(again, wave, own.Moment(Zone, wave)!.OutOfPlace(Kinds.Standing(again, 55)))["SCH"] == 0);
+
+        PullLog With(PullLog p)
+        {
+            Hit(p, 55, 41, "Share", ["WAR", "PLD", "WHM", "SCH"], 300, aimed: "WHM");
+            return p;
+        }
+
+        // A track keeps the corners and drops what lies on the spot.
+        var track = new Track();
+        for (var t = 0.0; t < 10; t += 0.1)
+            track.Add(t, 100, 100);
+        track.Add(11, 110, 100);
+        check("places: standing still takes two points", track.Count == 3 && track.At(5) is { X: 100 } && Math.Abs(track.At(10.45)!.Value.X - 105) < 1 && track.At(30) == null);
+
+        // What ships.
+        var data = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "WipeTally", "Data");
+        var shipped = FightKnowledge.Load(new MemoryStream(File.ReadAllBytes(Path.Combine(data, "fights.json"))));
+        shipped.LoadStrategies(new MemoryStream(File.ReadAllBytes(Path.Combine(data, "strategies.json"))));
+        check("shipped: strategies for the ultimates", new uint[] { 733, 777, 887, 968, 1122, 1238 }.All(t => shipped.StrategyFor(t) is { Attacks.Count: >= 20 }));
+        check("shipped: Alexander's Drainage tethers are the tanks'", shipped.JobFor(887, 0x4827) == "tank");
+        check("shipped: Limit Cut learned from good pulls agrees with the strategies",
+            shipped.Moments.TryGetValue(887, out var tea) && tea["4834#2"].For() == "m:51" && shipped.Duty(887, 0x4834)!.Marked[1] == "51");
+        var words = shipped.Moments.Values.SelectMany(m => m.Values).SelectMany(m => m.Layouts).SelectMany(l => l.Who).Select(w => w.Split('/')[0]).Distinct().ToList();
+        check("shipped: what was learned holds jobs, no names", words.Count > 0 && words.All(w => w.Length == 3 && w.All(char.IsUpper)));
+
+        // Written and read back.
+        var bytes = new MemoryStream();
+        known.Save(bytes);
+        bytes.Position = 0;
+        var back = FightKnowledge.Load(bytes);
+        check("places: layouts survive saving", back.Moments[Zone]["14#1"].OutOfPlace(Kinds.Standing(Pull(Wrong), 50))["DRG"] > 5);
+        check("places: saved knowledge names nobody", !Encoding.UTF8.GetString(bytes.ToArray()).Contains(" X"));
+    }
+}

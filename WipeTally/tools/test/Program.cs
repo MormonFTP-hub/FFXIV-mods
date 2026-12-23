@@ -276,6 +276,7 @@ List<(int At, int Pull)> Play(int seconds, Func<int, bool> combat, Func<int, boo
 }
 
 FaultChecks.Run(Check);
+PlaceChecks.Run(Check);
 
 Console.WriteLine(failed == 0 ? $"All {passed} checks passed." : $"{failed} of {passed + failed} checks FAILED.");
 return failed == 0 ? 0 : 1;

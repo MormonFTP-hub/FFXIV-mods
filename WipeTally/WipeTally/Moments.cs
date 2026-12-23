@@ -41,7 +41,7 @@ public sealed class MomentFacts
     /// <summary>One person of a layout, ready to compare.</summary>
     private readonly record struct Stand(double X, double Y, string Job, string Mark, string Effects);
 
-    private enum By { Job, Mark, Effects }
+    private enum By { Role, Job, Mark, Effects }
 
     [JsonIgnore] private (By Mode, double Usual)? how;
     [JsonIgnore] private List<Stand[]>? stands;
@@ -63,6 +63,7 @@ public sealed class MomentFacts
     /// <summary>The kind of place someone has: what their mark or effect says, else their role.</summary>
     private static string Group(Stand s, By mode) => mode switch
     {
+        By.Job => s.Job,
         By.Mark when s.Mark.Length > 0 => s.Mark,
         By.Effects when s.Effects.Length > 0 => s.Effects,
         _ => Jobs.RoleOf(s.Job) switch { Role.Tank => "tank", Role.Healer => "healer", _ => "dps" },
@@ -156,15 +157,16 @@ public sealed class MomentFacts
         stands ??= Layouts.Select(Read).ToList();
         if (how == null)
         {
-            // What decides where to stand here: the job, the mark or the effect? Whatever makes the good pulls most alike.
-            how = (By.Job, 99);
-            foreach (var mode in new[] { By.Job, By.Mark, By.Effects })
+            // What decides where to stand here: the role, the job, the mark or the effect? Whatever makes the good pulls most
+            // alike. The job is preferred when every job has its own spot, as in a fixed group: it tells people apart.
+            how = (By.Role, 99);
+            foreach (var mode in new[] { By.Role, By.Job, By.Mark, By.Effects })
             {
-                if (mode != By.Job && stands.Count(l => l.Count(s => (mode == By.Mark ? s.Mark : s.Effects).Length > 0) >= 2) < stands.Count * 0.7)
+                if (mode is By.Mark or By.Effects && stands.Count(l => l.Count(s => (mode == By.Mark ? s.Mark : s.Effects).Length > 0) >= 2) < stands.Count * 0.7)
                     continue;
                 var all = stands.SelectMany((l, i) => Nearest(l, stands.Where((_, j) => j != i), mode)).OrderBy(d => d).ToList();
                 var usual = all[(int)(all.Count * 0.85)];
-                if (usual < how.Value.Usual * 0.92)
+                if (mode == By.Job ? usual <= (how.Value.Usual * 1.1) + 0.3 : usual < how.Value.Usual * 0.92)
                     how = (mode, usual);
             }
         }
