@@ -3,7 +3,7 @@ using WipeTally;
 
 /// <summary>
 /// Pulls out of saved FFLogs events (the JSON its API gives, with sourceResources and targetResources), noting the same things
-/// as <see cref="ActLog"/>. Has no tethers.
+/// as <see cref="ActLog"/>. Older files have no tethers and head markers.
 /// </summary>
 public sealed class FflogsJson(GameSheets sheets)
 {
@@ -58,6 +58,8 @@ public sealed class FflogsJson(GameSheets sheets)
         var effects = players.Keys.ToDictionary(p => p, _ => new Dictionary<(uint Id, long By), (double Until, int Stacks)>());
         var dead = new HashSet<long>();
         var casts = new Dictionary<(long, long), double>();
+        // Who an enemy is tied to right now.
+        var tied = new Dictionary<(long, long), string>();
 
         List<EffectSeen> On(long who, double at, StatusKind kind) => effects[who].Where(e => e.Value.Until >= at - 0.3 && sheets.Effect(e.Key.Id, out var i) && i.Kind == kind)
             .Select(e => { sheets.Effect(e.Key.Id, out var i); return new EffectSeen(e.Key.Id, i.Name, players.GetValueOrDefault(e.Key.By)?.Key ?? "", e.Value.Until > 9000 ? 0 : Math.Max(0.1, e.Value.Until - at), e.Value.Stacks, i.Cleansable); }).ToList();
@@ -126,12 +128,28 @@ public sealed class FflogsJson(GameSheets sheets)
                 case "heal" when players.TryGetValue(from, out var healer) && players.TryGetValue(to, out var healed) && healer.Role == Role.Healer && !(e.TryGetProperty("tick", out var tick) && tick.ValueKind == JsonValueKind.True):
                     log.Heals.Add(new HealSeen(Math.Round(at, 1), healer.Key, healed.Key, Num(e, "amount") + Num(e, "overheal")));
                     break;
-                case "headmarker" when players.TryGetValue(to, out var marked):
+                // The one marked is the source here, and the player of a tether too.
+                case "headmarker" when players.TryGetValue(players.ContainsKey(from) ? from : to, out var marked):
                     log.Markers.Add(new MarkerSeen(at, marked.Key, (uint)Num(e, "markerID")));
                     break;
+                case "tether" when players.ContainsKey(from) || players.ContainsKey(to):
+                {
+                    var (who, other, instance) = players.ContainsKey(from) ? (from, to, Num(e, "targetInstance")) : (to, from, Num(e, "sourceInstance"));
+                    if (players.TryGetValue(other, out var second))
+                    {
+                        log.Tethers.Add(new TetherSeen(at, players[who].Key, 0, second.Key));
+                        break;
+                    }
+
+                    tied[(other, instance)] = players[who].Key;
+                    log.Tethers.Add(new TetherSeen(at, players[who].Key, (uint)(0x40000000 + (other * 100) + instance), ""));
+                    break;
+                }
                 case "death" when players.TryGetValue(to, out var fallen) && dead.Add(to):
                 {
                     var last = hp.GetValueOrDefault(to);
+                    foreach (var gone in tied.Where(x => x.Value == fallen.Key).Select(x => x.Key).ToList())
+                        tied.Remove(gone);
                     log.Deaths.Add(new DeathSeen { At = at, Who = fallen.Key, Hp = last.Hp, MaxHp = last.Max, ShieldPercent = last.Shield, Debuffs = On(to, at, StatusKind.Debuff) });
                     effects[to].Clear();
                     break;
@@ -152,6 +170,7 @@ public sealed class FflogsJson(GameSheets sheets)
             {
                 At = at, Id = ability, Name = sheets.Action(ability), SourceId = (uint)(0x40000000 + (from * 100) + Num(e, "sourceInstance")), Source = enemies.GetValueOrDefault(from, ""),
                 Aimed = players.GetValueOrDefault(to)?.Key ?? "", CastSeconds = casts.GetValueOrDefault((from, Num(e, "sourceInstance"))),
+                Tethered = tied.GetValueOrDefault((from, Num(e, "sourceInstance"))) ?? "",
             };
             if (e.TryGetProperty("sourceResources", out var r) && r.ValueKind == JsonValueKind.Object && Num(r, "maxHitPoints") > 0)
             {

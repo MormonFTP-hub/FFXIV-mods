@@ -75,6 +75,19 @@ FightKnowledge Fresh()
 
 var known = Fresh();
 
+// One line of numbers about a judged wipe.
+string FactsLine(ReplayedPull pull, Verdict described, IReadOnlyCollection<string> answer)
+{
+    // For tools/ranking: the numbers for everyone, by job. No names.
+    var tags = pull.Log.Party.Select((p, i) => (p.Key, Tag: pull.Log.Party.Count(q => q.Job == p.Job) == 1 ? p.Job : p.Job + (pull.Log.Party.Take(i + 1).Count(q => q.Job == p.Job)))).ToDictionary(p => p.Key, p => p.Tag);
+    tags[""] = "nobody";
+    return System.Text.Json.JsonSerializer.Serialize(new
+    {
+        start = pull.Start.ToString("o"), zone = pull.Zone, territory = pull.Log.Territory, cause = described.Cause.ToString(), certain = described.Certain, order = described.Suspects.Select(x => new { who = tags.GetValueOrDefault(x.Who, "?"), percent = x.Percent }).ToArray(), attack = described.Attack, text = Hide(pull, described.Text),
+        answer = answer.Select(a => tags.GetValueOrDefault(a, "?")).ToArray(), facts = described.Facts.ToDictionary(f => tags[f.Key], f => f.Value.Select(v => Math.Round(v, 4)).ToArray()),
+    });
+}
+
 string Option(string name, string otherwise) => options.Contains(name) ? options[Array.IndexOf(options, name) + 1] : otherwise;
 if (mode == "fflogs")
 {
@@ -87,6 +100,12 @@ if (mode == "fflogs")
     var done = File.Exists(doneFile) ? File.ReadAllLines(doneFile).ToHashSet() : new();
     var count = wanted.ToDictionary(t => t, t => done.Count(d => d.EndsWith($" {t}")));
     var dice = new Random(1223);
+    // --blind <folder>: nothing is learned; one wipe of each report, the plugin's answers written down first, then the evidence.
+    var blind = Option("--blind", "");
+    if (blind.Length > 0)
+        foreach (var t in wanted)
+            count[t] = 0;
+    var locked = new List<string> { System.Text.Json.JsonSerializer.Serialize(new { names = FaultFinder.FactNames }) };
     var (read, crashed) = (0, 0);
     // What the plugin says about them, counted only: cause and attack per fight.
     var said = new Dictionary<string, int>();
@@ -112,13 +131,26 @@ if (mode == "fflogs")
             // From one report the pulls that got furthest and one clear: enough to see how that group does it.
             foreach (var group in fights.GroupBy(f => (f.Code, f.Territory)))
             {
-                foreach (var f in group.Where(f => !f.Kill && f.End - f.Start > 45_000).OrderByDescending(f => f.End - f.Start).Take(4).Concat(group.Where(f => f.Kill).Take(1)))
+                foreach (var f in group.Where(f => !f.Kill && f.End - f.Start > 45_000).OrderByDescending(f => blind.Length > 0 ? dice.Next() : f.End - f.Start).Take(blind.Length > 0 ? 1 : 4).Concat(group.Where(f => f.Kill && blind.Length == 0).Take(1)))
                 {
                     var tag = $"{f.Code} {f.Id} {f.Territory}";
                     if (count[f.Territory] >= per || done.Contains(tag))
                         continue;
                     if (api.Read(f) is not { } pull || pull.Log.Party.Count is not (4 or 8) || pull.Log.Tracks.Count < pull.Log.Party.Count)
                         continue;
+                    if (blind.Length > 0)
+                    {
+                        if (pull.Log.Deaths.Count < 3 || FaultFinder.Judge(pull.Log, known) is not { } answer)
+                            continue;
+                        locked.Add(FactsLine(pull, answer, []));
+                        pulls.Add(pull);
+                        done.Add(tag);
+                        File.AppendAllText(doneFile, tag + "\n");
+                        count[f.Territory]++;
+                        read++;
+                        continue;
+                    }
+
                     try
                     {
                         if (pull.Wiped && FaultFinder.Judge(pull.Log, known) is { } verdict)
@@ -155,11 +187,18 @@ if (mode == "fflogs")
             Console.WriteLine($"{name}: done");
     }
 
-    Store();
-    File.WriteAllLines(args[1] + ".said.txt", said.OrderByDescending(x => x.Value).Select(x => $"{x.Value}|{x.Key}"));
     Console.WriteLine($"{api.Points.Spent:0} of {api.Points.Limit:0} points used");
     Console.WriteLine($"{read} pulls read, {crashed} could not be judged; fights: {count.Count(c => c.Value > 0)} of {wanted.Count}");
-    return;
+    if (blind.Length == 0)
+    {
+        Store();
+        File.WriteAllLines(args[1] + ".said.txt", said.OrderByDescending(x => x.Value).Select(x => $"{x.Value}|{x.Key}"));
+        return;
+    }
+
+    Directory.CreateDirectory(blind);
+    File.WriteAllLines(Path.Combine(blind, "locked.jsonl"), locked);
+    (mode, args, options) = ("evidence", ["evidence", Path.Combine(blind, "evidence"), "99"], ["--per"]);
 }
 
 var wipes = pulls.Where(p => p.Wiped).ToList();
@@ -173,7 +212,7 @@ if (mode == "learn")
     // --trim: for shipping. Only fights with strategies or seen often, and only mechanics seen often enough to mean something.
     if (options.Contains("--trim"))
     {
-        foreach (var t in known.Fights.Keys.Where(t => known.StrategyFor(t) == null || pulls.Count(p => p.Log.Territory == t) < 2).ToList())
+        foreach (var t in known.Fights.Keys.Where(t => known.StrategyFor(t) == null || (pulls.Count(p => p.Log.Territory == t) < 2 && !options.Contains("--base"))).ToList())
         {
             known.Fights.Remove(t);
             known.Moments.Remove(t);
@@ -434,14 +473,7 @@ foreach (var pull in pulls)
 
     if (mode == "facts" && judged is { } described)
     {
-        // For tools/ranking: the numbers for everyone, by job. No names.
-        var tags = pull.Log.Party.Select((p, i) => (p.Key, Tag: pull.Log.Party.Count(q => q.Job == p.Job) == 1 ? p.Job : p.Job + (pull.Log.Party.Take(i + 1).Count(q => q.Job == p.Job)))).ToDictionary(p => p.Key, p => p.Tag);
-        tags[""] = "nobody";
-        factLines.Add(System.Text.Json.JsonSerializer.Serialize(new
-        {
-            start = pull.Start.ToString("o"), zone = pull.Zone, territory = pull.Log.Territory, cause = described.Cause.ToString(), certain = described.Certain, order = described.Suspects.Select(x => new { who = tags.GetValueOrDefault(x.Who, "?"), percent = x.Percent }).ToArray(), attack = described.Attack, text = Hide(pull, described.Text),
-            answer = answer.Select(a => tags.GetValueOrDefault(a, "?")).ToArray(), facts = described.Facts.ToDictionary(f => tags[f.Key], f => f.Value.Select(v => Math.Round(v, 4)).ToArray()),
-        }));
+        factLines.Add(FactsLine(pull, described, answer));
     }
 
     if (mode == "versus")

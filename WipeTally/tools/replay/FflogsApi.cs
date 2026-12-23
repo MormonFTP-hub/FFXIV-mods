@@ -17,7 +17,7 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     private const double Allowance = 0.9;
 
     /// <summary>Everything but what players do to enemies, and what comes twice: that is most of a pull, and nobody's mistake.</summary>
-    private const string Needed = "type not in (\\\"calculateddamage\\\", \\\"calculatedheal\\\", \\\"damage\\\", \\\"absorbed\\\") or (type = \\\"damage\\\" and target.type = \\\"player\\\")";
+    private const string Needed = "type in (\\\"heal\\\", \\\"cast\\\", \\\"applybuff\\\", \\\"removebuff\\\", \\\"applydebuff\\\", \\\"applydebuffstack\\\", \\\"refreshdebuff\\\", \\\"removedebuff\\\", \\\"tether\\\", \\\"headmarker\\\", \\\"death\\\", \\\"begincast\\\") or (type = \\\"damage\\\" and target.type = \\\"player\\\")";
 
     /// <summary>Points of the hourly allowance used so far, and how many there are.</summary>
     public (double Spent, double Limit) Points { get; private set; }

@@ -254,7 +254,8 @@ public static class Kinds
             yield return $"m:{mark:X}";
         else if (pull.Party.Any(p => p != who && pull.MarkOn(p.Key, at, MarkLasts) != null))
             yield return "m:-";
-        foreach (var name in pull.DebuffsOn(who.Key, at))
+        // Just before: what a hit clears is gone in the same instant.
+        foreach (var name in pull.DebuffsOn(who.Key, at - 0.7))
             if (!Leftovers.Any(l => name.Contains(l, StringComparison.OrdinalIgnoreCase)))
                 yield return "e:" + name;
     }
