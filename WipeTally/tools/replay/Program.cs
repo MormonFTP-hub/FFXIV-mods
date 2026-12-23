@@ -116,7 +116,10 @@ if (mode == "fflogs")
         known.Save(file);
     }
 
-    foreach (var (zone, name) in api.Zones())
+    // Where fights were found before (the tier's number and the week): there first, the search takes long for old ones.
+    var placesFile = Path.Combine(home, "fflogs_places.txt");
+    var known2 = File.Exists(placesFile) ? File.ReadAllLines(placesFile).Select(l => l.Split('|')).Where(p => wanted.Contains(uint.Parse(p[0]))).Select(p => long.Parse(p[1])).Distinct().ToList() : [];
+    foreach (var (zone, name) in api.Zones().OrderByDescending(z => known2.Contains(z.Id)).ToList())
     {
         if (count.All(c => c.Value >= per))
             break;
@@ -128,6 +131,8 @@ if (mode == "fflogs")
             var (fights, _) = api.Reports(zone, to.AddDays(-7), to, 1 + dice.Next(3), wanted);
             var here = fights.Select(f => f.Territory).ToHashSet();
             found |= here.Count > 0;
+            foreach (var t in here)
+                File.AppendAllText(placesFile, $"{t}|{zone}|{to:yyyy-MM-dd}\n");
             // From one report the pulls that got furthest and one clear: enough to see how that group does it.
             foreach (var group in fights.GroupBy(f => (f.Code, f.Territory)))
             {
