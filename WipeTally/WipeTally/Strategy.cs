@@ -178,6 +178,17 @@ public sealed class TwoTeams
 }
 
 /// <summary>
+/// Things a runner leaves behind one after the other (Holy Comet): two of them closer together than <see cref="Gap"/> yalms set
+/// off <see cref="Failed"/>.
+/// </summary>
+public sealed class Trail
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+    [JsonPropertyName("failed")] public string Failed { get; set; } = "";
+    [JsonPropertyName("gap")] public double Gap { get; set; } = 5.5;
+}
+
+/// <summary>
 /// A cone from somebody in a tower at whoever is nearest, who should be one person without a tower (Spellwave): when it hits
 /// someone in a tower, the one who should have drawn it was not there, or the cone was in the wrong tower.
 /// </summary>
@@ -216,6 +227,7 @@ public sealed class Strategy
     [JsonPropertyName("carried")] public List<CarriedStack> Carried { get; set; } = new();
     [JsonPropertyName("inTurn")] public List<InTurn> InTurn { get; set; } = new();
     [JsonPropertyName("teams")] public List<TwoTeams> Teams { get; set; } = new();
+    [JsonPropertyName("trails")] public List<Trail> Trails { get; set; } = new();
     [JsonPropertyName("cones")] public List<BaitedCone> Cones { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();

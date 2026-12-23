@@ -76,6 +76,9 @@ def check(path, names):
             ident(i, "inTurn")
         if not t.get("order") or not t.get("what"):
             wrong.append("inTurn: order and what are needed")
+    for t in d.get("trails", []):
+        for i in (t.get("attack", ""), t.get("failed", "")):
+            ident(i, "trails")
     for t in d.get("teams", []):
         for i in (t.get("attack", ""), t.get("failed", "")):
             ident(i, "teams")

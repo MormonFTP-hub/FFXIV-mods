@@ -61,6 +61,7 @@ public static class PlaceChecks
               "3A":{"name":"Cone","marked":["none"]},
               "42":{"name":"Doll Blast","twice":true},
               "84":{"name":"Too Few","means":"A tower had too few","blame":{"near":0.8,"nobody":0.2}},
+              "87":{"name":"Meteor","means":"Two lay too close","blame":{"nobody":1}},
               "85":{"name":"Spread","kind":"single","outer":["healer","ranged"],"ring":11}},
              "enraged":[{"source":"Chaser","means":"The shield was not broken","blame":{"tank":0.8,"nobody":0.2}}],
              "match":[{"at":"36","carried":"Verdict","needs":"Colour","moves":"dps","means":"had the wrong colour"}],
@@ -69,6 +70,7 @@ public static class PlaceChecks
              "carried":[{"attack":"70","effect":"2BD"}],
              "inTurn":[{"attack":"80","order":["First in Line","Second in Line"],"what":"tower","also":["82"]},
                        {"attack":"81","order":["Second in Line","First in Line"],"hold":true,"alone":true,"out":10,"what":"tether"}],
+             "trails":[{"attack":"86","failed":"87"}],
              "teams":[{"attack":"83","order":"AAB","each":2,"failed":"84","what":"team tower"}],
              "cones":[{"attack":"72","tower":"71","others":["73","74"],"odd":"left","baitOdd":["healer"],"baitEven":["healer","ranged"]}],
              "scripted":["63"],
@@ -336,6 +338,18 @@ public static class PlaceChecks
         }
 
         Case("teams: the one of the due four who was in no tower", Teams(["PLD", "SCH", "DRG"]), "BLM", "had to be in a team tower in set 3");
+
+        // Meteors a runner leaves behind: too close to their own last one.
+        log = Pull(i => i == 5 ? (100, 82) : i == 6 ? (100, 118) : (100, 100));
+        foreach (var (at, x) in new[] { (46.0, 100f), (47.4, 108f) })
+        {
+            Hit(log, at, 0x86, "Comet", ["DRG"], 100, aimed: "DRG", from: new Spot(x == 100f ? 100 : 103, 82));
+            Hit(log, at, 0x86, "Comet", ["DNC"], 100, aimed: "DNC", from: new Spot(x, 118));
+        }
+
+        Hit(log, 49, 0x87, "Meteor", JobList, 5000);
+        Die(log, 49.6, JobList);
+        Case("trails: the runner who did not keep moving", log, "DRG", "only 3 yalms apart");
 
         // Two spreads into each other: the healer who stood on the tank's spot, or the melee who ran out to the healer's.
         PullLog Ring((double, double) both)

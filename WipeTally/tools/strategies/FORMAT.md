@@ -85,6 +85,10 @@ People do `attack` in turn, by an effect that numbers them. `order`: the effect 
 holder belongs at least this far from the middle. `what`: "tower", "tether"... for the text. `also`: other attacks people die to
 when this went wrong.
 
+## `trails`
+
+Things a runner leaves behind (`attack`) that set off `failed` when two lie closer than `gap` yalms.
+
 ## `teams`
 
 Towers (`attack`) two halves of the party take in a fixed `order` like AAABBBBA; whoever is in the first set is A. `each`: people

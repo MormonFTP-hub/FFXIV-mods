@@ -850,5 +850,12 @@
     "Healer": 1
    }
   }
+ ],
+ "trails": [
+  {
+   "attack": "63E9",
+   "failed": "63EA",
+   "gap": 5.5
+  }
  ]
 }

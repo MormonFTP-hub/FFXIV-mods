@@ -393,6 +393,16 @@ public sealed partial class FaultFinder
                 return told;
         }
 
+        foreach (var rule in Plan?.Trails ?? [])
+        {
+            if (hit != rule.Failed || waves.LastOrDefault(w => w.Id == attack && Math.Abs(w.At - at) < 1) is not { } failed)
+                continue;
+            if (!misplaced.TryGetValue(failed, out var told))
+                misplaced[failed] = told = TooClose(rule, failed);
+            if (told != null)
+                return told;
+        }
+
         foreach (var rule in Plan?.Carried ?? [])
         {
             if (attack != 0 && hit != rule.Attack)
@@ -504,6 +514,31 @@ public sealed partial class FaultFinder
             incident.Blame[who] *= 0.3;
         incident.Text += $"; {Names(wrong.Select(p => p.Key))} stood too far {(duty.Outer.Any(g => Is(wrong[0], g)) ? "in" : "out")} for a {(wrong[0].Role == Role.Healer ? "healer" : wrong[0].Role == Role.Tank ? "tank" : wrong[0].Role == Role.Melee ? "melee" : "ranged")}";
         return incident.Give(wrong, 0.7);
+    }
+
+    /// <summary>Two of the things runners leave behind lay too close together: whoever left them.</summary>
+    private Incident? TooClose(Trail rule, Wave failed)
+    {
+        var left = new List<(string Who, Spot At, double When)>();
+        foreach (var action in waves.Where(w => w.Id.ToString("X") == rule.Attack && w.At <= failed.At + 0.2 && w.At > failed.At - 12).SelectMany(w => w.Actions))
+            if (action.From is { } spot && pull.Alive(action.At - 0.1).Where(p => pull.Where(p.Key, action.At) != null).MinBy(p => pull.Where(p.Key, action.At)!.Value.To(spot)) is { } by)
+                left.Add((by.Key, spot, action.At));
+        for (var i = 1; i < left.Count; i++)
+        {
+            var near = left.Take(i).Where(l => l.At.To(left[i].At) < rule.Gap).Select(l => l.Who).ToList();
+            if (near.Count == 0)
+                continue;
+            // Their own one before, or the other runner's.
+            var people = near.Contains(left[i].Who) ? [left[i].Who] : near.Append(left[i].Who).Distinct().ToList();
+            var gap = left.Take(i).Min(l => l.At.To(left[i].At));
+            return new Incident
+            {
+                At = left[i].When, Cause = Cause.FailedMechanic, Attack = failed.Id,
+                Text = $"{Names(people)} left two {waveOf.Values.FirstOrDefault(w => w.Id.ToString("X") == rule.Attack)?.Name} only {gap:0} yalms apart",
+            }.Give(people.Select(k => pull.Find(k)!), 0.85).Give("", 0.15);
+        }
+
+        return null;
     }
 
     /// <summary>A tower had too few people in it: who of the four due was in none, or one too many in the other.</summary>
