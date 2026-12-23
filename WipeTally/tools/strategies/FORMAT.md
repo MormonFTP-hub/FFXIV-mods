@@ -77,6 +77,13 @@ People get `effect` one after the other; first and third go to one side with hal
 
 Two people tied by `effect` who have to be `far` apart when `attack` comes.
 
+## `inTurn`
+
+People do `attack` in turn, by an effect that numbers them. `order`: the effect of the people due the first, second... time.
+`hold`: they have it on them (a tether, a missile) instead of standing in it. `alone`: it must hit its holder only; `out`: the
+holder belongs at least this far from the middle. `what`: "tower", "tether"... for the text. `also`: other attacks people die to
+when this went wrong.
+
 ## `carried` and `cones`
 
 - `carried`: stack `attack` goes off on whoever carries `effect` (its number in hex) when it runs out, and their own half of the

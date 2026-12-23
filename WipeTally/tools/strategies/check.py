@@ -71,6 +71,11 @@ def check(path, names):
         ident(c.get("attack", ""), "carried")
         if not re.fullmatch(r"[1-9A-F][0-9A-F]*", c.get("effect", "")):
             wrong.append("carried: effect must be a hex number in capitals")
+    for t in d.get("inTurn", []):
+        for i in [t.get("attack", ""), *t.get("also", [])]:
+            ident(i, "inTurn")
+        if not t.get("order") or not t.get("what"):
+            wrong.append("inTurn: order and what are needed")
     for c in d.get("cones", []):
         for i in [c.get("attack", ""), c.get("tower", ""), *c.get("others", [])]:
             ident(i, "cones")

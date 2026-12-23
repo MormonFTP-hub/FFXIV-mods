@@ -83,7 +83,11 @@
   "63CF": {
    "name": "The Dragon's Rage",
    "share": 3,
-   "say": "The three people without a mark or tether stack"
+   "say": "The three people without a mark or tether stack",
+   "marked": [
+    "none"
+   ],
+   "without": "tank"
   },
   "63DD": {
    "name": "Skyward Leap",

@@ -109,6 +109,9 @@ public sealed partial class FaultFinder
         /// <summary>A failed mechanic that hurt nearly everyone but killed nobody by itself.</summary>
         public bool Big;
 
+        /// <summary>Among things that went wrong at the same moment: the lower one explains the others.</summary>
+        public int Rank;
+
         /// <summary>Someone out of place, not known to have caused anything.</summary>
         public bool Aside;
 
@@ -746,6 +749,9 @@ public sealed partial class FaultFinder
         var without = known.Duty(pull.Territory, action.Id)?.Without ?? "";
         var spare = Surplus(wave, needed);
         var missing = pull.Alive(at).Where(p => (!wave.People.ContainsKey(p.Key) || spare.Contains(p.Key)) && (without.Length == 0 || !Is(p, without))).ToList();
+        // Only for people with (or without) a mark: the others have something else to do.
+        if (ByMark(wave) is { Count: > 0 } theirs && missing.Where(theirs.Contains).ToList() is { Count: > 0 } those)
+            missing = those;
         var down = pull.Party.Count - pull.Alive(at).Count;
         var text = $"{attack} was shared by {struck}, too few";
         if (down >= needed - struck && down > 0 && LastDeath(at, null) is { } dead)
@@ -762,7 +768,7 @@ public sealed partial class FaultFinder
             ? $"{text}; {Name(first[0].Key)} was the most likely one missing"
             : $"{text}; not in it: {Names(missing.Select(p => p.Key))}");
         // Those it was short of stood together somewhere else: then the one it was on was in the wrong place.
-        if (pull.Find(action.Aimed) is { } owner && pull.Where(owner.Key, at) is { } there)
+        if (spare.Count == 0 && pull.Find(action.Aimed) is { } owner && pull.Where(owner.Key, at) is { } there)
         {
             // Not the ones doing another one of these.
             var away = missing.Select(p => pull.Where(p.Key, at)).OfType<Spot>().Where(s => s.To(there) > 6 && !wave.Actions.Any(a => a != action && a.From is { } o && o.To(s) < 7)).ToList();

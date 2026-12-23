@@ -831,5 +831,53 @@
     "Healer": 1
    }
   }
+ ],
+ "inTurn": [
+  {
+   "attack": "7B04",
+   "order": [
+    "First in Line",
+    "Second in Line",
+    "Third in Line",
+    "Fourth in Line"
+   ],
+   "what": "tower",
+   "also": [
+    "7B06"
+   ]
+  },
+  {
+   "attack": "7B0A",
+   "order": [
+    "Third in Line",
+    "Fourth in Line",
+    "First in Line",
+    "Second in Line"
+   ],
+   "hold": true,
+   "alone": true,
+   "out": 13.5,
+   "what": "Blaster tether",
+   "also": [
+    "7B07",
+    "7B08",
+    "7B09"
+   ]
+  },
+  {
+   "attack": "7B0E",
+   "order": [
+    "First in Line",
+    "Second in Line",
+    "Third in Line",
+    "Fourth in Line"
+   ],
+   "hold": true,
+   "alone": true,
+   "what": "Guided Missile",
+   "also": [
+    "7B0F"
+   ]
+  }
  ]
 }

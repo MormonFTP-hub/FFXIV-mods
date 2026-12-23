@@ -131,6 +131,31 @@ public sealed class CarriedStack
 }
 
 /// <summary>
+/// Something people do in turn, by an effect that gives each of them a number ("First in Line"): towers, tethers, missiles. Who
+/// was due and did not do it is the mistake, also when somebody else died for it.
+/// </summary>
+public sealed class InTurn
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+
+    /// <summary>The effects of the people due, for the first, second... time it comes.</summary>
+    [JsonPropertyName("order")] public List<string> Order { get; set; } = new();
+
+    /// <summary>They have it on them (a tether, a missile) instead of standing in it.</summary>
+    [JsonPropertyName("hold")] public bool Hold { get; set; }
+
+    /// <summary>It has to hit its holder only; <see cref="Out"/>: at least this far from the middle of the arena.</summary>
+    [JsonPropertyName("alone")] public bool Alone { get; set; }
+    [JsonPropertyName("out")] public double Out { get; set; }
+
+    /// <summary>In a few words what it is, "tower" or "tether", for the text.</summary>
+    [JsonPropertyName("what")] public string What { get; set; } = "";
+
+    /// <summary>Other attacks people die to when this went wrong.</summary>
+    [JsonPropertyName("also")] public List<string> Also { get; set; } = new();
+}
+
+/// <summary>
 /// A cone from somebody in a tower at whoever is nearest, who should be one person without a tower (Spellwave): when it hits
 /// someone in a tower, the one who should have drawn it was not there, or the cone was in the wrong tower.
 /// </summary>
@@ -167,6 +192,7 @@ public sealed class Strategy
     [JsonPropertyName("pairs")] public List<TiedPair> Pairs { get; set; } = new();
     [JsonPropertyName("sides")] public List<TwoSides> Sides { get; set; } = new();
     [JsonPropertyName("carried")] public List<CarriedStack> Carried { get; set; } = new();
+    [JsonPropertyName("inTurn")] public List<InTurn> InTurn { get; set; } = new();
     [JsonPropertyName("cones")] public List<BaitedCone> Cones { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();

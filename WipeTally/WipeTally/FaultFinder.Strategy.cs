@@ -379,6 +379,8 @@ public sealed partial class FaultFinder
     private Incident? Misplaced(double at, uint attack)
     {
         var hit = attack.ToString("X");
+        if (OutOfTurn(at, attack == 0 ? "" : hit) is { } turn)
+            return turn;
         foreach (var rule in Plan?.Carried ?? [])
         {
             if (attack != 0 && hit != rule.Attack)
@@ -404,6 +406,74 @@ public sealed partial class FaultFinder
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Somebody was due (a tower, a tether, a missile) and did not do it. An empty tower comes before a tether nobody took, and
+    /// that before one that was taken to the wrong spot: each explains the next.
+    /// </summary>
+    private Incident? OutOfTurn(double at, string hit)
+    {
+        Incident? found = null;
+        var rank = 9;
+        foreach (var rule in Plan?.InTurn ?? [])
+        {
+            if (hit.Length > 0 && hit != rule.Attack && !rule.Also.Contains(hit))
+                continue;
+            // Without a hit: what it left on them ran out a few seconds later.
+            if (waves.LastOrDefault(w => w.Id.ToString("X") == rule.Attack && w.At <= at + 0.4 && w.At > at - (hit.Length > 0 ? 1.8 : 4)) is not { } wave)
+                continue;
+            if (!misplaced.TryGetValue(wave, out var told))
+                misplaced[wave] = told = NotTheirTurn(rule, wave);
+            if (told != null && told.Rank < rank)
+                (found, rank) = (told, told.Rank);
+        }
+
+        return found;
+    }
+
+    private Incident? NotTheirTurn(InTurn rule, Wave wave)
+    {
+        if (wave.Nth > rule.Order.Count)
+            return null;
+        var effect = rule.Order[wave.Nth - 1];
+        var due = pull.Party.Where(p => !pull.IsDead(p.Key, wave.At - 0.1)
+            && pull.Effects.LastOrDefault(e => e.Who == p.Key && rule.Order.Contains(e.Name, StringComparer.OrdinalIgnoreCase) && e.At <= wave.At) is { } own
+            && own.Name.Equals(effect, StringComparison.OrdinalIgnoreCase)).ToList();
+        static string Holder(EnemyAction a) => a.Tethered.Length > 0 ? a.Tethered : a.Aimed;
+        var had = (rule.Hold ? wave.Actions.Select(Holder) : wave.People.Keys).Where(k => pull.Find(k) != null).ToHashSet();
+        var missing = due.Where(p => !had.Contains(p.Key)).ToList();
+        var incident = new Incident { At = wave.At, Cause = Cause.FailedMechanic, Attack = wave.Id };
+        if (missing.Count is 1 or 2 && due.Count <= 2)
+        {
+            var wrong = had.Where(k => due.All(p => p.Key != k)).ToList();
+            incident.Rank = rule.Hold ? 2 : 1;
+            incident.Text = $"{Names(missing.Select(p => p.Key))} had {effect} and did not {(rule.Hold ? "take" : "stand in")} their {rule.What}" + (rule.Hold && wrong.Count is 1 or 2 ? $"; {Names(wrong)} had it" : "");
+            incident.Give(missing, 0.8);
+            return rule.Hold && wrong.Count is 1 or 2 ? incident.Give(wrong.Select(k => pull.Find(k)!), 0.1).Give("", 0.1) : incident.Give("", 0.2);
+        }
+
+        if (!rule.Alone)
+            return null;
+        // Everyone due had theirs, but one of them reached others: whoever stood further in than the holders do.
+        var caught = wave.Actions.Select(a => (Holder: Holder(a), Others: a.Targets.Where(t => t.Damage >= 0 && t.Who != Holder(a)).Select(t => t.Who).Distinct().ToList()))
+            .Where(a => a.Others.Count > 0 && pull.Find(a.Holder) != null).ToList();
+        if (caught.Count == 0)
+            return null;
+        incident.Rank = 3;
+        var centre = pull.Centre();
+        foreach (var (holder, others) in caught)
+        {
+            var far = pull.Where(holder, wave.At)?.To(centre) ?? 0;
+            // Out where it belongs: then the others came too close.
+            var fine = rule.Out > 0 && far >= rule.Out && !others.Any(o => had.Contains(o));
+            var closer = rule.Out > 0 && others.Where(had.Contains).Any(o => pull.Where(o, wave.At)?.To(centre) < far - 1);
+            incident.Give(holder, (fine ? 0.2 : closer ? 0.3 : 0.7) / caught.Count);
+            incident.Give(others.Select(k => pull.Find(k)).OfType<Fighter>(), (fine ? 0.65 : closer ? 0.55 : 0.15) / caught.Count);
+        }
+
+        incident.Text = $"{Name(caught[0].Holder)}'s {rule.What} also hit {Names(caught[0].Others)}";
+        return incident.Give("", 0.15);
     }
 
     /// <summary>The carrier of a stack stood far from their own half of the party.</summary>
