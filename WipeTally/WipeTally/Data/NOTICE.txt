@@ -9,8 +9,11 @@ attack numbers and what each attack is for by tools/mistakes/bossmod.py. Licence
 
 fights.json was learned by tools/replay from the author's own combat logs, from the sample log of WipeScope
 (https://github.com/Ushi-Osushi/WipeScope, licence below), and from combat logs other players attached to public bug
-reports and tools on GitHub (cactbot, OverlayPlugin, triggevent and others). Only counts were taken from them: attack
-numbers and names, how many people were hit, and where people stood by job, head marker and effect. No player names.
+reports and tools on GitHub: the issues of cactbot, OverlayPlugin and BossMod Reborn, and the test files of triggevent
+(xpdota/event-trigger, GPL-3.0), raid-replay (shifusen329/raid-replay, AGPL-3.0), PikCeLL/FFXIVLogParser,
+chompy/ffxiv_raid_companion, tomouchuu/fflogs-pull-stats and a few smaller ones. Not all of these state a licence, so no
+log and no part of one is in here. Only counts were taken from them: attack numbers and names, how many people were hit,
+and where people stood by job, head marker and effect. No player names.
 
 strategies.json was written for this plugin from public guides and mitigation sheets: whose job each mechanic is, what
 it means when it goes wrong, and which mitigation is planned for which hit. Only the facts were taken, in new words. Who

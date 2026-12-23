@@ -1335,5 +1335,29 @@
         "Healer": 1
       }
     }
+  ],
+  "carried": [
+    {
+      "attack": "BAA7",
+      "effect": "13D6"
+    }
+  ],
+  "cones": [
+    {
+      "attack": "BAC2",
+      "tower": "BABE",
+      "others": [
+        "BAC0",
+        "BAC1"
+      ],
+      "odd": "left",
+      "baitOdd": [
+        "healer"
+      ],
+      "baitEven": [
+        "healer",
+        "ranged"
+      ]
+    }
   ]
 }

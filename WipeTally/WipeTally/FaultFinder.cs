@@ -260,7 +260,8 @@ public sealed partial class FaultFinder
                 continue;
             }
 
-            var incident = JudgeDeath(death);
+            var last = KillingHit(death);
+            var incident = Misplaced(last?.Action.At ?? death.At, last?.Action.Id ?? 0) ?? JudgeDeath(death);
             // One bad hit that killed three people is one mistake, not three.
             if (incident.IsDeath)
             {
@@ -945,6 +946,8 @@ public sealed partial class FaultFinder
             return incident.Give(Living(wave.At, Role.Tank), 0.6).Give(Living(wave.At, Role.Ranged), 0.2).Give("", 0.2);
         }
 
+        if (Misplaced(wave.At, wave.Id) is { } elsewhere)
+            return elsewhere;
         if (Enraged(action, wave) is { } stronger)
             return stronger;
         if (Meaning(wave, name, true) is { } means && !(known.Duty(pull.Territory, wave.Id)!.Blame.ContainsKey("aimed") && IsAdd(action)))

@@ -274,7 +274,7 @@ public sealed class AskWindow : Window
         {
             ImGui.TextColored(new System.Numerics.Vector4(0.45f, 0.85f, 0.5f, 1f), "Almost certain");
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing this was right 46 times out of 48.");
+                ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing on new wipes this was right 12 times out of 13.");
         }
         else
         {

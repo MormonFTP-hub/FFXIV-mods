@@ -371,6 +371,109 @@ public sealed partial class FaultFinder
     }
 
     private readonly Dictionary<string, Incident> enraged = new();
+    private readonly Dictionary<Wave, Incident?> misplaced = new();
+
+    /// <summary>What a strategy says about where the stack or cone just before this should have been; null when it was fine.</summary>
+    /// <param name="at">When somebody died, or was hit.</param>
+    /// <param name="attack">What hit them; 0 when nothing was seen.</param>
+    private Incident? Misplaced(double at, uint attack)
+    {
+        var hit = attack.ToString("X");
+        foreach (var rule in Plan?.Carried ?? [])
+        {
+            if (attack != 0 && hit != rule.Attack)
+                continue;
+            if (waves.LastOrDefault(w => w.Id.ToString("X") == rule.Attack && w.At <= at + 0.3 && w.At > at - (attack == 0 ? rule.After : 1.5)) is not { } wave)
+                continue;
+            if (!misplaced.TryGetValue(wave, out var told))
+                misplaced[wave] = told = CarriedAway(rule, wave);
+            if (told != null)
+                return told;
+        }
+
+        foreach (var rule in Plan?.Cones ?? [])
+        {
+            if (attack != 0 && hit != rule.Attack && !rule.Others.Contains(hit))
+                continue;
+            if (waves.LastOrDefault(w => w.Id.ToString("X") == rule.Attack && Math.Abs(w.At - at) < 1.2) is not { } wave)
+                continue;
+            if (!misplaced.TryGetValue(wave, out var told))
+                misplaced[wave] = told = NotDrawn(rule, wave);
+            if (told != null)
+                return told;
+        }
+
+        return null;
+    }
+
+    /// <summary>The carrier of a stack stood far from their own half of the party.</summary>
+    private Incident? CarriedAway(CarriedStack rule, Wave wave)
+    {
+        var off = new Dictionary<string, double>();
+        foreach (var effect in pull.Effects.Where(e => e.Id.ToString("X") == rule.Effect && Math.Abs(e.At + e.Seconds - wave.At) < 1.8))
+        {
+            if (pull.Find(effect.Who) is not { } carrier || pull.IsDead(carrier.Key, wave.At - 0.2) || pull.Where(carrier.Key, wave.At) is not { } mine)
+                continue;
+            var half = pull.Alive(wave.At - 0.2).Where(p => p.Key != carrier.Key && Is(p, "support") == Is(carrier, "support"))
+                .Select(p => pull.Where(p.Key, wave.At)).OfType<Spot>().ToList();
+            if (half.Count < 2)
+                continue;
+            // The middle one of them, so that one more who is lost does not move it.
+            var middle = new Spot(half.Select(s => s.X).OrderBy(x => x).ElementAt(half.Count / 2), half.Select(s => s.Y).OrderBy(y => y).ElementAt(half.Count / 2));
+            if (mine.To(middle) > rule.Far)
+                off[carrier.Key] = mine.To(middle);
+        }
+
+        if (off.Count == 0)
+            return null;
+        var worst = off.MaxBy(o => o.Value);
+        var incident = new Incident
+        {
+            At = wave.At, Cause = Cause.FailedMechanic, Attack = wave.Id,
+            Text = $"{Name(worst.Key)} carried {wave.Name} and stood {worst.Value:0} yalms from the rest of their half",
+        };
+        // Further off counts more: up to four yalms is normal.
+        var sum = off.Values.Sum(v => v - 4);
+        foreach (var (who, far) in off)
+            incident.Give(who, 0.8 * (far - 4) / sum);
+        return incident.Give("", 0.2);
+    }
+
+    /// <summary>A cone that one person without a tower should have drawn hit somebody in a tower.</summary>
+    private Incident? NotDrawn(BaitedCone rule, Wave wave)
+    {
+        if (waves.LastOrDefault(w => w.Id.ToString("X") == rule.Tower && w.At < wave.At && w.At > wave.At - 2.5) is not { } tower
+            || !wave.Hits.Any(t => tower.People.ContainsKey(t.Who)))
+            return null;
+        var others = waves.Where(w => rule.Others.Contains(w.Id.ToString("X")) && Math.Abs(w.At - wave.At) < 1).SelectMany(w => w.Actions).Select(a => a.Aimed).ToHashSet();
+        var holders = tower.People.Keys.Where(k => !others.Contains(k)).Select(k => pull.Find(k)).OfType<Fighter>().ToList();
+        var odd = tower.Nth % 2 == 1;
+        var incident = new Incident { At = wave.At, Cause = Cause.FailedMechanic, Attack = wave.Id };
+
+        var spots = tower.Actions.Select(a => a.From).OfType<Spot>().ToList();
+        if (odd && rule.Odd.Length > 0 && holders.Count == 1 && spots.Count == 2 && pull.Where(holders[0].Key, tower.At) is { } stood)
+        {
+            var mine = spots.MinBy(s => s.To(stood));
+            var centre = pull.Centre();
+            var (outX, outY) = (((spots[0].X + spots[1].X) / 2) - centre.X, ((spots[0].Y + spots[1].Y) / 2) - centre.Y);
+            var (sideX, sideY) = (mine.X - centre.X - outX, mine.Y - centre.Y - outY);
+            // Left when looking at the middle; y grows to the south.
+            var left = (sideX * -outY) + (sideY * outX);
+            if (Math.Abs(left) > 1 && left > 0 != (rule.Odd == "left"))
+            {
+                incident.Text = $"{Name(holders[0].Key)} had {wave.Name} in the {(left > 0 ? "left" : "right")} tower; it goes to the {rule.Odd} one in this set";
+                return incident.Give(holders[0].Key, 0.8).Give("", 0.2);
+            }
+        }
+
+        // Whoever drew one alone did their part.
+        var done = wave.Actions.Where(a => a.Targets.Count(t => t.Damage >= 0) == 1).SelectMany(a => a.Targets).Select(t => t.Who).ToHashSet();
+        var due = pull.Alive(wave.At - 0.3).Where(p => !tower.People.ContainsKey(p.Key) && !done.Contains(p.Key) && (odd ? rule.BaitOdd : rule.BaitEven).Any(g => Is(p, g))).ToList();
+        if (due.Count == 0)
+            return null;
+        incident.Text = $"{wave.Name} hit {Names(wave.Hits.Select(t => t.Who).Where(tower.People.ContainsKey).Distinct())} in a tower: {Names(due.Select(p => p.Key))} should have been nearest to draw it";
+        return incident.Give(due, 0.7).Give(holders, 0.15).Give("", 0.15);
+    }
 
     /// <summary>How much of the damage each party mitigation takes off, roughly.</summary>
     private static double TakesOff(string action) => action switch

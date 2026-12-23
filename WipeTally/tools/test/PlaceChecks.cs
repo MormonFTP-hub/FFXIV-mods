@@ -64,6 +64,8 @@ public static class PlaceChecks
              "match":[{"at":"36","carried":"Verdict","needs":"Colour","moves":"dps","means":"had the wrong colour"}],
              "touch":[{"effect":"Colour","moves":"dps","means":"two colours met"}],
              "sides":[{"attacks":["44"],"effect":"Prey"}],
+             "carried":[{"attack":"70","effect":"2BD"}],
+             "cones":[{"attack":"72","tower":"71","others":["73","74"],"odd":"left","baitOdd":["healer"],"baitEven":["healer","ranged"]}],
              "scripted":["63"],
              "plan":[{"name":"Big one","ids":["40"],"nth":0,"press":{"Reprisal":1,"Feint":1}}]}}
             """)));
@@ -260,6 +262,41 @@ public static class PlaceChecks
         foreach (var job in new[] { "SAM", "DRG", "DNC", "BLM" })
             log.Deaths.Add(new DeathSeen { At = 50, Who = job, Hp = 1000, MaxHp = 1000, Debuffs = [new EffectSeen(700, "Throttle", "", 0.1, 0, true)] });
         Case("not cleansed: the healer who cleansed less", log, "SCH", "not cleansed");
+
+        // A stack on whoever carries an effect: supports north-west, DPS south-east, and the carrier has to be with their half.
+        PullLog Trap(double x, double y, bool killed = true)
+        {
+            var p = Pull(i => i == 6 ? (x, y) : i < 4 ? (95 + (i * 0.4), 95) : (104 + (i * 0.3), 105));
+            p.Effects.Add(new EffectGained(40, "DNC", 0x2BD, "Trap", 10, 0));
+            p.Effects.Add(new EffectGained(40, "WHM", 0x2BD, "Trap", 10, 0));
+            if (killed)
+                Hit(p, 50, 0x70, "Trap", ["WAR", "SCH"], 3000, aimed: "WAR");
+            else
+                Hit(p, 50, 0x70, "Trap", ["WAR", "SCH"], 100, aimed: "WAR");
+            Die(p, killed ? 50.6 : 57, "WAR", "SCH");
+            return p;
+        }
+
+        Case("a stack carried to the wrong half: the carrier", Trap(96, 99), "DNC", "from the rest of their half");
+        Case("a stack carried away, deaths a little later without a hit", Trap(96, 99, false), "DNC", "from the rest of their half");
+        check("places: a carrier with their half is not blamed for it", FaultFinder.Judge(Trap(105, 106), known) is { } fine && !fine.Text.Contains("rest of their half"));
+
+        // A cone out of a tower: towers in the south, left is west when looking at the middle.
+        PullLog Cone(string holder, (double, double) healer)
+        {
+            // WAR and SAM soak west, WHM and DRG east; SCH is the healer without a tower.
+            var p = Pull(i => i switch { 0 => (94, 106), 4 => (95, 107), 2 => (106, 106), 5 => (107, 107), 3 => healer, 6 => (101, 103), 7 => (99, 103), _ => (100, 90) });
+            Hit(p, 50, 0x71, "Tower", ["WAR", "SAM"], 100, aimed: "WAR", from: new Spot(94, 106));
+            Hit(p, 50.05, 0x71, "Tower", ["WHM", "DRG"], 100, aimed: "WHM", from: new Spot(106, 106));
+            foreach (var job in new[] { "WAR", "SAM", "WHM", "DRG" }.Where(j => j != holder))
+                Hit(p, 50.6, job is "WHM" or "WAR" ? 0x73u : 0x74u, "Stack", [job], 100, aimed: job);
+            Hit(p, 50.6, 0x72, "Cone", ["WHM", "DNC"], 3000, aimed: "WHM");
+            Die(p, 51.2, "WHM", "DNC");
+            return p;
+        }
+
+        Case("a cone nobody drew: the spare healer", Cone("SAM", (100, 112)), "SCH", "should have been nearest");
+        Case("a cone in the wrong tower: whoever had it there", Cone("DRG", (100, 112)), "DRG", "it goes to the left one");
 
         // Deaths that belong to the story.
         log = Pull();

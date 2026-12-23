@@ -66,10 +66,15 @@ reviewers who did not see the plugin's answer. A part of them was kept apart and
 | the same with version 0.4 / 0.3 | 42 | 71% / 62% | 83% / 81% | 86% / 83% |
 | other groups' logs (UCoB, UWU, DSR, TOP, FRU, savage) | 59 | 69% | 81% | 86% |
 
-The own wipes were looked at a second time after a few late changes; the first time it was 81%, 90% and 93%. Dancing Mad, from
-18 pulls of another group without tethers and markers in the data: 47% first, 67% in the first two. "Almost certain" was right
-46 of 48 times, over all sets; it is said for about one wipe in eight. The reviewers are a yardstick, not the truth: they do not
-always agree with each other or with the person who owned up.
+The own wipes were looked at a second time after a few late changes; the first time it was 81%, 90% and 93%. "Almost certain" is
+said for about one wipe in eight. On the wipes kept apart it was right 12 of 13 times. The reviewers are a yardstick, not the
+truth: they do not always agree with each other or with the person who owned up.
+
+Dancing Mad is the weakest. From 18 pulls of another group, without tethers and markers in the data, the right person came first
+in 47% and among the first two in 67%. Then there are 13 wipes from raid-replay's test files, where a person wrote down the cause;
+7 of those point to one person clearly. Version 0.5.0 named that person first in 2 of the 7. Version 0.5.1 has rules for the two
+mechanics it missed (the carrier of Double-trouble Trap, and the Spellwave cone) and gets all 7, but the rules were written after
+seeing these wipes, so that says little about new ones.
 
 ## What counts as a wipe
 

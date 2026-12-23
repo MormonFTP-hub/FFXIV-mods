@@ -67,6 +67,15 @@ def check(path, names):
         if not e.get("source") or not e.get("means"):
             wrong.append("enraged: source and means are needed")
         blame(e.get("blame", {}), f"enraged {e.get('source')}")
+    for c in d.get("carried", []):
+        ident(c.get("attack", ""), "carried")
+        if not re.fullmatch(r"[1-9A-F][0-9A-F]*", c.get("effect", "")):
+            wrong.append("carried: effect must be a hex number in capitals")
+    for c in d.get("cones", []):
+        for i in [c.get("attack", ""), c.get("tower", ""), *c.get("others", [])]:
+            ident(i, "cones")
+        if c.get("odd", "") not in {"", "left", "right"} or not set(c.get("baitOdd", []) + c.get("baitEven", [])) <= ROLES - {"", "nobody"}:
+            wrong.append("cones: odd is left or right, the baits are roles")
     for p in d.get("plan", []):
         for i in p.get("ids", []):
             ident(i, f"plan {p.get('name')}")

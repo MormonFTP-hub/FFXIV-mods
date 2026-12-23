@@ -114,6 +114,42 @@ public sealed class TiedPair
     [JsonPropertyName("want")] public string Want { get; set; } = "far";
 }
 
+/// <summary>
+/// A stack that goes off on whoever carries an effect when it runs out, taken with their own half of the party (Double-trouble
+/// Trap): a carrier who stands far from that half brings it to the wrong people.
+/// </summary>
+public sealed class CarriedStack
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+
+    /// <summary>The effect's number in hex.</summary>
+    [JsonPropertyName("effect")] public string Effect { get; set; } = "";
+
+    /// <summary>How many yalms from the others is too far, and for how many seconds after it deaths may come from it.</summary>
+    [JsonPropertyName("far")] public double Far { get; set; } = 5.5;
+    [JsonPropertyName("after")] public double After { get; set; } = 14;
+}
+
+/// <summary>
+/// A cone from somebody in a tower at whoever is nearest, who should be one person without a tower (Spellwave): when it hits
+/// someone in a tower, the one who should have drawn it was not there, or the cone was in the wrong tower.
+/// </summary>
+public sealed class BaitedCone
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+    [JsonPropertyName("tower")] public string Tower { get; set; } = "";
+
+    /// <summary>What the other people in the towers have: whoever has none of these has the cone.</summary>
+    [JsonPropertyName("others")] public List<string> Others { get; set; } = new();
+
+    /// <summary>Which tower it goes to in the first, third... set, looking at the middle of the arena: "left", "right" or "".</summary>
+    [JsonPropertyName("odd")] public string Odd { get; set; } = "";
+
+    /// <summary>Who draws it in the odd sets, and in the even ones.</summary>
+    [JsonPropertyName("baitOdd")] public List<string> BaitOdd { get; set; } = new();
+    [JsonPropertyName("baitEven")] public List<string> BaitEven { get; set; } = new();
+}
+
 /// <summary>One fight. Made by hand and by tools/strategies from public guides; see NOTICE.txt.</summary>
 public sealed class Strategy
 {
@@ -130,6 +166,8 @@ public sealed class Strategy
     [JsonPropertyName("enraged")] public List<EnragedEnemy> Enraged { get; set; } = new();
     [JsonPropertyName("pairs")] public List<TiedPair> Pairs { get; set; } = new();
     [JsonPropertyName("sides")] public List<TwoSides> Sides { get; set; } = new();
+    [JsonPropertyName("carried")] public List<CarriedStack> Carried { get; set; } = new();
+    [JsonPropertyName("cones")] public List<BaitedCone> Cones { get; set; } = new();
     [JsonPropertyName("touch")] public List<MustNotTouch> Touch { get; set; } = new();
     [JsonPropertyName("match")] public List<MustMatch> Match { get; set; } = new();
 }

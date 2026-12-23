@@ -77,6 +77,15 @@ People get `effect` one after the other; first and third go to one side with hal
 
 Two people tied by `effect` who have to be `far` apart when `attack` comes.
 
+## `carried` and `cones`
+
+- `carried`: stack `attack` goes off on whoever carries `effect` (its number in hex) when it runs out, and their own half of the
+  party (tanks and healers, or DPS) takes it with them. More than `far` yalms from the others (5.5) is the carrier's mistake,
+  also for deaths without a hit up to `after` seconds later (14).
+- `cones`: `attack` goes from somebody in a tower (`tower`) to whoever is nearest, who should be one person without a tower.
+  `others` are the attacks the other people in the towers have. `odd`: the tower it goes to in the first, third... set
+  (`left` or `right`, looking at the middle). `baitOdd` and `baitEven`: who draws it.
+
 ## `scripted`, `touch` and `match`
 
 - `scripted`: attacks that kill everyone because the story says so; those deaths do not count.
