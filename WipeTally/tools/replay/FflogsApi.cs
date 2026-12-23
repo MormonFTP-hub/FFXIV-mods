@@ -16,6 +16,12 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     /// <summary>How much of the hourly allowance may be used before waiting for the next hour.</summary>
     private const double Allowance = 0.9;
 
+    /// <summary>Everything but what players do to enemies, and what comes twice: that is most of a pull, and nobody's mistake.</summary>
+    private const string Needed = "type not in (\\\"calculateddamage\\\", \\\"calculatedheal\\\", \\\"damage\\\", \\\"absorbed\\\") or (type = \\\"damage\\\" and target.type = \\\"player\\\")";
+
+    /// <summary>Points of the hourly allowance used so far, and how many there are.</summary>
+    public (double Spent, double Limit) Points { get; private set; }
+
     public sealed record Fight(string Code, long Id, long Start, long End, bool Kill, uint Territory, string Zone);
 
     private void SignIn()
@@ -61,6 +67,7 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
                 throw new InvalidOperationException("FFLogs: " + errors[0].GetProperty("message").GetString());
             var rate = body.RootElement.GetProperty("data").GetProperty("rateLimitData");
             var (limit, spent, left) = (rate.GetProperty("limitPerHour").GetDouble(), rate.GetProperty("pointsSpentThisHour").GetDouble(), rate.GetProperty("pointsResetIn").GetDouble());
+            Points = (spent, limit);
             if (spent > limit * Allowance)
             {
                 say($"{spent:0} of {limit:0} points used this hour: waiting {left / 60:0} minutes");
@@ -117,7 +124,7 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
             var events = new List<JsonElement>();
             for (long? from = fight.Start; from != null;)
             {
-                var page = Ask($"reportData {{ report(code: \"{fight.Code}\") {{ events(fightIDs: [{fight.Id}], startTime: {from}, endTime: {fight.End}, includeResources: true, limit: 10000) {{ data nextPageTimestamp }} }} }}");
+                var page = Ask($"reportData {{ report(code: \"{fight.Code}\") {{ events(fightIDs: [{fight.Id}], startTime: {from}, endTime: {fight.End}, includeResources: true, limit: 10000, filterExpression: \"{Needed}\") {{ data nextPageTimestamp }} }} }}");
                 pages.Add(page);
                 var some = page.RootElement.GetProperty("data").GetProperty("reportData").GetProperty("report").GetProperty("events");
                 events.AddRange(some.GetProperty("data").EnumerateArray());

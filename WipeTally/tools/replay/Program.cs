@@ -88,6 +88,9 @@ if (mode == "fflogs")
     var count = wanted.ToDictionary(t => t, t => done.Count(d => d.EndsWith($" {t}")));
     var dice = new Random(1223);
     var (read, crashed) = (0, 0);
+    // What the plugin says about them, counted only: cause and attack per fight.
+    var said = new Dictionary<string, int>();
+    var sure = 0;
     void Store()
     {
         using var file = File.Create(args[1]);
@@ -118,8 +121,12 @@ if (mode == "fflogs")
                         continue;
                     try
                     {
-                        if (pull.Wiped)
-                            FaultFinder.Judge(pull.Log, known);
+                        if (pull.Wiped && FaultFinder.Judge(pull.Log, known) is { } verdict)
+                        {
+                            var what = $"{f.Territory}|{verdict.Cause}|{verdict.Attack:X}|{(verdict.Suspects.FirstOrDefault()?.Who.Length > 0 ? "someone" : "nobody")}|{(verdict.Suspects.FirstOrDefault()?.Percent ?? 0) / 20 * 20}";
+                            said[what] = said.GetValueOrDefault(what) + 1;
+                            sure += verdict.Certain ? 1 : 0;
+                        }
                     }
                     catch (Exception e)
                     {
@@ -134,7 +141,8 @@ if (mode == "fflogs")
                     if (++read % 20 == 0)
                     {
                         Store();
-                        Console.WriteLine($"{read} pulls read; {string.Join(", ", count.Where(c => c.Value > 0).Select(c => $"{c.Key}: {c.Value}"))}");
+                        File.WriteAllLines(args[1] + ".said.txt", said.OrderByDescending(x => x.Value).Select(x => $"{x.Value}|{x.Key}"));
+                        Console.WriteLine($"{read} pulls read, {sure} almost certain, {crashed} failed, {api.Points.Spent:0} of {api.Points.Limit:0} points; {string.Join(", ", count.Where(c => c.Value > 0).Select(c => $"{c.Key}: {c.Value}"))}");
                     }
                 }
             }
@@ -148,6 +156,8 @@ if (mode == "fflogs")
     }
 
     Store();
+    File.WriteAllLines(args[1] + ".said.txt", said.OrderByDescending(x => x.Value).Select(x => $"{x.Value}|{x.Key}"));
+    Console.WriteLine($"{api.Points.Spent:0} of {api.Points.Limit:0} points used");
     Console.WriteLine($"{read} pulls read, {crashed} could not be judged; fights: {count.Count(c => c.Value > 0)} of {wanted.Count}");
     return;
 }
