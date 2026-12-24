@@ -60,9 +60,16 @@ public sealed class FflogsJson(GameSheets sheets)
         var casts = new Dictionary<(long, long), double>();
         // Who an enemy is tied to right now.
         var tied = new Dictionary<(long, long), string>();
+        // Effects that ended, and how it was when someone's HP ran out: when, the HP before, and what they carried.
+        var taken = new List<(double At, long Who, uint Id, long By, double Until, int Stacks)>();
+        var emptied = new Dictionary<long, (double At, uint Hp, uint Max, int Shield, List<EffectSeen> Debuffs)>();
 
         List<EffectSeen> On(long who, double at, StatusKind kind) => effects[who].Where(e => e.Value.Until >= at - 0.3 && sheets.Effect(e.Key.Id, out var i) && i.Kind == kind)
             .Select(e => { sheets.Effect(e.Key.Id, out var i); return new EffectSeen(e.Key.Id, i.Name, players.GetValueOrDefault(e.Key.By)?.Key ?? "", e.Value.Until > 9000 ? 0 : Math.Max(0.1, e.Value.Until - at), e.Value.Stacks, i.Cleansable); }).ToList();
+
+        // What was still on someone at a moment that is over: it all falls off when they die, and the death is noted two seconds late.
+        List<EffectSeen> Had(long who, double at) => On(who, at, StatusKind.Debuff).Concat(taken.Where(t => t.Who == who && t.At >= at - 0.3 && sheets.Effect(t.Id, out var i) && i.Kind == StatusKind.Debuff)
+            .Select(t => { sheets.Effect(t.Id, out var i); return new EffectSeen(t.Id, i.Name, players.GetValueOrDefault(t.By)?.Key ?? "", t.Until > 9000 ? 0 : Math.Max(0.1, t.Until - at), t.Stacks, i.Cleansable); })).ToList();
 
         foreach (var e in events)
         {
@@ -96,18 +103,40 @@ public sealed class FflogsJson(GameSheets sheets)
                     if (log.PulledBy.Length == 0)
                         log.PulledBy = user.Key;
                     break;
+                // Decided now, taken half a second later. A hit that comes to somebody who has fallen by then is only noted here:
+                // without it two spreads into each other look like one.
+                case "calculateddamage" when hostile && players.TryGetValue(to, out var due) && !dead.Contains(to) && !(emptied.TryGetValue(to, out var gone0) && at > gone0.At + 0.8):
+                {
+                    var action = Action(e, at, from, ability, to);
+                    if (e.TryGetProperty("targetResources", out var before) && before.ValueKind == JsonValueKind.Object)
+                        hp[to] = ((uint)Num(before, "hitPoints"), (uint)Num(before, "maxHitPoints"), (int)Num(before, "absorb"));
+                    Take(action, due, to, Num(e, "amount") + Num(e, "absorbed"));
+                    break;
+                }
+                // Ticks of something they carry, summed up by FFLogs under its own numbers or the effect's: nobody's attack.
+                case "damage" when hostile && ability >= 500_000 && players.ContainsKey(to):
+                    if (e.TryGetProperty("targetResources", out var ticked) && ticked.ValueKind == JsonValueKind.Object)
+                    {
+                        var had = hp.GetValueOrDefault(to);
+                        hp[to] = ((uint)Num(ticked, "hitPoints"), (uint)Num(ticked, "maxHitPoints"), (int)Num(ticked, "absorb"));
+                        if (hp[to].Hp == 0 && !emptied.ContainsKey(to))
+                            emptied[to] = (at, had.Hp, had.Max, had.Shield, On(to, at, StatusKind.Debuff));
+                    }
+
+                    break;
                 case "damage" when hostile && players.TryGetValue(to, out var hit):
                 {
                     var action = Action(e, at, from, ability, to);
                     var known = hp.GetValueOrDefault(to);
-                    var damage = Num(e, "amount") + Num(e, "absorbed") + Num(e, "overkill");
-                    if (action.Targets.All(t => t.Who != hit.Key) && !dead.Contains(to))
-                        action.Targets.Add(new TargetSeen
-                        {
-                            Who = hit.Key, Damage = damage, Hp = known.Hp, MaxHp = known.Max, ShieldPercent = known.Shield, Debuffs = On(to, action.At, StatusKind.Debuff), Mitigation = On(to, action.At, StatusKind.Mitigation),
-                        });
+                    if (!dead.Contains(to))
+                        Take(action, hit, to, Num(e, "amount") + Num(e, "absorbed") + Num(e, "overkill"));
                     if (e.TryGetProperty("targetResources", out var r) && r.ValueKind == JsonValueKind.Object)
+                    {
                         hp[to] = ((uint)Num(r, "hitPoints"), (uint)Num(r, "maxHitPoints"), (int)Num(r, "absorb"));
+                        if (hp[to].Hp == 0 && !emptied.ContainsKey(to))
+                            emptied[to] = (at, known.Hp, known.Max, known.Shield, On(to, at, StatusKind.Debuff));
+                    }
+
                     break;
                 }
                 case "applydebuff" or "refreshdebuff" or "applydebuffstack" or "applybuff" or "refreshbuff" when players.TryGetValue(to, out var got) && ability > 1_000_000:
@@ -122,6 +151,8 @@ public sealed class FflogsJson(GameSheets sheets)
                     break;
                 }
                 case "removedebuff" or "removebuff" when players.TryGetValue(to, out var lost) && ability > 1_000_000:
+                    if (effects[to].TryGetValue((ability - 1_000_000, from), out var was))
+                        taken.Add((at, to, ability - 1_000_000, from, was.Until, was.Stacks));
                     if (effects[to].Remove((ability - 1_000_000, from)) && hostile && type == "removedebuff")
                         log.Lost.Add(new EffectLost(at, lost.Key, ability - 1_000_000));
                     break;
@@ -150,7 +181,15 @@ public sealed class FflogsJson(GameSheets sheets)
                     var last = hp.GetValueOrDefault(to);
                     foreach (var gone in tied.Where(x => x.Value == fallen.Key).Select(x => x.Key).ToList())
                         tied.Remove(gone);
-                    log.Deaths.Add(new DeathSeen { At = at, Who = fallen.Key, Hp = last.Hp, MaxHp = last.Max, ShieldPercent = last.Shield, Debuffs = On(to, at, StatusKind.Debuff) });
+                    // Noted two seconds after the fact, to the tenth.
+                    var fell = emptied.TryGetValue(to, out var ran) && at - ran.At < 4;
+                    var when = fell ? ran.At + 0.2 : at - 1.8;
+                    log.Deaths.Add(new DeathSeen
+                    {
+                        At = when, Who = fallen.Key, Hp = fell ? ran.Hp : last.Hp, MaxHp = fell ? ran.Max : last.Max, ShieldPercent = fell ? ran.Shield : last.Shield,
+                        Debuffs = fell ? ran.Debuffs : Had(to, when - 0.2),
+                    });
+                    emptied.Remove(to);
                     effects[to].Clear();
                     break;
                 }
@@ -158,7 +197,18 @@ public sealed class FflogsJson(GameSheets sheets)
         }
 
         log.Actions = log.Actions.OrderBy(a => a.At).ToList();
+        log.Deaths = log.Deaths.OrderBy(d => d.At).ToList();
         return pull;
+
+        void Take(EnemyAction action, Fighter who, long id, long damage)
+        {
+            var known = hp.GetValueOrDefault(id);
+            if (action.Targets.All(t => t.Who != who.Key))
+                action.Targets.Add(new TargetSeen
+                {
+                    Who = who.Key, Damage = damage, Hp = known.Hp, MaxHp = known.Max, ShieldPercent = known.Shield, Debuffs = On(id, action.At, StatusKind.Debuff), Mitigation = On(id, action.At, StatusKind.Mitigation),
+                });
+        }
 
         EnemyAction Action(JsonElement e, double at, long from, uint ability, long to)
         {

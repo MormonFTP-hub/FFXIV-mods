@@ -14,10 +14,10 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     private DateTime tokenUntil;
 
     /// <summary>How much of the hourly allowance may be used before waiting for the next hour.</summary>
-    private const double Allowance = 0.9;
+    private static readonly double Allowance = double.TryParse(Environment.GetEnvironmentVariable("WIPETALLY_ALLOWANCE"), System.Globalization.CultureInfo.InvariantCulture, out var a) ? a : 0.9;
 
     /// <summary>Everything but what players do to enemies, and what comes twice: that is most of a pull, and nobody's mistake.</summary>
-    private const string Needed = "type in (\\\"heal\\\", \\\"cast\\\", \\\"applybuff\\\", \\\"removebuff\\\", \\\"applydebuff\\\", \\\"applydebuffstack\\\", \\\"refreshdebuff\\\", \\\"removedebuff\\\", \\\"tether\\\", \\\"headmarker\\\", \\\"death\\\", \\\"begincast\\\") or (type = \\\"damage\\\" and target.type = \\\"player\\\")";
+    private const string Needed = "type in (\\\"heal\\\", \\\"cast\\\", \\\"applybuff\\\", \\\"removebuff\\\", \\\"applydebuff\\\", \\\"applydebuffstack\\\", \\\"refreshdebuff\\\", \\\"removedebuff\\\", \\\"tether\\\", \\\"headmarker\\\", \\\"death\\\", \\\"begincast\\\") or ((type = \\\"damage\\\" or type = \\\"calculateddamage\\\") and target.type = \\\"player\\\")";
 
     /// <summary>At the limit: wait for the next hour, or stop with an <see cref="OperationCanceledException"/>.</summary>
     public bool Waits { get; set; } = true;
@@ -125,6 +125,14 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
         return (found, reports.GetProperty("has_more_pages").GetBoolean());
     }
 
+    /// <summary>A pull known by its report and number.</summary>
+    public ReplayedPull? Again(string code, long id, uint territory)
+    {
+        using var d = Ask($"reportData {{ report(code: \"{code}\") {{ fights(fightIDs: [{id}]) {{ id startTime endTime kill gameZone {{ id name }} }} }} }}");
+        var f = d.RootElement.GetProperty("data").GetProperty("reportData").GetProperty("report").GetProperty("fights")[0];
+        return Read(new Fight(code, id, (long)f.GetProperty("startTime").GetDouble(), (long)f.GetProperty("endTime").GetDouble(), false, territory, f.GetProperty("gameZone").GetProperty("name").GetString() ?? ""));
+    }
+
     /// <summary>Reports that cannot be read: archived, or taken back by their owner.</summary>
     private readonly HashSet<string> closed = new();
 
@@ -167,8 +175,14 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
             }
 
             if (Environment.GetEnvironmentVariable("WIPETALLY_TYPES") != null)
-                foreach (var kind in events.GroupBy(e => e.GetProperty("type").GetString()).OrderByDescending(g => g.Count()))
-                    say($"{kind.Count(),6} {kind.Key,-22} {string.Join(" ", kind.First().EnumerateObject().Select(p => p.Value.ValueKind == JsonValueKind.Number ? $"{p.Name}={p.Value}" : p.Name))}");
+            {
+                // What was noted in the last seconds of everyone who died: times before the death, no names.
+                static long N(JsonElement e, string n) => e.TryGetProperty(n, out var v) && v.ValueKind == JsonValueKind.Number ? (long)v.GetDouble() : 0;
+                foreach (var death in events.Where(e => e.GetProperty("type").GetString() == "death").Take(16))
+                    say($"death {(N(death, "timestamp") - fight.Start) / 1000.0:0.0}: " + string.Join(" | ", events.Where(e => e.GetProperty("type").GetString() is "damage" or "calculateddamage" && N(e, "targetID") == N(death, "targetID")
+                        && N(e, "timestamp") <= N(death, "timestamp") && N(e, "timestamp") > N(death, "timestamp") - 5000).Select(e => $"-{(N(death, "timestamp") - N(e, "timestamp")) / 1000.0:0.0}s {(e.GetProperty("type").GetString() == "damage" ? "hit" : "calc")} {N(e, "abilityGameID"):X} {N(e, "amount") + N(e, "absorbed")}{(N(e, "overkill") > 0 ? $"+{N(e, "overkill")} over" : "")}{(e.TryGetProperty("unpaired", out _) ? " UNPAIRED" : "")} hp {(e.TryGetProperty("targetResources", out var r) ? N(r, "hitPoints") : -1)}")));
+            }
+
             var actors = new[] { "players", "enemies", "pets" }.SelectMany(k => master.GetProperty(k).EnumerateArray());
             return reader.Pull(report.GetProperty("fights")[0], actors, events, fight.Territory, fight.Zone);
         }

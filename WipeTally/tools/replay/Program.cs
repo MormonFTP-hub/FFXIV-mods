@@ -120,6 +120,32 @@ if (mode == "fflogs")
     var placesFile = Path.Combine(home, "fflogs_places.txt");
     var known2 = File.Exists(placesFile) ? File.ReadAllLines(placesFile).Select(l => l.Split('|')).Where(p => wanted.Contains(uint.Parse(p[0]))).Select(p => long.Parse(p[1])).Distinct().ToList() : [];
     api.Waits = blind.Length == 0;
+    // --again <file with "code fight territory" lines>: exactly these, for judging the same wipes with a better reader.
+    if (Option("--again", "") is { Length: > 0 } againFile)
+    {
+        foreach (var p in File.ReadAllLines(againFile).Select(l => l.Split(' ')).Where(p => p.Length == 3))
+        {
+            try
+            {
+                if (api.Again(p[0], long.Parse(p[1]), uint.Parse(p[2])) is not { } pull || FaultFinder.Judge(pull.Log, known) is not { } answer)
+                    continue;
+                read++;
+                locked.Add(FactsLine(pull, answer, []));
+                pulls.Add(pull);
+            }
+            catch (OperationCanceledException e)
+            {
+                Console.WriteLine($"stopped: {e.Message}");
+                break;
+            }
+        }
+
+        Directory.CreateDirectory(blind);
+        File.WriteAllLines(Path.Combine(blind, "locked.jsonl"), locked);
+        Console.WriteLine($"{read} pulls read again, {api.Points.Spent:0} points used");
+        return;
+    }
+
     try
     {
     foreach (var (zone, name) in api.Zones().OrderByDescending(z => known2.Contains(z.Id)).ToList())
