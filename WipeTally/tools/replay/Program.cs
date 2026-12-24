@@ -126,6 +126,13 @@ if (mode == "fflogs")
     {
         if (count.All(c => c.Value >= per))
             break;
+        // The rest is too rare to be worth it: old tiers are only looked through while reading makes up most of the cost.
+        if (api.Searching > 250 && api.Searching > api.Reading * 0.4)
+        {
+            Console.WriteLine($"stopped looking; short: {string.Join(", ", count.Where(c => c.Value < per).Select(c => $"{c.Key} {c.Value}"))}");
+            break;
+        }
+
         // Weeks spread over the last three years, so that many groups and strategies are in it; a tier without any of these fights is left at once.
         var found = false;
         for (var week = 0; week < 26 && (found || week < 4); week++)
