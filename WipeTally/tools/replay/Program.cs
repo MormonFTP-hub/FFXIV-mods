@@ -93,7 +93,7 @@ if (mode == "fflogs")
 {
     var home = Option("--home", @"E:\wipetally-logs");
     var api = new FflogsApi(new GameSheets(), Path.Combine(home, "fflogs_key.json"), Option("--host", "https://www.fflogs.com"), Console.WriteLine);
-    var wanted = Option("--fights", "") is { Length: > 0 } list ? list.Split(';').Select(uint.Parse).ToHashSet() : known.StrategyTerritories.ToHashSet();
+    var wanted = Option("--fights", "") is { Length: > 0 } list ? list.Split(';').Select(uint.Parse).ToHashSet() : known.StrategyTerritories.Where(t => t != 1241).ToHashSet();
     var per = int.Parse(Option("--per", "60"));
     // Which pulls were read already: only their numbers.
     var doneFile = Path.Combine(home, "fflogs_done.txt");
@@ -195,7 +195,8 @@ if (mode == "fflogs")
             Console.WriteLine($"{name}: done ({api.Searching:0} points for searching, {api.Reading:0} for reading so far)");
     }
     }
-    catch (OperationCanceledException e)
+    // Whatever ends it, what was read so far is used.
+    catch (Exception e) when (e is OperationCanceledException or InvalidOperationException or HttpRequestException)
     {
         Console.WriteLine($"stopped: {e.Message}");
     }

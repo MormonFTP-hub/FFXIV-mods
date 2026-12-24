@@ -103,7 +103,7 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
     {
         long Ms(DateTime t) => new DateTimeOffset(t).ToUnixTimeMilliseconds();
         using var d = Ask($"reportData {{ reports(zoneID: {zone}, startTime: {Ms(from)}, endTime: {Ms(to)}, limit: 12, page: {page}) {{ has_more_pages data {{ code " +
-                          "fights(killType: Encounters) { id startTime endTime kill gameZone { id name } } } } }");
+                          "fights(killType: Encounters) { id startTime endTime kill friendlyPlayers gameZone { id name } } } } }");
         var reports = d.RootElement.GetProperty("data").GetProperty("reportData").GetProperty("reports");
         var found = new List<Fight>();
         foreach (var report in reports.GetProperty("data").EnumerateArray())
@@ -114,6 +114,9 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
             {
                 if (!f.TryGetProperty("gameZone", out var place) || place.ValueKind != JsonValueKind.Object || !territories.Contains((uint)place.GetProperty("id").GetDouble()))
                     continue;
+                // A light or a full party: alliances are too much to read and are not judged.
+                if (f.TryGetProperty("friendlyPlayers", out var there) && there.ValueKind == JsonValueKind.Array && there.GetArrayLength() > 12)
+                    continue;
                 found.Add(new Fight(report.GetProperty("code").GetString()!, f.GetProperty("id").GetInt64(), (long)f.GetProperty("startTime").GetDouble(), (long)f.GetProperty("endTime").GetDouble(),
                     f.TryGetProperty("kill", out var kill) && kill.ValueKind == JsonValueKind.True, (uint)place.GetProperty("id").GetDouble(), place.GetProperty("name").GetString() ?? ""));
             }
@@ -122,8 +125,26 @@ public sealed class FflogsApi(GameSheets sheets, string keyFile, string host, Ac
         return (found, reports.GetProperty("has_more_pages").GetBoolean());
     }
 
-    /// <summary>One pull, read into memory. Players are known by their number and job only.</summary>
+    /// <summary>Reports that cannot be read: archived, or taken back by their owner.</summary>
+    private readonly HashSet<string> closed = new();
+
+    /// <summary>One pull, read into memory. Players are known by their number and job only. Null when it cannot be read.</summary>
     public ReplayedPull? Read(Fight fight)
+    {
+        if (closed.Contains(fight.Code))
+            return null;
+        try
+        {
+            return ReadOpen(fight);
+        }
+        catch (InvalidOperationException e) when (e.Message.StartsWith("FFLogs:", StringComparison.Ordinal))
+        {
+            closed.Add(fight.Code);
+            return null;
+        }
+    }
+
+    private ReplayedPull? ReadOpen(Fight fight)
     {
         var pages = new List<JsonDocument>();
         try

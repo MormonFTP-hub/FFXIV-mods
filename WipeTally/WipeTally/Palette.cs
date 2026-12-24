@@ -98,7 +98,7 @@ public sealed record Palette
         Button = C(0x323232), ButtonHover = C(0x9375D1), ButtonActive = C(0x7F61BE),
         Tab = C(0x282828), TabActive = C(0x9375D1), TableHeader = C(0x303030), TableRow = C(0xFFFFFF, 0.06f),
         Grab = C(0x656565), Check = C(0xAD8AF5), Bar = C(0x7F61BE),
-        Accent = C(0xBE9EFF), Good = C(0x7CD68A), Bad = C(0xF07070), Warn = C(0xFFB366),
+        Accent = C(0xBE9EFF), Good = C(0x7CD68A), Bad = C(0xFF8080), Warn = C(0xFFB366),
         BandTop = C(0x140D26), BandBottom = C(0x2A1B47), BandText = C(0xFFFFFF), BandMuted = C(0xB9A9DC),
         Sprinkle = C(0xFFFFFF), SprinkleToo = C(0x66CCFF), Shape = Sprinkles.Stars,
         Counter = C(0x120C20), CounterText = C(0xFFFFFF), CounterMuted = C(0xB9A9DC), CounterAccent = C(0xBE9EFF),

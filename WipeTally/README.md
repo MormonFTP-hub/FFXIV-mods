@@ -82,6 +82,13 @@ in 47% and among the first two in 67%. Then there are 13 wipes from raid-replay'
 mechanics it missed (the carrier of Double-trouble Trap, and the Spellwave cone) and gets all 7, but the rules were written after
 seeing these wipes, so that says little about new ones.
 
+## Looks
+
+Settings has three: **Classic** (your own Dalamud style), **Lightless** (dark and purple with a starry header, after Lightless Sync)
+and **Girlie pop** (pink and round, with hearts and sparkles). They cover the box, the window and the small counter. The stars and
+hearts stand still when Dalamud is set to reduced motion. The colours are in `WipeTally/Palette.cs`; the checks hold every word
+against what lies behind it. `tools/preview` draws the windows without the game: `dotnet run -c Release -- <folder>`.
+
 ## What counts as a wipe
 
 - The duty resets (the screen fades to black after everyone dies), or
