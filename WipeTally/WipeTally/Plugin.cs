@@ -68,6 +68,7 @@ public sealed class Plugin : IDalamudPlugin
         deathTracker = new DeathTracker();
         deathTracker.Recorder.Finished += predictor.Learn;
 
+        Theme.Use(Configuration.Look);
         mainWindow = new MainWindow(this);
         askWindow = new AskWindow(this);
         overlayWindow = new OverlayWindow(this);

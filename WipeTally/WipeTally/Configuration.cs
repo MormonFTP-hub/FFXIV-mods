@@ -53,6 +53,9 @@ public class Configuration : IPluginConfiguration
     public float OverlayScale { get; set; } = 1f;
     public float OverlayOpacity { get; set; } = 0.45f;
 
+    /// <summary>How the windows look.</summary>
+    public Look Look { get; set; } = Look.Classic;
+
     /// <summary>What the main window's Tallies tab shows.</summary>
     public TallyScope WindowScope { get; set; } = TallyScope.Session;
 

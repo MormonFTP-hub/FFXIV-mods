@@ -2,14 +2,13 @@ using System;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 
 namespace WipeTally.Windows;
 
 /// <summary>The full list: tallies, the history of every wipe, and the settings.</summary>
-public sealed class MainWindow : Window
+public sealed class MainWindow : ThemedWindow
 {
     private const int HistoryRows = 500;
 
@@ -28,8 +27,26 @@ public sealed class MainWindow : Window
 
     private Configuration Config => plugin.Configuration;
 
+    // Changed between two frames: what was put on a window has to come off the same way.
+    private Look? next;
+
+    public override void PreDraw()
+    {
+        if (next is { } chosen)
+        {
+            Config.Look = chosen;
+            Config.Save();
+            Theme.Use(chosen);
+            next = null;
+        }
+
+        base.PreDraw();
+    }
+
     public override void Draw()
     {
+        var session = plugin.TallyFor(TallyScope.Session);
+        Theme.Band("Wipe Tally", $"{TallyBook.Plural(session.Wipes, "wipe")} this session", false);
         if (!ImGui.BeginTabBar("###tabs"))
             return;
 
@@ -72,7 +89,7 @@ public sealed class MainWindow : Window
         ImGui.NewLine();
 
         var tally = plugin.TallyFor(Config.WindowScope);
-        ImGui.TextColored(ImGuiColors.DalamudYellow, TallyBook.Plural(tally.Wipes, "wipe"));
+        ImGui.TextColored(Theme.Accent, TallyBook.Plural(tally.Wipes, "wipe"));
         if (tally.Mistakes > 0)
         {
             ImGui.SameLine();
@@ -109,7 +126,7 @@ public sealed class MainWindow : Window
             {
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGui.TextColored(ImGuiColors.DalamudYellow, row.Count.ToString());
+                ImGui.TextColored(Theme.Accent, row.Count.ToString());
                 ImGui.TableNextColumn();
                 ImGui.TextUnformatted(row.Name);
                 if (row.World.Length > 0 && ImGui.IsItemHovered())
@@ -228,7 +245,20 @@ public sealed class MainWindow : Window
     {
         var scale = ImGuiHelpers.GlobalScale;
 
-        ImGui.TextColored(ImGuiColors.DalamudYellow, "After a wipe");
+        ImGui.TextColored(Theme.Accent, "Look");
+        foreach (var (look, name, tip) in Theme.Looks)
+        {
+            if (ImGui.RadioButton(name, Config.Look == look))
+                next = look;
+            Tip(tip);
+            ImGui.SameLine();
+            Theme.Swatch(look);
+            ImGui.SameLine(0, 16 * scale);
+        }
+
+        ImGui.NewLine();
+        ImGui.Spacing();
+        ImGui.TextColored(Theme.Accent, "After a wipe");
         Check("Ask who was at fault", Config.AskOnWipe, v => Config.AskOnWipe = v,
             "Off: wipes are still counted, and you can pick someone later in History.");
         Check("One click: picking a name saves right away", Config.OneClick, v => Config.OneClick = v,
@@ -250,7 +280,7 @@ public sealed class MainWindow : Window
         Tip("The first deaths of a pull usually tell the story; the box has a button for the rest.");
 
         ImGui.Spacing();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, "Who was it?");
+        ImGui.TextColored(Theme.Accent, "Who was it?");
         Check("Show the likely cause and who", Config.ShowGuess, v => Config.ShowGuess = v,
             "The plugin follows the whole pull (hits, debuffs, mitigation, adds, deaths) and names the most likely people,\n" +
             "with the reasons. It is a guess: nobody is ever ticked for you. It learns how each attack normally goes, and from your picks.");
@@ -260,7 +290,7 @@ public sealed class MainWindow : Window
             : "How often it matches your picks shows here once you have picked someone.");
 
         ImGui.Spacing();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, "During a pull");
+        ImGui.TextColored(Theme.Accent, "During a pull");
         Check("Open the box when someone dies", Config.AskOnDeath, v => Config.AskOnDeath = v,
             "The box comes up for the running pull with the deaths so far. It does not take the keyboard.\n" +
             "Whoever you tick gets a mistake, also when the pull is no wipe. If the pull does end in a wipe,\n" +
@@ -270,7 +300,7 @@ public sealed class MainWindow : Window
             "Same as /wipetally who.");
 
         ImGui.Spacing();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, "What counts as a wipe");
+        ImGui.TextColored(Theme.Accent, "What counts as a wipe");
         Check("Only inside duties", Config.OnlyInDuties, v => Config.OnlyInDuties = v,
             "Raids, trials, dungeons. Off: also in the open world.");
         Check("Also when everyone in my party is dead", Config.CountAllDead, v => Config.CountAllDead = v,
@@ -287,7 +317,7 @@ public sealed class MainWindow : Window
         }
 
         ImGui.Spacing();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, "The small counter on screen");
+        ImGui.TextColored(Theme.Accent, "The small counter on screen");
         Check("Show it", Config.ShowOverlay, v => Config.ShowOverlay = v, null);
         Check("Lock it in place", Config.LockOverlay, v => Config.LockOverlay = v,
             "Unlocked: drag it where you want it. Locked: it can't be moved and clicks go through it.");

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Draws the plugin's own window code without the game, in every look, and saves pictures. Invented names only. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DalamudLibPath>$(AppData)\XIVLauncher\addon\Hooks\dev\</DalamudLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\WipeTally\Windows\*.cs" />
+    <Compile Include="..\..\WipeTally\Palette.cs" />
+    <Compile Include="..\..\WipeTally\Configuration.cs" />
+    <Compile Include="..\..\WipeTally\TallyBook.cs" />
+    <Compile Include="..\..\WipeTally\Lessons.cs" />
+    <Compile Include="..\..\WipeTally\DeathLogic.cs" />
+    <Compile Include="..\..\WipeTally\PullLog.cs" />
+    <Compile Include="..\..\WipeTally\FightKnowledge.cs" />
+    <Compile Include="..\..\WipeTally\Strategy.cs" />
+    <Compile Include="..\..\WipeTally\Moments.cs" />
+    <Compile Include="..\..\WipeTally\FaultFinder*.cs" />
+    <Compile Include="..\..\WipeTally\Ranking.cs" />
+    <Reference Include="Dalamud.Bindings.ImGui"><HintPath>$(DalamudLibPath)Dalamud.Bindings.ImGui.dll</HintPath></Reference>
+    <Reference Include="HexaGen.Runtime"><HintPath>$(DalamudLibPath)HexaGen.Runtime.dll</HintPath></Reference>
+    <None Include="$(DalamudLibPath)cimgui.dll" CopyToOutputDirectory="PreserveNewest" Link="cimgui.dll" Visible="false" />
+  </ItemGroup>
+</Project>

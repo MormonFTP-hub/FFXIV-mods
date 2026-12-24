@@ -1,14 +1,13 @@
 using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 
 namespace WipeTally.Windows;
 
 /// <summary>The small counter on screen: how many wipes, and who has how many.</summary>
-public sealed class OverlayWindow : Window
+public sealed class OverlayWindow : ThemedWindow
 {
     private const ImGuiWindowFlags LockedFlags = ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoInputs;
 
@@ -39,8 +38,11 @@ public sealed class OverlayWindow : Window
         return !config.OverlayHideWhenEmpty || tally.Wipes > 0 || tally.Rows.Count > 0;
     }
 
+    protected override bool IsCounter => true;
+
     public override void PreDraw()
     {
+        base.PreDraw();
         var config = plugin.Configuration;
         if (config.LockOverlay)
             Flags |= LockedFlags;
@@ -58,9 +60,10 @@ public sealed class OverlayWindow : Window
         var tally = plugin.TallyFor(config.OverlayScope);
         ImGui.SetWindowFontScale(Math.Clamp(config.OverlayScale, 0.6f, 2.5f));
 
+        Theme.Bullet(true);
         ImGui.TextDisabled("Wipes");
         ImGui.SameLine();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, tally.Wipes.ToString());
+        ImGui.TextColored(Theme.CounterAccent, tally.Wipes.ToString());
 
         if (config.OverlayNames && tally.Rows.Count > 0)
         {
@@ -72,7 +75,7 @@ public sealed class OverlayWindow : Window
                 {
                     ImGui.TableNextRow();
                     ImGui.TableNextColumn();
-                    ImGui.TextColored(ImGuiColors.DalamudYellow, tally.Rows[i].Count.ToString());
+                    ImGui.TextColored(Theme.CounterAccent, tally.Rows[i].Count.ToString());
                     ImGui.TableNextColumn();
                     ImGui.TextUnformatted(names != null ? names[i] : tally.Rows[i].Name);
                 }

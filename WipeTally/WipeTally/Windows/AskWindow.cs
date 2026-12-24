@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 
@@ -13,7 +12,7 @@ namespace WipeTally.Windows;
 /// The box where you tick who was at fault. It comes up after a wipe, when someone dies (for the running pull), and
 /// with a right-click on the small counter.
 /// </summary>
-public sealed class AskWindow : Window
+public sealed class AskWindow : ThemedWindow
 {
     private readonly Plugin plugin;
 
@@ -120,6 +119,7 @@ public sealed class AskWindow : Window
 
     public override void PreDraw()
     {
+        base.PreDraw();
         var viewport = ImGuiHelpers.MainViewport;
         var spot = viewport.Pos + new Vector2(viewport.Size.X * 0.5f, viewport.Size.Y * 0.32f);
         ImGui.SetNextWindowPos(spot, ImGuiCond.FirstUseEver, new Vector2(0.5f, 0.5f));
@@ -142,11 +142,7 @@ public sealed class AskWindow : Window
         if (ticked.Length != wipe.Party.Count)
             Array.Resize(ref ticked, wipe.Party.Count);
 
-        ImGui.TextUnformatted(Header(wipe));
-        var where = Where(wipe);
-        if (where.Length > 0)
-            ImGui.TextDisabled(where);
-        ImGui.Separator();
+        Theme.Band(Header(wipe), Where(wipe), true);
 
         if (plugin.Configuration.ShowGuess && wipe.Guess != null && DrawGuess(wipe, wipe.Guess, scale) is { } picked)
         {
@@ -183,7 +179,7 @@ public sealed class AskWindow : Window
             if (counts.TryGetValue(person.Key, out var count))
             {
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudYellow, count.ToString());
+                ImGui.TextColored(Theme.Accent, count.ToString());
                 if (ImGui.IsItemHovered())
                     ImGui.SetTooltip($"{TallyBook.Plural(count, "time")} this session so far");
             }
@@ -192,7 +188,7 @@ public sealed class AskWindow : Window
             if (plugin.Configuration.ShowGuess && wipe.Guess?.Suspects.FirstOrDefault(s => s.Who == person.Key) is { Percent: >= 10 } suspect)
             {
                 ImGui.SameLine();
-                ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.DalamudOrange);
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warn);
                 ImGui.TextUnformatted($"{suspect.Percent}%");
                 ImGui.PopStyleColor();
                 if (ImGui.IsItemHovered())
@@ -272,7 +268,7 @@ public sealed class AskWindow : Window
     {
         if (guess.Certain)
         {
-            ImGui.TextColored(new System.Numerics.Vector4(0.45f, 0.85f, 0.5f, 1f), "Almost certain");
+            ImGui.TextColored(Theme.Sure, "Almost certain");
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing on new wipes this was right 17 times out of 18.");
         }
@@ -378,7 +374,7 @@ public sealed class AskWindow : Window
         var who = person != null ? (person.Job.Length > 0 ? person.Job + " " : "") + person.Name : death.Who.Split('@')[0];
 
         ImGui.BeginGroup();
-        ImGui.TextColored(ImGuiColors.DalamudYellow, $"{number}.  {Clock(death.AtSeconds)}  {who}");
+        ImGui.TextColored(Theme.Accent, $"{number}.  {Clock(death.AtSeconds)}  {who}");
 
         string cause;
         if (death.KilledBy.Length == 0)
@@ -402,12 +398,12 @@ public sealed class AskWindow : Window
         Line("HP before", hp, null);
 
         Line("Debuffs", death.Debuffs.Count > 0 ? string.Join(", ", death.Debuffs) : "none",
-            death.Debuffs.Count > 0 ? ImGuiColors.DalamudOrange : null);
+            death.Debuffs.Count > 0 ? Theme.Warn : null);
 
         var mitigation = death.Mitigation.Count > 0 ? string.Join(", ", death.Mitigation) : "none";
-        Line("Mitigation", mitigation, death.Mitigation.Count > 0 ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
+        Line("Mitigation", mitigation, death.Mitigation.Count > 0 ? Theme.Good : Theme.Bad);
         if (death.OnEnemy.Count > 0)
-            Line("On the enemy", string.Join(", ", death.OnEnemy), ImGuiColors.HealerGreen);
+            Line("On the enemy", string.Join(", ", death.OnEnemy), Theme.Good);
         ImGui.EndGroup();
 
         if (ImGui.IsItemHovered() && (death.AlsoHitBy.Count > 0 || death.Other.Count > 0))
