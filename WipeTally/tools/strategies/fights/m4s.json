@@ -111,7 +111,6 @@
   },
   "8D37": {
    "name": "Stampeding Thunder",
-   "for": "nobody",
    "say": "Get to the part of the floor that stays; the rest breaks"
   },
   "8E2F": {
@@ -158,7 +157,6 @@
   },
   "98CD": {
    "name": "Fulminous Field",
-   "for": "nobody",
    "say": "Step into the gap after each set of cones"
   },
   "98CE": {
@@ -203,7 +201,6 @@
   },
   "95F8": {
    "name": "Wicked Blaze",
-   "for": "healer",
    "share": 4,
    "say": "Two stacks of four around the healers, west and east; four hits"
   },

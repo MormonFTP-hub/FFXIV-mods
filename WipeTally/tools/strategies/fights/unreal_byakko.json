@@ -19,7 +19,6 @@
   },
   "9BFA": {
    "name": "Fire and Lightning",
-   "for": "nobody",
    "say": "Get out of the line"
   },
   "9BFF": {
@@ -38,7 +37,6 @@
   },
   "9C1A": {
    "name": "White Herald",
-   "for": "tank",
    "say": "The tank with the tiger runs to the far side"
   },
   "9BFE": {
@@ -56,7 +54,6 @@
   },
   "9C11": {
    "name": "Aratama",
-   "for": "nobody",
    "say": "Falling: keep out of the way of the orbs"
   },
   "9C12": {

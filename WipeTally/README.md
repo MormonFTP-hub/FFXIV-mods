@@ -85,7 +85,8 @@ seeing these wipes, so that says little about new ones.
 **In fights it hardly knows it is worse.** On 52 wipes from 27 fights read through the FFLogs API, one per group, the right person
 came first in 50% and among the first two in 67%: savage 61%, ultimates 53%, extremes 31%. Knowing how 290 other pulls of those
 fights went did not help (46%): every group stands differently, and what counts is how your own group does it. So nothing learned
-from FFLogs is in the plugin; it only served to check the rules, and 13 of them were corrected.
+from FFLogs is in the plugin; it only served to check the rules: with 869 pulls read, 770 of them fit and 25 were corrected. After
+that the same 52 wipes came to 53% (extremes 43%), but some of the changes were made with those wipes in view.
 
 **On record** in the box means: the fight itself decides whose job it was (a numbered tower or tether), and the record shows it was
 not done. That is a fact; that it ended the pull is still the plugin's reading (13 of 15 times it named the right person).
