@@ -14,14 +14,12 @@
   "A565": {
    "name": "Brutal Smash",
    "for": "tank",
-   "share": 2,
    "kind": "tank",
    "say": "Here: the tanks stand nearest. There: furthest. Both share it, or one invulnerable"
   },
   "A566": {
    "name": "Brutal Smash",
    "for": "tank",
-   "share": 2,
    "kind": "tank",
    "say": "Here: the tanks stand nearest. There: furthest. Both share it, or one invulnerable"
   },
@@ -149,7 +147,6 @@
   },
   "A894": {
    "name": "Abominable Blink",
-   "for": "tank",
    "kind": "raid",
    "say": "Blast on a tank: far from everyone; tied to a wall, let the other tank provoke"
   },

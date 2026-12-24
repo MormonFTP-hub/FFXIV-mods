@@ -86,7 +86,6 @@
   },
   "B282": {
    "name": "Aetherosote",
-   "for": "healer",
    "share": 3,
    "without": "tank",
    "say": "Two puffs: three people on each healer, tanks stay out"

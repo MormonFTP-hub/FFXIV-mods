@@ -493,6 +493,11 @@ public sealed partial class FaultFinder
             var from = GaveEffect(who, carried.Id, at);
             var text = $"{me} took {attack} while still carrying {carried.Name}" + (from.Length > 0 ? $" from {from}" : "");
             var other = isTank && !wide ? Living(at, Role.Tank).FirstOrDefault(p => p.Key != who) : null;
+            // Baited in rounds, one hit each: somebody had two because somebody else had none.
+            if (other == null && wave.Actions.Count(a => a.Targets.Count(t => t.Damage >= 0) == 1) >= 3
+                && waves.LastOrDefault(w => w.Name == wave.Name && w.At < wave.At - 1 && w.At > wave.At - 20 && w.People.ContainsKey(who)) is { } round
+                && alive.Where(p => !wave.People.ContainsKey(p.Key) && !round.People.ContainsKey(p.Key) && !pull.IsDead(p.Key, round.At)).ToList() is { Count: 1 or 2 } skipped)
+                return Is(Cause.FailedMechanic, $"{text}; {Names(skipped.Select(p => p.Key))} took neither round").Give(skipped, 0.6).Give(who, 0.25).Give("", 0.15);
             return other != null
                 ? Is(Cause.TankSwap, text).Give(other.Key, 0.45).Give(who, 0.45).Give("", 0.1)
                 : Is(Cause.CarriedDebuff, text).Give(who, 0.8).Give("", 0.2);

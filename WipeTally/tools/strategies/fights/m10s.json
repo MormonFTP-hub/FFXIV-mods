@@ -20,7 +20,6 @@
     "B580": {
       "name": "Hot Impact",
       "for": "tank",
-      "share": 2,
       "say": "Both tanks share it, away from the party"
     },
     "B5BB": {
@@ -69,7 +68,6 @@
     },
     "B5D0": {
       "name": "Awesome Slab",
-      "for": "healer",
       "share": 4,
       "say": "Few orbs: four people around a healer"
     },

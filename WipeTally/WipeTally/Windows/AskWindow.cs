@@ -270,7 +270,7 @@ public sealed class AskWindow : ThemedWindow
         {
             ImGui.TextColored(Theme.Sure, "Almost certain");
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing on new wipes this was right 17 times out of 18.");
+                ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing on new wipes this was right 18 times out of 20.");
         }
         else
         {

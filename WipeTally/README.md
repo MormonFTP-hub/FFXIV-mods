@@ -68,7 +68,7 @@ reviewers who did not see the plugin's answer. A part of them was kept apart and
 | version 0.6, new wipes (TOP, DSR, FRU; 8 own, 34 from other groups) | 42 | 76% | 83% | |
 
 The own wipes were looked at a second time after a few late changes; the first time it was 81%, 90% and 93%. "Almost certain" is
-said for about one wipe in eight. On wipes it had not seen it was right 17 of 18 times. The reviewers are a yardstick, not the
+said for about one wipe in eight. On wipes it had not seen it was right 18 of 20 times. The reviewers are a yardstick, not the
 truth: they do not always agree with each other or with the person who owned up.
 
 Version 0.6 has strict rules for things every strategy does the same way: who is due by number in Program Loop and Pantokrator,
@@ -81,6 +81,11 @@ in 47% and among the first two in 67%. Then there are 13 wipes from raid-replay'
 7 of those point to one person clearly. Version 0.5.0 named that person first in 2 of the 7. Version 0.5.1 has rules for the two
 mechanics it missed (the carrier of Double-trouble Trap, and the Spellwave cone) and gets all 7, but the rules were written after
 seeing these wipes, so that says little about new ones.
+
+**In fights it hardly knows it is worse.** On 52 wipes from 27 fights read through the FFLogs API, one per group, the right person
+came first in 50% and among the first two in 67%: savage 61%, ultimates 53%, extremes 31%. Knowing how 290 other pulls of those
+fights went did not help (46%): every group stands differently, and what counts is how your own group does it. So nothing learned
+from FFLogs is in the plugin; it only served to check the rules, and 13 of them were corrected.
 
 ## Looks
 

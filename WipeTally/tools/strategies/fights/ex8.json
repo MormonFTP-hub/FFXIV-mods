@@ -128,7 +128,6 @@
   },
   "C37C": {
    "name": "Deep Freeze",
-   "for": "tank",
    "kind": "none",
    "say": "Both tanks take a flare far out; everyone else keeps moving until the ice is gone"
   },

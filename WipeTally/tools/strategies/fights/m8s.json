@@ -126,7 +126,6 @@
   "A3D8": {
    "name": "Great Divide",
    "for": "tank",
-   "share": 2,
    "say": "Both tanks share the line, or one takes it invulnerable; the party stays out"
   },
   "A3C6": {
