@@ -114,6 +114,18 @@ public sealed class AskWindow : ThemedWindow
         }
     }
 
+    /// <summary>Somebody said it was them: tick them, when the box is open for that wipe. False when it is not.</summary>
+    public bool TickFor(WipeRecord wipe, string who)
+    {
+        if (!IsOpen || record != wipe)
+            return false;
+        if (ticked.Length != wipe.Party.Count)
+            Array.Resize(ref ticked, wipe.Party.Count);
+        for (var i = 0; i < wipe.Party.Count; i++)
+            ticked[i] |= wipe.Party[i].Key == who;
+        return true;
+    }
+
     private List<string> Ticked(WipeRecord wipe) =>
         wipe.Party.Where((_, i) => i < ticked.Length && ticked[i]).Select(p => p.Key).Distinct().ToList();
 
@@ -144,6 +156,7 @@ public sealed class AskWindow : ThemedWindow
 
         Theme.Band(Header(wipe), Where(wipe), true);
 
+        DrawOwnedUp(wipe);
         if (plugin.Configuration.ShowGuess && wipe.Guess != null && DrawGuess(wipe, wipe.Guess, scale) is { } picked)
         {
             wipe.Blamed = [picked];
@@ -259,6 +272,25 @@ public sealed class AskWindow : ThemedWindow
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip("Take this one off the count.");
         }
+    }
+
+    /// <summary>Who said in party chat that it was them. That is no guess, so it comes first.</summary>
+    private void DrawOwnedUp(WipeRecord wipe)
+    {
+        string Names(List<string> keys) => string.Join(" and ", keys.Select(k => wipe.Party.FirstOrDefault(p => p.Key == k)).OfType<Person>().Select(p => (p.Job.Length > 0 ? p.Job + " " : "") + p.Name.Split(' ')[0]));
+        if (wipe.OwnedUp.Count > 0)
+        {
+            Theme.Bullet(false);
+            ImGui.TextColored(Theme.Sure, $"{Names(wipe.OwnedUp)} said it was them");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("Said in party chat (\"mb\", \"that was me\"). " + (plugin.Configuration.OneClick ? "Pick them below, or somebody else." : "Already ticked below; change it as you like.") + "\nWhat was written is not kept.");
+        }
+
+        var sorry = wipe.SaidSorry.Except(wipe.OwnedUp).ToList();
+        if (sorry.Count > 0)
+            ImGui.TextDisabled($"{Names(sorry)} said sorry");
+        if (wipe.OwnedUp.Count + sorry.Count > 0)
+            ImGui.Separator();
     }
 
     /// <summary>

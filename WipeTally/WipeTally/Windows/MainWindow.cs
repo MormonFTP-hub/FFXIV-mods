@@ -284,6 +284,9 @@ public sealed class MainWindow : ThemedWindow
         Check("Show the likely cause and who", Config.ShowGuess, v => Config.ShowGuess = v,
             "The plugin follows the whole pull (hits, debuffs, mitigation, adds, deaths) and names the most likely people,\n" +
             "with the reasons. It is a guess: nobody is ever ticked for you. It learns how each attack normally goes, and from your picks.");
+        Check("Tick whoever says \"my bad\" in party chat", Config.ListenForMyBad, v => Config.ListenForMyBad = v,
+            "After a wipe the plugin looks out for \"mb\", \"that was me\" and the like in party chat and ticks that person.\n" +
+            "You can change it. A plain \"sorry\" is only mentioned. Nothing that was written is kept.");
         var score = Lessons.Score(plugin.Book.Records);
         ImGui.TextDisabled(score.Wipes > 0
             ? $"Your picks so far: its first name matched in {score.First} of {TallyBook.Plural(score.Wipes, "wipe")}, one of its first two in {score.FirstTwo}."

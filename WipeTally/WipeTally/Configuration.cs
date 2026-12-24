@@ -26,6 +26,9 @@ public class Configuration : IPluginConfiguration
     /// <summary>Show who most likely caused the wipe, and why.</summary>
     public bool ShowGuess { get; set; } = true;
 
+    /// <summary>Notice in party chat when somebody says it was them, and tick them.</summary>
+    public bool ListenForMyBad { get; set; } = true;
+
     /// <summary>Open the box for the running pull when someone in the party dies.</summary>
     public bool AskOnDeath { get; set; } = true;
 

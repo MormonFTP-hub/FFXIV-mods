@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Game.Chat;
 using Dalamud.Game.Command;
+using Dalamud.Game.Text;
 using Dalamud.Game.DutyState;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
@@ -59,6 +61,14 @@ public sealed class Plugin : IDalamudPlugin
     private int deathsSeen;
     private long lastCombat = long.MinValue / 2;
 
+    // For "mb" in party chat: when the last pull was over, and the record of the one before the running one.
+    private long pullEnded = long.MinValue / 2;
+    private (WipeRecord? Record, long Ended) previous = (null, long.MinValue / 2);
+
+    /// <summary>Said this long after a pull it is still about that pull, and this early in the next one it is about the last.</summary>
+    private const long AboutLastPullMs = 130_000;
+    private const long NewPullMs = 25_000;
+
     public Plugin()
     {
         Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
@@ -86,6 +96,7 @@ public sealed class Plugin : IDalamudPlugin
         DutyState.DutyWiped += OnDutyWiped;
         DutyState.DutyCompleted += OnDutyCompleted;
         Framework.Update += OnUpdate;
+        ChatGui.ChatMessage += OnChat;
         PluginInterface.UiBuilder.Draw += windowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
         PluginInterface.UiBuilder.OpenConfigUi += ToggleMainUi;
@@ -96,6 +107,7 @@ public sealed class Plugin : IDalamudPlugin
         Framework.Update -= OnUpdate;
         DutyState.DutyWiped -= OnDutyWiped;
         DutyState.DutyCompleted -= OnDutyCompleted;
+        ChatGui.ChatMessage -= OnChat;
         PluginInterface.UiBuilder.Draw -= windowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi -= ToggleMainUi;
         PluginInterface.UiBuilder.OpenConfigUi -= ToggleMainUi;
@@ -201,6 +213,7 @@ public sealed class Plugin : IDalamudPlugin
     /// </summary>
     public void Keep(WipeRecord record)
     {
+        record.Answered = true;
         var empty = record.Blamed.Count == 0 && record.Note.Length == 0;
         if (record.Id == 0)
         {
@@ -381,6 +394,8 @@ public sealed class Plugin : IDalamudPlugin
             detector.OnDutyCompleted();
         }
 
+        if (detector.PullRunning && detector.PullNumber == pullSeen)
+            pullEnded = now;
         var pull = detector.Update(now, inCombat, allDead, watchDeaths, Territory);
         if (dutyWiped)
         {
@@ -398,6 +413,7 @@ public sealed class Plugin : IDalamudPlugin
             // The next pull started: the record of the last one is finished, and a box left open for it goes away
             // (what was ticked in it is kept), unless you are filling it in for an older wipe.
             pullSeen = detector.PullNumber;
+            previous = (pullRecord, pullEnded);
             if (Configuration.CloseOnPull)
                 askWindow.OnPullStarted();
             pullRecord = null;
@@ -433,6 +449,35 @@ public sealed class Plugin : IDalamudPlugin
         }
 
         deathsSeen = deathCount;
+    }
+
+    /// <summary>Party chat only, read as it comes by: whether somebody says it was them. What was written is not kept.</summary>
+    private void OnChat(IHandleableChatMessage message)
+    {
+        if (!Configuration.ListenForMyBad || message.LogKind is not (XivChatType.Party or XivChatType.CrossParty))
+            return;
+        var said = OwnUp.Read(message.Message.TextValue);
+        if (said == Owning.None)
+            return;
+
+        var now = Environment.TickCount64;
+        var early = detector.PullRunning && detector.PullStart >= 0 && now - detector.PullStart < NewPullMs;
+        var record = detector.PullRunning && !early ? PullRecord(deathTracker.DeathCount > 0)
+            : early ? (now - previous.Ended < AboutLastPullMs ? previous.Record : null)
+            : now - pullEnded < AboutLastPullMs ? pullRecord : null;
+        var sender = message.Sender.TextValue;
+        if (record?.Party.FirstOrDefault(p => p.Name.Length > 0 && sender.Contains(p.Name, StringComparison.Ordinal)) is not { } who)
+            return;
+
+        var list = said == Owning.Clear ? record.OwnedUp : record.SaidSorry;
+        if (list.Contains(who.Key))
+            return;
+        list.Add(who.Key);
+        Log.Information($"{who.Job} {(said == Owning.Clear ? "owned up to" : "said sorry after")} {(record.Id > 0 ? $"wipe {record.Id}" : "this pull")}");
+        if (said == Owning.Clear && !record.Answered && !askWindow.TickFor(record, who.Key) && !record.Blamed.Contains(who.Key))
+            record.Blamed.Add(who.Key);
+        if (record.Id > 0)
+            SaveBook();
     }
 
     private void OnCommand(string command, string args)

@@ -85,6 +85,13 @@ public sealed class WipeRecord
     /// <summary>What the plugin made of it: the likely cause, and who.</summary>
     public Verdict? Guess { get; set; }
 
+    /// <summary>Who said in party chat that it was them, and who only said sorry (<see cref="Person.Key"/>). Not what they wrote.</summary>
+    public List<string> OwnedUp { get; set; } = new();
+    public List<string> SaidSorry { get; set; } = new();
+
+    /// <summary>You have picked or said "Nobody": nothing is ticked for you after that.</summary>
+    [JsonIgnore] public bool Answered { get; set; }
+
     /// <summary>Added with the button or the command, not seen by the plugin.</summary>
     public bool ByHand { get; set; }
 
