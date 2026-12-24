@@ -87,6 +87,12 @@ came first in 50% and among the first two in 67%: savage 61%, ultimates 53%, ext
 fights went did not help (46%): every group stands differently, and what counts is how your own group does it. So nothing learned
 from FFLogs is in the plugin; it only served to check the rules, and 13 of them were corrected.
 
+**The only sure thing is somebody saying so.** The plugin looks out for "mb", "that was me" and the like in party chat, up to about
+two minutes after a wipe, shows it first and ticks that person. You can change it, and turn it off in Settings. A plain "sorry" is
+only mentioned. In the author's own 266 wipes somebody owned up 60 times (22%), and there the prediction alone named them only two
+times in three: with it, the right person comes first in 85% of those evenings instead of 76%. Only party chat is read, as it
+comes by, and nothing that was written is kept.
+
 ## Looks
 
 Settings has three: **Classic** (your own Dalamud style), **Lightless** (dark and purple with a starry header, after Lightless Sync)

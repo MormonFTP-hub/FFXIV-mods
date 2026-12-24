@@ -303,6 +303,22 @@ foreach (var look in new[] { Look.Lightless, Look.GirliePop })
 
 Check("looks: Classic leaves everything to Dalamud", Palette.Of(Look.Classic) == null);
 
+// What people write in party chat after a wipe.
+foreach (var text in new[]
+         {
+             "mb", "MB", "mb mb", "yeah mb", "that was mb", "my bad", "My bad. Missed the swap", "#mybad", "my b ;w;", "that was me", "it was me", "think that was me", "ye is my bad i moved to early",
+             "i got too close to the stack mb", "sorry idk, i skipped a mechanic", "sorry my bad", "that's on me", "thats on me sorry", "my fault", "me", "i messed up my mits", "i forgot to bait", "yeah i think it was me mb",
+         })
+    Check($"chat: \"{text}\" is owning up", OwnUp.Read(text) == Owning.Clear);
+foreach (var text in new[] { "sorry", "Sorry!", "oops", "sry", "srry i saw 4 in the other side", "super sorry", "im so so sorry", "whoops" })
+    Check($"chat: \"{text}\" is only a sorry", OwnUp.Read(text) == Owning.Sorry);
+foreach (var text in new[]
+         {
+             "", "gg", "not my fault", "that wasn't me", "was that me?", "is it my bad?", "i dont think that was me but maybe it was #mybad", "i thought i messed up the pass", "i missed RC but am ready :3", "sorry brb",
+             "sorry gotta go", "sorry one sec, food", "no mb needed", "someone just told me", "me too", "wait for me", "buff on me please", "can someone repair me", "my brain turned off there",
+         })
+    Check($"chat: \"{text}\" is not owning up", OwnUp.Read(text) is Owning.None);
+
 FaultChecks.Run(Check);
 PlaceChecks.Run(Check);
 

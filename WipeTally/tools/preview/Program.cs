@@ -223,6 +223,9 @@ static Plugin Example()
         Suspects = [new() { Who = party[5].Key, Percent = 78 }, new() { Who = party[6].Key, Percent = 12 }],
         Story = ["0:47 one", "0:49 two"],
     };
+    wipe.OwnedUp = [party[5].Key];
+    wipe.SaidSorry = [party[6].Key];
+    wipe.Blamed = [party[5].Key];
     wipe.Deaths =
     [
         new() { Who = party[6].Key, AtSeconds = 48, Hp = 61200, MaxHp = 74100, KilledBy = "Blaster", Source = "Omega", Damage = 148000, Debuffs = [new() { Name = "Third in Line", Seconds = 4 }], Mitigation = [] },

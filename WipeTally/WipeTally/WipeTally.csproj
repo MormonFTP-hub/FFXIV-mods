@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.7.1.0</Version>
+    <Version>0.8.0.0</Version>
     <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
     <Author>MormonFTP</Author>
     <Name>Wipe Tally</Name>
     <Punchline>After a wipe, asks who was at fault, says who it most likely was and why, and keeps count.</Punchline>
     <Description>When your party wipes in a duty, a small box asks who was at fault. Tick one or more names (or nobody) and it keeps a tally per person.
 A small counter on screen shows the wipes and who has how many. The window has the full list, the history of every wipe, and lets you fix a pick later.
+If somebody says "my bad" in party chat after a wipe, they are ticked for you; what was written is not kept.
 Everything stays on your own PC; nothing is sent to chat or anywhere else.</Description>
     <Tags>wipe;tally;raid;counter;blame;party;savage;ultimate</Tags>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
