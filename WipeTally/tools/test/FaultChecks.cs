@@ -222,6 +222,25 @@ public static class FaultChecks
         m.Die(50.5, "WAR");
         Case("no tank swap", m, Cause.TankSwap, "WAR", "PLD");
 
+        // The same, but the tank had looked at a gaze and ran off without control: not the other tank's doing.
+        m.Log.Effects.Add(new EffectGained(47.5, "WAR", 502, "Hysteria", 7, 0));
+        var gaze = FaultFinder.Judge(m.Log, known)!;
+        int Percent(Verdict v, string who) => v.Suspects.Where(s => s.Who == who).Select(s => s.Percent).FirstOrDefault();
+        check("fault: lost control before dying is their own", Percent(gaze, "WAR") >= 70 && Percent(gaze, "PLD") <= 15);
+
+        // Everybody got it: then it is part of the fight.
+        foreach (var w in All.Where(w => w != "WAR"))
+            m.Log.Effects.Add(new EffectGained(47.5, w, 502, "Hysteria", 7, 0));
+        var part = FaultFinder.Judge(m.Log, known)!;
+        check("fault: not when everybody lost control", Percent(part, "PLD") >= 30);
+
+        // Two spreads overlap and the same attack throws a third person into the wall: that one did nothing wrong.
+        m = new Made();
+        m.Hit(50, 11, "Spread", ["SAM", "DRG"], 1500, aimed: "DRG");
+        m.Hit(50, 11, "Spread", ["BLM"], 100, aimed: "SAM");
+        m.DieAll(50.5, ["BLM", "SAM", "DRG"]);
+        Case("thrown into the wall by an overlap", m, Cause.MarkerOverlap, "SAM", "DRG");
+
         check("fault: nothing to say about nothing", FaultFinder.Judge(new PullLog(), known) == null);
 
         // Learning from picks: the healer was picked for this attack three times, the plugin says the victim.

@@ -1166,7 +1166,62 @@ public sealed partial class FaultFinder
                 incident.Weight = incident.At > trigger ? 0.08 : 0.04;
             }
         }
+
+        Untangle();
     }
+
+    /// <summary>
+    /// Several things went wrong at the same moment: what one mistake did to others is not a mistake of those others.
+    /// </summary>
+    private void Untangle()
+    {
+        string Top(Incident i) => i.Blame.Where(b => b.Key.Length > 0).OrderByDescending(b => b.Value).Select(b => b.Key).FirstOrDefault() ?? "";
+        double Named(Incident i) => i.Blame.Where(b => b.Key.Length > 0).Select(b => b.Value).DefaultIfEmpty(0).Max();
+        var counting = incidents.Where(i => i.Weight > 0.15).ToList();
+
+        // Looked at the gaze, walked off without control and died: that is their own, whatever hit them in the end.
+        foreach (var i in counting.Where(i => i.IsDeath && i.Victim.Length > 0 && i.Cause != Cause.CalledOff && i.Blame.GetValueOrDefault(i.Victim) < OutOfControl))
+        {
+            var died = pull.Deaths.Where(d => d.Who == i.Victim && Math.Abs(d.At - i.At) < 3).Select(d => d.At).DefaultIfEmpty(i.At).First();
+            if (pull.Effects.FirstOrDefault(e => e.Who == i.Victim && LosesControl(e.Name) && e.At <= died - 0.4 && e.At >= died - 8) is not { } lost
+                || pull.Effects.Where(e => e.Id == lost.Id && Math.Abs(e.At - lost.At) < 1.5).Select(e => e.Who).Distinct().Count() > pull.Party.Count / 2)
+                continue;
+            var rest = i.Blame.Where(b => b.Key != i.Victim).Sum(b => b.Value);
+            foreach (var who in i.Blame.Keys.Where(w => w != i.Victim).ToList())
+                i.Blame[who] *= (1 - OutOfControl) / Math.Max(1e-6, rest);
+            i.Blame[i.Victim] = OutOfControl;
+            (i.From, i.FromShare) = (null, 0);
+            i.Text = $"{Name(i.Victim)} got {lost.Name}, lost control and died to it. " + i.Text;
+        }
+
+        // Thrown into the wall by an attack that somebody else brought there.
+        foreach (var i in counting.Where(i => i is { Cause: Cause.FellOrWall, IsDeath: true, From: null } && i.Attack != 0))
+        {
+            var by = incidents.Where(j => j != i && j.Attack == i.Attack && Math.Abs(j.At - i.At) < 1.6 && j.Cause != Cause.FellOrWall && Named(j) > 0.3 && Top(j) != i.Victim)
+                .OrderByDescending(j => j.Weight).FirstOrDefault();
+            if (by == null)
+                continue;
+            foreach (var who in i.Blame.Keys.ToList())
+                i.Blame[who] *= 0.3;
+            (i.From, i.FromShare) = (by, 0.7);
+        }
+
+        // One attack, several stories about it: the one that explains more of its deaths counts.
+        int Reach(Incident i) => byDeath.Count(b => b.Value == i);
+        foreach (var same in counting.Where(i => i.Attack != 0 && !i.Aside).GroupBy(i => i.Attack))
+            foreach (var i in same.Where(i => same.Any(j => j != i && Math.Abs(j.At - i.At) < 1 && Reach(j) >= Reach(i) + 2)).ToList())
+                i.Weight *= 0.4;
+
+        // Died of a debuff or in the wall while somebody else dropped something on people or was missing from a stack.
+        foreach (var i in counting.Where(i => i.Cause is Cause.FellOrWall or Cause.CarriedDebuff))
+            if (counting.Any(j => Math.Abs(j.At - i.At) < 1.1 && j.Cause is Cause.MarkerOverlap or Cause.StackShort && Top(j) != i.Victim))
+                i.Weight *= 0.5;
+    }
+
+    private const double OutOfControl = 0.8;
+
+    /// <summary>Effects that make somebody run off on their own, by their English names.</summary>
+    private static bool LosesControl(string effect) => effect is "Hysteria" or "Terror" or "Seduced" or "Fear";
 
     /// <summary>
     /// Causes where the record shows who did it. Not: somebody low on HP, a wall, missing mitigation, a cleanse; there the

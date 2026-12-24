@@ -112,6 +112,15 @@ take over 60% of a prediction and made 10 of 243 wipes wrong while putting 5 rig
 first name is wrong, about half the time the right person is in another mistake of the same pull, so what set the wipe off is the
 hardest step.
 
+**Which mistake started it?** The moment the plugin picks matches a reviewer's in 83% of wipes; two reviewers match each other in 94%.
+Tried on the wipes in between: starting from the mistake that took most of the party, from the one after a death the group could have
+got over (no version won more than it lost: up to 9 better, 57 worse), weights learned from 34 to 140 signs (297 to 306 right on unseen
+evenings, 306 without), a vote of 366 differently weighted versions (4 to 5 more right, nothing sure). None is in. What held, since
+0.9.2, is cause and effect within one moment: whoever is thrown into the wall by an overlap, or dies of a debuff while somebody else
+dropped something on people, did not start it, and whoever looked at a gaze and ran off without control did. Together 2 of 421 wipes
+better, none worse. On 24 wipes judged afterwards by reviewers who did not see the answer, the first name was right in 17 of the 23
+where they named somebody (16 before; the one more is the gaze, which that sample showed).
+
 **A claim that can be kept: "9 times in 10 it is one of these".** Instead of one name, the smallest group that held the right person
 at a set rate (split conformal prediction). On groups it was not set by the bar held 90.4% in fights the group had pulled a lot and
 80.3% in others (2.6 names on average). One name alone kept only 82%, so 9 in 10 always comes with at least two: 91.7%, 2.5 names.
