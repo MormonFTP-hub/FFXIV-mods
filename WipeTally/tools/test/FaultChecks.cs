@@ -233,7 +233,13 @@ public static class FaultChecks
         }).ToList();
         var next = Says();
         Lessons.Apply(next, Zone, party, past);
-        check("lessons: leans to healers after three such picks", next.Suspects[0].Who is "WHM" or "SCH");
+        double Healers(Verdict v) => v.Suspects.Where(s => s.Who is "WHM" or "SCH").Sum(s => s.Percent);
+        check("lessons: leans to healers after three such picks", Healers(next) >= Healers(Says()) + 15);
+        check("lessons: but does not overrule a clear answer", next.Suspects[0].Who == "SAM");
+        var close = Says();
+        (close.Suspects[0].Percent, close.Suspects[1].Percent) = (close.Suspects[1].Percent + 3, close.Suspects[1].Percent);
+        Lessons.Apply(close, Zone, party, Enumerable.Repeat(past, 3).SelectMany(p => p).ToList());
+        check("lessons: decides a close one", close.Suspects[0].Who is "WHM" or "SCH");
         next = Says();
         Lessons.Apply(next, 2, party, past);
         check("lessons: another fight is not touched", next.Suspects[0] is { Who: "SAM", Percent: 60 });

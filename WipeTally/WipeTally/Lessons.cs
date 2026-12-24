@@ -34,6 +34,9 @@ public static class Lessons
     private static string Kind(string who, string victim, string job) =>
         who == victim ? "victim" : Jobs.RoleOf(job) switch { Role.Healer => "healer", Role.Tank => "tank", _ => "other" };
 
+    /// <summary>The most your earlier picks can take over of a prediction.</summary>
+    public const double MostLean = 0.3;
+
     /// <summary>Lean a prediction towards what was picked before for the same attack in the same fight.</summary>
     public static void Apply(Verdict verdict, uint territory, IReadOnlyList<(string Key, string Job)> party, IEnumerable<WipeRecord> records)
     {
@@ -55,7 +58,8 @@ public static class Lessons
 
         if (n == 0)
             return;
-        var lean = Math.Min(0.6, n / (n + 3.0));
+        // A nudge, not a verdict: at up to 0.6 it made more wipes wrong than right (of 243 judged ones 5 better, 10 worse); like this 3 and 2.
+        var lean = Math.Min(MostLean, n / (n + 6.0));
         var members = party.ToLookup(p => Kind(p.Key, verdict.Victim, p.Job), p => p.Key);
         var reached = kinds.Where(k => members[k.Key].Any()).ToList();
         if (reached.Count == 0)

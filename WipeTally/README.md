@@ -104,6 +104,14 @@ record. Tried on all 474 judged wipes, always on evenings and groups not seen be
 the rules 70%: not used) and one for when to trust the first name (94% on its surest tenth, "Almost certain" 93%: not used). See
 `tools/ranking/train_all.py` and `trust.py`.
 
+**Do the steps count the right amount?** Checked on 421 wipes with an answer, by switching each step off and by weighing it more and less.
+Blaming whoever died gets 54% right, all steps together 73%. Nearly every weight sits where doubling or halving it changes nothing or
+makes it worse. Weights of their own per fight, per kind of mistake, or for attacks with a known strategy did worse on evenings they were
+not set on (291 to 305 right, one set for all 306). The one that counted too much was the lean towards your own earlier picks: it could
+take over 60% of a prediction and made 10 of 243 wipes wrong while putting 5 right. Since 0.9.1 it is 30% at most (2 and 3). When the
+first name is wrong, about half the time the right person is in another mistake of the same pull, so what set the wipe off is the
+hardest step.
+
 **A claim that can be kept: "9 times in 10 it is one of these".** Instead of one name, the smallest group that held the right person
 at a set rate (split conformal prediction). On groups it was not set by the bar held 90.4% in fights the group had pulled a lot and
 80.3% in others (2.6 names on average). One name alone kept only 82%, so 9 in 10 always comes with at least two: 91.7%, 2.5 names.
