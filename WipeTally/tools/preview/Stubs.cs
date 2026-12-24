@@ -25,7 +25,7 @@ namespace Dalamud.Interface.Utility
 {
     public static class ImGuiHelpers
     {
-        public static float GlobalScale => 1;
+        public static float GlobalScale => 1.5f;
         public static (Vector2 Pos, Vector2 Size) MainViewport => (Vector2.Zero, ImGui.GetIO().DisplaySize);
     }
 }

@@ -72,6 +72,9 @@ public sealed record Palette
     public required float WindowRounding { get; init; }
     public required float Rounding { get; init; }
     public required float BorderSize { get; init; }
+
+    /// <summary>Round fields, boxes and buttons: without it an empty box can hardly be seen.</summary>
+    public required float FieldBorder { get; init; }
     public required Vector2 WindowPadding { get; init; }
     public required Vector2 FramePadding { get; init; }
     public required Vector2 ItemSpacing { get; init; }
@@ -90,7 +93,7 @@ public sealed record Palette
     {
         Text = C(0xFFFFFF), Muted = C(0x9A9A9A),
         Window = C(0x171717, 0.86f), Panel = C(0x171717, 0.26f), Popup = C(0x171717, 0.97f),
-        Border = C(0x414141), Line = C(0x4B4B4B, 0.47f), Title = C(0x181818, 0.91f), TitleActive = C(0x1E1E1E),
+        Border = C(0x505050), Line = C(0x4B4B4B, 0.47f), Title = C(0x181818, 0.91f), TitleActive = C(0x1E1E1E),
         Field = C(0x282828), FieldHover = C(0x3A3A3A), FieldActive = C(0x1E1E1E),
         Button = C(0x323232), ButtonHover = C(0x9375D1), ButtonActive = C(0x7F61BE),
         Tab = C(0x282828), TabActive = C(0x9375D1), TableHeader = C(0x303030), TableRow = C(0xFFFFFF, 0.06f),
@@ -99,7 +102,7 @@ public sealed record Palette
         BandTop = C(0x140D26), BandBottom = C(0x2A1B47), BandText = C(0xFFFFFF), BandMuted = C(0xB9A9DC),
         Sprinkle = C(0xFFFFFF), SprinkleToo = C(0x66CCFF), Shape = Sprinkles.Stars,
         Counter = C(0x120C20), CounterText = C(0xFFFFFF), CounterMuted = C(0xB9A9DC), CounterAccent = C(0xBE9EFF),
-        WindowRounding = 7, Rounding = 4, BorderSize = 1.5f,
+        WindowRounding = 7, Rounding = 4, BorderSize = 1.5f, FieldBorder = 1,
         WindowPadding = new Vector2(8, 8), FramePadding = new Vector2(6, 3), ItemSpacing = new Vector2(6, 5),
     };
 
@@ -115,8 +118,8 @@ public sealed record Palette
         Accent = C(0xC2116B), Good = C(0x13714A), Bad = C(0xC4142F), Warn = C(0x9C4A00),
         BandTop = C(0xFF6FB5), BandBottom = C(0xFFB8DA), BandText = C(0x4A0A33), BandMuted = C(0x6B1F4F),
         Sprinkle = C(0xFFFFFF), SprinkleToo = C(0xFFF3A8), Shape = Sprinkles.Hearts,
-        Counter = C(0x8E1457), CounterText = C(0xFFFFFF), CounterMuted = C(0xFFD3E7), CounterAccent = C(0xFFE27A),
-        WindowRounding = 14, Rounding = 10, BorderSize = 2,
+        Counter = C(0xB3156A), CounterText = C(0xFFFFFF), CounterMuted = C(0xFFD3E7), CounterAccent = C(0xFFE27A),
+        WindowRounding = 14, Rounding = 10, BorderSize = 2, FieldBorder = 1,
         WindowPadding = new Vector2(10, 10), FramePadding = new Vector2(9, 4), ItemSpacing = new Vector2(7, 6),
     };
 

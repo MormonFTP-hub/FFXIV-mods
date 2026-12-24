@@ -275,6 +275,34 @@ List<(int At, int Pull)> Play(int seconds, Func<int, bool> combat, Func<int, boo
     Check("running: not after the wipe", !d.PullRunning);
 }
 
+// Every word has to be readable on what lies behind it, in every look, over a dark and over a bright place in the game.
+foreach (var look in new[] { Look.Lightless, Look.GirliePop })
+{
+    var p = Palette.Of(look)!;
+    var (night, snow) = (new System.Numerics.Vector4(0.05f, 0.05f, 0.08f, 1), new System.Numerics.Vector4(0.9f, 0.92f, 0.95f, 1));
+    foreach (var behind in new[] { night, snow })
+    {
+        var place = behind == night ? "dark" : "bright";
+        var words = new (string Name, System.Numerics.Vector4 Text, System.Numerics.Vector4 Back, double Least)[]
+        {
+            ("text", p.Text, p.Window, 4.5), ("quiet text", p.Muted, p.Window, 3.5), ("numbers", p.Accent, p.Window, 4.5), ("good", p.Good, p.Window, 4.5), ("bad", p.Bad, p.Window, 4.5),
+            ("warning", p.Warn, p.Window, 4.5), ("tooltip", p.Text, p.Popup, 4.5), ("button", p.Text, p.Button, 4.5), ("button under the mouse", p.Text, p.ButtonHover, 3.5),
+            ("button held", p.Text, p.ButtonActive, 3.5), ("chosen tab", p.Text, p.TabActive, 3.5), ("table head", p.Text, p.TableHeader, 4.5), ("bar", p.Text, p.Bar, 4.5),
+            ("header, top", p.BandText, p.BandTop, 4.5), ("header, bottom", p.BandText, p.BandBottom, 4.5), ("header, quiet", p.BandMuted, p.BandTop, 3.5),
+        };
+        foreach (var w in words)
+        {
+            var ratio = Palette.Contrast(w.Text, w.Back, behind);
+            Check($"{look}: {w.Name} reads well over a {place} place ({ratio:0.0})", ratio >= w.Least);
+        }
+    }
+
+    // The counter is as see-through as you set it; at its usual strength over the dark, and solid.
+    Check($"{look}: the counter reads well", Palette.Contrast(p.CounterText, p.Counter with { W = 0.45f }, night) >= 4.5 && Palette.Contrast(p.CounterAccent, p.Counter, night) >= 4.5);
+}
+
+Check("looks: Classic leaves everything to Dalamud", Palette.Of(Look.Classic) == null);
+
 FaultChecks.Run(Check);
 PlaceChecks.Run(Check);
 

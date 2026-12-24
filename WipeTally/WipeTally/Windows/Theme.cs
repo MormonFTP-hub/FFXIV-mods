@@ -108,6 +108,7 @@ public static class Theme
         Size(ImGuiStyleVar.WindowRounding, p.WindowRounding);
         Size(ImGuiStyleVar.WindowBorderSize, p.BorderSize);
         Size(ImGuiStyleVar.PopupBorderSize, p.BorderSize);
+        Size(ImGuiStyleVar.FrameBorderSize, p.FieldBorder);
         Size(ImGuiStyleVar.ChildRounding, p.Rounding);
         Size(ImGuiStyleVar.FrameRounding, p.Rounding);
         Size(ImGuiStyleVar.PopupRounding, p.Rounding);
@@ -149,10 +150,13 @@ public static class Theme
         var from = new Vector2(ImGui.GetWindowPos().X, ImGui.GetCursorScreenPos().Y - ImGui.GetStyle().WindowPadding.Y);
         var to = new Vector2(from.X + ImGui.GetWindowWidth(), from.Y + height);
         var draw = ImGui.GetWindowDrawList();
-        draw.PushClipRect(from, to, true);
+        // The window's own clip ends at its padding; the border stays free.
+        var edge = new Vector2(p.BorderSize * scale, 0);
+        draw.PushClipRect(from + edge, to - edge, false);
         var (top, bottom) = (ImGui.GetColorU32(p.BandTop), ImGui.GetColorU32(p.BandBottom));
         draw.AddRectFilledMultiColor(from, to, top, top, bottom, bottom);
-        Scatter(draw, p, from, to - from, scale);
+        var words = ImGui.GetStyle().WindowPadding.X + Math.Max(ImGui.CalcTextSize(headline).X, ImGui.CalcTextSize(under).X) + (8 * scale);
+        Scatter(draw, p, from, to - from, words, scale);
         draw.PopClipRect();
 
         var left = ImGui.GetCursorPosX();
@@ -201,17 +205,20 @@ public static class Theme
     // ---- stars and hearts ----------------------------------------------------------------------------------------
 
     /// <summary>Always the same scattered places; only how bright they are and, for hearts, how high, changes with time.</summary>
-    private static void Scatter(ImDrawListPtr draw, Palette p, Vector2 from, Vector2 size, float scale)
+    /// <param name="words">How far the text reaches: nothing floats behind it.</param>
+    private static void Scatter(ImDrawListPtr draw, Palette p, Vector2 from, Vector2 size, float words, float scale)
     {
         var still = Plugin.PluginInterface.UiBuilder.ShouldUseReducedMotion;
         var time = still ? 0 : ImGui.GetTime();
         static float Dice(int i, int n) => (float)Frac(Math.Sin((i * 127.1) + (n * 311.7)) * 43758.5453);
-        // One for about every 14 yalms of band, so a wide window is not emptier than a narrow one.
+        // By area, so that a wide window is not emptier than a narrow one.
         var many = Math.Clamp((int)(size.X * size.Y / (620 * scale * scale)), 8, 70);
         for (var i = 0; i < many; i++)
         {
             var twinkle = 0.55f + (0.45f * (float)Math.Sin((time * (0.8 + Dice(i, 3))) + (Dice(i, 4) * 6.28)));
             var x = from.X + (Dice(i, 1) * size.X);
+            if (x < from.X + words)
+                continue;
             if (p.Shape == Sprinkles.Stars)
             {
                 var at = new Vector2(x, from.Y + (Dice(i, 2) * size.Y));
@@ -232,7 +239,9 @@ public static class Theme
 
                 var rise = (float)Frac(Dice(i, 2) - (time * (0.03 + (0.04 * Dice(i, 7)))));
                 var at = new Vector2(x + (2 * scale * (float)Math.Sin((time * 0.9) + i)), from.Y + (((rise * 1.4f) - 0.2f) * size.Y));
-                Heart(draw, at, (2.6f + (3.2f * Dice(i, 6))) * scale, ImGui.GetColorU32(p.Sprinkle with { W = 0.3f + (0.4f * Dice(i, 5)) }));
+                // Mixed with the band instead of see-through: its two halves overlap.
+                var ground = Vector4.Lerp(p.BandTop, p.BandBottom, Math.Clamp((at.Y - from.Y) / size.Y, 0, 1));
+                Heart(draw, at, (2.6f + (3.2f * Dice(i, 6))) * scale, ImGui.GetColorU32(Vector4.Lerp(ground, p.Sprinkle, 0.3f + (0.45f * Dice(i, 5)))));
             }
         }
 
@@ -264,12 +273,14 @@ public static class Theme
         draw.AddQuadFilled(at + new Vector2(-size, 0), at + new Vector2(0, -waist), at + new Vector2(size, 0), at + new Vector2(0, waist), color);
     }
 
-    /// <summary>One outline, so that a see-through heart has no darker spots where its parts would overlap.</summary>
+    /// <summary>For solid colours: made of two halves that overlap a little.</summary>
     private static void Heart(ImDrawListPtr draw, Vector2 at, float size, uint color)
     {
-        // The left and the right half are each without dents: filled one after the other, they meet in the middle.
+        // Each half is without dents, which is what can be filled; a little over the middle, so that no line shows there.
+        var over = size * 0.14f;
         foreach (var side in new[] { -1, 1 })
         {
+            draw.PathLineTo(at + new Vector2(-side * over, size * 0.93f));
             draw.PathLineTo(at + new Vector2(0, size));
             for (var i = 0; i <= 8; i++)
             {
@@ -279,6 +290,7 @@ public static class Theme
             }
 
             draw.PathLineTo(at + new Vector2(0, -0.28f * size));
+            draw.PathLineTo(at + new Vector2(-side * over, -0.1f * size));
             draw.PathFillConvex(color);
         }
     }
