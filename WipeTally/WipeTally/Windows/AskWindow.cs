@@ -304,6 +304,12 @@ public sealed class AskWindow : ThemedWindow
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip("What was recorded shows who it was, and nobody else comes close.\nIn testing on new wipes this was right 18 times out of 20.");
         }
+        else if (guess.OnRecord)
+        {
+            ImGui.TextColored(Theme.Accent, "On record");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("The fight decides whose job this was, and the record shows it was not done.\nThat this ended the pull is the plugin's reading.");
+        }
         else
         {
             ImGui.TextDisabled("Most likely cause (a guess)");

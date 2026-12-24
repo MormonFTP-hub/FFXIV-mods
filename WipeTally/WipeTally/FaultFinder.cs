@@ -54,6 +54,12 @@ public sealed class Verdict
     /// </summary>
     public bool Certain { get; set; }
 
+    /// <summary>
+    /// The cause is something the fight itself fixes (whose tower, whose tether) and the record shows it was not done: a fact, though
+    /// not always the reason for the wipe.
+    /// </summary>
+    public bool OnRecord { get; set; }
+
     /// <summary>What people should do for that attack by the usual strategies ("" when not known).</summary>
     public string Hint { get; set; } = "";
 
@@ -1248,6 +1254,7 @@ public sealed partial class FaultFinder
             Attack = root?.Attack ?? 0,
             Facts = facts,
             Certain = certain,
+            OnRecord = root != null && misplaced.ContainsValue(root),
             Hint = HintFor(root?.Attack ?? 0),
             Victim = root?.Victim ?? "",
             Suspects = score.OrderByDescending(s => s.Value).Select(s => new Suspect

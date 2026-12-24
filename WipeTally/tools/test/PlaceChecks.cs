@@ -323,6 +323,8 @@ public static class PlaceChecks
 
         Case("in turn: a tower whose owner was elsewhere", Line(["WAR"], ["WHM", "DNC"], []), "SAM", "did not stand in their tower");
         Case("in turn: a tether nobody took from its last holder", Line(["WAR", "SAM"], ["PLD", "DNC"], ["BLM", "DRG"]), "WHM", "did not take their tether");
+        check("places: a tower somebody was due in is on record", FaultFinder.Judge(Line(["WAR"], ["WHM", "DNC"], []), known) is { OnRecord: true });
+        check("places: a guess is not on record", FaultFinder.Judge(Tower(), known) is { OnRecord: false });
         check("places: in turn: nothing said when everyone did theirs", FaultFinder.Judge(Line(["WAR", "SAM"], ["WHM", "DNC"], []), known) is not { } calm || !calm.Text.Contains("in Line"));
 
         // Two teams for the towers: whoever was in the first set is A; the third set is B's.
