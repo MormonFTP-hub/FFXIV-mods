@@ -156,7 +156,13 @@ public sealed class AskWindow : ThemedWindow
 
         Theme.Band(Header(wipe), Where(wipe), true);
 
-        DrawOwnedUp(wipe);
+        if (DrawOwnedUp(wipe))
+        {
+            wipe.Blamed = Ticked(wipe);
+            Done(wipe);
+            return;
+        }
+
         if (plugin.Configuration.ShowGuess && wipe.Guess != null && DrawGuess(wipe, wipe.Guess, scale) is { } picked)
         {
             wipe.Blamed = [picked];
@@ -275,8 +281,10 @@ public sealed class AskWindow : ThemedWindow
     }
 
     /// <summary>Who said in party chat that it was them. That is no guess, so it comes first.</summary>
-    private void DrawOwnedUp(WipeRecord wipe)
+    /// <returns>True when you confirmed it.</returns>
+    private bool DrawOwnedUp(WipeRecord wipe)
     {
+        var confirmed = false;
         string Names(List<string> keys) => string.Join(" and ", keys.Select(k => wipe.Party.FirstOrDefault(p => p.Key == k)).OfType<Person>().Select(p => (p.Job.Length > 0 ? p.Job + " " : "") + p.Name.Split(' ')[0]));
         if (wipe.OwnedUp.Count > 0)
         {
@@ -284,6 +292,11 @@ public sealed class AskWindow : ThemedWindow
             ImGui.TextColored(Theme.Sure, $"{Names(wipe.OwnedUp)} said it was them");
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip("Said in party chat (\"mb\", \"that was me\"). " + (plugin.Configuration.OneClick ? "Pick them below, or somebody else." : "Already ticked below; change it as you like.") + "\nWhat was written is not kept.");
+            if (!plugin.Configuration.OneClick)
+            {
+                ImGui.SameLine();
+                confirmed = ImGui.Button("Yes, save###yes");
+            }
         }
 
         var sorry = wipe.SaidSorry.Except(wipe.OwnedUp).ToList();
@@ -291,6 +304,7 @@ public sealed class AskWindow : ThemedWindow
             ImGui.TextDisabled($"{Names(sorry)} said sorry");
         if (wipe.OwnedUp.Count + sorry.Count > 0)
             ImGui.Separator();
+        return confirmed;
     }
 
     /// <summary>
@@ -333,6 +347,19 @@ public sealed class AskWindow : ThemedWindow
         }
         else
         {
+            // One click and it is settled: what counts is what you confirm, never the guess by itself.
+            if (!plugin.Configuration.OneClick && wipe.OwnedUp.Count == 0)
+            {
+                var first = wipe.Party.First(p => p.Key == people[0].Who);
+                if (ImGui.Button($"Yes, it was {first.Name.Split(' ')[0]}###yes"))
+                    return first.Key;
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip("Picks this person, saves and closes the box.");
+                ImGui.SameLine();
+                ImGui.TextDisabled("or");
+                ImGui.SameLine();
+            }
+
             for (var i = 0; i < people.Count; i++)
             {
                 var index = wipe.Party.FindIndex(p => p.Key == people[i].Who);

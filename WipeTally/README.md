@@ -97,6 +97,15 @@ them 29 times. With it, the right person comes first in 82% of the judged ones i
 Only party chat is read, as it
 comes by, and nothing that was written is kept.
 
+**Why not 100%?** Two careful readers of the same wipe name the same person 85% of the time (138 of 162; 53 of 54 when both are
+sure), and people who owned up were named by those readers 61% of the time, by the plugin 65%. What is missing is not in the
+record. Tried on all 474 judged wipes, always on evenings and groups not seen before: a trained network for who it was (67%,
+the rules 70%: not used) and one for when to trust the first name (94% on its surest tenth, "Almost certain" 93%: not used). See
+`tools/ranking/train_all.py` and `trust.py`.
+
+**What is certain is the tally:** it only counts somebody you confirmed or who said so, never a guess. "Yes, it was ..." settles a
+wipe with one click.
+
 ## Looks
 
 Settings has three: **Classic** (your own Dalamud style), **Lightless** (dark and purple with a starry header, after Lightless Sync)

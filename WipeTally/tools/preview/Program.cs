@@ -39,6 +39,8 @@ unsafe
             plugin.Configuration.Look = look;
             Theme.Use(look);
             var main = new MainWindow(plugin) { IsOpen = true, Place = new Vector2(30, 30), Size = new Vector2(settings ? 800 : 690, settings ? 950 : 560) };
+            if (look == Look.GirliePop)
+                (plugin.Book.Records[^1].OwnedUp, plugin.Book.Records[^1].SaidSorry, plugin.Book.Records[^1].Blamed) = ([], [], []);
             var ask = new AskWindow(plugin) { Place = new Vector2(745, 30) };
             ask.Show(plugin.Book.Records[^1], true);
             var counter = new OverlayWindow(plugin) { Place = new Vector2(30, 640) };

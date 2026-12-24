@@ -273,8 +273,6 @@ public sealed class FightKnowledge
     /// <summary>Leave out people who stood where they themselves stood in earlier pulls that went well.</summary>
     public Dictionary<string, double> WithoutHabits(PullLog pull, Wave wave, Dictionary<string, double> off)
     {
-        if (System.Environment.GetEnvironmentVariable("WIPETALLY_NOHABITS") != null)
-            return off;
         foreach (var who in off.Where(o => o.Value > 0).Select(o => o.Key).ToList())
             if (pull.Where(who, wave.At) is { } now && habits.TryGetValue((pull.Territory, wave.Key, who), out var own) && own.Min(s => s.To(now)) is var d && d < off[who])
                 off[who] = d < 4 ? 0 : d - 2;
