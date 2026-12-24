@@ -60,6 +60,9 @@ public sealed class Verdict
     /// </summary>
     public bool OnRecord { get; set; }
 
+    /// <summary>A fight this group has pulled a good number of times: there the record tells more (see <see cref="SureSet"/>).</summary>
+    public bool Familiar { get; set; }
+
     /// <summary>What people should do for that attack by the usual strategies ("" when not known).</summary>
     public string Hint { get; set; } = "";
 

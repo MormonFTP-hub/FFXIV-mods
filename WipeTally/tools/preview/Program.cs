@@ -220,7 +220,7 @@ static Plugin Example()
     var wipe = plugin.Book.Add(DateTime.Now, "The Omega Protocol (Ultimate)", 1122, 51, party, false, 4);
     wipe.Guess = new Verdict
     {
-        Certain = true, AtSeconds = 47, Text = "VPR Snake had First in Line and did not take their Blaster tether; DNC Dancer had it",
+        Certain = true, Familiar = true, AtSeconds = 47, Text = "VPR Snake had First in Line and did not take their Blaster tether; DNC Dancer had it",
         Hint = "Numbers 3, 4, 1, 2 take the tethers, out at the wall and away from the towers",
         Suspects = [new() { Who = party[5].Key, Percent = 78 }, new() { Who = party[6].Key, Percent = 12 }],
         Story = ["0:47 one", "0:49 two"],

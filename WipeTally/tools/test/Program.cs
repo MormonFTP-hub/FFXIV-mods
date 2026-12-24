@@ -319,6 +319,48 @@ foreach (var text in new[]
          })
     Check($"chat: \"{text}\" is not owning up", OwnUp.Read(text) is Owning.None);
 
+// "One of these": the smallest group that holds the right person at the promised rate.
+{
+    Verdict Shares(params int[] percent) => new() { Familiar = true, Suspects = percent.Select((p, i) => new Suspect { Who = $"p{i}", Percent = p }).ToList() };
+    var usual = SureSet.For(true, []);
+    Check("one of these: 9 in 10 in fights you know, 8 in 10 in others", usual is { Of10: 9, Own: false } && SureSet.For(false, []).Of10 == 8);
+    Check("one of these: never one name alone for 9 in 10", SureSet.Names(Shares(85, 5, 5, 5), usual).SequenceEqual(["p0", "p1"]));
+    Check("one of these: one name can do for 8 in 10", SureSet.Names(Shares(85, 5, 5, 5), SureSet.For(false, [])).SequenceEqual(["p0"]));
+    Check("one of these: more names when it is open", SureSet.Names(Shares(40, 35, 15, 10), usual).Count == 3);
+    Check("one of these: silent when it takes half the party", SureSet.Names(Shares(14, 13, 13, 12, 12, 12, 12, 12), usual).Count == 0);
+    Check("one of these: nobody is not a person", SureSet.Names(new Verdict { Suspects = [new Suspect { Who = "", Percent = 50 }, new Suspect { Who = "a", Percent = 50 }] }, usual).SequenceEqual(["a"]));
+
+    // Your own picks take over: here the first name is right 95 times in 100, so one name is enough.
+    WipeRecord Wipe(Verdict guess, string who) => new() { Guess = guess, Blamed = [who] };
+    var easy = Enumerable.Range(0, 100).Select(i => Wipe(Shares(50, 30, 20), i % 20 == 0 ? "p1" : "p0")).ToList();
+    var own = SureSet.For(true, easy);
+    Check("one of these: your own picks set the bar", own is { Own: true, Of10: 9 } && SureSet.Names(Shares(50, 30, 20), own).Count == 2);
+    Check("one of these: not before there are enough", !SureSet.For(true, easy.Take(SureSet.OwnEnough - 1)).Own);
+    var hard = Enumerable.Range(0, 100).Select(i => Wipe(Shares(50, 30, 20), i % 4 == 0 ? "p9" : "p2")).ToList();
+    Check("one of these: promises less when less can be kept", SureSet.For(true, hard) is { Own: true, Of10: 7 });
+
+    // The promise itself, on picks it was not set by: people drawn by chance, right by chance.
+    var dice = new Random(5);
+    List<WipeRecord> Drawn(int n) => Enumerable.Range(0, n).Select(_ =>
+    {
+        var p = Enumerable.Range(0, 5).Select(_ => dice.Next(1, 60)).OrderDescending().ToArray();
+        var at = dice.NextDouble() < 0.6 ? 0 : dice.Next(0, 5);
+        return Wipe(Shares(p), $"p{at}");
+    }).ToList();
+    var (kept, tried) = (0, 0);
+    for (var round = 0; round < 60; round++)
+    {
+        var bar = SureSet.For(true, Drawn(120));
+        foreach (var r in Drawn(60))
+        {
+            tried++;
+            kept += SureSet.Down(r.Guess!, r.Blamed) <= bar.Down + 1e-9 ? 1 : 0;
+        }
+    }
+
+    Check($"one of these: keeps its promise on new wipes ({100.0 * kept / tried:0.0}% for 9 in 10)", (double)kept / tried is > 0.885 and < 0.95);
+}
+
 FaultChecks.Run(Check);
 PlaceChecks.Run(Check);
 

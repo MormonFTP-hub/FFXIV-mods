@@ -291,6 +291,8 @@ public sealed class MainWindow : ThemedWindow
         ImGui.TextDisabled(score.Wipes > 0
             ? $"Your picks so far: its first name matched in {score.First} of {TallyBook.Plural(score.Wipes, "wipe")}, one of its first two in {score.FirstTwo}."
             : "How often it matches your picks shows here once you have picked someone.");
+        if (SureSet.Kept(plugin.Book.Records) is { Of: >= 5 } kept)
+            ImGui.TextDisabled($"\"One of these\" held in {kept.Held} of {kept.Of}.");
 
         ImGui.Spacing();
         ImGui.TextColored(Theme.Accent, "During a pull");

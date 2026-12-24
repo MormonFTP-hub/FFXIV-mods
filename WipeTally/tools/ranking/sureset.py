@@ -43,3 +43,11 @@ for title, which in (("fights you have played", mine), ("others", ~mine)):
                     hits.append(q > 1 or any(rows[i][4][:n])); sizes.append(n)
         q = bar(score[which], rate)
         print(f"{title} ({int(which.sum())}), {rate:.0%}: bar {q:.3f}; tried on the other half: held {np.mean(hits):.1%}, {np.mean(sizes):.1f} names, one name in {np.mean(np.array(sizes) == 1):.0%}")
+    q = bar(score[which], 0.9 if title.startswith("fights") else 0.8); by = {}
+    for i in np.where(which)[0]:
+        n = chosen(rows[i][1], q); by.setdefault(n, []).append(any(rows[i][4][:n]))
+    if title.startswith("fights"):
+        ones = [i for i in np.where(which)[0] if chosen(rows[i][1], q) == 1]; two = [any(rows[i][4][:2]) for i in ones]
+        every = [any(rows[i][4][:max(2, chosen(rows[i][1], q))]) for i in np.where(which)[0]]; size = [max(2, chosen(rows[i][1], q)) for i in np.where(which)[0]]
+        print(f"   never fewer than two names: those that had one {sum(two)} of {len(two)} ({100 * np.mean(two):.0f}%), all {100 * np.mean(every):.1f}%, {np.mean(size):.1f} names")
+    print("   by how many names it shows:", {n: f"{sum(v)} of {len(v)} ({100 * np.mean(v):.0f}%)" for n, v in sorted(by.items())})

@@ -169,6 +169,9 @@ public sealed class FightKnowledge
 
     public void LoadAttacks(Stream json) => attacks = JsonSerializer.Deserialize<Dictionary<uint, string>>(json) ?? new();
 
+    /// <summary>How often the best known attack of a fight was seen going right.</summary>
+    public int Seen(uint territory) => Fights.TryGetValue(territory, out var fight) && fight.Count > 0 ? fight.Values.Max(f => f.Clean) : 0;
+
     /// <summary>Learn how each attack normally goes.</summary>
     public void Learn(PullLog pull)
     {

@@ -15,6 +15,7 @@
     <Compile Include="..\..\WipeTally\Configuration.cs" />
     <Compile Include="..\..\WipeTally\TallyBook.cs" />
     <Compile Include="..\..\WipeTally\Lessons.cs" />
+    <Compile Include="..\..\WipeTally\SureSet.cs" />
     <Compile Include="..\..\WipeTally\DeathLogic.cs" />
     <Compile Include="..\..\WipeTally\PullLog.cs" />
     <Compile Include="..\..\WipeTally\FightKnowledge.cs" />

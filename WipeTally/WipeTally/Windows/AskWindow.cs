@@ -387,9 +387,32 @@ public sealed class AskWindow : ThemedWindow
                 ImGui.SetTooltip(string.Join("\n", guess.Story));
         }
 
+        if (people.Count > 0 && guess.Suspects[0] is not { Who: "", Percent: >= 60 })
+            DrawSureSet(wipe, guess);
+
         ImGui.Separator();
         return null;
     }
+
+    /// <summary>The smallest group that holds the right person at a rate that was checked: a claim that can be kept.</summary>
+    private void DrawSureSet(WipeRecord wipe, Verdict guess)
+    {
+        if (sure.Guess != guess || sure.Revision != plugin.Book.Revision)
+        {
+            var bar = SureSet.For(guess.Familiar, plugin.Book.Records);
+            var names = SureSet.Names(guess, bar).Select(k => wipe.Party.FirstOrDefault(p => p.Key == k)?.Name.Split(' ')[0]).OfType<string>().ToList();
+            var text = names.Count == 0 ? "The record does not tell enough to narrow it down."
+                : $"{bar.Of10} times in 10 it is {(names.Count == 1 ? names[0] : "one of these: " + string.Join(", ", names))}";
+            sure = (guess, plugin.Book.Revision, text, bar.Own);
+        }
+
+        ImGui.TextUnformatted(sure.Text);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(sure.Own ? "Set by your own picks: that often the person you picked was among those named here."
+                : "Checked on 474 judged wipes, on groups it was not set by.\nThe more names, the less the record tells. After " + SureSet.OwnEnough + " picks of yours it goes by those.");
+    }
+
+    private (Verdict? Guess, int Revision, string Text, bool Own) sure;
 
     /// <summary>The deaths of the pull, first one first: what hit, the HP that was left, debuffs and mitigation.</summary>
     private void DrawDeaths(WipeRecord wipe, float scale)

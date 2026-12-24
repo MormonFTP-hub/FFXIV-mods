@@ -104,6 +104,13 @@ record. Tried on all 474 judged wipes, always on evenings and groups not seen be
 the rules 70%: not used) and one for when to trust the first name (94% on its surest tenth, "Almost certain" 93%: not used). See
 `tools/ranking/train_all.py` and `trust.py`.
 
+**A claim that can be kept: "9 times in 10 it is one of these".** Instead of one name, the smallest group that held the right person
+at a set rate (split conformal prediction). On groups it was not set by the bar held 90.4% in fights the group had pulled a lot and
+80.3% in others (2.6 names on average). One name alone kept only 82%, so 9 in 10 always comes with at least two: 91.7%, 2.5 names.
+It is a rate over many wipes, not a promise about a single one. From 40 confirmed wipes on your own picks set the bar, so it holds for your group.
+`tools/ranking/sureset.py`. Two other ideas did not hold (`guarantee.py`): "the only one out of place" was right 15 of 30 times, and
+who has the most over an evening was the same person as for the judges on 2 of 7 evenings (always among their first two).
+
 **What is certain is the tally:** it only counts somebody you confirmed or who said so, never a guess. "Yes, it was ..." settles a
 wipe with one click.
 

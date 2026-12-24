@@ -89,6 +89,9 @@ public sealed class Predictor
         try
         {
             var verdict = FaultFinder.Judge(pull, known);
+            // Your own pulls, and enough of them: the bars of SureSet were set that way.
+            if (verdict != null)
+                verdict.Familiar = played.Contains(pull.Territory) && known.Seen(pull.Territory) >= 10;
             if (verdict != null)
                 Lessons.Apply(verdict, pull.Territory, pull.Party.Select(p => (p.Key, p.Job)).ToList(), before);
             return verdict;
