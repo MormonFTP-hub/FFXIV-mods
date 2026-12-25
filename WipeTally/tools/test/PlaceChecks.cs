@@ -385,6 +385,13 @@ public static class PlaceChecks
         log.Deaths.Insert(0, new DeathSeen { Who = "SAM", At = locked - 1 });
         check("places: locked in a row as a stand-in for somebody who just died: not their fault", FaultFinder.Judge(log, known) is not { } standIn || !standIn.Text.Contains("yalms from the next one"));
 
+        log = Pull(i => i switch { 4 => (100, 95), 5 => (100, 96), 7 => (100, 108), _ => Usual(i) });
+        foreach (var job in new[] { "SAM", "DRG", "BLM" })
+            log.Effects.Add(new EffectGained(44, job, 63, "Locked", 60, 0));
+        Hit(log, 50, 0x92, "Quake", JobList, 9000);
+        Die(log, 50.5, JobList);
+        check("places: locked in a row, two on one spot: one of those two", FaultFinder.Judge(log, known) is { } same && same.Text.Contains("on the same spot") && same.Suspects.Take(2).Select(s => s.Who).Order().SequenceEqual(["DRG", "SAM"]));
+
         // Waves everybody takes once: somebody had two, one had none.
         PullLog Rounds(double second, double near = 12)
         {

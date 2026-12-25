@@ -97,6 +97,11 @@ public sealed partial class FaultFinder
         var worst = apart.MaxBy(a => a.Value);
         if (worst.Value <= rule.Within || apart.Count(a => a.Value > rule.Within) != 1)
             return null;
+        // The other two on one spot: the place between was left empty by one of them, not by the one who could not be reached.
+        var two = row.Where(k => k != worst.Key).ToList();
+        if (spots[two[0]].To(spots[two[1]]) < rule.Within * 0.4)
+            return new Incident { At = when - 1, Cause = Cause.FailedMechanic, Big = true,
+                Text = $"{Names(two)} stood on the same spot with {rule.Effect}, so {Name(worst.Key)} was {worst.Value:0.0} yalms away and out of reach" }.Give(two.Select(k => pull.Find(k)!), 0.76).Give(worst.Key, 0.09).Give("", 0.15);
         return new Incident { At = when - 1, Cause = Cause.FailedMechanic, Big = true,
             Text = $"{Name(worst.Key)} was {worst.Value:0.0} yalms from the next one with {rule.Effect}: out of reach" }.Give(worst.Key, 0.75).Give(row.Where(k => k != worst.Key).Select(k => pull.Find(k)!), 0.1).Give("", 0.15);
     }
@@ -119,10 +124,10 @@ public sealed partial class FaultFinder
         // it was means they had not left, further out than all of them that they had. In between it can be either of them.
         var then = wave.At - 0.5;
         var turn = action.From is { } from ? wave.Actions.Where(a => a != action && a.Aimed != who).Select(a => pull.Where(a.Aimed, then)).OfType<Spot>().Select(s => s.To(from)).OrderBy(d => d).ToList() : [];
-        var gone = action.From is { } middle && pull.Where(who, then) is { } mine ? mine.To(middle) - 0.3 : double.MaxValue;
+        var gone = action.From is { } middle && pull.Where(who, then) is { } mine ? mine.To(middle) : double.MaxValue;
         var none = $"{Names(free.Select(p => p.Key))} had none and {(free.Count == 1 ? "was" : "were")} not near enough";
-        var (stayed, late, why) = turn.Count == 0 || gone >= turn[^1] ? (0.18, 0.62, "; " + none)
-            : gone < turn[turn.Count / 2] ? (0.62, 0.18, ": still close in after their own round")
+        var (stayed, late, why) = turn.Count == 0 || gone >= turn[^1] + 0.3 ? (0.18, 0.62, "; " + none)
+            : gone < turn[turn.Count / 2] ? (0.55, 0.25, ": still close in after their own round")
             : (0.38, 0.42, $": not far enough out after their own round, or {none}");
         var incident = new Incident { Cause = Cause.FailedMechanic, Attack = wave.Id, Text = $"{Name(who)} drew {wave.Name} twice in a row{why}" }
             .Give(free, late).Give(who, stayed).Give("", 0.1);

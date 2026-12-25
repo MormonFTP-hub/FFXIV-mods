@@ -123,6 +123,15 @@ dropped something on people, did not start it, and whoever looked at a gaze and 
 better, none worse. On 24 wipes judged afterwards by reviewers who did not see the answer, the first name was right in 17 of the 23
 where they named somebody (16 before; the one more is the gaze, which that sample showed).
 
+**Whose job was it?** The other half of the misses named the right mistake and the wrong person. Since 0.9.3 there are rules for that:
+tied pairs too close or too far apart, chains, Titan's gaols, protean waves taken in rounds, a tether taken off somebody else, whose
+doll it was. On 436 judged wipes the right person comes first in 329 instead of 318, and no right answer got lost; some of those wipes
+were in view while the rules were written. So they were tried on 268 new wipes from other groups (TEA, UWU, FRU, TOP). The first name
+changed in 10 of them. Two reviewers each, who did not see the answers: the first name matched theirs 10 times out of 20, 3 times
+with the old rules (four wipes better, one worse, the rest split or wrong both ways). That test showed two mistakes in the rules (a
+stand-in locked up for somebody who had just died; two people on one gaol spot), which were put right afterwards. In 2,500 moments
+where nobody died the rules never spoke. FFLogs has no tethers between players, so the chain rule could not be tried on new wipes.
+
 **A claim that can be kept: "9 times in 10 it is one of these".** Instead of one name, the smallest group that held the right person
 at a set rate (split conformal prediction). On groups it was not set by the bar held 90.4% in fights the group had pulled a lot and
 80.3% in others (2.6 names on average). One name alone kept only 82%, so 9 in 10 always comes with at least two: 91.7%, 2.5 names.
