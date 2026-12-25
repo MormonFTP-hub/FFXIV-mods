@@ -33,7 +33,9 @@ which is often not the person who died**:
   and it works, that is their place.
 - **Whose job it was.** A tank tether on a DPS counts against the tank without one. A numbered Limit Cut hit that catches others
   counts mostly against the number it was for. A stack or tower that is one short counts against whoever was free and nearest, or
-  was one too many in the other one. Of two people who run into each other, the one who moved.
+  was one too many in the other one. Of two people who run into each other, the one who moved. Of two people tied to each other
+  who stood too close or too far apart, the one who was further from where that tie belongs. Somebody who took a tether off the
+  person whose turn it was. In waves that everybody takes once: whoever had not walked out after theirs, or never walked in.
 - **What the wipe says about the mechanic before it.** An empty tower, a doll that was killed, a shield that was not broken, a
   wrong debuff at the check: the strategies say what it means and who normally sees to it.
 - **Mitigation that was due.** What your group presses for that hit in good pulls, or else what the published mitigation plan

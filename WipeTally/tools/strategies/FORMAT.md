@@ -63,6 +63,8 @@ Only attacks where a strategy tells you something. Leave out plain raidwides and
   `after` came.
 - `outer` and `ring`: a spread where these roles stand further from the middle than `ring` yalms, the others nearer.
 - `carrier`: it comes because whoever carried this effect was dead: the plugin goes back to that death.
+- `nearest`: true for something that goes to the nearest people in rounds: whoever had one walks out, the others walk in.
+- `below`: an add may do this once it has less HP than this (in percent): then it was brought as it should be.
 
 ## `enraged`
 
