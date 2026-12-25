@@ -411,7 +411,7 @@ public static class PlaceChecks
         }
 
         Case("an add brought too healthy: whoever it was tied to", Fed(66), "DNC", "was not dealt with");
-        check("places: an add brought low enough is nobody's mistake", FaultFinder.Judge(Fed(12), known) is { } fine && !fine.Text.Contains("not dealt with"));
+        check("places: an add brought low enough is nobody's mistake", FaultFinder.Judge(Fed(12), known) is { } fed12 && !fed12.Text.Contains("not dealt with"));
 
         // Several people in two blasts each: a mistake, not a run into the wall.
         log = Pull();
