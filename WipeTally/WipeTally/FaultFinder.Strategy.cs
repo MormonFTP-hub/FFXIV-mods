@@ -288,10 +288,11 @@ public sealed partial class FaultFinder
     /// <summary>Two tied people were too close or too far apart: far apart means both at the edge, so the one further in is wrong.</summary>
     private Incident ByPair(Incident incident, Wave wave)
     {
-        foreach (var rule in Plan?.Pairs.Where(p => p.Attack == wave.Id.ToString("X") && p.Want == "far") ?? [])
+        // With limits it has been looked at already (BadPair).
+        foreach (var rule in Plan?.Pairs.Where(p => p.Attack == wave.Id.ToString("X") && p is { Want: "far", Min: 0, Max: 0 }) ?? [])
         {
             var tied = wave.People.Keys.Where(k => pull.DebuffsOn(k, wave.At - 1.5).Contains(rule.Effect) && pull.Where(k, wave.At) != null).ToList();
-            if (tied.Count != 2)
+            if (tied.Count != 2 || !tied.All(k => wave.Hits.Any(t => t.Who == k && t.MaxHp > 0 && t.Damage > t.MaxHp * 0.5)))
                 continue;
             var inside = tied.ToDictionary(k => k, k => pull.Where(k, wave.At)!.Value.To(pull.Centre()));
             var gap = inside[tied[0]] - inside[tied[1]];
@@ -374,15 +375,20 @@ public sealed partial class FaultFinder
 
     private readonly Dictionary<string, Incident> enraged = new();
     private readonly Dictionary<Wave, Incident?> misplaced = new();
+    private readonly Dictionary<LinkedRow, Incident?> rows = new();
 
     /// <summary>What a strategy says about where the stack or cone just before this should have been; null when it was fine.</summary>
     /// <param name="at">When somebody died, or was hit.</param>
     /// <param name="attack">What hit them; 0 when nothing was seen.</param>
-    private Incident? Misplaced(double at, uint attack)
+    private Incident? Misplaced(double at, uint attack, string victim = "")
     {
         var hit = attack.ToString("X");
         if (OutOfTurn(at, attack == 0 ? "" : hit) is { } turn)
             return turn;
+        if (victim.Length > 0)
+            foreach (var rule in Plan?.Pairs.Where(p => p.Attack == hit && (p.Min > 0 || p.Max > 0)) ?? [])
+                if (waves.LastOrDefault(w => w.Id == attack && Math.Abs(w.At - at) < 1.2 && w.People.ContainsKey(victim)) is { } check && BadPair(rule, check, victim) is { } pair)
+                    return pair;
         foreach (var rule in Plan?.Teams ?? [])
         {
             if (hit != rule.Failed || waves.LastOrDefault(w => w.Id == attack && Math.Abs(w.At - at) < 1) is not { } failed)
@@ -401,6 +407,26 @@ public sealed partial class FaultFinder
                 misplaced[failed] = told = TooClose(rule, failed);
             if (told != null)
                 return told;
+        }
+
+        foreach (var rule in Plan?.Rings ?? [])
+        {
+            if (hit != rule.Attack || waves.LastOrDefault(w => w.Id == attack && Math.Abs(w.At - at) < 1.2) is not { } broke)
+                continue;
+            if (!misplaced.TryGetValue(broke, out var told))
+                misplaced[broke] = told = WrongEnd(rule, broke);
+            if (told != null)
+                return told;
+        }
+
+        foreach (var rule in Plan?.Rows ?? [])
+        {
+            if (hit != "0" && !rule.Attacks.Contains(hit))
+                continue;
+            if (rows.TryGetValue(rule, out var before) && before != null && at - before.At < rule.After)
+                return before;
+            if (OutOfRow(rule, at) is { } row)
+                return rows[rule] = row;
         }
 
         foreach (var rule in Plan?.Carried ?? [])
@@ -470,6 +496,15 @@ public sealed partial class FaultFinder
         {
             var wrong = had.Where(k => due.All(p => p.Key != k)).ToList();
             incident.Rank = rule.Hold ? 2 : 1;
+            // They had it, and somebody else took it off them just before.
+            if (rule.Hold && missing.Count == 1 && wrong.Count == 1
+                && pull.Tethers.LastOrDefault(t => t.Who == missing[0].Key && t.At <= wave.At && t.At > wave.At - 8) is { } mine
+                && pull.Tethers.LastOrDefault(t => t.Who == wrong[0] && t.At <= wave.At && t.At > wave.At - 8) is { } theirs && theirs.At > mine.At + 0.2)
+            {
+                incident.Text = $"{Name(wrong[0])} took the {rule.What} off {Name(missing[0].Key)}, whose turn it was ({effect})";
+                return incident.Give(wrong[0], 0.65).Give(missing, 0.2).Give("", 0.15);
+            }
+
             incident.Text = $"{Names(missing.Select(p => p.Key))} had {effect} and did not {(rule.Hold ? "take" : "stand in")} their {rule.What}" + (rule.Hold && wrong.Count is 1 or 2 ? $"; {Names(wrong)} had it" : "");
             incident.Give(missing, 0.8);
             return rule.Hold && wrong.Count is 1 or 2 ? incident.Give(wrong.Select(k => pull.Find(k)!), 0.1).Give("", 0.1) : incident.Give("", 0.2);

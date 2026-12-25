@@ -706,5 +706,15 @@
     "Healer": 1
    }
   }
+ ],
+ "rows": [
+  {
+   "effect": "Fetters",
+   "within": 8.5,
+   "attacks": [
+    "2C18",
+    "2B6D"
+   ]
+  }
  ]
 }

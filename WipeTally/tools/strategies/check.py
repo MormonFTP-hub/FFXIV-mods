@@ -47,7 +47,7 @@ def check(path, names):
             wrong.append(f"{i}: the game calls it {real!r}, not {a.get('name')!r}")
         if a.get("name", "").startswith("_rsv_"):
             wrong.append(f"{i}: write the real name, not the placeholder")
-        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked", "kind", "turns", "twice", "turn", "after", "outer", "ring"}
+        extra = set(a) - {"name", "for", "share", "moves", "means", "blame", "say", "without", "carrier", "marked", "kind", "turns", "twice", "turn", "after", "outer", "ring", "nearest", "below"}
         if extra:
             wrong.append(f"{i}: unknown {extra}")
         if a.get("for", "") not in ROLES:
@@ -59,6 +59,8 @@ def check(path, names):
         if bool(a.get("means")) != bool(a.get("blame")):
             wrong.append(f"{i}: means and blame belong together")
         blame(a.get("blame", {}), i)
+        if not 0 <= a.get("below", 0) <= 100:
+            wrong.append(f"{i}: below {a['below']}?")
         if len(a.get("say", "")) > 90:
             wrong.append(f"{i}: say is {len(a['say'])} characters")
         if not (a.get("for") or a.get("share") or a.get("moves") or a.get("means") or a.get("say") or a.get("marked") or a.get("kind") or a.get("twice")):
@@ -71,6 +73,23 @@ def check(path, names):
         ident(c.get("attack", ""), "carried")
         if not re.fullmatch(r"[1-9A-F][0-9A-F]*", c.get("effect", "")):
             wrong.append("carried: effect must be a hex number in capitals")
+    for p in d.get("pairs", []):
+        ident(p.get("attack", ""), "pairs")
+        if not p.get("effect") or p.get("want", "far") not in {"far", "near"}:
+            wrong.append("pairs: effect is needed, want is far or near")
+        if not 0 <= p.get("min", 0) <= 50 or p.get("max", 0) and p["max"] <= p.get("min", 0):
+            wrong.append("pairs: min and max?")
+        if bool(p.get("like")) != bool(p.get("spot")):
+            wrong.append("pairs: like and spot belong together")
+    for r in d.get("rings", []):
+        ident(r.get("attack", ""), "rings")
+        if not r.get("effect"):
+            wrong.append("rings: effect is needed")
+    for r in d.get("rows", []):
+        for i in r.get("attacks", []):
+            ident(i, "rows")
+        if not r.get("effect") or not r.get("within"):
+            wrong.append("rows: effect and within are needed")
     for t in d.get("inTurn", []):
         for i in [t.get("attack", ""), *t.get("also", [])]:
             ident(i, "inTurn")

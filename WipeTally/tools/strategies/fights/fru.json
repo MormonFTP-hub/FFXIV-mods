@@ -941,5 +941,11 @@
    "effect": "Prey",
    "say": "First and third tether go west, second and fourth east"
   }
+ ],
+ "rings": [
+  {
+   "attack": "9D17",
+   "effect": "Refulgent Chain"
+  }
  ]
 }

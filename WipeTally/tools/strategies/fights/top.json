@@ -880,5 +880,20 @@
     "7B0F"
    ]
   }
+ ],
+ "pairs": [
+  {
+   "attack": "7B2F",
+   "effect": "Remote Glitch",
+   "want": "far",
+   "min": 34
+  },
+  {
+   "attack": "7B2F",
+   "effect": "Mid Glitch",
+   "want": "near",
+   "min": 20,
+   "max": 26
+  }
  ]
 }

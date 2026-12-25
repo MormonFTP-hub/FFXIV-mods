@@ -76,7 +76,19 @@ People get `effect` one after the other; first and third go to one side with hal
 
 ## `pairs`
 
-Two people tied by `effect` who have to be `far` apart when `attack` comes.
+Two people tied by `effect` who have to be `far` apart or `near` each other when `attack` comes. `min` and `max`: the yalms
+the game asks for; then the pair is only at fault when it broke them, and whoever stood further in (or out) more than the other.
+`like` and `spot`: one of the two stands beside the people with the effect `like`, the other `spot` yalms from the middle.
+
+## `rings`
+
+Four people chained in a ring by `effect` who die to `attack` when a chain is too short: whoever stood within `far` yalms
+(9 when left out) of both neighbours is wrong.
+
+## `rows`
+
+Three people locked by `effect` who set each other off one after the other. Whoever is further than `within` yalms from the next
+one is wrong. `attacks`: what people die to when it went wrong.
 
 ## `inTurn`
 

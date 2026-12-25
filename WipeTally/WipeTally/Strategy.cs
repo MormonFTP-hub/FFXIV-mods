@@ -55,6 +55,12 @@ public sealed class AttackDuty
     [JsonPropertyName("without")] public string Without { get; set; } = "";
     [JsonPropertyName("carrier")] public string Carrier { get; set; } = "";
 
+    /// <summary>It goes to the nearest people, in rounds: those who had one walk out, the others walk in.</summary>
+    [JsonPropertyName("nearest")] public bool Nearest { get; set; }
+
+    /// <summary>An add may do this once it is below this much HP (in percent); that is how the fight goes.</summary>
+    [JsonPropertyName("below")] public double Below { get; set; }
+
     /// <summary>What people should have done, in a few words, shown with the prediction.</summary>
     [JsonPropertyName("say")] public string Say { get; set; } = "";
 }
@@ -119,6 +125,32 @@ public sealed class TiedPair
     [JsonPropertyName("attack")] public string Attack { get; set; } = "";
     [JsonPropertyName("effect")] public string Effect { get; set; } = "";
     [JsonPropertyName("want")] public string Want { get; set; } = "far";
+
+    /// <summary>At least and at most this many yalms apart (0: no such limit).</summary>
+    [JsonPropertyName("min")] public double Min { get; set; }
+    [JsonPropertyName("max")] public double Max { get; set; }
+
+    /// <summary>One of the two stands beside people with this effect, the other this far from the middle.</summary>
+    [JsonPropertyName("like")] public string Like { get; set; } = "";
+    [JsonPropertyName("spot")] public double Spot { get; set; }
+}
+
+/// <summary>Four people chained in a ring by an effect: nobody may stand within <see cref="Far"/> yalms of both neighbours.</summary>
+public sealed class ChainedRing
+{
+    [JsonPropertyName("attack")] public string Attack { get; set; } = "";
+    [JsonPropertyName("effect")] public string Effect { get; set; } = "";
+    [JsonPropertyName("far")] public double Far { get; set; } = 9;
+    [JsonPropertyName("lasts")] public double Lasts { get; set; } = 12;
+}
+
+/// <summary>Three people locked by an effect who set each other off in a row: nobody may be further than <see cref="Within"/> from the next.</summary>
+public sealed class LinkedRow
+{
+    [JsonPropertyName("effect")] public string Effect { get; set; } = "";
+    [JsonPropertyName("within")] public double Within { get; set; }
+    [JsonPropertyName("attacks")] public List<string> Attacks { get; set; } = new();
+    [JsonPropertyName("after")] public double After { get; set; } = 14;
 }
 
 /// <summary>
@@ -223,6 +255,8 @@ public sealed class Strategy
     [JsonPropertyName("scripted")] public List<string> Scripted { get; set; } = new();
     [JsonPropertyName("enraged")] public List<EnragedEnemy> Enraged { get; set; } = new();
     [JsonPropertyName("pairs")] public List<TiedPair> Pairs { get; set; } = new();
+    [JsonPropertyName("rings")] public List<ChainedRing> Rings { get; set; } = new();
+    [JsonPropertyName("rows")] public List<LinkedRow> Rows { get; set; } = new();
     [JsonPropertyName("sides")] public List<TwoSides> Sides { get; set; } = new();
     [JsonPropertyName("carried")] public List<CarriedStack> Carried { get; set; } = new();
     [JsonPropertyName("inTurn")] public List<InTurn> InTurn { get; set; } = new();

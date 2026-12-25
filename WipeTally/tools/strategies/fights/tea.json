@@ -58,7 +58,8 @@
   },
   "4820": {
    "name": "Reducible Complexity",
-   "say": "Feed dolls below 25% HP, two at a time, everyone healed up"
+   "say": "Feed dolls below 25% HP, two at a time, everyone healed up",
+   "below": 25
   },
   "481E": {
    "name": "Exhaust",
@@ -82,7 +83,8 @@
   },
   "4825": {
    "name": "Protean Wave",
-   "say": "One person per wave; only the four closest bait them"
+   "say": "One person per wave; only the four closest bait them",
+   "nearest": true
   },
   "49B1": {
    "name": "Sluice",
@@ -511,7 +513,16 @@
   {
    "attack": "4863",
    "effect": "Restraining Order",
-   "want": "far"
+   "want": "far",
+   "min": 30,
+   "like": "Aggravated Assault",
+   "spot": 13.7
+  },
+  {
+   "attack": "4863",
+   "effect": "House Arrest",
+   "want": "near",
+   "max": 5
   }
  ]
 }

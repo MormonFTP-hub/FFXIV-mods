@@ -60,6 +60,8 @@ public static class PlaceChecks
               "38":{"name":"First Cut","marked":["4F","51"]},
               "3A":{"name":"Cone","marked":["none"]},
               "42":{"name":"Doll Blast","twice":true},
+              "93":{"name":"Doll Fed","below":25},
+              "94":{"name":"Wave","nearest":true,"kind":"single"},
               "84":{"name":"Too Few","means":"A tower had too few","blame":{"near":0.8,"nobody":0.2}},
               "87":{"name":"Meteor","means":"Two lay too close","blame":{"nobody":1}},
               "85":{"name":"Spread","kind":"single","outer":["healer","ranged"],"ring":11}},
@@ -71,6 +73,9 @@ public static class PlaceChecks
              "inTurn":[{"attack":"80","order":["First in Line","Second in Line"],"what":"tower","also":["82"]},
                        {"attack":"81","order":["Second in Line","First in Line"],"hold":true,"alone":true,"out":10,"what":"tether"}],
              "trails":[{"attack":"86","failed":"87"}],
+             "pairs":[{"attack":"90","effect":"Order","min":30,"like":"Assault","spot":13.7},{"attack":"90","effect":"Arrest","want":"near","max":5}],
+             "rings":[{"attack":"91","effect":"Chain"}],
+             "rows":[{"effect":"Locked","within":8.5,"attacks":["92"]}],
              "teams":[{"attack":"83","order":"AAB","each":2,"failed":"84","what":"team tower"}],
              "cones":[{"attack":"72","tower":"71","others":["73","74"],"odd":"left","baitOdd":["healer"],"baitEven":["healer","ranged"]}],
              "scripted":["63"],
@@ -327,6 +332,110 @@ public static class PlaceChecks
         check("places: a guess is not on record", FaultFinder.Judge(Tower(), known) is { OnRecord: false });
         check("places: in turn: nothing said when everyone did theirs", FaultFinder.Judge(Line(["WAR", "SAM"], ["WHM", "DNC"], []), known) is not { } calm || !calm.Text.Contains("in Line"));
 
+        // The owner had it, and somebody else took it off them.
+        log = Line(["WAR", "SAM"], ["PLD", "DNC"], ["BLM", "DRG"]);
+        log.Tethers.AddRange([new TetherSeen(45, "WHM", 1, ""), new TetherSeen(49, "PLD", 1, "")]);
+        Case("in turn: a tether taken off its owner", log, "PLD", "took the tether off WHM");
+
+        // Two tied people: the one who should have stood with the others at the wall came in too far.
+        PullLog Tied(string effect, string one, (double, double) a, string two, (double, double) b)
+        {
+            var p = Pull(i => JobList[i] == one ? a : JobList[i] == two ? b : JobList[i] is "WHM" or "SCH" ? (100 + i, 84) : Usual(i));
+            foreach (var job in new[] { one, two })
+                p.Effects.Add(new EffectGained(30, job, 60, effect, 60, 0));
+            foreach (var job in new[] { "WHM", "SCH" })
+                p.Effects.Add(new EffectGained(30, job, 61, "Assault", 60, 0));
+            Hit(p, 50, 0x90, "Plaint", [one, two], 9000);
+            Die(p, 50.5, one, two);
+            return p;
+        }
+
+        Case("tied, too close: the one who left the wall", Tied("Order", "SAM", (100, 88), "DNC", (100, 111)), "SAM", "had Order and stood 23.0 yalms apart (at least 30)");
+        Case("tied, too close: the one who came in from their own place", Tied("Order", "SAM", (100, 84), "DNC", (100, 106)), "DNC", "DNC was the one further in");
+        Case("tied, too far apart: the one who stood further out", Tied("Arrest", "BLM", (100, 103), "DRG", (100, 112)), "DRG", "(at most 5)");
+        check("places: tied: nothing said when they stood right", FaultFinder.Judge(Tied("Order", "SAM", (100, 84), "DNC", (100, 116)), known) is not { } kept || !kept.Text.Contains("had Order"));
+
+        // Chained in a ring: with both neighbours on one side.
+        PullLog Chained(string wrong)
+        {
+            string[] ring = ["SAM", "DRG", "WHM", "BLM"];
+            var p = Pull(i => Array.IndexOf(ring, JobList[i]) is var n and >= 0 ? JobList[i] == wrong ? (100, 90) : ((Array.IndexOf(ring, wrong) + 2) % 4) == n ? (100, 112) : (96 + (2 * n), 92) : Usual(i));
+            for (var n = 0; n < 4; n++)
+            {
+                p.Effects.Add(new EffectGained(44, ring[n], 62, "Chain", 0, 0));
+                p.Tethers.Add(new TetherSeen(44, ring[n], 0, ring[(n + 1) % 4]));
+            }
+
+            Hit(p, 50, 0x91, "Fate", ring, 9000);
+            Die(p, 50.5, ring);
+            return p;
+        }
+
+        Case("a ring of chains: whoever stood with both neighbours", Chained("SAM"), "SAM", "the two people they were chained to");
+        Case("a ring of chains: the same for another one", Chained("WHM"), "WHM", "the two people they were chained to");
+
+        // Locked in a row, each sets off the next: one out of reach.
+        log = Pull(i => i switch { 4 => (100, 95), 5 => (100, 101), 7 => (106, 112), _ => Usual(i) });
+        foreach (var job in new[] { "SAM", "DRG", "BLM" })
+            log.Effects.Add(new EffectGained(44, job, 63, "Locked", 60, 0));
+        Hit(log, 50, 0x92, "Quake", JobList, 9000);
+        Die(log, 50.5, JobList);
+        Case("locked in a row: the one out of reach", log, "BLM", "yalms from the next one");
+
+        // Waves everybody takes once: somebody had two, one had none.
+        PullLog Rounds(double second)
+        {
+            var p = Pull(i => i == 0 ? (100, 100 + second) : i == 7 ? (100, 119) : Usual(i));
+            foreach (var job in new[] { "WAR", "PLD", "WHM", "SCH" })
+                Hit(p, 47, 0x94, "Wave", [job], 300, aimed: job);
+            foreach (var job in new[] { "WAR", "SAM", "DRG", "DNC" })
+                Hit(p, 50, 0x94, "Wave", job == "WAR" ? ["WAR", "PLD"] : [job], job == "WAR" ? 3000 : 300, aimed: job).Targets[0].Debuffs = [new EffectSeen(64, "Vulnerability Up")];
+            Die(p, 50.5, "WAR", "PLD");
+            return p;
+        }
+
+        Case("a wave twice in a row: the one who had none was too far out", Rounds(15), "BLM", "had none and was not near enough");
+        Case("a wave twice in a row: they had not made room", Rounds(7), "WAR", "still close in after their own round");
+
+        // An add brought to the boss: too healthy it is a mistake, low enough it is how the fight goes.
+        PullLog Fed(double percent)
+        {
+            var p = Pull();
+            p.Tethers.Add(new TetherSeen(40, "DNC", 77, ""));
+            Hit(p, 40, 98, "", ["WAR"], 100, aimed: "WAR");
+            var fed = Hit(p, 50, 0x93, "Doll Fed", JobList, 700, source: "Doll", sourceHp: percent, hitBy: "SAM", hp: 1000);
+            (fed.SourceMaxHp, fed.SourceId) = (40_000, 77);
+            fed.Targets[2].Hp = 500;
+            Die(p, 50.5, "WHM");
+            return p;
+        }
+
+        Case("an add brought too healthy: whoever it was tied to", Fed(66), "DNC", "was not dealt with");
+        check("places: an add brought low enough is nobody's mistake", FaultFinder.Judge(Fed(12), known) is { } fine && !fine.Text.Contains("not dealt with"));
+
+        // Several people in two blasts each: a mistake, not a run into the wall.
+        log = Pull();
+        foreach (var _ in new[] { 1, 2 })
+            Hit(log, 50, 0x42, "Doll Blast", ["SAM", "DRG", "DNC"], 0, tethered: "SAM");
+        Die(log, 50.5, "SAM", "DRG", "DNC");
+        Case("two blasts on three people is no giving up", log, "SAM", "stood in two");
+
+        // Dropped on people it never goes to: their being hit says nothing about them.
+        for (var i = 0; i < 8; i++)
+        {
+            var good = Pull();
+            foreach (var job in new[] { "SAM", "DRG", "DNC", "BLM" })
+                Hit(good, 50, 45, "Stone", [job], 300, aimed: job);
+            known.Learn(good);
+        }
+
+        log = Pull();
+        foreach (var job in new[] { "SAM", "DRG", "DNC" })
+            Hit(log, 50, 45, "Stone", [job], 300, aimed: job);
+        Hit(log, 50, 45, "Stone", ["BLM", "WAR", "PLD", "SCH"], 3000, aimed: "BLM");
+        Die(log, 50.5, "WAR", "PLD", "SCH");
+        Case("a stone dropped on those who never get one: its owner", log, "BLM", "Stone");
+
         // Two teams for the towers: whoever was in the first set is A; the third set is B's.
         PullLog Teams(string[] third)
         {
@@ -468,6 +577,7 @@ public static class PlaceChecks
         string Anyone() => log.Party[dice.Next(size)].Key;
         var effects = new[] { "Compressed Water", "Throttle", "Vulnerability Up", "Magic Vulnerability Up", "Weakness", "Damage Down", "Doom" }
             .Concat(duties.Touch.SelectMany(t => new[] { t.Effect + " α", t.Effect + " β" })).Concat(duties.Match.SelectMany(m => new[] { m.Carried + " α", m.Carried + " β", m.Needs + " α", m.Needs + " β" }))
+            .Concat(duties.Pairs.Select(p => p.Effect)).Concat(duties.Pairs.Select(p => p.Like).Where(l => l.Length > 0)).Concat(duties.Rings.Select(r => r.Effect)).Concat(duties.Rows.Select(r => r.Effect))
             .Concat(duties.Attacks.Values.Select(a => a.Carrier).Where(c => c.Length > 0)).ToArray();
         EffectSeen Effect() => dice.Next(effects.Length) is var e ? new EffectSeen((uint)(600 + e), effects[e], dice.Next(9) == 0 ? Anyone() : "", dice.NextDouble() * 20 * dice.Next(2), 0, dice.Next(3) == 0) : null!;
         for (var t = 1.0; t < 118; t += dice.NextDouble() * 4)
@@ -494,6 +604,8 @@ public static class PlaceChecks
                 log.Effects.Add(Effect() is var got ? new EffectGained(t, Anyone(), got.Id, got.Name, got.Seconds, 0) : null!);
             if (dice.Next(6) == 0)
                 log.Lost.Add(new EffectLost(t, Anyone(), (uint)(600 + dice.Next(effects.Length))));
+            if (dice.Next(3) == 0)
+                log.Tethers.Add(new TetherSeen(t, Anyone(), dice.Next(2) == 0 ? action.SourceId : 0, dice.Next(2) == 0 ? Anyone() : ""));
             if (dice.Next(3) == 0)
                 log.Markers.Add(new MarkerSeen(t, Anyone(), (uint)(0x4F + dice.Next(8))));
             if (dice.Next(3) == 0)

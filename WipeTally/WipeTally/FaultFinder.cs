@@ -273,7 +273,7 @@ public sealed partial class FaultFinder
             }
 
             var last = KillingHit(death);
-            var incident = Misplaced(last?.Action.At ?? death.At, last?.Action.Id ?? 0) ?? JudgeDeath(death);
+            var incident = Misplaced(last?.Action.At ?? death.At, last?.Action.Id ?? 0, death.Who) ?? JudgeDeath(death);
             // One bad hit that killed three people is one mistake, not three.
             if (incident.IsDeath)
             {
@@ -313,7 +313,8 @@ public sealed partial class FaultFinder
     /// <summary>Three or more people dying one after the other without a hit is a group running into the wall to start over.</summary>
     private void FindCalledOff()
     {
-        var unhit = pull.Deaths.Where(d => KillingHit(d) == null && !d.Debuffs.Any(e => e.Seconds is > 0 and <= 1.5 && !NotKillers.Contains(e.Name)))
+        // Nor those who took two things that had to stay apart.
+        var unhit = pull.Deaths.Where(d => KillingHit(d) == null && TookTwo(d.At) == null && !d.Debuffs.Any(e => e.Seconds is > 0 and <= 1.5 && !NotKillers.Contains(e.Name)))
             .OrderBy(d => d.At).ToList();
         // Two at the very same moment, with everyone else fine until then, is something else (see JudgeUnseen).
         if (unhit.Count >= 2 && unhit[1].At - unhit[0].At <= 0.15 && (unhit.Count == 2 || unhit[2].At - unhit[0].At > 0.6))
@@ -462,10 +463,12 @@ public sealed partial class FaultFinder
 
         // For one person, but it caught several, or one person took several of them.
         var singles = kind == "single" || duty is { Marked.Count: > 0, Share: 0 } || (facts is { UsualPerHit: 1 } && facts.PerHit[1] >= facts.PerHit.Sum() * 0.8 && facts.Clean >= 4);
+        if ((singles || struck == 1) && Skipped(wave, action) is { } again)
+            return Same(wave, action, () => again);
         if (singles && struck > 1)
-            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave), wave));
+            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave, action), wave), wave), wave));
         if (wave.People.GetValueOrDefault(who) > 1 && struck < 3 && (facts == null || facts.Twice <= facts.Clean * 0.2))
-            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave), wave), wave), wave));
+            return Same(wave, action, () => BySides(ByRing(ByPlace(ByHabit(Overlap(action, target, wave, me, attack, Is), wave, action), wave), wave), wave));
 
         // To be shared by more people than it was.
         var needed = duty is { Share: > 0 } && pull.Party.Count >= (Plan?.Party ?? 8) && kind != "tank" && duty.For != "tank" ? duty.Share : facts is { UsualPerHit: >= 3 } ? facts.UsualPerHit
@@ -512,7 +515,8 @@ public sealed partial class FaultFinder
                 : Is(Cause.CarriedDebuff, text).Give(who, 0.8).Give("", 0.2);
         }
 
-        if (wide && IsAdd(action) && action.Name.Length > 0
+        // Brought when it was low enough: that is how it should go, whatever hurt people about it.
+        if (wide && IsAdd(action) && action.Name.Length > 0 && !(duty is { Below: > 0 } && action.SourceHpPercent > 0 && action.SourceHpPercent <= duty.Below)
             && (facts is not { Clean: >= 3, Damage.Count: >= 3 } || 100.0 * target.Damage / Math.Max(1, target.MaxHp) > facts.Damage.OrderBy(d => d).ElementAt(facts.Damage.Count / 2) * 1.6))
             return shared.TryGetValue(wave.Actions[0], out var add) ? add : shared[wave.Actions[0]] = FromAdd(wave, Is(Cause.AddLeftAlive, ""), attack);
 
@@ -593,7 +597,9 @@ public sealed partial class FaultFinder
     {
         // Several can go off together; the one that hit hardest is the one that went wrong.
         var action = wave.Actions.MaxBy(a => a.Targets.Select(t => t.MaxHp > 0 ? (double)t.Damage / t.MaxHp : 0).DefaultIfEmpty(0).Max())!;
-        var held = action.Tethered.Length > 0 ? action.Tethered : pull.Find(action.SourceHitBy) != null ? action.SourceHitBy : pull.Find(action.Aimed) != null ? action.Aimed : "";
+        // Whoever it was tied to brought it, whoever hit it last only finished it.
+        var drew = pull.Tethers.LastOrDefault(t => t.Enemy == action.SourceId && t.At <= wave.At && t.At > wave.At - 40 && pull.Find(t.Who) != null)?.Who ?? "";
+        var held = action.Tethered.Length > 0 ? action.Tethered : drew.Length > 0 ? drew : pull.Find(action.SourceHitBy) != null ? action.SourceHitBy : pull.Find(action.Aimed) != null ? action.Aimed : "";
         // It had no HP left when it went off: whoever hit it last killed it.
         if (action.SourceHpPercent is >= 0 and < 0.5 && action.SourceHitBy.Length > 0 && pull.Find(action.SourceHitBy) != null)
         {

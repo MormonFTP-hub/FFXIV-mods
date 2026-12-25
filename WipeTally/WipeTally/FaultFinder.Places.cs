@@ -104,13 +104,17 @@ public sealed partial class FaultFinder
     /// Shift the blame towards people the attack does not normally hit (they had the wrong mark, effect or role for it), and
     /// those it should have hit but did not: "missed the swap".
     /// </summary>
-    private Incident ByHabit(Incident incident, Wave wave)
+    private Incident ByHabit(Incident incident, Wave wave, EnemyAction? hit = null)
     {
+        // Among a whole group caught in one that was on somebody it belongs to: that says nothing about them. One alone walked in.
+        bool OnlyCaught(string who) => hit != null && wave.Actions.Where(a => a.Targets.Any(t => t.Who == who && t.Damage >= 0)).ToList() is { Count: > 0 } those
+            && those.All(a => a.Aimed != who && a.Targets.Count(t => t.Damage >= 0 && t.Who != a.Aimed) >= 3 && pull.Find(a.Aimed) is { } owner && (ByMark(wave) is { Count: > 0 } m ? m.Contains(owner)
+                : known.Moment(pull.Territory, wave) is { } mo && mo.HitsKind(Kinds.WithRole(pull, owner, wave.At)) is not { Often: < 0.12 }));
         // One hit that caught others besides the person it was for says nothing about who it goes to.
         if (ByMark(wave) is { Count: > 1 } meantFor)
         {
             // By the strategies: people with the wrong mark in it, people with the right one not in it.
-            var not = pull.Alive(wave.At).Where(p => wave.People.ContainsKey(p.Key) && !meantFor.Contains(p)).ToList();
+            var not = pull.Alive(wave.At).Where(p => wave.People.ContainsKey(p.Key) && !meantFor.Contains(p) && !OnlyCaught(p.Key)).ToList();
             var gone = meantFor.Where(p => !wave.People.ContainsKey(p.Key) && !pull.IsDead(p.Key, wave.At)).ToList();
             if (not.Count is > 0 and <= 4)
             {
@@ -133,7 +137,7 @@ public sealed partial class FaultFinder
         {
             if (moment.HitsKind(Kinds.WithRole(pull, p, wave.At)) is not { } usual)
                 continue;
-            if (wave.People.ContainsKey(p.Key) && usual.Often < 0.12)
+            if (wave.People.ContainsKey(p.Key) && usual.Often < 0.12 && !OnlyCaught(p.Key))
                 wrong[p.Key] = (1, $"{Name(p.Key)} took {wave.Name}, which does not normally go to {Kinds.Say(usual.Kind)}");
             else if (!wave.People.ContainsKey(p.Key) && usual.Often > 0.88)
                 wrong[p.Key] = (0.6, $"{Name(p.Key)} did not take {wave.Name}, which normally goes to {Kinds.Say(usual.Kind)}");

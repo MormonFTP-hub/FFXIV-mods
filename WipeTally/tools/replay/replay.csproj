@@ -18,6 +18,7 @@
     <Compile Include="..\..\WipeTally\FaultFinder.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.Places.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.Strategy.cs" />
+    <Compile Include="..\..\WipeTally\FaultFinder.Whose.cs" />
     <Compile Include="..\..\WipeTally\FaultFinder.Facts.cs" />
     <Compile Include="..\..\WipeTally\Ranking.cs" />
     <Compile Include="..\..\WipeTally\Lessons.cs" />

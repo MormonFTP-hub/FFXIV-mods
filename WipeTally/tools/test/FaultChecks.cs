@@ -162,6 +162,13 @@ public static class FaultChecks
         m.DieAll(50.5, All);
         Case("an add was not dealt with", m, Cause.AddLeftAlive, "DNC");
 
+        // The one it is tied to brought it here; whoever hit it last only happened to.
+        m = new Made();
+        m.Log.Tethers.Add(new TetherSeen(30, "DNC", 77, ""));
+        m.Hit(50, 22, "Boom", All, 99999, source: "Doll", sourceHp: 20_000, sourceId: 77).SourceHitBy = "SAM";
+        m.DieAll(50.5, All);
+        Case("an add was not dealt with: whoever it was tied to, not its last hit", m, Cause.AddLeftAlive, "DNC");
+
         m = new Made();
         m.Hit(90, 23, "Doom Clock", All, 99999).CastSeconds = 10;
         m.DieAll(90.5, All);
