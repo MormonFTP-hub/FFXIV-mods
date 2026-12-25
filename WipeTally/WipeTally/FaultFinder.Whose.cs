@@ -87,6 +87,9 @@ public sealed partial class FaultFinder
         if (row is not { Count: 3 })
             return null;
         var when = got!.Max(e => e.At) + 1;
+        // Somebody who was picked for it died before it closed: it took a stand-in, who could not know.
+        if (pull.Deaths.Any(d => d.At > when - 8 && d.At <= when))
+            return null;
         var spots = row.Where(k => pull.Where(k, when) != null).ToDictionary(k => k, k => pull.Where(k, when)!.Value);
         if (spots.Count != 3)
             return null;
@@ -112,19 +115,17 @@ public sealed partial class FaultFinder
         if (free.Count is 0 or > 2)
             return null;
         var caught = action.Targets.Where(t => t.Damage >= 0 && t.Who != who).Select(t => pull.Find(t.Who)).OfType<Fighter>().ToList();
-        // Those done with their round walk out. Where they were just before it came: well inside the others means they had not left.
+        // Those done with their round walk out. Where they were just before it came: no further out than most of those whose turn
+        // it was means they had not left, further out than all of them that they had. In between it can be either of them.
         var then = wave.At - 0.5;
-        if (action.From is { } middle && pull.Where(who, then) is { } mine
-            && round.Actions.Where(a => a.Aimed != who && !wave.Actions.Any(b => b.Aimed == a.Aimed)).Select(a => pull.Where(a.Aimed, then)).OfType<Spot>().Select(s => s.To(middle)).OrderBy(d => d).ToList() is { Count: > 0 } left
-            && mine.To(middle) < left[left.Count / 2] * 0.66)
-        {
-            var stayed = new Incident { Cause = Cause.FailedMechanic, Attack = wave.Id,
-                Text = $"{Name(who)} drew {wave.Name} twice in a row: still close in after their own round" }.Give(who, 0.62).Give(free, 0.18).Give("", 0.1);
-            return caught.Count > 0 ? stayed.Give(caught, 0.1) : stayed.Give("", 0.1);
-        }
-
-        var incident = new Incident { Cause = Cause.FailedMechanic, Attack = wave.Id,
-            Text = $"{Name(who)} drew {wave.Name} twice in a row; {Names(free.Select(p => p.Key))} had none and {(free.Count == 1 ? "was" : "were")} not near enough" }.Give(free, 0.62).Give(who, 0.18).Give("", 0.1);
+        var turn = action.From is { } from ? wave.Actions.Where(a => a != action && a.Aimed != who).Select(a => pull.Where(a.Aimed, then)).OfType<Spot>().Select(s => s.To(from)).OrderBy(d => d).ToList() : [];
+        var gone = action.From is { } middle && pull.Where(who, then) is { } mine ? mine.To(middle) - 0.3 : double.MaxValue;
+        var none = $"{Names(free.Select(p => p.Key))} had none and {(free.Count == 1 ? "was" : "were")} not near enough";
+        var (stayed, late, why) = turn.Count == 0 || gone >= turn[^1] ? (0.18, 0.62, "; " + none)
+            : gone < turn[turn.Count / 2] ? (0.62, 0.18, ": still close in after their own round")
+            : (0.38, 0.42, $": not far enough out after their own round, or {none}");
+        var incident = new Incident { Cause = Cause.FailedMechanic, Attack = wave.Id, Text = $"{Name(who)} drew {wave.Name} twice in a row{why}" }
+            .Give(free, late).Give(who, stayed).Give("", 0.1);
         return caught.Count > 0 ? incident.Give(caught, 0.1) : incident.Give("", 0.1);
     }
 }

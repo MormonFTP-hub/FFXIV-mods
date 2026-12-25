@@ -381,11 +381,14 @@ public static class PlaceChecks
         Hit(log, 50, 0x92, "Quake", JobList, 9000);
         Die(log, 50.5, JobList);
         Case("locked in a row: the one out of reach", log, "BLM", "yalms from the next one");
+        var locked = log.Effects.Where(e => e.Name == "Locked").Max(e => e.At);
+        log.Deaths.Insert(0, new DeathSeen { Who = "SAM", At = locked - 1 });
+        check("places: locked in a row as a stand-in for somebody who just died: not their fault", FaultFinder.Judge(log, known) is not { } standIn || !standIn.Text.Contains("yalms from the next one"));
 
         // Waves everybody takes once: somebody had two, one had none.
-        PullLog Rounds(double second)
+        PullLog Rounds(double second, double near = 12)
         {
-            var p = Pull(i => i == 0 ? (100, 100 + second) : i == 7 ? (100, 119) : Usual(i));
+            var p = Pull(i => i == 0 ? (100, 100 + second) : i is 4 or 5 ? (100 + (i - 4.5), 100 - near) : i == 7 ? (100, 119) : Usual(i));
             foreach (var job in new[] { "WAR", "PLD", "WHM", "SCH" })
                 Hit(p, 47, 0x94, "Wave", [job], 300, aimed: job);
             foreach (var job in new[] { "WAR", "SAM", "DRG", "DNC" })
@@ -395,6 +398,7 @@ public static class PlaceChecks
         }
 
         Case("a wave twice in a row: the one who had none was too far out", Rounds(15), "BLM", "had none and was not near enough");
+        Case("a wave twice in a row: somewhere in between, so it could be either", Rounds(9, 5), "BLM", "not far enough out after their own round, or");
         Case("a wave twice in a row: they had not made room", Rounds(7), "WAR", "still close in after their own round");
 
         // An add brought to the boss: too healthy it is a mistake, low enough it is how the fight goes.
